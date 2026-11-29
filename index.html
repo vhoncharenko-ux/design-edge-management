@@ -11158,6 +11158,8 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T1+H1)+'" y2="'+(T1+H1)+'" stroke="'+GC+'"/><text x="'+(L-8)+'" y="'+(T1+4)+'" text-anchor="end" '+ax+'>'+kf(top1)+'/min</text><text x="'+(L-8)+'" y="'+(T1+H1+4)+'" text-anchor="end" '+ax+'>0</text>';
     var gap='';for(var i=0;i<n;i++)if(d.A[i]>d.P[i]+.01){var j=i;while(j<n&&d.A[j]>d.P[j]+.01)j++;var a=d.A.slice(i,j),p=d.P.slice(i,j);
       gap+='<polygon data-s="gap" points="'+a.map(function(v,k){return x(i+k).toFixed(1)+","+y1(v).toFixed(1)}).join(" ")+" "+p.map(function(v,k){return x(j-1-k).toFixed(1)+","+y1(p[p.length-1-k]).toFixed(1)}).join(" ")+'" fill="'+WARN+'" fill-opacity=".14"/>';i=j}
+    /* 29.11: delivered has an area fill down to 0 (the gap sits above it, so they never overlap) */
+    s+=(on("msdel")?'<polygon data-s="msdel" points="'+x(0)+','+(T1+H1)+' '+pts(d.P,y1)+' '+x(n-1)+','+(T1+H1)+'" fill="'+d.c+'" fill-opacity=".1"/>':'');
     s+=(on("gap")?gap:'')+(on("msadd")?'<polyline data-s="msadd" points="'+pts(d.A,y1)+'" fill="none" stroke="'+d.c+'" stroke-opacity=".6" stroke-width="2" stroke-dasharray="1.5 4" stroke-linecap="round"/>':'')+
       (on("msdel")?'<polyline data-s="msdel" points="'+pts(d.P,y1)+'" fill="none" stroke="'+d.c+'" stroke-width="2"/>':'');
     /* 29.11: no right margin — the end labels sit on the chart (white halo), added above its line, delivered below */
