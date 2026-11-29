@@ -9292,10 +9292,10 @@ function statusParts(id){
           var hrs=on>=0?Math.max(1/60,span*(Lg.length-on)/Lg.length/60):0,rate=on>=0?Math.round((pend-(on>0?Lg[on-1]:0))/hrs):0;
           var del=Math.round(se.P.reduce(function(u,w){return u+w},0)*se.bm/se.rep);
           var data={dir:dir,span:span,A:A,P:P,T:T,F:F,Lg:Lg,on:on,onAt:on>=0?clock(on):"",c:up?XC.up:XC.down,fail:se.tP};
-          return '<div class="eg-ms-sec"><div class="eg-ms-left"><div class="eg-ms-t">'+(up?"Uplink":"Downlink")+'</div><div class="eg-ms-s">'+(up?"Edge → cloud":"Cloud → edge")+'</div>'+
+          return '<div class="eg-ms-sec"><div class="eg-ms-left"><div class="eg-ms-t">'+(up?"Uplink":"Downlink")+' <span class="eg-ms-s">('+(up?"Edge → cloud":"Cloud → edge")+')</span></div>'+
             '<span class="eg-vpill '+(pend?'warn':'ok')+'">'+mi(pend?"trending_up":"check_circle")+(pend?"Falling behind":"Keeping up")+'</span>'+
-            '<div class="eg-ms-big'+(pend?'':' eg-vzero')+'">'+fmt(pend)+'</div><div class="eg-ms-u">pending now</div>'+
-            (pend?'<div class="eg-ms-trend">+'+fmt(rate)+'/h since '+clock(on)+'</div>':'<div class="eg-ms-trend ok">All delivered</div>')+
+            '<div class="eg-ms-now"><div class="eg-ms-big'+(pend?'':' eg-vzero')+'">'+fmt(pend)+'</div><div class="eg-ms-u">pending now</div>'+
+            (pend?'<div class="eg-ms-trend">+'+fmt(rate)+'/h since '+clock(on)+'</div>':'<div class="eg-ms-trend ok">All delivered</div>')+'</div>'+
             '<div class="eg-ms-tot"><div class="eg-ms-k">'+TWL2+'</div><div class="eg-ms-row"><span>Delivered</span><b>'+(function(){var cm=up?CM.u:CM.d;return cm&&cm.push!==null&&e.st?fullN(cm.push):fmt(del)})()+'</b></div><div class="eg-ms-row"><span>Retries</span><b class="'+(se.tT?'warn':'zero')+'">'+fmt(se.tT)+'</b></div><div class="eg-ms-row"><span>Failed</span><b class="'+(se.tP?'err':'zero')+'">'+fmt(se.tP)+'</b></div></div></div>'+
             '<div class="eg-ms-right"><div class="eg-chartwrap eg-mschart loading" data-ms=\''+JSON.stringify(data)+'\'></div>'+
             /* legend under the chart: what each mark means */
@@ -10996,12 +10996,13 @@ mat-row.eg-rowchk.eg-rowchk,mat-row.eg-rowchk.eg-rowchk>mat-cell{background:rgba
 .eg-dirsec-h.eg-msh>.eg-noteic{margin-left:8px}
 html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
 .eg-ms-t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
-.eg-ms-s{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.54);margin-bottom:12px}
+.eg-ms-s{font:400 14px/24px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:nowrap}
+.eg-ms-left>.eg-vpill{margin-top:8px} /* status sits close to the title */
 .eg-ms-left .eg-vpill{height:28px;padding:0 12px 0 8px;border-radius:14px;font:500 13px/16px Roboto,sans-serif}
-.eg-ms-big{font:400 40px/48px Roboto,sans-serif;color:rgba(0,0,0,.87);margin-top:12px;font-variant-numeric:tabular-nums}
+.eg-ms-big{font:400 40px/48px Roboto,sans-serif;color:rgba(0,0,0,.87);margin-top:20px;font-variant-numeric:tabular-nums}
 .eg-ms-big.eg-vzero{color:rgba(0,0,0,.38)}
 .eg-ms-u{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
-.eg-ms-trend{font:500 14px/20px Roboto,sans-serif;color:var(--eg-warn,#e65100);margin-top:8px}
+.eg-ms-trend{font:500 14px/20px Roboto,sans-serif;color:var(--eg-warn,#e65100);margin-top:2px}
 .eg-ms-trend.ok{color:var(--eg-ok,#198038)}
 .eg-ms-k{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);margin:20px 0 6px}
 .eg-ms-row{display:flex;justify-content:flex-start;gap:12px;font:400 14px/28px Roboto,sans-serif;color:rgba(0,0,0,.76)}
@@ -11012,6 +11013,8 @@ html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
 .eg-ms-tot>.eg-ms-row{line-height:26px}
 /* the texts above the summary block line up with the text inside it */
 .eg-ms-left>:not(.eg-ms-tot){margin-left:12px;margin-right:12px}
+.eg-ms-left>.eg-vpill.eg-vpill{margin-left:4px}
+.eg-ms-left>.eg-vpill.eg-vpill{margin-left:4px} /* the status icon lines up with the texts (pill has 8px inner padding) */
 .eg-ms-row b{font-weight:500;color:rgba(0,0,0,.87);font-variant-numeric:tabular-nums}
 .eg-ms-row b.warn{color:var(--tb-caution,#f57c00)}.eg-ms-row b.err{color:#d12730}.eg-ms-row b.zero{color:rgba(0,0,0,.38)}
 .eg-ms-right{min-width:0}
@@ -11036,20 +11039,19 @@ html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
 @container (max-width:680px){
   .eg-ms-sec{grid-template-columns:1fr;gap:12px}
   .eg-ms-left>:not(.eg-ms-tot){margin-left:0;margin-right:0}
+  .eg-ms-left>.eg-vpill.eg-vpill{margin-left:-8px}
   .eg-ms-left{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(150px,180px);grid-template-rows:auto auto auto auto;column-gap:20px;align-items:start}
   .eg-ms-left>.eg-ms-t{grid-column:1;grid-row:1}
-  .eg-ms-left>.eg-ms-s{grid-column:1;grid-row:2;margin-bottom:8px}
-  .eg-ms-left>.eg-vpill{grid-column:1;grid-row:3;justify-self:start}
-  .eg-ms-left>.eg-ms-big{grid-column:2;grid-row:1/span 2;margin-top:0;font-size:32px;line-height:40px}
-  .eg-ms-left>.eg-ms-u{grid-column:2;grid-row:3}
-  .eg-ms-left>.eg-ms-trend{grid-column:2;grid-row:4;margin-top:4px}
+  .eg-ms-left>.eg-vpill{grid-column:1;grid-row:2;justify-self:start}
+  .eg-ms-left>.eg-ms-now{grid-column:2;grid-row:1/span 4}
+  .eg-ms-left .eg-ms-big{margin-top:0;font-size:32px;line-height:40px}
   .eg-ms-left>.eg-ms-tot{grid-column:3;grid-row:1/span 4}
   :is(#egDrawer,.eg-pagecard) .eg-ms-left>.eg-ms-tot.eg-ms-tot{margin-top:0}
   .eg-ms-tot>.eg-ms-k{margin:0 0 2px}
   .eg-ms-tot>.eg-ms-row{line-height:24px}
 }
 @container (max-width:460px){.eg-ms-left{display:block}
-.eg-ms-left>:not(.eg-ms-tot){margin-left:12px;margin-right:12px}.eg-ms-left>.eg-ms-big{font-size:32px;line-height:40px;margin-top:8px}.eg-ms-k{margin-top:12px!important}}
+.eg-ms-left>:not(.eg-ms-tot){margin-left:12px;margin-right:12px}.eg-ms-left .eg-ms-big{font-size:32px;line-height:40px;margin-top:16px}.eg-ms-k{margin-top:12px!important}}
 /* time range row: 36px high, the toggle centred */
 .eg-pagecol .eg-twrow.eg-twrow{height:36px!important;min-height:36px;align-items:center!important;box-sizing:border-box}
 /* Managed by: edit button at the row end, same size as the copy buttons */
