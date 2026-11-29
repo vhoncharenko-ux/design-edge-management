@@ -11010,6 +11010,8 @@ html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
 :is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{background:rgba(0,0,0,.04);border-radius:8px;padding:10px 12px 8px;margin-top:20px}
 :is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot>.eg-ms-k.eg-ms-k{margin:0 0 4px!important}
 .eg-ms-tot>.eg-ms-row{line-height:26px}
+/* the texts above the summary block line up with the text inside it */
+.eg-ms-left>:not(.eg-ms-tot){margin-left:12px;margin-right:12px}
 .eg-ms-row b{font-weight:500;color:rgba(0,0,0,.87);font-variant-numeric:tabular-nums}
 .eg-ms-row b.warn{color:var(--tb-caution,#f57c00)}.eg-ms-row b.err{color:#d12730}.eg-ms-row b.zero{color:rgba(0,0,0,.38)}
 .eg-ms-right{min-width:0}
@@ -11033,6 +11035,7 @@ html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
 /* narrow frame: the summary turns into one compact row above the chart (title + status | pending now + trend | totals) */
 @container (max-width:680px){
   .eg-ms-sec{grid-template-columns:1fr;gap:12px}
+  .eg-ms-left>:not(.eg-ms-tot){margin-left:0;margin-right:0}
   .eg-ms-left{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(150px,180px);grid-template-rows:auto auto auto auto;column-gap:20px;align-items:start}
   .eg-ms-left>.eg-ms-t{grid-column:1;grid-row:1}
   .eg-ms-left>.eg-ms-s{grid-column:1;grid-row:2;margin-bottom:8px}
@@ -11045,7 +11048,8 @@ html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
   .eg-ms-tot>.eg-ms-k{margin:0 0 2px}
   .eg-ms-tot>.eg-ms-row{line-height:24px}
 }
-@container (max-width:460px){.eg-ms-left{display:block}.eg-ms-left>.eg-ms-big{font-size:32px;line-height:40px;margin-top:8px}.eg-ms-k{margin-top:12px!important}}
+@container (max-width:460px){.eg-ms-left{display:block}
+.eg-ms-left>:not(.eg-ms-tot){margin-left:12px;margin-right:12px}.eg-ms-left>.eg-ms-big{font-size:32px;line-height:40px;margin-top:8px}.eg-ms-k{margin-top:12px!important}}
 /* time range row: 36px high, the toggle centred */
 .eg-pagecol .eg-twrow.eg-twrow{height:36px!important;min-height:36px;align-items:center!important;box-sizing:border-box}
 /* Managed by: edit button at the row end, same size as the copy buttons */
