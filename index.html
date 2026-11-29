@@ -11174,7 +11174,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     d.F.forEach(function(v,i){if(v>0)dots+='<circle data-s="fail" cx="'+x(i).toFixed(1)+'" cy="'+(T3-4)+'" r="2.5" fill="#d12730"/>'});if(!on("ret"))bars="";if(!on("fail"))dots="";
     s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T3+H3)+'" y2="'+(T3+H3)+'" stroke="'+GC+'"/><text x="'+(L-8)+'" y="'+(T3+H3)+'" text-anchor="end" '+ax+'>retries</text>'+bars+dots; /* the failed total lives in the summary next to the chart */
     /* onset: delivered fell below added */
-    if(d.on>=0){var xo=x(d.on);s+='<line x1="'+xo+'" x2="'+xo+'" y1="'+(T1-6)+'" y2="'+(T3+H3)+'" stroke="rgba(0,0,0,.38)" stroke-dasharray="2 3"/><text x="'+(function(){var tw=(28+d.onAt.length)*6.4;return Math.max(tw/2,Math.min(W-tw/2,xo))})()+'" y="'+(T1-12)+'" text-anchor="middle" '+ax+'>Delivered fell below added at '+d.onAt+'</text>'}
+    if(d.on>=0){var xo=x(d.on);s+='<line x1="'+xo+'" x2="'+xo+'" y1="'+(T1-6)+'" y2="'+(T3+H3)+'" stroke="rgba(0,0,0,.38)" stroke-dasharray="2 3"/><text x="'+(function(){var tw=(13+d.onAt.length)*6.4;return Math.max(tw/2,Math.min(W-tw/2,xo))})()+'" y="'+(T1-12)+'" text-anchor="middle" '+ax+'>Behind since '+d.onAt+'</text>'}
     /* time axis */
     var NT=d.span>=10080?7:W>700?6:3,end=14*60+32;for(var k=0;k<=NT;k++){var mins=end-d.span+d.span*k/NT,xx=L+k/NT*(W-L-R),lab;
       if(k===NT)lab="now";else if(d.span>=10080)lab=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][Math.floor((mins+10080*2)/1440)%7];else{var mm=((Math.round(mins)%1440)+1440)%1440;lab=("0"+Math.floor(mm/60)).slice(-2)+":"+("0"+mm%60).slice(-2)}
