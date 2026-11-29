@@ -11008,7 +11008,12 @@ html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
 .eg-ms-row{display:flex;justify-content:flex-start;gap:12px;font:400 14px/28px Roboto,sans-serif;color:rgba(0,0,0,.76)}
 .eg-ms-row>span{flex:0 0 76px} /* numbers sit left, in one column right after the labels */
 /* period summary sits in its own tinted block, apart from the "now" state above */
-:is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{background:rgba(0,0,0,.04);border-radius:8px;padding:10px 12px 8px;margin-top:20px}
+:is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{background:transparent;border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:10px 12px 8px;margin-top:20px}
+html.eg-cvw :is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{border-color:rgba(0,0,0,.18)}
+/* like the General card: grey row labels, regular values, dark group title */
+.eg-ms-tot .eg-ms-row>span{color:rgba(0,0,0,.54)}
+.eg-ms-tot .eg-ms-row b{font-weight:400}
+:is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot>.eg-ms-k.eg-ms-k{font-weight:500;color:rgba(0,0,0,.87)}
 :is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot>.eg-ms-k.eg-ms-k{margin:0 0 4px!important}
 .eg-ms-tot>.eg-ms-row{line-height:26px}
 /* the texts above the summary block line up with the text inside it */
