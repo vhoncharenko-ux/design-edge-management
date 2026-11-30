@@ -6690,6 +6690,7 @@ body.pd-staged .tb-root{position:fixed;left:50%;top:50%;transform-origin:center 
 .eg-fopt{height:48px;display:flex;align-items:center;padding:0 16px;font:400 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
 .eg-fopt:hover{background:rgba(0,0,0,.04)}.eg-fopt.on{background:rgba(0,0,0,.08);color:#00695c}
 .eg-kfail.eg-kfail-l{margin-top:2px}
+.eg-klag{margin-top:10px} /* 30.11 "By direction": small lag chart under the traffic */
 .eg-dotlegend .eg-legdot{display:inline-flex;align-items:center;gap:6px}.eg-dotlegend .eg-legdot i{width:10px!important;height:10px!important;border-radius:50%!important;border:0!important}
 .eg-lgt{cursor:pointer;user-select:none}.eg-lgt.off{opacity:.38}.eg-lgt.off i{filter:grayscale(1)}
 .eg-off-pushed svg [data-s="pushed"],.eg-off-added svg [data-s="added"],.eg-off-lag svg [data-s="lag"],.eg-off-ftemp svg [data-s="ftemp"],.eg-off-fperm svg [data-s="fperm"]{display:none}
@@ -8195,7 +8196,7 @@ html.eg-cvw .eg-screen.on .eg-vcard.eg-vcard,html.eg-cvw #egDrawer .eg-vcard.eg-
 </div></div>
 <!-- ================= prototype controls (outside the product UI) ================= -->
 <div class="pd" id="pd">
-  <div class="pd-vis" id="pdVis"><div class="pd-vg"><button type="button" data-vis="grey" title="Style 1: grey canvas, white cards">1</button><button type="button" data-vis="white" title="Style 2: white canvas">2</button></div><div class="pd-vg"><span class="pd-vk" id="pdLagSeg" title="How the Overview shows traffic and lag">Charts</span><button type="button" class="t" data-lagv="sep" title="Lag in its own chart">Separate</button><button type="button" class="t" data-lagv="comb" title="Lag inside the Traffic chart, same axis">In traffic</button><button type="button" class="t" data-lagv="dir" title="One chart per direction: pushed, added and lag on one axis">By direction</button><button type="button" class="t" data-lagv="stat" title="Message statistics: per direction, pending now and its trend next to added vs delivered, pending and retries on one time axis">Statistics</button></div></div>
+  <div class="pd-vis" id="pdVis"><div class="pd-vg"><button type="button" data-vis="grey" title="Style 1: grey canvas, white cards">1</button><button type="button" data-vis="white" title="Style 2: white canvas">2</button></div><div class="pd-vg"><span class="pd-vk" id="pdLagSeg" title="How the Overview shows traffic and lag">Charts</span><button type="button" class="t" data-lagv="sep" title="Lag in its own chart">Separate</button><button type="button" class="t" data-lagv="comb" title="Lag inside the Traffic chart, same axis">In traffic</button><button type="button" class="t" data-lagv="dir" title="One chart per direction: pushed and added, with a small lag chart under it">By direction</button><button type="button" class="t" data-lagv="stat" title="Message statistics: per direction, pending now and its trend next to added vs delivered, pending and retries on one time axis">Statistics</button></div></div>
   <div class="pd-left">
 <div class="pd-seg" title="Where a view opens: in the side panel over the list, or as a full-screen page"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M14 4v16"/></svg><span class="k">Open as</span><span class="pd-segs"><button data-pd="om" data-val="panel">Side panel</button><button data-pd="om" data-val="full">Full screen</button></span></div>
 <div class="pd-seg" title="Edge overview and Edge details: two separate views, or one combined view"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1"/><rect x="13" y="5" width="8" height="14" rx="1"/></svg><span class="k">Views</span><span class="pd-segs"><button data-pd="vm" data-val="sep">Separate</button><button data-pd="vm" data-val="comb">Combined</button></span></div>
@@ -8676,7 +8677,7 @@ function comboChart(x){
   var tlab=function(fr){var dd=new Date(2026,10,16,0,0);dd.setMinutes(Math.round(end-span+span*fr));return dd.getFullYear()+"-"+("0"+(dd.getMonth()+1)).slice(-2)+"-"+("0"+dd.getDate()).slice(-2)+" "+("0"+dd.getHours()).slice(-2)+":"+("0"+dd.getMinutes()).slice(-2)};
   var r1=function(v){return v<100?Math.round(v*10)/10:Math.round(v)};
   var body="",HV=null,top=1,L=0;
-  var steps=x.kind==="fail"?[0,1]:[0,.25,.5,.75,1],glab=function(g){var lv=top*g;return fmt(lv>=10||lv===Math.round(lv)?Math.round(lv):Math.round(lv*10)/10)};
+  var steps=x.kind==="fail"?[0,1]:(x.H||260)<160?[0,.5,1] /* small charts: three grid lines */:[0,.25,.5,.75,1],glab=function(g){var lv=top*g;return fmt(lv>=10||lv===Math.round(lv)?Math.round(lv):Math.round(lv*10)/10)};
   /* axis width = the longest label; x.AX keeps the charts of one card on the same axis */
   var axis=function(){L=Math.max(x.AX||0,8+Math.max.apply(null,steps.map(function(g){return glab(g).length}))*7);XC.lastL=L};
   var frame=function(){var y=function(v){return T+(1-v/top)*(H-T-MB)};
@@ -8699,9 +8700,9 @@ function comboChart(x){
   else{
     var lag=x.kind==="lag",SR=[];
     var hU=xcHas(sU),hD=xcHas(sD);
-    if(sU&&(!lag||hU.lag||x.zero))SR.push([lag?"Uplink lag":"Uplink pushed",lag?XC.lup:XC.up,lag?sU.Lg:sU.P.map(function(v){return v/sU.rep}),"up"]);
+    if(sU&&(!lag||hU.lag||x.zero))SR.push([lag?"Uplink lag":"Uplink pushed",lag?XC.lup:XC.up,lag?sU.Lg:sU.P.map(function(v){return v/sU.rep}),lag&&x.lk?"lup":"up"]); /* x.lk: lag keys differ from pushed, so one legend can toggle both charts */
     if(sU&&!lag&&hU.add)SR.push(["Uplink added",XC.upa,sU.A.map(function(v){return v/sU.rep}),"upa"]);
-    if(sD&&(!lag||hD.lag||x.zero))SR.push([lag?"Downlink lag":"Downlink pushed",lag?XC.ldown:XC.down,lag?sD.Lg:sD.P.map(function(v){return v/sD.rep}),"down"]);
+    if(sD&&(!lag||hD.lag||x.zero))SR.push([lag?"Downlink lag":"Downlink pushed",lag?XC.ldown:XC.down,lag?sD.Lg:sD.P.map(function(v){return v/sD.rep}),lag&&x.lk?"ldown":"down"]);
     if(sD&&!lag&&hD.add)SR.push(["Downlink added",XC.downa,sD.A.map(function(v){return v/sD.rep}),"downa"]);
     /* 26.11 variant "Lag in the chart": the queue size on the same axis as the traffic */
     if(!lag&&x.lag){if(sU)SR.push(["Uplink lag",XC.lup,sU.Lg,"lup"]);if(sD)SR.push(["Downlink lag",XC.ldown,sD.Lg,"ldown"])}
@@ -8716,7 +8717,7 @@ function comboChart(x){
     var Nc=Math.max.apply(null,SR.map(function(a){return a[2].length}));
     HV={edge:1,kind:"lines",x0:L,x1:W-R,W:W,H:H,yt:T,yb:f2.y(0),N:Nc,t:[],s:SR.map(function(a){var n=a[2].length,vals=[],ys=[];for(var j=0;j<Nc;j++){var q=a[2][Math.round(j*(n-1)/Math.max(1,Nc-1))];vals.push(lag?Math.round(q):r1(q));ys.push(+f2.y(q).toFixed(1))}return [a[0],a[1],vals,ys,a[3]]})};
     for(i=0;i<Nc;i++)HV.t.push(tlab(Nc>1?i/(Nc-1):1));}
-  var cfgOut={kind:x.kind,up:x.up,down:x.down,W0:x.W0||W,H0:x.H0||H,noX:x.noX?1:0,AX:x.AX||0,zero:x.zero?1:0,fill:x.fill?1:0,lag:x.lag?1:0,hide:x.hide||[]};
+  var cfgOut={kind:x.kind,up:x.up,down:x.down,W0:x.W0||W,H0:x.H0||H,noX:x.noX?1:0,AX:x.AX||0,zero:x.zero?1:0,fill:x.fill?1:0,lag:x.lag?1:0,lk:x.lk?1:0,hide:x.hide||[]};
   return '<div class="eg-chartwrap loading" data-hv=\''+(HV?JSON.stringify(HV):'')+'\' data-xcfg=\''+JSON.stringify(cfgOut).replace(/'/g,"&#39;")+'\'><svg class="eg-chart" viewBox="0 0 '+W+' '+H+'">'+body+'</svg><span class="eg-spin"></span></div>';
 }
 window.egComboChart=comboChart;
@@ -9303,15 +9304,19 @@ function statusParts(id){
         return '<div class="eg-metpair"><div class="eg-metpair-in"><div class="eg-dirsec eg-metsec"><div class="eg-lagrow eg-onecol"><div class="eg-chsec eg-mschsec"><div class="eg-dirsec-h eg-msh"><span class="t">Message statistics</span><span class="note">Last report at 14:32</span></div><div class="tb-form-panel eg-chframe eg-msframe">'+msSec("up")+'<div class="eg-ms-div"></div>'+msSec("down")+'</div></div></div></div></div></div>'}
       if(LV!=="sep"&&LV!=="stat"&&!flat){
         var trf=function(t,note,u,d,hasU,hasD){var sU3=hasU?sU:null,sD3=hasD?sD:null,t3=(sU3?sU3.tT:0)+(sD3?sD3.tT:0),p3=(sU3?sU3.tP:0)+(sD3?sD3.tP:0),aF=e.st&&(t3+p3)>0,AX3=0;
-          if(aF){comboChart({kind:"traffic",fill:1,lag:1,up:u,down:d,W:1100,H:340,noX:1});AX3=XC.lastL;comboChart({kind:"fail",up:u,down:d,W:1100,H:72});AX3=Math.max(AX3,XC.lastL)}
+          var SL=LV==="dir"; /* 30.11 "By direction": lag gets its own small chart under the traffic */
+          if(aF||SL){comboChart({kind:"traffic",fill:1,lag:SL?0:1,up:u,down:d,W:1100,H:340,noX:1});AX3=XC.lastL;
+            if(SL){comboChart({kind:"lag",zero:1,lk:1,up:u,down:d,W:1100,H:120,noX:1});AX3=Math.max(AX3,XC.lastL)}
+            if(aF){comboChart({kind:"fail",up:u,down:d,W:1100,H:72});AX3=Math.max(AX3,XC.lastL)}}
           return sec(t,note,'<div class="eg-substack"><div class="eg-subchart"><div class="eg-dotlegend lines rowleg">'+
             (hasU?chip("up","Uplink pushed",XC.up)+(hU.add?chip("upa","Uplink added",XC.upa):'')+chip("lup","Uplink lag",XC.lup):'')+
             (hasD?chip("down","Downlink pushed",XC.down)+(hD.add?chip("downa","Downlink added",XC.downa):'')+chip("ldown","Downlink lag",XC.ldown):'')+
             (aF&&t3>0?chip("ft","Temporary failures",XC.ft[0],1):'')+(aF&&p3>0?chip("fp","Permanent failures",XC.fp[0],1):'')+'</div>'+
-            comboChart({kind:"traffic",fill:1,lag:1,up:u,down:d,W:1100,H:340,noX:aF?1:0,AX:AX3})+'</div>'+(aF?'<div class="eg-subchart eg-kfail eg-kfail-l">'+comboChart({kind:"fail",up:u,down:d,W:1100,H:72,AX:AX3})+'</div>':'')+'</div>')};
+            comboChart({kind:"traffic",fill:1,lag:SL?0:1,up:u,down:d,W:1100,H:340,noX:aF||SL?1:0,AX:AX3})+'</div>'+
+            (SL?'<div class="eg-subchart eg-klag">'+comboChart({kind:"lag",zero:1,lk:1,up:u,down:d,W:1100,H:120,noX:aF?1:0,AX:AX3})+'</div>':'')+(aF?'<div class="eg-subchart eg-kfail eg-kfail-l">'+comboChart({kind:"fail",up:u,down:d,W:1100,H:72,AX:AX3})+'</div>':'')+'</div>')};
         var flc=function(c){return Object.assign({},c,{flat:1})},wrp=function(h){return '<div class="eg-dirsec eg-metsec"><div class="eg-lagrow eg-onecol">'+h+'</div></div>'};
         return '<div class="eg-metpair"><div class="eg-metpair-in">'+(LV==="comb"?wrp(trf("Traffic and lag","Messages per minute and messages waiting to be delivered, on one axis",cU,cD,true,true)):
-          wrp(trf("Uplink","Edge → cloud: pushed, added and lag, on one axis",cU,flc(cD),true,false))+wrp(trf("Downlink","Cloud → edge: pushed, added and lag, on one axis",flc(cU),cD,false,true)))+'</div></div>'}
+          wrp(trf("Uplink","Edge → cloud: pushed and added, lag below",cU,flc(cD),true,false))+wrp(trf("Downlink","Cloud → edge: pushed and added, lag below",flc(cU),cD,false,true)))+'</div></div>'}
       var tr=sec("Traffic","Messages per minute (uplink reported every 1 min, downlink every 10 min)",
         '<div class="eg-substack"><div class="eg-subchart">'+(flat?'':'<div class="eg-dotlegend lines rowleg">'+chip("up","Uplink pushed",XC.up)+(hU.add?chip("upa","Uplink added",XC.upa):'')+chip("down","Downlink pushed",XC.down)+(hD.add?chip("downa","Downlink added",XC.downa):'')+(anyF&&(tT+tP)>0?'<i class="eg-legbr"></i>':'')+(anyF&&tT>0?chip("ft","Temporary failures",XC.ft[0],1):'')+(anyF&&tP>0?chip("fp","Permanent failures",XC.fp[0],1):'')+'</div>')+
         comboChart({kind:"traffic",fill:1 /* 26.11: Uplink / Downlink pushed with a light fill */,up:cU,down:cD,W:1100,H:340, /* 26.11: taller (was 240) */ noX:anyF?1:0,AX:AX})+'</div>'+(anyF?'<div class="eg-subchart eg-kfail eg-kfail-l">'+comboChart({kind:"fail",up:cU,down:cD,W:1100,H:72,AX:AX})+'</div>':'')+'</div>');
