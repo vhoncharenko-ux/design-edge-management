@@ -9308,7 +9308,7 @@ function statusParts(id){
             '</div>'+
             '<div class="eg-ms-right">'+/* 30.11: the legend above the chart, as wide as the chart */'<div class="eg-mslegend"><span data-msk="msadd" title="Show / hide"><i class="ln dot" style="color:'+data.c+'"></i>Added</span><span data-msk="msdel" title="Show / hide"><i class="ln" style="background:'+data.c+'"></i>Delivered</span><span data-msk="gap" title="Show / hide"><i class="sq" style="background:rgba(230,81,0,.18)"></i>Gap</span><span data-msk="pending" title="Show / hide"><i class="ln" style="background:#e65100"></i>Pending</span><span data-msk="ret" title="Show / hide"><i class="br"></i>Retries</span><span data-msk="fail" title="Show / hide"><i class="dt"></i>Failed</span></div><div class="eg-chartwrap eg-mschart loading" data-ms=\''+JSON.stringify(data)+'\'></div>'+
             ''+'</div></div>'};
-        return '<div class="eg-metpair"><div class="eg-metpair-in"><div class="eg-dirsec eg-metsec"><div class="eg-lagrow eg-onecol"><div class="eg-chsec eg-mschsec"><div class="eg-dirsec-h eg-msh"><span class="t">Message statistics</span><span class="note">Last report at 14:32</span></div><div class="tb-form-panel eg-chframe eg-msframe">'+msSec("up")+'<div class="eg-ms-div"></div>'+msSec("down")+'</div></div></div></div></div></div>'}
+        return '<div class="eg-metpair"><div class="eg-metpair-in"><div class="eg-dirsec eg-metsec"><div class="eg-lagrow eg-onecol"><div class="eg-chsec eg-mschsec"><div class="tb-form-panel eg-chframe eg-msframe">'+msSec("up")+'<div class="eg-ms-div"></div>'+msSec("down")+'</div></div></div></div></div></div>'}
       if(LV!=="sep"&&LV!=="stat"&&!flat){
         var trf=function(t,note,u,d,hasU,hasD){var sU3=hasU?sU:null,sD3=hasD?sD:null,t3=(sU3?sU3.tT:0)+(sD3?sD3.tT:0),p3=(sU3?sU3.tP:0)+(sD3?sD3.tP:0),aF=e.st&&(t3+p3)>0,AX3=0;
           var SL=LV==="dir"; /* 30.11 "By direction": lag gets its own small chart under the traffic */
@@ -11604,7 +11604,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 
 .eg-pagecol .eg-twrow.eg-twrow{height:auto!important;min-height:36px;justify-content:space-between!important;align-items:center!important;gap:16px;margin-bottom:16px!important}
 .eg-twttl{display:flex;flex-direction:column;min-width:0}
-.eg-twttl .t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-twttl .t{font:500 20px/28px Roboto,sans-serif;color:rgba(0,0,0,.87);letter-spacing:.15px} /* page-level title: bigger than the section titles */
 .eg-twttl .d{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
 
 /* 30.11 Statistics: direction title and status as one row across the whole section */
