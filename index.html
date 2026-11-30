@@ -9304,9 +9304,9 @@ function statusParts(id){
             '<span class="eg-vpill '+(pend?'warn':'ok')+'">'+mi(pend?"trending_up":"check_circle")+(pend?"Falling behind":"All delivered")+'</span></div><div class="eg-ms-left">'+
             '<div class="eg-ms-now"><div class="eg-ms-big'+(pend?'':' eg-vzero')+'">'+fmt(pend)+'</div><div class="eg-ms-u">pending now</div>'+
             (pend?'<div class="eg-ms-trend">+'+fmt(rate)+'/h since '+clock(on)+'</div>':'')+'</div>'+
-            /* 30.11: the legend sits in the left column, right above the summary */
-            '<div class="eg-mslegend"><span data-msk="msadd" title="Show / hide"><i class="ln dot" style="color:'+data.c+'"></i>Added</span><span data-msk="msdel" title="Show / hide"><i class="ln" style="background:'+data.c+'"></i>Delivered</span><span data-msk="gap" title="Show / hide"><i class="sq" style="background:rgba(230,81,0,.18)"></i>Gap</span><span data-msk="pending" title="Show / hide"><i class="ln" style="background:#e65100"></i>Pending</span><span data-msk="ret" title="Show / hide"><i class="br"></i>Retries</span><span data-msk="fail" title="Show / hide"><i class="dt"></i>Failed</span></div>'+
-            '<div class="eg-ms-tot"><div class="eg-ms-k">'+TWL2+'</div><div class="eg-ms-row"><span>Delivered</span><b>'+(function(){var cm=up?CM.u:CM.d;return cm&&cm.push!==null&&e.st?fullN(cm.push):fmt(del)})()+'</b></div><div class="eg-ms-row"><span>Retries</span><b class="'+(se.tT?'warn':'zero')+'">'+fmt(se.tT)+'</b></div><div class="eg-ms-row"><span>Failed</span><b class="'+(se.tP?'err':'zero')+'">'+fmt(se.tP)+'</b></div></div></div>'+
+            '<div class="eg-ms-tot"><div class="eg-ms-k">'+TWL2+'</div><div class="eg-ms-row"><span>Delivered</span><b>'+(function(){var cm=up?CM.u:CM.d;return cm&&cm.push!==null&&e.st?fullN(cm.push):fmt(del)})()+'</b></div><div class="eg-ms-row"><span>Retries</span><b class="'+(se.tT?'warn':'zero')+'">'+fmt(se.tT)+'</b></div><div class="eg-ms-row"><span>Failed</span><b class="'+(se.tP?'err':'zero')+'">'+fmt(se.tP)+'</b></div></div>'+
+            /* 30.11: the legend sits in the left column, under the summary */
+            '<div class="eg-mslegend"><span data-msk="msadd" title="Show / hide"><i class="ln dot" style="color:'+data.c+'"></i>Added</span><span data-msk="msdel" title="Show / hide"><i class="ln" style="background:'+data.c+'"></i>Delivered</span><span data-msk="gap" title="Show / hide"><i class="sq" style="background:rgba(230,81,0,.18)"></i>Gap</span><span data-msk="pending" title="Show / hide"><i class="ln" style="background:#e65100"></i>Pending</span><span data-msk="ret" title="Show / hide"><i class="br"></i>Retries</span><span data-msk="fail" title="Show / hide"><i class="dt"></i>Failed</span></div></div>'+
             '<div class="eg-ms-right"><div class="eg-chartwrap eg-mschart loading" data-ms=\''+JSON.stringify(data)+'\'></div>'+
             ''+'</div></div>'};
         return '<div class="eg-metpair"><div class="eg-metpair-in"><div class="eg-dirsec eg-metsec"><div class="eg-lagrow eg-onecol"><div class="eg-chsec eg-mschsec"><div class="eg-dirsec-h eg-msh"><span class="t">Message statistics</span><span class="note">Last report at 14:32</span></div><div class="tb-form-panel eg-chframe eg-msframe">'+msSec("up")+'<div class="eg-ms-div"></div>'+msSec("down")+'</div></div></div></div></div></div>'}
@@ -11614,7 +11614,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 .eg-ms-sec{row-gap:20px} /* = the gap inside the left column, so the number is centred */
 
 /* legend in the left column: wraps, sits close to the summary */
-.eg-ms-left>.eg-mslegend{margin-top:0!important;flex-wrap:wrap;gap:6px 14px;justify-content:flex-start;margin-bottom:-8px}
+.eg-ms-left>.eg-mslegend{margin-top:-8px!important;flex-wrap:wrap;gap:6px 14px;justify-content:flex-start}
 @container (max-width:680px){.eg-ms-left>.eg-mslegend{grid-column:1/-1;grid-row:2;margin:12px 0 0!important}}
 @container (max-width:460px){.eg-ms-sec.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill{margin-left:0}}
 </style>
