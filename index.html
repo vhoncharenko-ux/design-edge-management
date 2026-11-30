@@ -11584,6 +11584,11 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 .eg-twmenu .cr input{height:36px;border:1px solid rgba(0,0,0,.24);border-radius:4px;padding:0 8px;font:400 14px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .eg-twmenu .cr .bt{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
 .eg-twmenu .cr .err{font-size:12px;color:#d12730;min-height:16px}
+
+/* 30.11: Live / Paused status as a regular pill (same size as the status pills) */
+.eg-lglive .live.live{height:28px;padding:0 12px 0 10px;border-radius:14px;font:500 13px/16px Roboto,sans-serif;gap:6px;display:inline-flex;align-items:center;box-sizing:border-box}
+.eg-lglive .live.live>i{width:8px;height:8px}
+.eg-twbtn{cursor:pointer;display:inline-flex;align-items:center;border:1px solid rgba(0,0,0,.24)}
 </style>
 <script id="pd-fx55-js">
 /* 30.11 time range as a period button: presets (Last hour … Last 7 days) and a custom range (From / To). The page still runs on the
@@ -11599,7 +11604,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     return f.getDate()===now.getDate()?hm(f)+" – "+hm(now):M[f.getMonth()]+" "+f.getDate()+", "+hm(f)+" – "+M[now.getMonth()]+" "+now.getDate()+", "+hm(now)}
   function decor(){[].forEach.call(document.querySelectorAll(".tb-toggle-header[data-seg]"),function(seg){if(!seg.querySelector("[data-tw]"))return;
     var b=seg.previousElementSibling&&seg.previousElementSibling.classList.contains("eg-twbtn")?seg.previousElementSibling:null;
-    if(!b){b=document.createElement("button");b.type="button";b.className="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button eg-twbtn";seg.parentNode.insertBefore(b,seg);seg.classList.add("eg-twhid")}
+    if(!b){b=document.createElement("div");b.setAttribute("role","button");b.tabIndex=0;b.className="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button eg-twbtn";seg.parentNode.insertBefore(b,seg);seg.classList.add("eg-twhid")}
     var h=mi("schedule")+'<span class="mdc-button__label">'+label(seg)+'</span>'+mi("arrow_drop_down");if(b.innerHTML!==h)b.innerHTML=h});
     /* 30.11: the period titles on the page follow the button — Statistics summary ("Last N hours") and the value-card periods ("24 h") */
     var sg=[].filter.call(document.querySelectorAll(".tb-toggle-header[data-seg]"),function(x){return x.querySelector("[data-tw]")&&x.offsetParent!==null||x.querySelector("[data-tw]")})[0],cu=window.__egTwCustom,on=!!(cu&&sg&&cur(sg)===cu.tw);
@@ -11618,7 +11623,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       '<div class="bt"><button class="mdc-button mat-mdc-button-base mat-mdc-button" data-twx><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button mat-primary" data-twa><span class="mdc-button__label">Apply</span></button></div></div>';
     var b=m.__btn,r=b.getBoundingClientRect();m.style.left=Math.max(8,Math.min(window.innerWidth-m.offsetWidth-8,r.left))+"px"}
   /* window capture: runs before the page's own click handlers (side panel, toolbar), so the menu opens everywhere */
-  window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  function onClick(ev){if(ev.__egTw)return;ev.__egTw=1;var t=ev.target;if(!t.closest)return;
     var b=t.closest(".eg-twbtn");if(b){ev.preventDefault();ev.stopPropagation();if(document.querySelector(".eg-twmenu"))closeM();else openM(b);return}
     var m=t.closest(".eg-twmenu");
     if(!m){closeM();return}
@@ -11630,7 +11635,10 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       if(!f||!to||isNaN(df)||isNaN(dt)||dt<=df){er.textContent="The end must be after the start";return}
       var hrs=(dt-df)/3600e3,tw=hrs<=1?"1h":hrs<=6?"6h":hrs<=24?"24h":"7d";
       var sh=df.getMonth()===dt.getMonth()&&df.getDate()===dt.getDate()?MON[df.getMonth()]+" "+df.getDate()+", "+pad(df.getHours())+":"+pad(df.getMinutes())+"–"+pad(dt.getHours())+":"+pad(dt.getMinutes()):df.getMonth()===dt.getMonth()?MON[df.getMonth()]+" "+df.getDate()+"–"+dt.getDate():MON[df.getMonth()]+" "+df.getDate()+" – "+MON[dt.getMonth()]+" "+dt.getDate();
-      window.__egTwCustom={tw:tw,f:f,t:to,label:nice(df)+" – "+nice(dt),short:sh};var seg2=m.__seg;closeM();var c=seg2.querySelector('[data-tw="'+tw+'"]');if(c&&c.classList.contains("checked"))decor();else pick(seg2,tw)}},true);
+      window.__egTwCustom={tw:tw,f:f,t:to,label:nice(df)+" – "+nice(dt),short:sh};var seg2=m.__seg;closeM();var c=seg2.querySelector('[data-tw="'+tw+'"]');if(c&&c.classList.contains("checked"))decor();else pick(seg2,tw)}}
+  /* a div, not a button, so the page's generic button handlers leave it alone; listened on window and document (whichever comes first wins) */
+  window.addEventListener("click",onClick,true);document.addEventListener("click",onClick,true);
+  document.addEventListener("keydown",function(ev){var b=ev.target.closest&&ev.target.closest(".eg-twbtn");if(b&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();b.click()}});
   document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeM()});
   /* the live log tail scrolls its table all the time: a scroll does not close the menu, it only keeps it under its button */
   window.addEventListener("scroll",function(){var m=document.querySelector(".eg-twmenu");if(!m||!m.__btn)return;if(!m.__btn.isConnected){closeM();return}var r=m.__btn.getBoundingClientRect();m.style.top=(r.bottom+4)+"px"},true);
