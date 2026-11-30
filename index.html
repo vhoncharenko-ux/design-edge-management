@@ -9308,7 +9308,7 @@ function statusParts(id){
             '</div>'+
             '<div class="eg-ms-right">'+/* 30.11: the legend above the chart, as wide as the chart */'<div class="eg-mslegend"><span data-msk="msadd" title="Show / hide"><i class="ln dot" style="color:'+data.c+'"></i>Added</span><span data-msk="msdel" title="Show / hide"><i class="ln" style="background:'+data.c+'"></i>Delivered</span><span data-msk="gap" title="Show / hide"><i class="sq" style="background:rgba(230,81,0,.18)"></i>Gap</span><span data-msk="pending" title="Show / hide"><i class="ln" style="background:#e65100"></i>Pending</span><span data-msk="ret" title="Show / hide"><i class="br"></i>Retries</span><span data-msk="fail" title="Show / hide"><i class="dt"></i>Failed</span></div><div class="eg-chartwrap eg-mschart loading" data-ms=\''+JSON.stringify(data)+'\'></div>'+
             ''+'</div></div>'};
-        return '<div class="eg-metpair"><div class="eg-metpair-in"><div class="eg-dirsec eg-metsec"><div class="eg-lagrow eg-onecol"><div class="eg-chsec eg-mschsec"><div class="tb-form-panel eg-chframe eg-msframe">'+msSec("up")+'<div class="eg-ms-div"></div>'+msSec("down")+'</div></div></div></div></div></div>'}
+        return '<div class="eg-metpair"><div class="eg-metpair-in"><div class="eg-dirsec eg-metsec"><div class="eg-lagrow eg-onecol"><div class="eg-chsec eg-mschsec"><div class="tb-form-panel eg-chframe eg-msframe"><div class="eg-ms-div eg-ms-divtop"></div>'+msSec("up")+'<div class="eg-ms-div"></div>'+msSec("down")+'</div></div></div></div></div></div>'}
       if(LV!=="sep"&&LV!=="stat"&&!flat){
         var trf=function(t,note,u,d,hasU,hasD){var sU3=hasU?sU:null,sD3=hasD?sD:null,t3=(sU3?sU3.tT:0)+(sD3?sD3.tT:0),p3=(sU3?sU3.tP:0)+(sD3?sD3.tP:0),aF=e.st&&(t3+p3)>0,AX3=0;
           var SL=LV==="dir"; /* 30.11 "By direction": lag gets its own small chart under the traffic */
@@ -11365,7 +11365,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       var na=document.createElement("div");na.className="eg-lgacts eg-lgacts-notes eg-loginl";
       na.innerHTML=srch("Search notifications")+'<span class="eg-lvf">'+fbtn("Filter by severity")+'<div class="eg-lvfpop"><div class="eg-lvfpop-t">Severity</div><div class="tb-toggle-header" data-seg><span class="tb-toggle checked" data-ntlv="0">All</span><span class="tb-toggle" data-ntlv="1">Warn+</span><span class="tb-toggle" data-ntlv="2">Error</span></div></div></span>';
       bar.appendChild(la);bar.appendChild(na);ih.parentNode.insertBefore(bar,ih.nextSibling);
-      if(lt){lt.classList.add("eg-lgpane");lt.setAttribute("data-lgp","logs")}if(meta){meta.classList.add("eg-lgpane");meta.setAttribute("data-lgp","logs")}
+      if(lt){lt.classList.add("eg-lgpane");lt.setAttribute("data-lgp","logs")}[].forEach.call(pn.querySelectorAll(":scope>.eg-empty"),function(em){em.classList.add("eg-lgpane");em.setAttribute("data-lgp","logs")}); /* "No logs for this edge yet" belongs to the logs tab only */if(meta){meta.classList.add("eg-lgpane");meta.setAttribute("data-lgp","logs")}
       if(nt){nt.classList.add("eg-lgpane");nt.setAttribute("data-lgp","notes");pn.appendChild(nt)}
       pn.classList.add("eg-lgtabbed");g.classList.add("eg-lgtabbed-g");setTab(pn,CUR);
       /* 30.11 "Viewer page": tabs replace the Activity title, the live status sits where the bell was; the frame starts with search, filter, pause, download (no Open log viewer) */
@@ -11618,6 +11618,12 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 @container (max-width:460px){.eg-ms-sec.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill{margin-left:0}}
 
 .eg-ms-right>.eg-mslegend{margin:0 0 4px!important;flex-wrap:wrap;gap:6px 16px;justify-content:flex-start;padding-left:56px} /* starts where the plot starts (after the axis labels) */
+
+/* 30.11 Statistics: no extra left inset — titles, numbers and the summary start at the frame padding; a divider on top too */
+.eg-ms-sec.eg-ms-sec>.eg-ms-head{padding-left:0}
+.eg-ms-left.eg-ms-left>:not(.eg-ms-tot){margin-left:0}
+.eg-ms-div.eg-ms-divtop{display:none}
+html.eg-cvw :is(#egDrawer,.eg-pagecard) .eg-ms-div.eg-ms-divtop{display:block;margin-top:0!important;margin-bottom:20px!important} /* style 2 has no frames: the divider marks the top */
 </style>
 <script id="pd-fx55-js">
 /* 30.11 time range as a period button: presets (Last hour … Last 7 days) and a custom range (From / To). The page still runs on the
