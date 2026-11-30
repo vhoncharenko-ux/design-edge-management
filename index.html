@@ -11054,8 +11054,7 @@ html.eg-cvw :is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{border-
 /* 30.11 "By direction": the cards move into the Uplink / Downlink groups */
 :is(.eg-pagecol,#egDrawer):has(.eg-dirvc) .eg-vcards:not(.eg-dirvc){display:none!important}
 .eg-vcards.eg-dirvc{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:4px 0 12px}
-.eg-dirvc .eg-vcard.eg-vcard{box-shadow:none!important;border:1px solid rgba(0,0,0,.12)!important}
-html.eg-cvw .eg-dirvc .eg-vcard.eg-vcard{border-color:rgba(0,0,0,.18)!important}
+:is(#egDrawer,.eg-pagecard) .eg-dirvc.eg-dirvc .eg-vcard.eg-vcard.eg-vcard{box-shadow:none!important;border:0!important} /* 30.11: no outline inside the group */
 .eg-dirh-ic.eg-dirh-ic{font-size:20px;width:20px;height:20px;margin-right:8px;vertical-align:-4px;color:rgba(0,0,0,.54)}
 .eg-subt{font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);margin:4px 8px 6px}
 .eg-kfail.eg-kfail-t{margin-top:10px}
