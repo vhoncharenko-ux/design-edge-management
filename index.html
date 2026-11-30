@@ -8677,11 +8677,11 @@ function comboChart(x){
   var tlab=function(fr){var dd=new Date(2026,10,16,0,0);dd.setMinutes(Math.round(end-span+span*fr));return dd.getFullYear()+"-"+("0"+(dd.getMonth()+1)).slice(-2)+"-"+("0"+dd.getDate()).slice(-2)+" "+("0"+dd.getHours()).slice(-2)+":"+("0"+dd.getMinutes()).slice(-2)};
   var r1=function(v){return v<100?Math.round(v*10)/10:Math.round(v)};
   var body="",HV=null,top=1,L=0;
-  var steps=x.kind==="fail"?[0,1]:(x.H||260)<160?[0,.5,1] /* small charts: three grid lines */:[0,.25,.5,.75,1],glab=function(g){var lv=top*g;return fmt(lv>=10||lv===Math.round(lv)?Math.round(lv):Math.round(lv*10)/10)};
+  var SM=x.kind!=="fail"&&(x.H||260)<160,steps=x.kind==="fail"?[0,1]:SM?[0,.5,1] /* small charts: three labels, only the 0 line is drawn */:[0,.25,.5,.75,1],glab=function(g){var lv=top*g;return fmt(lv>=10||lv===Math.round(lv)?Math.round(lv):Math.round(lv*10)/10)};
   /* axis width = the longest label; x.AX keeps the charts of one card on the same axis */
   var axis=function(){L=Math.max(x.AX||0,8+Math.max.apply(null,steps.map(function(g){return glab(g).length}))*7);XC.lastL=L};
   var frame=function(){var y=function(v){return T+(1-v/top)*(H-T-MB)};
-    var grid=steps.map(function(g){var lv=top*g;return (x.kind==="fail"&&g===1?'':'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(lv)+'" y2="'+y(lv)+'" stroke="'+GC+'"/>') /* 26.11: failures strip — no top grid line, the label stays */+'<text x="'+(L-6)+'" y="'+(y(lv)+4)+'" text-anchor="end" '+ax+'>'+glab(g)+'</text>'}).join("");
+    var grid=steps.map(function(g){var lv=top*g;return ((x.kind==="fail"&&g===1)||(SM&&g>0)?'':'<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(lv)+'" y2="'+y(lv)+'" stroke="'+GC+'"/>') /* 26.11: failures strip — no top grid line, the label stays */+'<text x="'+(L-6)+'" y="'+(y(lv)+4)+'" text-anchor="end" '+ax+'>'+glab(g)+'</text>'}).join("");
     var NT=span>=10080?(W>800?7:3):(W>800?6:3),tk="";
     if(!x.noX)for(var k=0;k<=NT;k++){var mins=end-span+span*k/NT,xx=L+k/NT*(W-L-R),lab;
       if(span>=10080){lab=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][Math.floor((mins+10080*2)/1440)%7]}else{var m=((Math.round(mins)%1440)+1440)%1440;lab=("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
