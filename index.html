@@ -9300,8 +9300,8 @@ function statusParts(id){
           var hrs=on>=0?Math.max(1/60,span*(Lg.length-on)/Lg.length/60):0,rate=on>=0?Math.round((pend-(on>0?Lg[on-1]:0))/hrs):0;
           var del=Math.round(se.P.reduce(function(u,w){return u+w},0)*se.bm/se.rep);
           var data={dir:dir,span:span,A:A,P:P,T:T,F:F,Lg:Lg,on:on,onAt:on>=0?clock(on):"",c:up?XC.up:XC.down,fail:se.tP};
-          return '<div class="eg-ms-sec"><div class="eg-ms-left"><div class="eg-ms-head"><div class="eg-ms-t">'+(up?"Uplink":"Downlink")+' <span class="eg-ms-s">('+(up?"Edge → cloud":"Cloud → edge")+')</span></div>'+
-            '<span class="eg-vpill '+(pend?'warn':'ok')+'">'+mi(pend?"trending_up":"check_circle")+(pend?"Falling behind":"All delivered")+'</span></div>'+
+          return '<div class="eg-ms-sec"><div class="eg-ms-head"><div class="eg-ms-t">'+(up?"Uplink":"Downlink")+' <span class="eg-ms-s">('+(up?"Edge → cloud":"Cloud → edge")+')</span></div>'+
+            '<span class="eg-vpill '+(pend?'warn':'ok')+'">'+mi(pend?"trending_up":"check_circle")+(pend?"Falling behind":"All delivered")+'</span></div><div class="eg-ms-left">'+
             '<div class="eg-ms-now"><div class="eg-ms-big'+(pend?'':' eg-vzero')+'">'+fmt(pend)+'</div><div class="eg-ms-u">pending now</div>'+
             (pend?'<div class="eg-ms-trend">+'+fmt(rate)+'/h since '+clock(on)+'</div>':'')+'</div>'+
             '<div class="eg-ms-tot"><div class="eg-ms-k">'+TWL2+'</div><div class="eg-ms-row"><span>Delivered</span><b>'+(function(){var cm=up?CM.u:CM.d;return cm&&cm.push!==null&&e.st?fullN(cm.push):fmt(del)})()+'</b></div><div class="eg-ms-row"><span>Retries</span><b class="'+(se.tT?'warn':'zero')+'">'+fmt(se.tT)+'</b></div><div class="eg-ms-row"><span>Failed</span><b class="'+(se.tP?'err':'zero')+'">'+fmt(se.tP)+'</b></div></div></div>'+
@@ -11068,11 +11068,11 @@ html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
 @container (max-width:680px){
   .eg-ms-sec{grid-template-columns:1fr;gap:12px}
   .eg-ms-left>:not(.eg-ms-tot){margin-left:0;margin-right:0}
-  .eg-ms-left{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(150px,180px);grid-template-rows:auto auto auto auto;column-gap:20px;align-items:start}
-  .eg-ms-left>.eg-ms-head{grid-column:1;grid-row:1/span 4}
-  .eg-ms-left>.eg-ms-now{grid-column:2;grid-row:1/span 4}
+  .eg-ms-left{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,180px);grid-template-rows:auto;column-gap:20px;align-items:start}
+  .eg-ms-left>.eg-ms-now{grid-column:1;grid-row:1}
+  .eg-ms-sec.eg-ms-sec>.eg-ms-head{padding:0}
   .eg-ms-left .eg-ms-big{margin-top:0;font-size:32px;line-height:40px}
-  .eg-ms-left>.eg-ms-tot{grid-column:3;grid-row:1/span 4}
+  .eg-ms-left>.eg-ms-tot{grid-column:2;grid-row:1}
   :is(#egDrawer,.eg-pagecard) .eg-ms-left>.eg-ms-tot.eg-ms-tot{margin-top:0}
   .eg-ms-sec>.eg-ms-left{display:grid;align-items:start}
   .eg-ms-sec>.eg-ms-left>.eg-ms-tot{align-self:start}
@@ -11080,6 +11080,7 @@ html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
   .eg-ms-tot>.eg-ms-row{line-height:24px}
 }
 @container (max-width:460px){.eg-ms-left{display:block}
+.eg-ms-sec.eg-ms-sec>.eg-ms-head{padding:0 12px}
 .eg-ms-sec>.eg-ms-left{display:block}
 :is(#egDrawer,.eg-pagecard) .eg-ms-left>.eg-ms-tot.eg-ms-tot{margin-top:16px}
 .eg-ms-left>:not(.eg-ms-tot){margin-left:12px;margin-right:12px}.eg-ms-left .eg-ms-big{font-size:32px;line-height:40px;margin-top:16px}.eg-ms-k{margin-top:12px!important}}
@@ -11603,6 +11604,11 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 .eg-twttl{display:flex;flex-direction:column;min-width:0}
 .eg-twttl .t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .eg-twttl .d{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+
+/* 30.11 Statistics: direction title and status as one row across the whole section */
+.eg-ms-sec>.eg-ms-head{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:0 12px}
+.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill{margin:0}
+.eg-ms-sec{row-gap:16px}
 </style>
 <script id="pd-fx55-js">
 /* 30.11 time range as a period button: presets (Last hour … Last 7 days) and a custom range (From / To). The page still runs on the
