@@ -9304,10 +9304,11 @@ function statusParts(id){
             '<span class="eg-vpill '+(pend?'warn':'ok')+'">'+mi(pend?"trending_up":"check_circle")+(pend?"Falling behind":"All delivered")+'</span></div><div class="eg-ms-left">'+
             '<div class="eg-ms-now"><div class="eg-ms-big'+(pend?'':' eg-vzero')+'">'+fmt(pend)+'</div><div class="eg-ms-u">pending now</div>'+
             (pend?'<div class="eg-ms-trend">+'+fmt(rate)+'/h since '+clock(on)+'</div>':'')+'</div>'+
+            /* 30.11: the legend sits in the left column, right above the summary */
+            '<div class="eg-mslegend"><span data-msk="msadd" title="Show / hide"><i class="ln dot" style="color:'+data.c+'"></i>Added</span><span data-msk="msdel" title="Show / hide"><i class="ln" style="background:'+data.c+'"></i>Delivered</span><span data-msk="gap" title="Show / hide"><i class="sq" style="background:rgba(230,81,0,.18)"></i>Gap</span><span data-msk="pending" title="Show / hide"><i class="ln" style="background:#e65100"></i>Pending</span><span data-msk="ret" title="Show / hide"><i class="br"></i>Retries</span><span data-msk="fail" title="Show / hide"><i class="dt"></i>Failed</span></div>'+
             '<div class="eg-ms-tot"><div class="eg-ms-k">'+TWL2+'</div><div class="eg-ms-row"><span>Delivered</span><b>'+(function(){var cm=up?CM.u:CM.d;return cm&&cm.push!==null&&e.st?fullN(cm.push):fmt(del)})()+'</b></div><div class="eg-ms-row"><span>Retries</span><b class="'+(se.tT?'warn':'zero')+'">'+fmt(se.tT)+'</b></div><div class="eg-ms-row"><span>Failed</span><b class="'+(se.tP?'err':'zero')+'">'+fmt(se.tP)+'</b></div></div></div>'+
             '<div class="eg-ms-right"><div class="eg-chartwrap eg-mschart loading" data-ms=\''+JSON.stringify(data)+'\'></div>'+
-            /* legend under the chart: what each mark means */
-            '<div class="eg-mslegend"><span data-msk="msadd" title="Show / hide"><i class="ln dot" style="color:'+data.c+'"></i>Added</span><span data-msk="msdel" title="Show / hide"><i class="ln" style="background:'+data.c+'"></i>Delivered</span><span data-msk="gap" title="Show / hide"><i class="sq" style="background:rgba(230,81,0,.18)"></i>Gap</span><span data-msk="pending" title="Show / hide"><i class="ln" style="background:#e65100"></i>Pending</span><span data-msk="ret" title="Show / hide"><i class="br"></i>Retries</span><span data-msk="fail" title="Show / hide"><i class="dt"></i>Failed</span></div></div></div>'};
+            ''+'</div></div>'};
         return '<div class="eg-metpair"><div class="eg-metpair-in"><div class="eg-dirsec eg-metsec"><div class="eg-lagrow eg-onecol"><div class="eg-chsec eg-mschsec"><div class="eg-dirsec-h eg-msh"><span class="t">Message statistics</span><span class="note">Last report at 14:32</span></div><div class="tb-form-panel eg-chframe eg-msframe">'+msSec("up")+'<div class="eg-ms-div"></div>'+msSec("down")+'</div></div></div></div></div></div>'}
       if(LV!=="sep"&&LV!=="stat"&&!flat){
         var trf=function(t,note,u,d,hasU,hasD){var sU3=hasU?sU:null,sD3=hasD?sD:null,t3=(sU3?sU3.tT:0)+(sD3?sD3.tT:0),p3=(sU3?sU3.tP:0)+(sD3?sD3.tP:0),aF=e.st&&(t3+p3)>0,AX3=0;
@@ -11008,6 +11009,8 @@ mat-row.eg-rowchk.eg-rowchk,mat-row.eg-rowchk.eg-rowchk>mat-cell{background:rgba
 /* wide: the left column runs the full height of the chart and the summary sits at its bottom */
 /* 29.11: three groups (title + status | pending | summary) with equal space between them */
 .eg-ms-sec>.eg-ms-left{align-self:stretch;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:20px}
+/* 30.11: the pending number sits in the middle between the status row and the summary (equal space above and below) */
+.eg-ms-sec>.eg-ms-left>.eg-ms-now{margin-top:auto;margin-bottom:auto}
 .eg-ms-head>.eg-vpill.eg-vpill{margin:8px 0 0 -8px} /* status icon on the text line */
 .eg-ms-div{height:1px;background:rgba(0,0,0,.12);margin:20px -16px} /* edge to edge of the frame */
 /* Statistics heading: outside the frame, as Activity */
@@ -11232,7 +11235,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
   function all(){[].forEach.call(document.querySelectorAll(".eg-mschart[data-ms]"),function(w){if(w.offsetParent)draw(w)})}
   /* legend: a click turns the series off / on; the chart is redrawn (axis fits what is shown) and a series turned on sweeps in */
   document.addEventListener("click",function(ev){var it=ev.target.closest&&ev.target.closest(".eg-mslegend [data-msk]");if(!it)return;ev.stopPropagation();
-    var rt=it.closest(".eg-ms-right"),w=rt&&rt.querySelector(".eg-mschart");if(!w)return;var k=it.getAttribute("data-msk"),hd=(w.getAttribute("data-mshide")||"").split(",").filter(Boolean),off=hd.indexOf(k)<0;
+    var rt=it.closest(".eg-ms-sec"),w=rt&&rt.querySelector(".eg-mschart");if(!w)return;var k=it.getAttribute("data-msk"),hd=(w.getAttribute("data-mshide")||"").split(",").filter(Boolean),off=hd.indexOf(k)<0;
     hd=off?hd.concat([k]):hd.filter(function(x){return x!==k});w.setAttribute("data-mshide",hd.join(","));it.classList.toggle("off",off);
     w.removeAttribute("data-msw");draw(w);
     if(!off)[].forEach.call(w.querySelectorAll('svg [data-s="'+k+'"]'),function(el){try{if(el.tagName.toLowerCase()==="rect"||el.tagName.toLowerCase()==="circle"){el.animate([{opacity:0},{opacity:1}],{duration:400,fill:"backwards"})}else el.animate([{clipPath:"inset(-20px 100% -20px 0)"},{clipPath:"inset(-20px 0 -20px 0)"}],{duration:700,easing:"cubic-bezier(.4,0,.2,1)",fill:"backwards"})}catch(e){}})},true);
@@ -11608,7 +11611,12 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 /* 30.11 Statistics: direction title and status as one row across the whole section */
 .eg-ms-sec>.eg-ms-head{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:0 12px}
 .eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill{margin:0 0 0 auto} /* status at the end of the row */
-.eg-ms-sec{row-gap:16px}
+.eg-ms-sec{row-gap:20px} /* = the gap inside the left column, so the number is centred */
+
+/* legend in the left column: wraps, sits close to the summary */
+.eg-ms-left>.eg-mslegend{margin-top:0!important;flex-wrap:wrap;gap:6px 14px;justify-content:flex-start;margin-bottom:-8px}
+@container (max-width:680px){.eg-ms-left>.eg-mslegend{grid-column:1/-1;grid-row:2;margin:12px 0 0!important}}
+@container (max-width:460px){.eg-ms-sec.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill{margin-left:0}}
 </style>
 <script id="pd-fx55-js">
 /* 30.11 time range as a period button: presets (Last hour … Last 7 days) and a custom range (From / To). The page still runs on the
