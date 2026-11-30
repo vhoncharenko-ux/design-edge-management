@@ -11532,6 +11532,10 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       '<div class="rcfab br"><button title="Debug">'+mi("bug_report")+'</button><button title="Apply changes">'+mi("done")+'</button><button title="Decline changes">'+mi("close")+'</button></div></div>';
     card.appendChild(o);try{o.scrollIntoView({block:"nearest"})}catch(e){}}
   window.egOpenRC=open;
+  /* 30.11: the header back arrow goes one crumb up: rule chain -> Rule chains, sub-page -> edge, edge -> Edges (window capture: runs before the page's own handlers) */
+  window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+    if(t.closest(".eg-back")&&t.closest("#egHdr2,header.tb-page-head")){var up=document.querySelector(".eg-rcp")?document.querySelector("#egTitle .eg-rcback"):document.querySelector(".eg-subpage")?document.querySelector("#egTitle a.eg-subback"):null;
+      if(up){ev.preventDefault();ev.stopPropagation();up.click()}}},true);
   document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
     var row=t.closest(".eg-rcrow");if(row&&!t.closest(".eg-cbc")){ev.stopPropagation();open(row.getAttribute("data-rc"));return}
     if(t.closest("#egTitle .eg-rcback")){ev.stopPropagation();close();return}
