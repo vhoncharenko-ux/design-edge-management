@@ -11570,7 +11570,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 .eg-twbtn.mdc-button{height:36px;padding:0 8px 0 12px;gap:6px;border-radius:var(--eg-btnr,4px);color:rgba(0,0,0,.87);white-space:nowrap}
 .eg-twbtn .mdc-button__label{font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px}
 .eg-twbtn .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.6)}
-.eg-twmenu{position:fixed;z-index:1000;background:#fff;border-radius:4px;box-shadow:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12);padding:8px 0;min-width:320px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-twmenu{position:fixed;z-index:1000;background:#fff;border-radius:4px;box-shadow:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12);padding:8px 0;min-width:220px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .eg-twmenu .it{display:flex;align-items:center;gap:12px;height:40px;padding:0 16px;cursor:pointer}
 .eg-twmenu .it:hover{background:rgba(0,0,0,.04)}
 .eg-twmenu .it .mat-icon{font-size:20px;width:20px;height:20px;color:var(--tb-primary-color,#305680);visibility:hidden}
@@ -11589,6 +11589,20 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 .eg-lglive .live.live{height:28px;padding:0 12px 0 10px;border-radius:14px;font:500 13px/16px Roboto,sans-serif;gap:6px;display:inline-flex;align-items:center;box-sizing:border-box}
 .eg-lglive .live.live>i{width:8px;height:8px}
 .eg-twbtn{cursor:pointer;display:inline-flex;align-items:center;border:1px solid rgba(0,0,0,.24)}
+
+/* 30.11 "By direction" on wide screens: the two value cards stand in a column beside the charts (as the summary in Statistics) */
+.eg-chsec:has(>.tb-form-panel>.eg-dirvc){container-type:inline-size}
+@container (min-width:860px){
+  :is(#egDrawer,.eg-pagecard) .eg-chsec>.tb-form-panel.eg-chframe.eg-chframe:has(>.eg-dirvc){display:grid!important;grid-template-columns:240px minmax(0,1fr);column-gap:24px;align-items:start}
+  .eg-chsec>.tb-form-panel.eg-chframe:has(>.eg-dirvc)>:not(.eg-dirvc):not(.eg-substack){grid-column:1/-1}
+  .eg-chsec>.tb-form-panel.eg-chframe>.eg-vcards.eg-dirvc{grid-column:1;grid-template-columns:minmax(0,1fr)!important;margin:4px 0 16px 16px;gap:8px}
+  .eg-chsec>.tb-form-panel.eg-chframe:has(>.eg-dirvc)>.eg-substack{grid-column:2;min-width:0}
+}
+
+.eg-pagecol .eg-twrow.eg-twrow{height:auto!important;min-height:36px;justify-content:space-between!important;align-items:center!important;gap:16px;margin-bottom:16px!important}
+.eg-twttl{display:flex;flex-direction:column;min-width:0}
+.eg-twttl .t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-twttl .d{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
 </style>
 <script id="pd-fx55-js">
 /* 30.11 time range as a period button: presets (Last hour … Last 7 days) and a custom range (From / To). The page still runs on the
@@ -11598,14 +11612,17 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
   var LAB={"1h":"Last hour","6h":"Last 6 hours","24h":"Last 24 hours","7d":"Last 7 days"};
   window.__egTwCustom=window.__egTwCustom||null;
   function cur(seg){var c=seg.querySelector("[data-tw].checked");return c?c.getAttribute("data-tw"):"24h"}
-  function label(seg){var c=cur(seg),cu=window.__egTwCustom;return cu&&cu.tw===c?cu.label:LAB[c]+'<span class="eg-twrng">'+rng(c)+'</span>'}
+  function label(seg){var c=cur(seg),cu=window.__egTwCustom;return cu&&cu.tw===c?"Custom range":LAB[c]} /* 30.11: the span itself is the description under the row title, not on the button */
   /* 30.11: every preset also shows the actual time span it covers (the prototype's "now" is Nov 24, 14:32) */
   function rng(w){var now=new Date(2026,10,24,14,32),h={"1h":1,"6h":6,"24h":24,"7d":168}[w],f=new Date(now.getTime()-h*3600e3),p2=function(n){return ("0"+n).slice(-2)},hm=function(d){return p2(d.getHours())+":"+p2(d.getMinutes())},M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     return f.getDate()===now.getDate()?hm(f)+" – "+hm(now):M[f.getMonth()]+" "+f.getDate()+", "+hm(f)+" – "+M[now.getMonth()]+" "+now.getDate()+", "+hm(now)}
   function decor(){[].forEach.call(document.querySelectorAll(".tb-toggle-header[data-seg]"),function(seg){if(!seg.querySelector("[data-tw]"))return;
     var b=seg.previousElementSibling&&seg.previousElementSibling.classList.contains("eg-twbtn")?seg.previousElementSibling:null;
     if(!b){b=document.createElement("div");b.setAttribute("role","button");b.tabIndex=0;b.className="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button eg-twbtn";seg.parentNode.insertBefore(b,seg);seg.classList.add("eg-twhid")}
-    var h=mi("schedule")+'<span class="mdc-button__label">'+label(seg)+'</span>'+mi("arrow_drop_down");if(b.innerHTML!==h)b.innerHTML=h});
+    var h=mi("schedule")+'<span class="mdc-button__label">'+label(seg)+'</span>'+mi("arrow_drop_down");if(b.innerHTML!==h)b.innerHTML=h;
+    /* the period row gets a title and, under it, the span the charts cover */
+    var row=seg.parentNode;if(row&&row.classList.contains("eg-twrow")){var tt=row.querySelector(":scope>.eg-twttl");if(!tt){tt=document.createElement("div");tt.className="eg-twttl";tt.innerHTML='<div class="t">Time range</div><div class="d"></div>';row.insertBefore(tt,row.firstChild)}
+      var c2=cur(seg),cu2=window.__egTwCustom,d=cu2&&cu2.tw===c2?cu2.label:rng(c2),dd=tt.querySelector(".d");if(dd.textContent!==d)dd.textContent=d}});
     /* 30.11: the period titles on the page follow the button — Statistics summary ("Last N hours") and the value-card periods ("24 h") */
     var sg=[].filter.call(document.querySelectorAll(".tb-toggle-header[data-seg]"),function(x){return x.querySelector("[data-tw]")&&x.offsetParent!==null||x.querySelector("[data-tw]")})[0],cu=window.__egTwCustom,on=!!(cu&&sg&&cur(sg)===cu.tw);
     var set=function(sel,v){[].forEach.call(document.querySelectorAll(sel),function(el){if(el.dataset.twO==null)el.dataset.twO=el.textContent;var tx=on?v:el.dataset.twO;if(el.textContent!==tx)el.textContent=tx})};
@@ -11616,12 +11633,12 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
   var MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],nice=function(d){return MON[d.getMonth()]+" "+d.getDate()+", "+pad(d.getHours())+":"+pad(d.getMinutes())};
   function openM(b){closeM();var seg=b.nextElementSibling,c=cur(seg),cu=window.__egTwCustom&&window.__egTwCustom.tw===c;
     var m=document.createElement("div");m.className="eg-twmenu";
-    m.innerHTML=["1h","6h","24h","7d"].map(function(w){return '<div class="it'+(!cu&&w===c?' on':'')+'" data-twp="'+w+'">'+mi("check")+'<span class="l">'+LAB[w]+'</span><span class="r">'+rng(w)+'</span></div>'}).join("")+'<div class="dv"></div><div class="it'+(cu?' on':'')+'" data-twc>'+mi("check")+'Custom range…</div>';
-    document.body.appendChild(m);var r=b.getBoundingClientRect();m.style.top=(r.bottom+4)+"px";m.style.left=Math.max(8,Math.min(window.innerWidth-m.offsetWidth-8,r.left))+"px";m.__seg=seg;m.__btn=b}
+    m.innerHTML=["1h","6h","24h","7d"].map(function(w){return '<div class="it'+(!cu&&w===c?' on':'')+'" data-twp="'+w+'">'+mi("check")+'<span class="l">'+LAB[w]+'</span></div>'}).join("")+'<div class="dv"></div><div class="it'+(cu?' on':'')+'" data-twc>'+mi("check")+'Custom range…</div>';
+    document.body.appendChild(m);var r=b.getBoundingClientRect();m.style.top=(r.bottom+4)+"px";m.style.left=Math.max(8,Math.min(window.innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+"px";m.__seg=seg;m.__btn=b}
   function custom(m){var now=new Date(2026,10,24,14,32),fr=new Date(now.getTime()-48*3600e3),cu=window.__egTwCustom;
     m.innerHTML='<div class="cr"><label>From<input type="datetime-local" data-twf value="'+(cu?cu.f:iso(fr))+'"></label><label>To<input type="datetime-local" data-twt value="'+(cu?cu.t:iso(now))+'"></label><div class="err"></div>'+
       '<div class="bt"><button class="mdc-button mat-mdc-button-base mat-mdc-button" data-twx><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button mat-primary" data-twa><span class="mdc-button__label">Apply</span></button></div></div>';
-    var b=m.__btn,r=b.getBoundingClientRect();m.style.left=Math.max(8,Math.min(window.innerWidth-m.offsetWidth-8,r.left))+"px"}
+    var b=m.__btn,r=b.getBoundingClientRect();m.style.left=Math.max(8,Math.min(window.innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+"px"}
   /* window capture: runs before the page's own click handlers (side panel, toolbar), so the menu opens everywhere */
   function onClick(ev){if(ev.__egTw)return;ev.__egTw=1;var t=ev.target;if(!t.closest)return;
     var b=t.closest(".eg-twbtn");if(b){ev.preventDefault();ev.stopPropagation();if(document.querySelector(".eg-twmenu"))closeM();else openM(b);return}
