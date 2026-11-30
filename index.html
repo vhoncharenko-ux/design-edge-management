@@ -11595,7 +11595,11 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
   function decor(){[].forEach.call(document.querySelectorAll(".tb-toggle-header[data-seg]"),function(seg){if(!seg.querySelector("[data-tw]"))return;
     var b=seg.previousElementSibling&&seg.previousElementSibling.classList.contains("eg-twbtn")?seg.previousElementSibling:null;
     if(!b){b=document.createElement("button");b.type="button";b.className="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button eg-twbtn";seg.parentNode.insertBefore(b,seg);seg.classList.add("eg-twhid")}
-    var h=mi("schedule")+'<span class="mdc-button__label">'+label(seg)+'</span>'+mi("arrow_drop_down");if(b.innerHTML!==h)b.innerHTML=h})}
+    var h=mi("schedule")+'<span class="mdc-button__label">'+label(seg)+'</span>'+mi("arrow_drop_down");if(b.innerHTML!==h)b.innerHTML=h});
+    /* 30.11: the period titles on the page follow the button — Statistics summary ("Last N hours") and the value-card periods ("24 h") */
+    var sg=[].filter.call(document.querySelectorAll(".tb-toggle-header[data-seg]"),function(x){return x.querySelector("[data-tw]")&&x.offsetParent!==null||x.querySelector("[data-tw]")})[0],cu=window.__egTwCustom,on=!!(cu&&sg&&cur(sg)===cu.tw);
+    var set=function(sel,v){[].forEach.call(document.querySelectorAll(sel),function(el){if(el.dataset.twO==null)el.dataset.twO=el.textContent;var tx=on?v:el.dataset.twO;if(el.textContent!==tx)el.textContent=tx})};
+    set(".eg-ms-k",cu&&cu.label);set(".eg-vt .eg-fparen",cu&&cu.short)}
   function closeM(){var m=document.querySelector(".eg-twmenu");if(m)m.remove()}
   function pick(seg,tw){var t=seg.querySelector('[data-tw="'+tw+'"]');if(t&&!t.classList.contains("checked"))t.click();setTimeout(decor,0)}
   var pad=function(n){return ("0"+n).slice(-2)},iso=function(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())};
@@ -11608,7 +11612,8 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     m.innerHTML='<div class="cr"><label>From<input type="datetime-local" data-twf value="'+(cu?cu.f:iso(fr))+'"></label><label>To<input type="datetime-local" data-twt value="'+(cu?cu.t:iso(now))+'"></label><div class="err"></div>'+
       '<div class="bt"><button class="mdc-button mat-mdc-button-base mat-mdc-button" data-twx><span class="mdc-button__label">Cancel</span></button><button class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button mat-primary" data-twa><span class="mdc-button__label">Apply</span></button></div></div>';
     var b=m.__btn,r=b.getBoundingClientRect();m.style.left=Math.max(8,Math.min(window.innerWidth-m.offsetWidth-8,r.left))+"px"}
-  document.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
+  /* window capture: runs before the page's own click handlers (side panel, toolbar), so the menu opens everywhere */
+  window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
     var b=t.closest(".eg-twbtn");if(b){ev.preventDefault();ev.stopPropagation();if(document.querySelector(".eg-twmenu"))closeM();else openM(b);return}
     var m=t.closest(".eg-twmenu");
     if(!m){closeM();return}
@@ -11619,7 +11624,8 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     if(t.closest("[data-twa]")){var f=m.querySelector("[data-twf]").value,to=m.querySelector("[data-twt]").value,df=new Date(f),dt=new Date(to),er=m.querySelector(".err");
       if(!f||!to||isNaN(df)||isNaN(dt)||dt<=df){er.textContent="The end must be after the start";return}
       var hrs=(dt-df)/3600e3,tw=hrs<=1?"1h":hrs<=6?"6h":hrs<=24?"24h":"7d";
-      window.__egTwCustom={tw:tw,f:f,t:to,label:nice(df)+" – "+nice(dt)};var seg2=m.__seg;closeM();var c=seg2.querySelector('[data-tw="'+tw+'"]');if(c&&c.classList.contains("checked"))decor();else pick(seg2,tw)}},true);
+      var sh=df.getMonth()===dt.getMonth()&&df.getDate()===dt.getDate()?MON[df.getMonth()]+" "+df.getDate()+", "+pad(df.getHours())+":"+pad(df.getMinutes())+"–"+pad(dt.getHours())+":"+pad(dt.getMinutes()):df.getMonth()===dt.getMonth()?MON[df.getMonth()]+" "+df.getDate()+"–"+dt.getDate():MON[df.getMonth()]+" "+df.getDate()+" – "+MON[dt.getMonth()]+" "+dt.getDate();
+      window.__egTwCustom={tw:tw,f:f,t:to,label:nice(df)+" – "+nice(dt),short:sh};var seg2=m.__seg;closeM();var c=seg2.querySelector('[data-tw="'+tw+'"]');if(c&&c.classList.contains("checked"))decor();else pick(seg2,tw)}},true);
   document.addEventListener("keydown",function(ev){if(ev.key==="Escape")closeM()});
   window.addEventListener("scroll",closeM,true);
   var dT=0;new MutationObserver(function(){clearTimeout(dT);dT=setTimeout(function(){try{decor()}catch(e){}},0)}).observe(document.body,{childList:true,subtree:true});
