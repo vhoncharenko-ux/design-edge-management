@@ -8702,7 +8702,7 @@ function comboChart(x){
     var hU=xcHas(sU),hD=xcHas(sD);
     if(sU&&(!lag||hU.lag||x.zero))SR.push([lag?"Uplink lag":"Uplink pushed",lag?XC.lup:XC.up,lag?sU.Lg:sU.P.map(function(v){return v/sU.rep}),lag&&x.lk?"lup":"up"]); /* x.lk: lag keys differ from pushed, so one legend can toggle both charts */
     if(sU&&!lag&&hU.add)SR.push(["Uplink added",XC.upa,sU.A.map(function(v){return v/sU.rep}),"upa"]);
-    if(sD&&(!lag||hD.lag||x.zero))SR.push([lag?"Downlink lag":"Downlink pushed",lag?XC.ldown:XC.down,lag?sD.Lg:sD.P.map(function(v){return v/sD.rep}),lag&&x.lk?"ldown":"down"]);
+    if(sD&&(!lag||hD.lag||x.zero))SR.push([lag?"Downlink lag":"Downlink pushed",lag?(x.lk?XC.lup:XC.ldown) /* 30.11 "By direction": one lag colour for both directions */:XC.down,lag?sD.Lg:sD.P.map(function(v){return v/sD.rep}),lag&&x.lk?"ldown":"down"]);
     if(sD&&!lag&&hD.add)SR.push(["Downlink added",XC.downa,sD.A.map(function(v){return v/sD.rep}),"downa"]);
     /* 26.11 variant "Lag in the chart": the queue size on the same axis as the traffic */
     if(!lag&&x.lag){if(sU)SR.push(["Uplink lag",XC.lup,sU.Lg,"lup"]);if(sD)SR.push(["Downlink lag",XC.ldown,sD.Lg,"ldown"])}
@@ -9308,12 +9308,16 @@ function statusParts(id){
           if(aF||SL){comboChart({kind:"traffic",fill:1,lag:SL?0:1,up:u,down:d,W:1100,H:340,noX:1});AX3=XC.lastL;
             if(SL){comboChart({kind:"lag",zero:1,lk:1,up:u,down:d,W:1100,H:120,noX:1});AX3=Math.max(AX3,XC.lastL)}
             if(aF){comboChart({kind:"fail",up:u,down:d,W:1100,H:72});AX3=Math.max(AX3,XC.lastL)}}
-          return sec(t,note,'<div class="eg-substack"><div class="eg-subchart"><div class="eg-dotlegend lines rowleg">'+
+          var ST=function(l){return SL?'<div class="eg-subt">'+l+'</div>':''}; /* 30.11 "By direction": each chart has a caption */
+          var out=sec(t,note,'<div class="eg-substack"><div class="eg-subchart"><div class="eg-dotlegend lines rowleg">'+
             (hasU?chip("up","Uplink pushed",XC.up)+(hU.add?chip("upa","Uplink added",XC.upa):'')+chip("lup","Uplink lag",XC.lup):'')+
-            (hasD?chip("down","Downlink pushed",XC.down)+(hD.add?chip("downa","Downlink added",XC.downa):'')+chip("ldown","Downlink lag",XC.ldown):'')+
-            (aF&&t3>0?chip("ft","Temporary failures",XC.ft[0],1):'')+(aF&&p3>0?chip("fp","Permanent failures",XC.fp[0],1):'')+'</div>'+
+            (hasD?chip("down","Downlink pushed",XC.down)+(hD.add?chip("downa","Downlink added",XC.downa):'')+chip("ldown","Downlink lag",SL?XC.lup:XC.ldown):'')+
+            (aF&&t3>0?chip("ft","Temporary failures",XC.ft[0],1):'')+(aF&&p3>0?chip("fp","Permanent failures",XC.fp[0],1):'')+'</div>'+ST("Messages per minute")+
             comboChart({kind:"traffic",fill:1,lag:SL?0:1,up:u,down:d,W:1100,H:340,noX:aF||SL?1:0,AX:AX3})+'</div>'+
-            (SL?'<div class="eg-subchart eg-klag">'+comboChart({kind:"lag",zero:1,lk:1,up:u,down:d,W:1100,H:120,noX:aF?1:0,AX:AX3})+'</div>':'')+(aF?'<div class="eg-subchart eg-kfail eg-kfail-l">'+comboChart({kind:"fail",up:u,down:d,W:1100,H:72,AX:AX3})+'</div>':'')+'</div>')};
+            (SL?'<div class="eg-subchart eg-klag">'+ST("Lag, messages waiting")+comboChart({kind:"lag",zero:1,lk:1,up:u,down:d,W:1100,H:120,noX:aF?1:0,AX:AX3})+'</div>':'')+(aF?'<div class="eg-subchart eg-kfail eg-kfail-l'+(SL?' eg-kfail-t':'')+'">'+ST("Failures")+comboChart({kind:"fail",up:u,down:d,W:1100,H:72,AX:AX3})+'</div>':'')+'</div>');
+          /* 30.11 "By direction": the value cards of this direction sit in its group, between the heading and the chart */
+          if(SL){var dv=hasU?"up":"down",cm=hasU?CM.u:CM.d;out=out.replace('<div class="eg-substack">','<div class="eg-vcards eg-dirvc">'+pushCard(dv,cm)+lagCard(dv,cm.lag)+'</div><div class="eg-substack">')}
+          return out};
         var flc=function(c){return Object.assign({},c,{flat:1})},wrp=function(h){return '<div class="eg-dirsec eg-metsec"><div class="eg-lagrow eg-onecol">'+h+'</div></div>'};
         return '<div class="eg-metpair"><div class="eg-metpair-in">'+(LV==="comb"?wrp(trf("Traffic and lag","Messages per minute and messages waiting to be delivered, on one axis",cU,cD,true,true)):
           wrp(trf("Uplink","Edge → cloud: pushed and added, lag below",cU,flc(cD),true,false))+wrp(trf("Downlink","Cloud → edge: pushed and added, lag below",flc(cU),cD,false,true)))+'</div></div>'}
@@ -11046,6 +11050,13 @@ html.eg-cvw :is(#egDrawer,.eg-pagecard) .eg-ms-left .eg-ms-tot.eg-ms-tot{border-
 .eg-msframe.eg-msframe{container-type:inline-size}
 /* Statistics variant: the numbers live in the per-direction summaries — no value cards above */
 :is(.eg-pagecol,#egDrawer):has(.eg-msframe) .eg-vcards{display:none!important}
+/* 30.11 "By direction": the cards move into the Uplink / Downlink groups */
+:is(.eg-pagecol,#egDrawer):has(.eg-dirvc) .eg-vcards:not(.eg-dirvc){display:none!important}
+.eg-vcards.eg-dirvc{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:4px 16px 16px}
+.eg-dirvc .eg-vcard.eg-vcard{box-shadow:none!important;border:1px solid rgba(0,0,0,.12)!important}
+html.eg-cvw .eg-dirvc .eg-vcard.eg-vcard{border-color:rgba(0,0,0,.18)!important}
+.eg-subt{font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);margin:4px 8px 6px}
+.eg-kfail.eg-kfail-t{margin-top:10px}
 /* narrow frame: the summary turns into one compact row above the chart (title + status | pending now + trend | totals) */
 @container (max-width:680px){
   .eg-ms-sec{grid-template-columns:1fr;gap:12px}
