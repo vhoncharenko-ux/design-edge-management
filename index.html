@@ -8693,10 +8693,17 @@ function comboChart(x){
     var B=Math.min(72,sD?sD.N:72),bin=function(arr){var o=[];for(var b=0;b<B;b++)o.push(0);if(arr)arr.forEach(function(v,j){o[Math.min(B-1,Math.floor(j/arr.length*B))]+=v});return o};
     var S4=[["Uplink temporary",XC.ft[0],bin(sU&&sU.T),"ft"],["Uplink permanent",XC.fp[0],bin(sU&&sU.Pm),"fp"],["Downlink temporary",XC.ft[1],bin(sD&&sD.T),"ft"],["Downlink permanent",XC.fp[1],bin(sD&&sD.Pm),"fp"]];
     var mx=0;for(i=0;i<B;i++){var sm=S4.reduce(function(t,a){return t+a[2][i]},0);if(sm>mx)mx=sm}
+    if(x.band){ /* 30.11 "By direction": one band on the time axis — yellow where temporary failures happen, red lines at permanent failures */
+      L=Math.max(x.AX||0,22);XC.lastL=L;steps=[];var fb=frame(),bt=T,bh=H-T-MB,bx=function(k){return L+k/B*(W-L-R)},seg="",ln="";
+      for(i=0;i<B;i++){if(S4[0][2][i]+S4[2][2][i]>0){var j=i;while(j<B&&S4[0][2][j]+S4[2][2][j]>0)j++;seg+='<rect data-s="ft" x="'+bx(i).toFixed(1)+'" y="'+bt+'" width="'+(bx(j)-bx(i)).toFixed(1)+'" height="'+bh+'" fill="'+XC.ft[0]+'"/>';i=j-1}}
+      for(i=0;i<B;i++)if(S4[1][2][i]+S4[3][2][i]>0)ln+='<rect data-s="fp" x="'+(bx(i+.5)-1).toFixed(1)+'" y="'+(bt-3)+'" width="2" height="'+(bh+6)+'" fill="'+XC.fp[0]+'"/>';
+      body=fb.svg+'<rect x="'+L+'" y="'+bt+'" width="'+(W-L-R)+'" height="'+bh+'" rx="3" fill="#d6ecd9"/>'+seg+ln;
+      HV={edge:0,kind:"bars",x0:L,x1:W-R,W:W,H:H,yt:bt,yb:bt+bh,N:B,t:[],s:S4.map(function(a){return [a[0],a[1],a[2]]})};for(i=0;i<B;i++)HV.t.push(tlab((i+.5)/B))}
+    else{
     top=Math.max(4,nice(Math.ceil(mx/4))*4);axis();var f1=frame(),bw=Math.min((W-L-R)/B*.55,14),bars="";
     for(i=0;i<B;i++){var acc=0,cx=L+(i+.5)/B*(W-L-R);S4.forEach(function(a){if(a[2][i]){bars+='<rect data-s="'+a[3]+'" x="'+(cx-bw/2)+'" y="'+f1.y(acc+a[2][i])+'" width="'+bw+'" height="'+(f1.y(acc)-f1.y(acc+a[2][i]))+'" fill="'+a[1]+'"/>';acc+=a[2][i]}})}
     body=f1.svg+bars+(mx?'':'<text x="'+(W/2)+'" y="'+(H/2)+'" text-anchor="middle" '+ax+'>No failures in this period</text>');
-    HV={edge:0,kind:"bars",x0:L,x1:W-R,W:W,H:H,yt:T,yb:f1.y(0),N:B,t:[],s:S4.map(function(a){return [a[0],a[1],a[2]]})};for(i=0;i<B;i++)HV.t.push(tlab((i+.5)/B))}
+    HV={edge:0,kind:"bars",x0:L,x1:W-R,W:W,H:H,yt:T,yb:f1.y(0),N:B,t:[],s:S4.map(function(a){return [a[0],a[1],a[2]]})};for(i=0;i<B;i++)HV.t.push(tlab((i+.5)/B))}}
   else{
     var lag=x.kind==="lag",SR=[];
     var hU=xcHas(sU),hD=xcHas(sD);
@@ -8717,7 +8724,7 @@ function comboChart(x){
     var Nc=Math.max.apply(null,SR.map(function(a){return a[2].length}));
     HV={edge:1,kind:"lines",x0:L,x1:W-R,W:W,H:H,yt:T,yb:f2.y(0),N:Nc,t:[],s:SR.map(function(a){var n=a[2].length,vals=[],ys=[];for(var j=0;j<Nc;j++){var q=a[2][Math.round(j*(n-1)/Math.max(1,Nc-1))];vals.push(lag?Math.round(q):r1(q));ys.push(+f2.y(q).toFixed(1))}return [a[0],a[1],vals,ys,a[3]]})};
     for(i=0;i<Nc;i++)HV.t.push(tlab(Nc>1?i/(Nc-1):1));}
-  var cfgOut={kind:x.kind,up:x.up,down:x.down,W0:x.W0||W,H0:x.H0||H,noX:x.noX?1:0,AX:x.AX||0,zero:x.zero?1:0,fill:x.fill?1:0,lag:x.lag?1:0,lk:x.lk?1:0,hide:x.hide||[]};
+  var cfgOut={kind:x.kind,up:x.up,down:x.down,W0:x.W0||W,H0:x.H0||H,noX:x.noX?1:0,AX:x.AX||0,zero:x.zero?1:0,fill:x.fill?1:0,lag:x.lag?1:0,lk:x.lk?1:0,band:x.band?1:0,hide:x.hide||[]};
   return '<div class="eg-chartwrap loading" data-hv=\''+(HV?JSON.stringify(HV):'')+'\' data-xcfg=\''+JSON.stringify(cfgOut).replace(/'/g,"&#39;")+'\'><svg class="eg-chart" viewBox="0 0 '+W+' '+H+'">'+body+'</svg><span class="eg-spin"></span></div>';
 }
 window.egComboChart=comboChart;
@@ -9307,14 +9314,14 @@ function statusParts(id){
           var SL=LV==="dir"; /* 30.11 "By direction": lag gets its own small chart under the traffic */
           if(aF||SL){comboChart({kind:"traffic",fill:1,lag:SL?0:1,up:u,down:d,W:1100,H:340,noX:1});AX3=XC.lastL;
             if(SL){comboChart({kind:"lag",zero:1,lk:1,up:u,down:d,W:1100,H:120,noX:1});AX3=Math.max(AX3,XC.lastL)}
-            if(aF){comboChart({kind:"fail",up:u,down:d,W:1100,H:72});AX3=Math.max(AX3,XC.lastL)}}
+            if(aF){comboChart({kind:"fail",band:SL?1:0,up:u,down:d,W:1100,H:SL?58:72});AX3=Math.max(AX3,XC.lastL)}}
           var ST=function(l){return SL?'<div class="eg-subt">'+l+'</div>':''}; /* 30.11 "By direction": each chart has a caption */
           var out=sec(SL?'<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color eg-dirh-ic">'+(hasU?"upload":"download")+'</mat-icon>'+t:t,note,'<div class="eg-substack"><div class="eg-subchart">'+ST("Messages per minute") /* 30.11: caption first, the legend pills under it */+'<div class="eg-dotlegend lines rowleg">'+
             (hasU?chip("up","Uplink pushed",XC.up)+(hU.add?chip("upa","Uplink added",XC.upa):'')+chip("lup","Uplink lag",XC.lup):'')+
             (hasD?chip("down","Downlink pushed",XC.down)+(hD.add?chip("downa","Downlink added",XC.downa):'')+chip("ldown","Downlink lag",SL?XC.lup:XC.ldown):'')+
             (aF&&t3>0?chip("ft","Temporary failures",XC.ft[0],1):'')+(aF&&p3>0?chip("fp","Permanent failures",XC.fp[0],1):'')+'</div>'+
             comboChart({kind:"traffic",fill:1,lag:SL?0:1,up:u,down:d,W:1100,H:340,noX:aF||SL?1:0,AX:AX3})+'</div>'+
-            (SL?'<div class="eg-subchart eg-klag">'+ST("Lag, messages waiting")+comboChart({kind:"lag",zero:1,lk:1,up:u,down:d,W:1100,H:120,noX:aF?1:0,AX:AX3})+'</div>':'')+(aF?'<div class="eg-subchart eg-kfail eg-kfail-l'+(SL?' eg-kfail-t':'')+'">'+ST("Failures")+comboChart({kind:"fail",up:u,down:d,W:1100,H:72,AX:AX3})+'</div>':'')+'</div>');
+            (SL?'<div class="eg-subchart eg-klag">'+ST("Lag, messages waiting")+comboChart({kind:"lag",zero:1,lk:1,up:u,down:d,W:1100,H:120,noX:aF?1:0,AX:AX3})+'</div>':'')+(aF?'<div class="eg-subchart eg-kfail eg-kfail-l'+(SL?' eg-kfail-t':'')+'">'+ST("Failures")+comboChart({kind:"fail",band:SL?1:0,up:u,down:d,W:1100,H:SL?58:72,AX:AX3})+'</div>':'')+'</div>');
           /* 30.11 "By direction": the value cards of this direction sit in its group, between the heading and the chart */
           if(SL){var dv=hasU?"up":"down",cm=hasU?CM.u:CM.d;out=out.replace('<div class="eg-substack">','<div class="eg-vcards eg-dirvc">'+pushCard(dv,cm)+lagCard(dv,cm.lag)+'</div><div class="eg-substack">')}
           return out};
