@@ -11844,9 +11844,23 @@ html.eg-cvw .eg-pagecol .eg-twrow.eg-twrow.eg-twrow{padding-left:12px!important;
 .eg-tdbox.on,.eg-tdbox.mix{background:var(--eg-accent)!important;border-color:var(--eg-accent)!important}
 
 /* 1.12: rows keep their 40px height in edit mode — the inline inputs are 32px tall and fit the row */
-:is(#egDrawer,.eg-pagecard,.shell) .eg-frow.eg-frow.eg-frow-ed{min-height:40px!important;height:40px!important;padding-top:4px!important;padding-bottom:4px!important;box-sizing:border-box}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-frow-ed .eg-ofield :is(.mat-mdc-text-field-wrapper,.mat-mdc-form-field-flex).mdc-text-field,:is(#egDrawer,.eg-pagecard,.shell) .eg-frow-ed .eg-ofield .mat-mdc-form-field-flex.mat-mdc-form-field-flex{height:32px!important}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-frow-ed .eg-ofield .mat-mdc-form-field-infix.mat-mdc-form-field-infix{min-height:32px!important;padding-top:6px!important;padding-bottom:6px!important}
+/* 1.12: General rows are 48px in both states; the inline inputs keep the platform's 40px */
+:is(#egDrawer,.eg-pagecard,.shell) .eg-sidecol .eg-fcard:first-child>.eg-frow.eg-frow{min-height:48px!important;box-sizing:border-box}
+:is(#egDrawer,.eg-pagecard,.shell) .eg-frow.eg-frow.eg-frow-ed{min-height:48px!important;height:48px!important;padding-top:4px!important;padding-bottom:4px!important;box-sizing:border-box}
+:is(#egDrawer,.eg-pagecard,.shell) .eg-frow-ed .eg-ofield :is(.mat-mdc-text-field-wrapper,.mat-mdc-form-field-flex).mdc-text-field,:is(#egDrawer,.eg-pagecard,.shell) .eg-frow-ed .eg-ofield .mat-mdc-form-field-flex.mat-mdc-form-field-flex{height:40px!important}
+:is(#egDrawer,.eg-pagecard,.shell) .eg-frow-ed .eg-ofield .mat-mdc-form-field-infix.mat-mdc-form-field-infix{min-height:40px!important;padding-top:10px!important;padding-bottom:10px!important}
+
+/* 1.12: demo-table checkboxes animate like the platform's (fill, tick drawn in, ripple, hover halo) */
+.eg-tdbox{transition:background-color 90ms cubic-bezier(0,0,.2,1),border-color 90ms cubic-bezier(0,0,.2,1),box-shadow .15s;border-radius:2px}
+.eg-tdcb:hover .eg-tdbox{box-shadow:0 0 0 11px rgba(0,0,0,.04)}
+.eg-tdcb:hover .eg-tdbox.on,.eg-tdcb:hover .eg-tdbox.mix{box-shadow:0 0 0 11px color-mix(in srgb,var(--eg-accent) 8%,transparent)}
+.eg-tdbox.on::after{animation:egTick .18s cubic-bezier(.4,0,.6,1) both}
+.eg-tdbox.mix::after{animation:egMix .15s ease-out both}
+@keyframes egTick{from{opacity:0;transform:rotate(45deg) scale(.3)}to{opacity:1;transform:rotate(45deg) scale(1)}}
+@keyframes egMix{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.eg-tdcb{position:relative}
+.eg-tdrip{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--eg-accent);opacity:.18;pointer-events:none;animation:egRip .45s ease-out forwards}
+@keyframes egRip{from{transform:scale(.3);opacity:.24}to{transform:scale(1);opacity:0}}
 </style>
 <script id="pd-fx92-js">
 (function(){
@@ -11857,6 +11871,7 @@ html.eg-cvw .eg-pagecol .eg-twrow.eg-twrow.eg-twrow{padding-left:12px!important;
     sb.innerHTML='<span class="t">'+n+' '+(n===1?sing(noun):noun)+' selected</span><span class="flex-1"></span>'+(acts||[]).map(ib).join("");hold.classList.toggle("eg-hassel",n>0)};
   /* demo tables of the entity tabs (Attributes, Telemetry, Alarms, Events, …): their checkboxes now work */
   document.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest(".eg-tdtbl .eg-tdcb");if(!c)return;ev.preventDefault();ev.stopPropagation();
+    var rp=document.createElement("span");rp.className="eg-tdrip";var bx0=c.querySelector(".eg-tdbox");if(bx0){var cr=c.getBoundingClientRect(),br=bx0.getBoundingClientRect();rp.style.left=(br.left-cr.left+br.width/2)+"px";rp.style.top=(br.top-cr.top+br.height/2)+"px"}c.appendChild(rp);setTimeout(function(){rp.remove()},500);
     var fr=c.closest(".eg-tdframe"),tb=c.closest("table"),rows=[].slice.call(tb.querySelectorAll("tbody tr")),bx=function(r){return r.querySelector(".eg-tdbox")};
     if(c.tagName==="TH"){var all=rows.every(function(r){return bx(r).classList.contains("on")});rows.forEach(function(r){bx(r).classList.toggle("on",!all);r.classList.toggle("eg-rowchk",!all)})}
     else{var r=c.closest("tr"),on=!bx(r).classList.contains("on");bx(r).classList.toggle("on",on);r.classList.toggle("eg-rowchk",on)}
