@@ -11376,7 +11376,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       bar.appendChild(la);bar.appendChild(na);
       if(DLP){var da=document.createElement("div");da.className="eg-lgacts eg-lgacts-dl eg-loginl";da.innerHTML=srch("Search downlinks");bar.appendChild(da)}
       ih.parentNode.insertBefore(bar,ih.nextSibling);
-      if(lt){lt.classList.add("eg-lgpane");lt.setAttribute("data-lgp","logs")}[].forEach.call(pn.querySelectorAll(":scope>.eg-empty"),function(em){em.classList.add("eg-lgpane");em.setAttribute("data-lgp","logs")}); /* "No logs for this edge yet" belongs to the logs tab only */if(meta){meta.classList.add("eg-lgpane");meta.setAttribute("data-lgp","logs")}
+      if(lt){lt.classList.add("eg-lgpane");lt.setAttribute("data-lgp","logs")}[].forEach.call(pn.querySelectorAll(":scope>.eg-empty"),function(em){em.classList.add("eg-lgpane");em.setAttribute("data-lgp","logs")});if(pn.querySelector(":scope>.eg-empty"))pn.classList.add("eg-nologs"); /* 1.12: no logs — no tools row and no live status on the logs tab */ /* "No logs for this edge yet" belongs to the logs tab only */if(meta){meta.classList.add("eg-lgpane");meta.setAttribute("data-lgp","logs")}
       if(nt){nt.classList.add("eg-lgpane");nt.setAttribute("data-lgp","notes");pn.appendChild(nt)}
       if(DLP)pn.insertAdjacentHTML("beforeend",DLP.pane);
       pn.classList.add("eg-lgtabbed");g.classList.add("eg-lgtabbed-g");setTab(pn,CUR);
@@ -11731,6 +11731,9 @@ html.eg-cvw .eg-screen.on .eg-metpair.eg-metpair{border-top:1px solid rgba(0,0,0
 .eg-ms-t>.eg-ms-s{margin-left:6px} /* 1.12: more air between the direction and its description */
 
 html:not(.eg-cvw) .eg-ms-div.eg-ms-div{background:rgba(0,0,0,.06)} /* 1.12 style 1: as light as the divider in the General card */
+
+.eg-lgtabbed.eg-nologs[data-cur="logs"] .eg-lgbar,.eg-lgtabbed.eg-nologs .eg-lglive{display:none!important}
+.eg-lghead:has(.eg-lgtabbed.eg-nologs) .eg-acth .eg-lglive{display:none!important}
 </style>
 <script id="pd-fx67-js">
 (function(){
