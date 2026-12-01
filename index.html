@@ -11381,7 +11381,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       if(DLP)pn.insertAdjacentHTML("beforeend",DLP.pane);
       pn.classList.add("eg-lgtabbed");g.classList.add("eg-lgtabbed-g");setTab(pn,CUR);
       /* 30.11 "Viewer page": tabs replace the Activity title, the live status sits where the bell was; the frame starts with search, filter, pause, download (no Open log viewer) */
-      if(mode()==="page"){var hd=g.querySelector(":scope>.eg-acth");if(hd){hd.classList.add("eg-lghd");hd.appendChild(nav);var sp=document.createElement("span");sp.className="flex-1";hd.appendChild(sp);hd.appendChild(st);g.classList.add("eg-lghead")}}})};
+      /* 1.12: the tabs stay inside the frame in both variants (the Activity heading keeps its title) */})};
   function pane(acts){var pn=acts.closest(".eg-lgtabbed");return pn&&pn.querySelector('.eg-lgpane.eg-subtable[data-lgp="'+(acts.classList.contains("eg-lgacts-notes")?"notes":acts.classList.contains("eg-lgacts-dl")?"dl":"logs")+'"]')}
   function filter(acts){var i=acts.querySelector(".eg-lgsearch input"),q=i?i.value.trim().toLowerCase():"",t=pane(acts);if(!t)return;
     [].forEach.call(t.querySelectorAll("mat-row,tbody tr"),function(r){r.classList.toggle("eg-lgqhide",!!q&&r.textContent.toLowerCase().indexOf(q)<0)})}
@@ -11734,6 +11734,10 @@ html:not(.eg-cvw) .eg-ms-div.eg-ms-div{background:rgba(0,0,0,.06)} /* 1.12 style
 
 .eg-lgtabbed.eg-nologs[data-cur="logs"] .eg-lgbar,.eg-lgtabbed.eg-nologs .eg-lglive{display:none!important}
 .eg-lghead:has(.eg-lgtabbed.eg-nologs) .eg-acth .eg-lglive{display:none!important}
+
+/* 1.12: with tabs in the Activity frame the bell next to the heading is not needed; style 2 has no divider above Activity (dividers only between the charts) */
+.eg-lgtabbed-g>.eg-acth .eg-actnote{display:none!important}
+html.eg-cvw .eg-screen.on .eg-dirsec-h.eg-acth.eg-acth.eg-acth{border-top:0!important}
 </style>
 <script id="pd-fx67-js">
 (function(){
