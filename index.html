@@ -9194,7 +9194,7 @@ function statusParts(id){
       var muted=function(t){return '<span class="eg-fmute">'+t+'</span>'};
       var cpy=function(v){return '<span class="eg-fmono">'+v+'</span>'+ibtn("content_copy","Copy","eg-fcopy")};
       var keyV=hx(1,8)+"-"+hx(2,4)+"-"+hx(3,4)+"-"+hx(4,4)+"-"+hx(5,12),secV=al(6,20);
-      var stTxt=lagI?'<span class="eg-stxt warn">Lagging</span>':e.st?'<span class="eg-stxt ok">Active</span>':'<span class="eg-stxt off">Inactive</span>'+muted(" ("+e.sub.toLowerCase()+")");
+      var stTxt=/* 1.12: General shows the connection status only — Active / Inactive; lag lives in the charts and value cards */e.st?'<span class="eg-stxt ok">Active</span>':'<span class="eg-stxt off">Inactive</span>'+muted(" ("+e.sub.toLowerCase()+")");
       var offAgo=(gvI("Last disconnected").split(" · offline ")[1]||"").trim(),offAt=gvI("Last disconnected").split(" · ")[0];
       var offBan=!OFB?"":'<div class="eg-offban"><span class="eg-offic">'+mi("cloud_off")+'</span><div class="eg-offtx"><div class="eg-offt">'+(offAgo?"Offline for "+offAgo:"Offline")+'</div><div class="eg-offs">Last seen '+offAt.replace(/^Today/,"today")+'. No data from this edge reaches the cloud, so there is nothing to chart.</div><div class="eg-offh">What to check</div><ul class="eg-offl"><li>The edge service is running on its host (Docker container or system service).</li><li>The host can reach the cloud over the network.</li><li>The cloud URL, edge key and secret in the edge configuration match this edge.</li></ul></div></div>';
       fields='<div class="eg-fbody">'+(DNEW?'<div class="eg-sidelay'+(DG?'':' eg-nodash')+'">'+(DG?'<div class="eg-sidemain">'+(OFB?offBan:ovBlock)+'</div>':'')+'<aside class="eg-sidecol'+(DG?'':' eg-cardsmain')+'"'+(DOV?' style="display:none"':'')+'>':'')+
@@ -9301,7 +9301,7 @@ function statusParts(id){
           var del=Math.round(se.P.reduce(function(u,w){return u+w},0)*se.bm/se.rep);
           var data={dir:dir,span:span,A:A,P:P,T:T,F:F,Lg:Lg,on:on,onAt:on>=0?clock(on):"",c:XC.up /* 1.12: one colour for delivered in both directions */,fail:se.tP};
           return '<div class="eg-ms-sec"><div class="eg-ms-head"><div class="eg-ms-t">'+(up?"Uplink":"Downlink")+' <span class="eg-ms-s">'+(up?"Edge → cloud":"Cloud → edge")+'</span></div>'+
-            '<span class="eg-vpill '+(pend?'warn':'ok')+'">'+mi(pend?"trending_up":"check_circle")+(pend?"Falling behind":"All delivered")+'</span></div><div class="eg-ms-left">'+
+            '<span class="eg-vpill '+(pend?'warn':'ok')+'">'+mi(pend?"schedule":"check_circle")+(pend?"Delayed":"All delivered") /* 1.12: plainer than "Falling behind" */+'</span></div><div class="eg-ms-left">'+
             '<div class="eg-ms-now"><div class="eg-ms-big'+(pend?'':' eg-vzero')+'">'+fmt(pend)+'</div><div class="eg-ms-u">pending now</div>'+
             (pend?'<div class="eg-ms-trend">+'+fmt(rate)+'/h since '+clock(on)+'</div>':'')+'</div>'+
             '<div class="eg-ms-tot"><div class="eg-ms-k">'+TWL2+'</div><div class="eg-ms-row"><span>Delivered</span><b>'+(function(){var cm=up?CM.u:CM.d;return cm&&cm.push!==null&&e.st?fullN(cm.push):fmt(del)})()+'</b></div><div class="eg-ms-row"><span>Retries</span><b class="'+(se.tT?'warn':'zero')+'">'+fmt(se.tT)+'</b></div><div class="eg-ms-row"><span>Failed</span><b class="'+(se.tP?'err':'zero')+'">'+fmt(se.tP)+'</b></div></div>'+
