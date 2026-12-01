@@ -11723,8 +11723,11 @@ html.eg-cvw .eg-screen.on .eg-metpair.eg-metpair{border-top:1px solid rgba(0,0,0
 /* 1.12 General in edit mode: an "Edit mode" tag next to the title */
 .eg-edmode{display:inline-flex;align-items:center;height:24px;padding:0 10px;margin-left:8px;border-radius:12px;background:rgba(245,124,0,.14);color:#e65100;font:400 12px/16px Roboto,sans-serif;letter-spacing:.2px}
 :is(#egDrawer,.eg-pagecard,.shell) .eg-fcard-t>.eg-edmode.eg-edmode{font:400 13px/16px Roboto,sans-serif!important;color:#e65100!important}
-/* the whole title row of the card is highlighted while editing */
-.eg-fcard.eg-editing>.eg-fcard-t{background:rgba(245,124,0,.07);transition:background .2s}
+/* 1.12: while editing, the card header is the green bar of the selection state; Cancel / Save on the right */
+:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t.eg-fcard-t{background:#00695c!important;color:#fff!important;transition:background .2s}
+:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t>span,:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t .mat-icon{color:#fff!important}
+:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t>.eg-edmode.eg-edmode{background:rgba(255,255,255,.18)!important;color:#fff!important}
+:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard>.eg-genacts.eg-genacts.eg-genacts{justify-content:flex-end!important;padding:0 16px!important}
 .eg-sidecol .eg-fcard:first-child.eg-editing>.eg-fcard-t{border-radius:8px 8px 0 0}
 /* breadcrumbs: the last crumb is hidden when it repeats the page title */
 .eg-bc.eg-bcdup>.cur,.eg-bc.eg-bcdup>.sep:has(+.cur){display:none!important}
