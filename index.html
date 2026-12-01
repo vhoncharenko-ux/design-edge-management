@@ -10744,7 +10744,7 @@ document.addEventListener("click",function(ev){var t=ev.target,b=t.closest&&t.cl
     bd.addEventListener("click",function(ev){var t=ev.target;ev.stopPropagation();if(t===bd||t.closest(".eg-dlg-x,.eg-edcancel"))close();else if(t.closest(".eg-edsave"))go()})}
   /* 1.12: the section takes the height of what it shows (no fixed height) and the change is animated */
   function anim(c,h0){var h1=c.offsetHeight;if(Math.abs(h1-h0)<2||!c.animate)return;c.style.overflow="hidden";var a=c.animate([{height:h0+"px"},{height:h1+"px"}],{duration:240,easing:"cubic-bezier(.4,0,.2,1)"});a.onfinish=a.oncancel=function(){c.style.overflow=""}}
-  function modeTag(c,on){var t=c.querySelector(".eg-fcard-t"),g=t&&t.querySelector(".eg-edmode");if(on&&t&&!g){g=document.createElement("span");g.className="eg-edmode";g.textContent="Edit mode";var sp=t.querySelector(":scope>span");if(sp&&sp.nextSibling)t.insertBefore(g,sp.nextSibling);else if(t)t.appendChild(g)}if(!on&&g)g.remove()}
+  function modeTag(c,on){var t=c.querySelector(".eg-fcard-t"),g=t&&t.querySelector(".eg-edmode");if(on&&t&&!g){g=document.createElement("span");g.className="eg-edmode";g.innerHTML='<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">edit</mat-icon>Edit mode';var sp=t.querySelector(":scope>span");if(sp&&sp.nextSibling)t.insertBefore(g,sp.nextSibling);else if(t)t.appendChild(g)}if(!on&&g)g.remove()}
   function inline(c){var cur={};ED.forEach(function(l){cur[l]=val(c,l)});var h0=c.offsetHeight;c.style.minHeight="";c.classList.add("eg-editing");modeTag(c,true);
     var after=rowOf(c,"Edge type");
     ED.forEach(function(l){var r=rowOf(c,l);
@@ -11265,7 +11265,10 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     if(hdr){if(i&&i.indeterminate===false&&!on&&cb.classList.contains("eg-indet"))on=false;p.rows.forEach(function(r){set(box(r),on)})}else set(cb,on);
     sync(p);selbar(p)});
   /* 1.12: with rows selected the table toolbar (search, filters) turns into the platform's selection bar: "N edges selected" + bulk actions */
-  function selbar(p){var tc=(p.hc||p.rows[0]||{}).closest&&(p.hc||p.rows[0]).closest(".tb-entity-table-content");if(!tc)return;var tb=tc.querySelector(":scope>.mat-mdc-table-toolbar");if(!tb)return;
+  function selbar(p){var el=p.hc||p.rows[0];if(!el||!el.closest)return;var hold=el.closest(".eg-entmain,.eg-asgp"),tc=hold?null:el.closest(".tb-entity-table-content");
+    if(!tc){if(hold&&window.egSelBarFor){var hd=hold.querySelector(":scope>.eg-asghead"),inp=hold.querySelector(".eg-asghead input"),tt=hold.querySelector(".eg-asghead .t");
+      var noun=((inp&&inp.placeholder.replace(/^Search\s+/,""))||(tt&&tt.textContent.split(": ").pop())||"items").toLowerCase();
+      window.egSelBarFor(hold,hd,p.rows.filter(function(r){var i=box(r).querySelector("input");return i&&i.checked}).length,noun,[["link_off","Unassign from edge"]])}return}var tb=tc.querySelector(":scope>.mat-mdc-table-toolbar");if(!tb)return;
     var n=p.rows.filter(function(r){var i=box(r).querySelector("input");return i&&i.checked}).length,sb=tc.querySelector(":scope>.eg-selbar");
     if(!sb){sb=document.createElement("div");sb.className="eg-selbar";tb.parentNode.insertBefore(sb,tb)}
     var ib=function(ic,t){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-selact="'+t+'" title="'+t+'"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+ic+'</mat-icon></button>'};
@@ -11727,7 +11730,11 @@ html.eg-cvw .eg-screen.on .eg-metpair.eg-metpair{border-top:1px solid rgba(0,0,0
 :is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t.eg-fcard-t{background:#00695c!important;color:#fff!important;transition:background .2s}
 :is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t>span,:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t .mat-icon{color:#fff!important}
 :is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t>.eg-edmode.eg-edmode{background:rgba(255,255,255,.18)!important;color:#fff!important}
-:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard>.eg-genacts.eg-genacts.eg-genacts{justify-content:flex-end!important;padding:0 16px!important}
+:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard>.eg-genacts.eg-genacts.eg-genacts{justify-content:flex-end!important;padding:12px 16px 8px!important;margin:0!important}
+/* the Edit mode tag sits at the end of the header with a pencil; the header's own edit button hides while editing */
+:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t>.eg-edmode.eg-edmode{margin-left:auto!important;gap:4px;padding:0 10px 0 8px}
+.eg-edmode .mat-icon{font-size:14px!important;width:14px!important;height:14px!important;color:#fff!important}
+:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard.eg-editing>.eg-fcard-t>.eg-genedit{display:none!important}
 .eg-sidecol .eg-fcard:first-child.eg-editing>.eg-fcard-t{border-radius:8px 8px 0 0}
 /* breadcrumbs: the last crumb is hidden when it repeats the page title */
 .eg-bc.eg-bcdup>.cur,.eg-bc.eg-bcdup>.sep:has(+.cur){display:none!important}
@@ -11811,6 +11818,46 @@ html.eg-cvw .eg-pagecol .eg-twrow.eg-twrow.eg-twrow{padding-left:12px!important;
   var tt=h?[].filter.call(h.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join("").trim()||h.textContent.trim():"";var on=!!(cur&&tt&&cur.textContent.trim()===tt);if(bc.classList.contains("eg-bcdup")!==on)bc.classList.toggle("eg-bcdup",on)}
   var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){try{dd()}catch(e){}},0)}).observe(document.body,{childList:true,subtree:true,characterData:true});try{dd()}catch(e){}
   document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eg-aibtn");if(!b)return;ev.preventDefault();ev.stopPropagation();(window.egToast||function(){})("AI assistant: the window comes from the other prototype")},true);
+})();
+</script>
+
+<style id="pd-fx92-css">
+/* 1.12: the selection bar works in every table — entity tabs and Manage entities too */
+.eg-hassel>.eg-asghead,.eg-hassel>.eg-tdhead{display:none!important}
+.eg-tdframe>.eg-selbar{border-radius:8px 8px 0 0}
+.eg-entmain>.eg-selbar,.eg-asgp>.eg-selbar{border-radius:8px 8px 0 0}
+.eg-tdcb{cursor:pointer}
+.eg-tdbox.on{background:#00695c;border-color:#00695c;position:relative}
+.eg-tdbox.on::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.eg-tdbox.mix{background:#00695c;border-color:#00695c;position:relative}
+.eg-tdbox.mix::after{content:"";position:absolute;left:2px;top:6px;width:10px;height:2px;background:#fff}
+.eg-tdtbl tr.eg-rowchk td{background:rgba(0,105,92,.06)}
+
+/* 1.12: the General header has one fixed height in both states (normal / edit) — title and the end item centred, nothing shrinks */
+:is(#egDrawer,.eg-pagecard,.shell) .eg-sidecol .eg-fcard:first-child>.eg-fcard-t.eg-fcard-t.eg-fcard-t{height:48px!important;min-height:48px!important;padding:0 12px 0 16px!important;display:flex!important;align-items:center!important;box-sizing:border-box}
+:is(#egDrawer,.eg-pagecard,.shell) .eg-sidecol .eg-fcard:first-child>.eg-fcard-t>.eg-genedit.eg-genedit{margin:0 0 0 auto!important}
+
+/* 1.12: checkboxes in the platform's accent colour (orange), with the orange halo on hover / focus */
+:root{--eg-accent:var(--tb-accent-500,#ee6a3a)}
+.mdc-checkbox.mdc-checkbox{--mat-checkbox-selected-icon-color:var(--eg-accent);--mat-checkbox-selected-hover-icon-color:var(--eg-accent);--mat-checkbox-selected-focus-icon-color:var(--eg-accent);--mat-checkbox-selected-pressed-icon-color:var(--eg-accent);
+  --mat-checkbox-selected-hover-state-layer-color:var(--eg-accent);--mat-checkbox-selected-focus-state-layer-color:var(--eg-accent);--mat-checkbox-selected-pressed-state-layer-color:var(--eg-accent)}
+.eg-tdbox.on,.eg-tdbox.mix{background:var(--eg-accent)!important;border-color:var(--eg-accent)!important}
+</style>
+<script id="pd-fx92-js">
+(function(){
+  var sing=function(w){return w.replace(/ies$/,"y").replace(/s$/,"")};
+  window.egSelBarFor=function(hold,head,n,noun,acts){if(!hold||!head)return;var sb=hold.querySelector(":scope>.eg-selbar");
+    if(!sb){sb=document.createElement("div");sb.className="eg-selbar";head.parentNode.insertBefore(sb,head)}
+    var ib=function(a){return '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" data-selact="'+a[1]+'" title="'+a[1]+'"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+a[0]+'</mat-icon></button>'};
+    sb.innerHTML='<span class="t">'+n+' '+(n===1?sing(noun):noun)+' selected</span><span class="flex-1"></span>'+(acts||[]).map(ib).join("");hold.classList.toggle("eg-hassel",n>0)};
+  /* demo tables of the entity tabs (Attributes, Telemetry, Alarms, Events, …): their checkboxes now work */
+  document.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest(".eg-tdtbl .eg-tdcb");if(!c)return;ev.preventDefault();ev.stopPropagation();
+    var fr=c.closest(".eg-tdframe"),tb=c.closest("table"),rows=[].slice.call(tb.querySelectorAll("tbody tr")),bx=function(r){return r.querySelector(".eg-tdbox")};
+    if(c.tagName==="TH"){var all=rows.every(function(r){return bx(r).classList.contains("on")});rows.forEach(function(r){bx(r).classList.toggle("on",!all);r.classList.toggle("eg-rowchk",!all)})}
+    else{var r=c.closest("tr"),on=!bx(r).classList.contains("on");bx(r).classList.toggle("on",on);r.classList.toggle("eg-rowchk",on)}
+    var n=rows.filter(function(r){return bx(r).classList.contains("on")}).length,hb=tb.querySelector("thead .eg-tdbox");hb.classList.toggle("on",n>0&&n===rows.length);hb.classList.toggle("mix",n>0&&n<rows.length);
+    var inp=fr.querySelector(".eg-tdhead input"),noun=(inp?inp.placeholder.replace(/^Search\s+/,""):"items").toLowerCase();if(noun==="latest telemetry")noun="keys";
+    window.egSelBarFor(fr,fr.querySelector(":scope>.eg-tdhead"),n,noun,[["delete","Delete"]])},true);
 })();
 </script>
 </body></html>
