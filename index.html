@@ -9314,7 +9314,7 @@ function statusParts(id){
           var SL=LV==="dir",LG=SL&&!!(hasU?hU.lag:hD.lag); /* 30.11 "By direction": lag gets its own small chart under the traffic — only when there was lag in the window */
           if(aF||SL){comboChart({kind:"traffic",fill:1,one:SL?1:0,lag:SL?0:1,up:u,down:d,W:1100,H:306 /* 30.11: 10% lower */,noX:1});AX3=XC.lastL;
             if(LG){comboChart({kind:"lag",zero:1,lk:1,up:u,down:d,W:1100,H:120,noX:1});AX3=Math.max(AX3,XC.lastL)}
-            if(aF){comboChart({kind:"fail",band:SL?1:0,up:u,down:d,W:1100,H:SL?50:72});AX3=Math.max(AX3,XC.lastL)}}
+            if(aF){comboChart({kind:"fail",band:0 /* 1.12: back to bars */,up:u,down:d,W:1100,H:72});AX3=Math.max(AX3,XC.lastL)}}
           var LEG='<div class="eg-dotlegend lines rowleg">'+
             (hasU?chip("up","Uplink pushed",XC.up)+(hU.add?chip("upa","Uplink added",XC.upa):'')+(!SL||LG?chip("lup","Uplink lag",XC.lup):""):'')+
             (hasD?chip("down","Downlink pushed",SL?XC.up:XC.down)+(hD.add?chip("downa","Downlink added",SL?XC.upa:XC.downa):'')+(!SL||LG?chip("ldown","Downlink lag",SL?XC.lup:XC.ldown):""):'')+
@@ -9322,7 +9322,7 @@ function statusParts(id){
           var ST=function(l){return SL?'<div class="eg-subt">'+l+'</div>':''}; /* 30.11 "By direction": each chart has a caption */
           var out=sec(SL?'<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color eg-dirh-ic">'+(hasU?"upload":"download")+'</mat-icon>'+t:t,note,'<div class="eg-substack"><div class="eg-subchart">'+ST("Messages per minute") /* 30.11: caption first, the legend pills under it */+(SL?'':LEG)+
             comboChart({kind:"traffic",fill:1,one:SL?1:0,lag:SL?0:1,up:u,down:d,W:1100,H:306 /* 30.11: 10% lower */,noX:aF||LG?1:0,AX:AX3})+'</div>'+
-            (LG?'<div class="eg-subchart eg-klag">'+ST("Lag, messages waiting")+comboChart({kind:"lag",zero:1,lk:1,up:u,down:d,W:1100,H:120,noX:aF?1:0,AX:AX3})+'</div>':'')+(aF?'<div class="eg-subchart eg-kfail eg-kfail-l'+(SL?' eg-kfail-t':'')+'">'+ST("Failures")+comboChart({kind:"fail",band:SL?1:0,up:u,down:d,W:1100,H:SL?50:72,AX:AX3})+'</div>':'')+(SL?'<div class="eg-dirleg">'+LEG+'</div>':'')+'</div>'); /* 30.11 "By direction": the legend at the very bottom */
+            (LG?'<div class="eg-subchart eg-klag">'+ST("Lag, messages waiting")+comboChart({kind:"lag",zero:1,lk:1,up:u,down:d,W:1100,H:120,noX:aF?1:0,AX:AX3})+'</div>':'')+(aF?'<div class="eg-subchart eg-kfail eg-kfail-l'+(SL?' eg-kfail-t':'')+'">'+ST("Failures")+comboChart({kind:"fail",band:0 /* 1.12: back to bars */,up:u,down:d,W:1100,H:72,AX:AX3})+'</div>':'')+(SL?'<div class="eg-dirleg">'+LEG+'</div>':'')+'</div>'); /* 30.11 "By direction": the legend at the very bottom */
           /* 30.11 "By direction": the value cards of this direction sit in its group, between the heading and the chart */
           if(SL){var dv=hasU?"up":"down",cm=hasU?CM.u:CM.d;out=out.replace('<div class="eg-substack">','<div class="eg-vcards eg-dirvc">'+pushCard(dv,cm)+lagCard(dv,cm.lag)+'</div><div class="eg-substack">')}
           return out};
