@@ -11436,8 +11436,10 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       var h=(up?'<button class="eg-ga pri" data-ga="up" title="'+up.title+'">'+mi("arrow_upward")+'<span>Upgrade</span></button>':'')+ /* 26.11: Upgrade first, the rest neutral */
         '<button class="eg-ga" data-ga="sync" title="Sync edge">'+mi("sync")+'<span>Sync</span></button>'+
         '<button class="eg-ga" data-ga="install" title="Connect this edge to an agent or install it by hand (sets Managed by)">'+mi("link")+'<span>Connect agent</span></button>'+
+        '<button class="eg-ga" data-ga="copyid" title="Copy the edge ID">'+mi("content_copy")+'<span>Copy ID</span></button>'+ /* 1.12: Edge ID is a button here, not a row in General */
         '<button class="eg-ga icon" data-ga="more" title="More actions">'+mi("more_vert")+'</button>';
       /* Managed by: an edit button at the row end opens the same window */
+      [].forEach.call(sc.querySelectorAll(".eg-frow"),function(r){var l=r.querySelector(".eg-frow-l");if(l&&l.textContent.trim()==="Edge ID")r.classList.add("eg-idrow")}); /* 1.12: the ID row is hidden — Copy ID in the action row */
       [].forEach.call(sc.querySelectorAll(".eg-frow"),function(r){var l=r.querySelector(".eg-frow-l"),v=r.querySelector(".eg-frow-v");if(!l||!v||!/^(Managed by|Agent)$/.test(l.textContent.trim())||v.querySelector(".eg-mgdedit"))return;
         v.insertAdjacentHTML("beforeend",'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-mgdedit mat-unthemed" data-ga="install" title="Change who manages this edge"><span class="mat-mdc-button-persistent-ripple mdc-icon-button__ripple"></span>'+mi("edit")+'<span class="mat-focus-indicator"></span><span class="mat-mdc-button-touch-target"></span></button>')});
       if(old){if(old.getAttribute("data-h")!==h){old.innerHTML=h;old.setAttribute("data-h",h)}return}
@@ -11448,6 +11450,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     ev.stopPropagation();ev.preventDefault();var k=b.getAttribute("data-ga"),pc=b.closest(".eg-pagecol"),T=window.egToast||function(){};
     if(k!=="more")closeMore();
     if(k==="sync")T("Sync started");
+    else if(k==="copyid"){var idr=[].filter.call((pc||document).querySelectorAll(".eg-frow"),function(r){var l=r.querySelector(".eg-frow-l");return l&&l.textContent.trim()==="Edge ID"})[0],idv=idr?idr.querySelector(".eg-frow-v").textContent.replace("content_copy","").trim():"";try{navigator.clipboard.writeText(idv)}catch(e){}T("Edge ID copied")}
     else if(k==="up"){var u=pc&&pc.querySelector('.eg-hdracts button[title^="Upgrade"]');if(u)u.click()}
     else if(k==="install"){if(window.egOpenInstall)window.egOpenInstall(null)}
     else if(k==="more"){if(document.getElementById("egGaMenu")){closeMore();return}
@@ -11861,6 +11864,13 @@ html.eg-cvw .eg-pagecol .eg-twrow.eg-twrow.eg-twrow{padding-left:12px!important;
 .eg-tdcb{position:relative}
 .eg-tdrip{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--eg-accent);opacity:.18;pointer-events:none;animation:egRip .45s ease-out forwards}
 @keyframes egRip{from{transform:scale(.3);opacity:.24}to{transform:scale(1);opacity:0}}
+
+/* 1.12: every table frame gets the outline of the Manage entities table (style 1: .12 / 8px, style 2: .18 / 12px) */
+html:not(.eg-cvw) body :is(.eg-tdframe,.tb-entity-table-content,.eg-gridcell.eg-gridlogs).eg-tdframe,html:not(.eg-cvw) body .tb-entity-table-content.tb-entity-table-content,html:not(.eg-cvw) body .eg-gridcell.eg-gridlogs.eg-gridlogs.eg-gridlogs{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;box-shadow:none!important}
+html.eg-cvw body .eg-tdframe.eg-tdframe.eg-tdframe,html.eg-cvw body .tb-entity-table-content.tb-entity-table-content.tb-entity-table-content,html.eg-cvw body .eg-screen.on .eg-gridcell.eg-gridlogs.eg-gridlogs.eg-gridlogs.eg-gridlogs{border:1px solid rgba(0,0,0,.18)!important;border-radius:12px!important;box-shadow:none!important}
+
+.eg-sidecol .eg-frow.eg-idrow{display:none!important}
+html.eg-cvw body :is(#egDrawer,.eg-pagecard.eg-pagecard.eg-pagecard) .eg-tdframe.eg-tdframe.eg-tdframe{border-radius:12px!important}
 </style>
 <script id="pd-fx92-js">
 (function(){
