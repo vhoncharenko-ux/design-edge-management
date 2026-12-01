@@ -11842,6 +11842,11 @@ html.eg-cvw .eg-pagecol .eg-twrow.eg-twrow.eg-twrow{padding-left:12px!important;
 .mdc-checkbox.mdc-checkbox{--mat-checkbox-selected-icon-color:var(--eg-accent);--mat-checkbox-selected-hover-icon-color:var(--eg-accent);--mat-checkbox-selected-focus-icon-color:var(--eg-accent);--mat-checkbox-selected-pressed-icon-color:var(--eg-accent);
   --mat-checkbox-selected-hover-state-layer-color:var(--eg-accent);--mat-checkbox-selected-focus-state-layer-color:var(--eg-accent);--mat-checkbox-selected-pressed-state-layer-color:var(--eg-accent)}
 .eg-tdbox.on,.eg-tdbox.mix{background:var(--eg-accent)!important;border-color:var(--eg-accent)!important}
+
+/* 1.12: rows keep their 40px height in edit mode — the inline inputs are 32px tall and fit the row */
+:is(#egDrawer,.eg-pagecard,.shell) .eg-frow.eg-frow.eg-frow-ed{min-height:40px!important;height:40px!important;padding-top:4px!important;padding-bottom:4px!important;box-sizing:border-box}
+:is(#egDrawer,.eg-pagecard,.shell) .eg-frow-ed .eg-ofield :is(.mat-mdc-text-field-wrapper,.mat-mdc-form-field-flex).mdc-text-field,:is(#egDrawer,.eg-pagecard,.shell) .eg-frow-ed .eg-ofield .mat-mdc-form-field-flex.mat-mdc-form-field-flex{height:32px!important}
+:is(#egDrawer,.eg-pagecard,.shell) .eg-frow-ed .eg-ofield .mat-mdc-form-field-infix.mat-mdc-form-field-infix{min-height:32px!important;padding-top:6px!important;padding-bottom:6px!important}
 </style>
 <script id="pd-fx92-js">
 (function(){
