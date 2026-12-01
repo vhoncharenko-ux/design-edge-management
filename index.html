@@ -11866,8 +11866,8 @@ html.eg-cvw .eg-pagecol .eg-twrow.eg-twrow.eg-twrow{padding-left:12px!important;
 @keyframes egRip{from{transform:scale(.3);opacity:.24}to{transform:scale(1);opacity:0}}
 
 /* 1.12: every table frame gets the outline of the Manage entities table (style 1: .12 / 8px, style 2: .18 / 12px) */
-html:not(.eg-cvw) body .eg-tdframe.eg-tdframe,html:not(.eg-cvw) body .tb-entity-table-content.tb-entity-table-content{border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;box-shadow:none!important}
-html.eg-cvw body .eg-tdframe.eg-tdframe.eg-tdframe,html.eg-cvw body .tb-entity-table-content.tb-entity-table-content.tb-entity-table-content{border:1px solid rgba(0,0,0,.18)!important;border-radius:12px!important;box-shadow:none!important}
+html:not(.eg-cvw) body .eg-tdframe.eg-tdframe,html:not(.eg-cvw) body .tb-entity-table-content.tb-entity-table-content:has(>.table-container){border:1px solid rgba(0,0,0,.12)!important;border-radius:8px!important;box-shadow:none!important}
+html.eg-cvw body .eg-tdframe.eg-tdframe.eg-tdframe,html.eg-cvw body .tb-entity-table-content.tb-entity-table-content.tb-entity-table-content:has(>.table-container){border:1px solid rgba(0,0,0,.18)!important;border-radius:12px!important;box-shadow:none!important}
 
 .eg-sidecol .eg-frow.eg-idrow{display:none!important}
 html.eg-cvw body :is(#egDrawer,.eg-pagecard.eg-pagecard.eg-pagecard) .eg-tdframe.eg-tdframe.eg-tdframe{border-radius:12px!important}
