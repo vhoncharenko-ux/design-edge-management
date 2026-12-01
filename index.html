@@ -11611,7 +11611,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
 
 /* 30.11 Statistics: direction title and status as one row across the whole section */
 .eg-ms-sec>.eg-ms-head{grid-column:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:0 12px}
-.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill{margin:8px 0 0 -8px} /* 1.12: status under the title, its icon on the text line */
+.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill{margin:8px 0 0 0;padding-left:12px} /* 1.12: no negative offset — the pill starts at the edge, its icon lines up with the summary text (12px) */
 .eg-ms-sec.eg-ms-sec>.eg-ms-head{flex-direction:column;align-items:flex-start;gap:0}
 .eg-ms-sec{row-gap:20px} /* = the gap inside the left column, so the number is centred */
 
