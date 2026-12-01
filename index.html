@@ -11177,10 +11177,13 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
   var nice=function(v){if(!v)return 1;var e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return (f<=1?1:f<=2?2:f<=5?5:10)*e};
   var kf=function(v){return v>=1000?(Math.round(v/100)/10+"k").replace(".0k","k"):String(Math.round(v))};
   var ft=function(v){return Number(v).toLocaleString("en-US")};
-  function draw(w){var d;try{d=JSON.parse(w.getAttribute("data-ms"))}catch(e){return}var W=Math.round(w.clientWidth);if(!W||+w.getAttribute("data-msw")===W)return;w.setAttribute("data-msw",W);
+  function draw(w){var d;try{d=JSON.parse(w.getAttribute("data-ms"))}catch(e){return}var W=Math.round(w.clientWidth);
+    /* 1.12: the chart fills the height of the section — as tall as title + pending + summary on the left */
+    var sec=w.closest(".eg-ms-sec"),NEED=0;if(sec&&getComputedStyle(sec).gridTemplateColumns.trim().split(/\s+/).length>1){var hd=sec.querySelector(".eg-ms-head"),nw=sec.querySelector(".eg-ms-now"),tt=sec.querySelector(".eg-ms-tot");if(hd&&nw&&tt)NEED=Math.round(hd.offsetHeight+20+nw.offsetHeight+40+tt.offsetHeight)}
+    var KEY=W+"x"+NEED;if(!W||w.getAttribute("data-msw")===KEY)return;w.setAttribute("data-msw",KEY);
     var HD=(w.getAttribute("data-mshide")||"").split(",").filter(Boolean),on=function(k){return HD.indexOf(k)<0}; /* series turned off in the legend */
     var L=56,R=96 /* 1.12: a gutter on the right for all text labels */,n=d.A.length,HL=' stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"',x=function(i){return L+(n>1?i/(n-1):0)*(W-L-R)},ax='font-size="12" fill="rgba(0,0,0,.54)"',GC="#eeeeee",WARN="#e65100";if(!(Math.max.apply(null,d.Lg)>0))WARN="rgba(0,0,0,.38)"; /* no queue in the window: the pending line is neutral */
-    var T1=10,H1=135, /* 1.12: no gap above the chart — the onset note sits inside the plot */T2=T1+H1+18,H2=58,T3=T2+H2+16,H3=25, /* 1.12: 10% lower */XA=T3+H3+20,H=XA+6;
+    var EX=Math.max(0,NEED-288),T1=10,H1=135+Math.round(EX*.7), /* 1.12: no gap above the chart — the onset note sits inside the plot */T2=T1+H1+18,H2=58+Math.round(EX*.3),T3=T2+H2+16,H3=25, /* 1.12: 10% lower */XA=T3+H3+20,H=XA+6;
     var top1=nice(Math.max.apply(null,(on("msadd")?d.A:[]).concat(on("msdel")?d.P:[]).concat([0.0001]))*1.1) /* the axis fits the lines that are shown */,y1=function(v){return T1+H1-v/top1*H1};
     var top2=nice(Math.max(1,Math.max.apply(null,d.Lg))*1.1),y2=function(v){return T2+H2-v/top2*H2};
     var top3=Math.max(1,Math.max.apply(null,d.T)),pts=function(a,y){return a.map(function(v,i){return x(i).toFixed(1)+","+y(v).toFixed(1)}).join(" ")};
@@ -11714,7 +11717,8 @@ html.eg-cvw .eg-screen.on .eg-metpair.eg-metpair{border-top:1px solid rgba(0,0,0
 /* 1.12 Statistics (wide): the chart runs from the top of the section to its bottom, beside the title */
 .eg-ms-sec>.eg-ms-left{grid-column:1;grid-row:2}
 .eg-ms-sec>.eg-ms-right{grid-column:2;grid-row:1/span 2}
-@container (max-width:680px){.eg-ms-sec>.eg-ms-head,.eg-ms-sec>.eg-ms-left,.eg-ms-sec>.eg-ms-right{grid-column:1;grid-row:auto}}
+.eg-ms-sec.eg-ms-sec{grid-template-rows:auto 1fr} /* the title row keeps its own height; the extra goes to the row below */
+@container (max-width:680px){.eg-ms-sec>.eg-ms-head,.eg-ms-sec>.eg-ms-left,.eg-ms-sec>.eg-ms-right{grid-column:1;grid-row:auto}.eg-ms-sec.eg-ms-sec{grid-template-rows:none}}
 
 /* 1.12: the pending group lines up with the text inside the summary block */
 .eg-ms-left.eg-ms-left>.eg-ms-now{padding-left:12px}
