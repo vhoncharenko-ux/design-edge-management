@@ -9301,7 +9301,7 @@ function statusParts(id){
           var del=Math.round(se.P.reduce(function(u,w){return u+w},0)*se.bm/se.rep);
           var data={dir:dir,span:span,A:A,P:P,T:T,F:F,Lg:Lg,on:on,onAt:on>=0?clock(on):"",c:XC.up /* 1.12: one colour for delivered in both directions */,fail:se.tP};
           return '<div class="eg-ms-sec"><div class="eg-ms-head"><div class="eg-ms-t">'+(up?"Uplink":"Downlink")+' <span class="eg-ms-s">'+(up?"Edge → cloud":"Cloud → edge")+'</span></div>'+
-            '<span class="eg-vpill '+(pend?'warn':'ok')+'">'+mi(pend?"watch_later":"check_circle") /* filled clock, as filled as check_circle */+(pend?"Delayed":"All delivered") /* 1.12: plainer than "Falling behind" */+'</span></div><div class="eg-ms-left">'+
+            '<span class="eg-vpill '+(pend?'warn':'ok')+'">'+mi(pend?"warning":"check_circle") /* 1.12: filled warning triangle */+(pend?"Delayed":"All delivered") /* 1.12: plainer than "Falling behind" */+'</span></div><div class="eg-ms-left">'+
             '<div class="eg-ms-now"><div class="eg-ms-big'+(pend?'':' eg-vzero')+'">'+fmt(pend)+'</div><div class="eg-ms-u">pending now</div>'+
             (pend?'<div class="eg-ms-trend">+'+fmt(rate)+'/h since '+clock(on)+'</div>':'')+'</div>'+
             '<div class="eg-ms-tot"><div class="eg-ms-k">'+TWL2+'</div><div class="eg-ms-row"><span>Delivered</span><b>'+(function(){var cm=up?CM.u:CM.d;return cm&&cm.push!==null&&e.st?fullN(cm.push):fmt(del)})()+'</b></div><div class="eg-ms-row"><span>Retries</span><b class="'+(se.tT?'warn':'zero')+'">'+fmt(se.tT)+'</b></div><div class="eg-ms-row"><span>Failed</span><b class="'+(se.tP?'err':'zero')+'">'+fmt(se.tP)+'</b></div></div>'+
