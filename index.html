@@ -10722,7 +10722,7 @@ document.addEventListener("click",function(ev){var t=ev.target,b=t.closest&&t.cl
    Saved values are kept for this visit and re-applied after every render. */
 (function(){
   var ED=["Name","Edge type","Label","Description"],REQ={"Name":1,"Edge type":1},OV={};
-  function mode(){return egS().edm||"popup"}
+  function mode(){var S=egS();if(!S.edm2){S.edm="inline";S.edm2=1;try{egSave()}catch(e){}}return S.edm||"inline"} /* 2.12: inline editing is the default (once, also for saved states) */
   function cards(){return [].filter.call(document.querySelectorAll(".shell .eg-fcard"),function(c){var t=c.querySelector(".eg-fcard-t>span");return t&&t.textContent.trim()==="General"&&c.offsetParent})}
   function rowOf(c,l){return [].filter.call(c.querySelectorAll(".eg-frow"),function(r){var x=r.querySelector(".eg-frow-l");return x&&x.textContent.trim()===l})[0]}
   function val(c,l){var r=rowOf(c,l);return r?r.querySelector(".eg-frow-v").textContent.trim():""}
@@ -12396,6 +12396,7 @@ a.eg-moretab .eg-mtic{font-size:20px!important;width:20px!important;height:20px!
 /* 2.12 style 1: the action buttons sit on the white card, joined to the General card under them (a divider between) */
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-sidewrap>.eg-genacts.eg-genacts{position:relative;background:#fff;border:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.06);border-radius:var(--eg-rad,12px) var(--eg-rad,12px) 0 0;padding:16px 64px 16px 16px!important;margin:0!important;box-sizing:border-box}
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-sidewrap>.eg-genacts.eg-genacts>.eg-ga[data-ga="more"]{top:16px!important;right:16px!important}
+html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-sidewrap>.eg-genacts+aside.eg-sidecol .eg-fcard.eg-editing>.eg-fcard-t.eg-fcard-t{border-radius:0!important} /* 2.12: inside the joined card the green edit header has no corners */
 html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-sidewrap>.eg-genacts+aside.eg-sidecol.eg-sidecol.eg-sidecol{border-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;margin-top:0!important}
 </style>
 <style id="pd-fx119-css">
@@ -12430,7 +12431,7 @@ html:not(.eg-cvw) body .eg-screen[data-eg="list"]>.eg-fill.eg-fill.eg-fill{left:
 <script id="pd-fx123-js">
 (function(){function sync(){var v=(window.egS&&egS().netv)||"net";[].forEach.call(document.querySelectorAll("#pdVis [data-netv]"),function(b){var on=b.getAttribute("data-netv")===v;if(b.classList.contains("on")!==on)b.classList.toggle("on",on)})}
   document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#pdVis [data-netv]");if(!b)return;ev.preventDefault();ev.stopPropagation();egS().netv=b.getAttribute("data-netv");egSave();egShow();sync()},true);
-  setTimeout(sync,300);
+  setTimeout(function(){try{var S=egS();if(!S.netv2){S.netv="lag";S.netv2=1;egSave();egShow()}}catch(e){}sync()},300); /* 2.12: Lag is the default list column */
 })();
 </script>
 <style id="pd-fx126-css">
@@ -12452,4 +12453,33 @@ html:not(.eg-cvw) body #egHdr2 h2.tb-page-h2,html:not(.eg-cvw) body #egHdr2 h2{f
 html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri){border-color:rgba(0,0,0,.16)!important}
 html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri):hover{border-color:rgba(0,0,0,.24)!important}
 </style>
+<style id="pd-fx131-css">
+/* 2.12 the variant switches live in the A/B window ("Variants & modes"); the bottom bar keeps only the 1 / 2 style switch */
+#pdVis>.pd-vg:not(:has([data-vis])){display:none!important}
+.pd-left>.pd-seg.eg-abrow.eg-abwide{flex-wrap:wrap;row-gap:6px;height:auto!important;min-height:0!important;padding-top:10px!important;padding-bottom:6px!important}
+.pd-left>.pd-seg.eg-abrow.eg-abwide .pd-segs>button{padding-left:7px!important;padding-right:7px!important}
+.pd-left>.pd-seg.eg-abrow.eg-abwide .pd-segs{gap:0!important;margin-left:-6px!important;width:calc(100% + 6px)!important}
+.pd-left>.pd-seg.eg-abrow.eg-abwide>.k{width:100%}
+.pd-left>.pd-seg.eg-abrow.eg-abwide .pd-segs{width:100%;justify-content:space-between;margin-left:0}
+/* 2.12 list sparklines: the same line weight as the Lag chart */
+#egTable svg.eg-spark polyline{stroke-width:1.5px}
+</style>
+<script id="pd-fx131-js">
+(function(){
+  var ROWS=[["Charts","How the Overview shows traffic and lag","data-lagv",[["dir","Direction"],["stat","Statistics"],["sep","Separate"],["comb","In traffic"]]],
+    ["Tabs","How the edge page groups its tabs","data-tabg",[["plat","Platform"],["task","By task"]]],
+    ["List","Edges list: the Network / Lag column","data-netv",[["net","Network"],["lag","Lag"]]],
+    ["Buttons","Action buttons on the edge page","data-btnv",[["cur","Current"],["reg","Regular"],["sm","Small"]]],
+    ["AI","How the AI assistant opens","data-aiv",[["float","Window"],["dock","Panel"]]]];
+  function build(){var win=document.querySelector(".pd-left");if(!win||win.querySelector(".eg-abrow"))return;
+    var after=win.querySelector("#pdHdrSeg")||win.querySelector("#pdScnBtn");
+    var html=ROWS.map(function(r){return '<div class="pd-seg eg-abrow'+(r[3].length>3?' eg-abwide':'')+'" title="'+r[1]+'"><span class="k">'+r[0]+'</span><span class="pd-segs">'+r[3].map(function(o){return '<button type="button" data-abpx="'+r[2]+'" data-abv="'+o[0]+'">'+o[1]+'</button>'}).join("")+'</span></div>'}).join("");
+    if(after&&after.id==="pdHdrSeg")after.insertAdjacentHTML("afterend",html);else if(after)after.insertAdjacentHTML("beforebegin",html);else win.insertAdjacentHTML("beforeend",html);sync()}
+  function src(a,v){return document.querySelector("#pdVis ["+a+'="'+v+'"]')}
+  function sync(){[].forEach.call(document.querySelectorAll(".pd-left [data-abpx]"),function(b){var s=src(b.getAttribute("data-abpx"),b.getAttribute("data-abv")),on=!!(s&&s.classList.contains("on"));if(b.classList.contains("on")!==on)b.classList.toggle("on",on)})}
+  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".pd-left [data-abpx]");if(!b)return;ev.preventDefault();ev.stopPropagation();var s=src(b.getAttribute("data-abpx"),b.getAttribute("data-abv"));if(s)s.click();setTimeout(sync,60);setTimeout(sync,400)},true);
+  var T=0;new MutationObserver(function(ms){if(ms.every(function(m){return m.target.closest&&m.target.closest(".pd-left .eg-abrow")}))return;clearTimeout(T);T=setTimeout(function(){build();sync()},60)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+  setTimeout(function(){build();sync()},400);
+})();
+</script>
 </body></html>
