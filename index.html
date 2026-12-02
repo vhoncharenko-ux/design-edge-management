@@ -12488,4 +12488,11 @@ html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri):hover{border-col
 /* 2.12 wide screens: a single block in the uplink/downlink pair (Statistics, one frame for both) spans the whole row */
 .eg-metpair-in>:only-child{grid-column:1/-1}
 </style>
+<style id="pd-fx133-css">
+/* 2.12 wide screens: Statistics shows Uplink and Downlink side by side in one row, a vertical divider between */
+@container egmet (min-width:1100px){
+  :is(#egDrawer,.eg-pagecard) .tb-form-panel.eg-chframe.eg-msframe.eg-msframe{display:grid!important;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);column-gap:16px;align-items:stretch}
+  :is(#egDrawer,.eg-pagecard) .eg-msframe>.eg-ms-div.eg-ms-div:not(.eg-ms-divtop){width:1px;height:auto;margin:-16px 0!important;align-self:stretch}
+}
+</style>
 </body></html>
