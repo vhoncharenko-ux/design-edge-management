@@ -11971,4 +11971,28 @@ html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .mat-mdc-header
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .eg-lgbar.eg-lgbar{padding-left:24px!important;padding-right:24px!important}
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .mat-mdc-header-cell.mat-mdc-header-cell:last-of-type,html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .mat-mdc-cell.mat-mdc-cell:last-of-type{padding-right:24px!important}
 </style>
+<style id="pd-fx109-css">
+/* 2.12 style 1: Time range joined to the chart card right under it (one card, a divider between) */
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow.eg-twjoined{margin-bottom:0!important;border-radius:8px 8px 0 0!important;border-bottom:1px solid rgba(0,0,0,.06)!important}
+html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .tb-form-panel.eg-chframe.eg-chframe.eg-twjoin:is(*,.x.y.z.w){border-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important}
+</style>
+<script id="pd-fx109-js">
+/* 2.12 style 1: join the Time range card to the one chart card right under it */
+(function(){
+  function want(){var W=new Set();
+    [].forEach.call(document.querySelectorAll(".eg-twrow"),function(t){
+      if(document.documentElement.classList.contains("eg-cvw")||!t.offsetParent)return;
+      var n=t.nextElementSibling;while(n&&!n.offsetHeight)n=n.nextElementSibling;if(!n)return;
+      var tr=t.getBoundingClientRect(),gap=t.classList.contains("eg-twjoined")?0:8;
+      var hit=[].filter.call(n.querySelectorAll(".tb-form-panel.eg-chframe"),function(f){if(!f.offsetParent)return false;var r=f.getBoundingClientRect();return Math.abs(r.top-tr.bottom-gap)<=2});
+      if(hit.length!==1)return;var r=hit[0].getBoundingClientRect();if(Math.abs(r.left-tr.left)>2||Math.abs(r.right-tr.right)>2)return;
+      W.add(t);W.add(hit[0])});return W}
+  function mark(){var W=want();
+    [].forEach.call(document.querySelectorAll(".eg-twjoined,.eg-twjoin"),function(e){if(!W.has(e))e.classList.remove("eg-twjoined","eg-twjoin")});
+    W.forEach(function(e){var c=e.classList.contains("eg-twrow")?"eg-twjoined":"eg-twjoin";if(!e.classList.contains(c))e.classList.add(c)})}
+  var T=0;function q(){clearTimeout(T);T=setTimeout(function(){try{mark()}catch(e){}},30)}
+  new MutationObserver(function(ms){if(ms.every(function(m){return m.type==="attributes"&&m.target.classList&&(m.target.classList.contains("eg-twrow")||m.target.classList.contains("eg-chframe"))}))return;q()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+  addEventListener("resize",q);q();
+})();
+</script>
 </body></html>
