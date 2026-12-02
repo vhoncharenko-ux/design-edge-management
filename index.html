@@ -12096,8 +12096,8 @@ html.eg-cvw .eg-ai.eg-aidock{border-radius:12px}
     var el=document.getElementById("egAi");if(el){el.innerHTML=html();var m=el.querySelector(".eg-aibody");m.scrollTop=m.scrollHeight}}
   window.egAiToggle=function(){var s=S();s.ai=s.ai?0:1;sv();render();relayout()};
   document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#egAi [data-ai]");if(!t)return;ev.stopPropagation();var k=t.getAttribute("data-ai"),s=S();
-    if(k==="new"){window.__egAiMsgs=[];document.getElementById("egAi").innerHTML=html();return}
-    if(k==="mode"){s.aiMode=fl()?"dock":"float";sv();var keep=window.__egAiMsgs,el=document.getElementById("egAi");if(el)el.remove();render();window.__egAiMsgs=keep;document.getElementById("egAi").innerHTML=html();relayout();return}
+    if(k==="new"){window.__egAiMsgs=[];(document.getElementById("egAi")||{}).innerHTML=html();return}
+    if(k==="mode"){s.aiMode=fl()?"dock":"float";sv();var keep=window.__egAiMsgs,el=document.getElementById("egAi");if(el)el.remove();render();window.__egAiMsgs=keep;(document.getElementById("egAi")||{}).innerHTML=html();relayout();return}
     if(k==="min"||k==="close"){if(k==="close")window.__egAiMsgs=[];s.ai=0;sv();render();relayout();return}
     if(k==="sug"){send(t.textContent);return}
     if(k==="send"){var ta=document.querySelector("#egAi textarea");send(ta&&ta.value);return}},true);
@@ -12382,4 +12382,10 @@ a.eg-moretab .eg-mtic{font-size:20px!important;width:20px!important;height:20px!
   addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 })();
 </script>
+<style id="pd-fx118-css">
+/* 2.12 style 1: the action buttons sit on the white card, joined to the General card under them (a divider between) */
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-sidewrap>.eg-genacts.eg-genacts{position:relative;background:#fff;border:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.06);border-radius:var(--eg-rad,12px) var(--eg-rad,12px) 0 0;padding:16px 64px 16px 16px!important;margin:0!important;box-sizing:border-box}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-sidewrap>.eg-genacts.eg-genacts>.eg-ga[data-ga="more"]{top:16px!important;right:16px!important}
+html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-sidewrap>.eg-genacts+aside.eg-sidecol.eg-sidecol.eg-sidecol{border-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;margin-top:0!important}
+</style>
 </body></html>
