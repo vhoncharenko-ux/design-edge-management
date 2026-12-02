@@ -12411,7 +12411,8 @@ html:not(.eg-cvw) body .tb-root mat-toolbar.tb-main-toolbar .mat-toolbar-tools>d
 </style>
 <style id="pd-fx122-css">
 /* 2.12 stacked Statistics: direction title and status on one row, the status at the end */
-@container (max-width:680px){.eg-ms-sec.eg-ms-sec>.eg-ms-head.eg-ms-head{flex-direction:row!important;flex-wrap:nowrap;align-items:center!important;justify-content:space-between;gap:12px!important}
+@container (max-width:680px){.eg-ms-sec>.eg-ms-left.eg-ms-left.eg-ms-left{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} /* 2.12: the summary takes half the frame */
+  .eg-ms-sec.eg-ms-sec>.eg-ms-head.eg-ms-head{flex-direction:row!important;flex-wrap:nowrap;align-items:center!important;justify-content:space-between;gap:12px!important}
   .eg-ms-sec.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill.eg-vpill{margin:0 0 0 auto!important;flex:none}}
 </style>
 <style id="pd-fx123-css">
@@ -12445,5 +12446,10 @@ html:not(.eg-cvw) .eg-ms-sec.eg-ms-sec>.eg-ms-head.eg-ms-head,html:not(.eg-cvw) 
 <style id="pd-fx129-css">
 /* 2.12 style 1: the page title is 20px */
 html:not(.eg-cvw) body #egHdr2 h2.tb-page-h2,html:not(.eg-cvw) body #egHdr2 h2{font-size:20px!important;line-height:28px!important}
+</style>
+<style id="pd-fx130-css">
+/* 2.12 style 1: dark (non-primary) action buttons get a grey outline instead of a black one */
+html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri){border-color:rgba(0,0,0,.16)!important}
+html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri):hover{border-color:rgba(0,0,0,.24)!important}
 </style>
 </body></html>
