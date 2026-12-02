@@ -12446,7 +12446,9 @@ html:not(.eg-cvw) .eg-ms-sec.eg-ms-sec>.eg-ms-head.eg-ms-head,html:not(.eg-cvw) 
 </style>
 <style id="pd-fx129-css">
 /* 2.12 style 1: the page title is 20px */
-html:not(.eg-cvw) body #egHdr2 h2.tb-page-h2,html:not(.eg-cvw) body #egHdr2 h2{font-size:20px!important;line-height:28px!important}
+html:not(.eg-cvw) body #egHdr2 h2.tb-page-h2,html:not(.eg-cvw) body #egHdr2 h2,html:not(.eg-cvw) body h1#egTitle#egTitle{font-size:20px!important;line-height:28px!important}
+/* 2.12 style 1: no divider under the top bar */
+html:not(.eg-cvw) body mat-toolbar.tb-main-toolbar.tb-main-toolbar.tb-main-toolbar{border-bottom:0!important}
 </style>
 <style id="pd-fx130-css">
 /* 2.12 style 1: dark (non-primary) action buttons get a grey outline instead of a black one */
@@ -12482,4 +12484,8 @@ html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri):hover{border-col
   setTimeout(function(){build();sync()},400);
 })();
 </script>
+<style id="pd-fx132-css">
+/* 2.12 wide screens: a single block in the uplink/downlink pair (Statistics, one frame for both) spans the whole row */
+.eg-metpair-in>:only-child{grid-column:1/-1}
+</style>
 </body></html>
