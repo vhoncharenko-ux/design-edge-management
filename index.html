@@ -12116,4 +12116,12 @@ html.eg-cvw .eg-ai.eg-aidock{border-radius:12px}
 /* 2.12: the period row is titled "Traffic"; no time span under it (the period button already says it) */
 .eg-twttl>.d{display:none!important}
 </style>
+<style id="pd-fx113-css">
+/* 2.12 docked AI: a plain frame against the right edge — no gaps, no corners, one line on the left */
+.eg-ai.eg-aidock.eg-aidock{top:64px;right:0;bottom:0;border:0;border-left:1px solid rgba(0,0,0,.12);border-radius:0!important}
+html.eg-cvw .eg-ai.eg-aidock.eg-aidock{border-radius:0!important}
+.tb-root.eg-aion .tb-workarea.tb-workarea{margin-right:var(--eg-aiw,360px)!important}
+.eg-aisplit.eg-aisplit{top:64px;bottom:0;right:calc(var(--eg-aiw,360px) - 4px)}
+.eg-aisplit.eg-aisplit::after{inset:0 2px}
+</style>
 </body></html>
