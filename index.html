@@ -12132,8 +12132,7 @@ html.eg-cvw .eg-ai.eg-aidock.eg-aidock{border-radius:0!important}
 html:not(.eg-cvw) body .eg-screen[data-eg="page"]>.eg-fill.eg-fill{left:8px!important;right:8px!important;bottom:8px!important}
 html:not(.eg-cvw) body .eg-screen[data-eg="page"] .tb-page-body.tb-page-body{padding-top:8px!important;padding-bottom:8px!important}
 /* 2.12 a divider above the edge tabs; the docked AI starts on the same line */
-.eg-screen[data-eg="page"] .eg-pagecol>.tb-page-tabs.tb-page-tabs{border-top:1px solid rgba(0,0,0,.12)!important}
-.eg-ai.eg-aidock.eg-aidock.eg-aidock{top:70px;border-top:1px solid rgba(0,0,0,.12);border-left:0}
+.eg-ai.eg-aidock.eg-aidock.eg-aidock{top:70px;border-top:0;border-left:0}
 /* the line between the content and the docked AI: 2px by default, 4px green while dragging / on hover */
 .eg-aisplit.eg-aisplit.eg-aisplit{top:70px;width:8px;right:calc(var(--eg-aiw,360px) - 4px)}
 .eg-aisplit.eg-aisplit.eg-aisplit::after{inset:0 3px;background:rgba(0,0,0,.12);border-radius:0}
@@ -12387,5 +12386,12 @@ a.eg-moretab .eg-mtic{font-size:20px!important;width:20px!important;height:20px!
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-sidewrap>.eg-genacts.eg-genacts{position:relative;background:#fff;border:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.06);border-radius:var(--eg-rad,12px) var(--eg-rad,12px) 0 0;padding:16px 64px 16px 16px!important;margin:0!important;box-sizing:border-box}
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-sidewrap>.eg-genacts.eg-genacts>.eg-ga[data-ga="more"]{top:16px!important;right:16px!important}
 html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-sidewrap>.eg-genacts+aside.eg-sidecol.eg-sidecol.eg-sidecol{border-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;margin-top:0!important}
+</style>
+<style id="pd-fx119-css">
+/* 2.12 style 1: the edge page 12px from the content edges; the Traffic card (period row + Statistics) 8px inside at the sides */
+html:not(.eg-cvw) body .eg-screen[data-eg="page"]>.eg-fill.eg-fill.eg-fill{left:12px!important;right:12px!important;bottom:12px!important}
+html:not(.eg-cvw) body .eg-screen[data-eg="page"] .tb-page-body.tb-page-body.tb-page-body{padding-top:12px!important;padding-bottom:12px!important}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow.eg-twrow{padding-left:8px!important;padding-right:8px!important}
+html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard) .eg-chsec>.tb-form-panel.eg-chframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe{padding-left:8px!important;padding-right:8px!important}
 </style>
 </body></html>
