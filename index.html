@@ -10279,7 +10279,7 @@ window.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.
       '<h4>Start Edge</h4>'+code('sudo service tb-edge start')+'<p>Open <code>http://localhost:8080</code> to check that Edge is connected.</p>'}
   function render(){var d=document.getElementById("egIcDlg");if(!d)return;
     d.querySelector(".eg-itabs").innerHTML='<nav class="mat-mdc-tab-nav-bar mat-mdc-tab-header"><div class="mat-mdc-tab-link-container"><div class="mat-mdc-tab-list"><div class="mat-mdc-tab-links">'+
-      tab("agent","smart_toy","Agent",D.tab==="agent")+tab("docker","","Docker",D.tab==="docker")+tab("ubuntu","","Ubuntu",D.tab==="ubuntu")+tab("centos","","CentOS/RHEL",D.tab==="centos")+'</div></div></div></nav>';
+      tab("agent","","Agent",D.tab==="agent") /* 2.12: plain label, like the other tabs */+tab("docker","","Docker",D.tab==="docker")+tab("ubuntu","","Ubuntu",D.tab==="ubuntu")+tab("centos","","CentOS/RHEL",D.tab==="centos")+'</div></div></div></nav>';
     d.querySelector(".eg-ibody").innerHTML=D.tab==="agent"?agentBody():'<div class="eg-imd">'+osBody(D.tab)+'</div>'}
   function close(){var b=document.getElementById("egIcBd");if(b)b.remove();var p=document.getElementById("egIcDD");if(p)p.remove();clearInterval(D.t)}
   window.egOpenInstall=function(id){close();D={tab:"agent",step:0,ag:"",saved:0,inst:0,e:window.egIcEdge(id)};
