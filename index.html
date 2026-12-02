@@ -8394,7 +8394,7 @@ var SCREENS={
 var DEF={scn:"fleet",screen:"list",dash:"metric",rad:"8",warn:"accent",ovp:"tab",v:{list:"T",status:"L",details:"D"},designer:0,size:"full",insp:"",fold:0,pw:0,vm:"comb",om:"full",dw:"new",ofl:"banner",gi:"side",ovf:"page",hint:{}}; /* 24.11: dw = side panel in Combined (new: details only, dashboard on the full page); ofl = inactive edge shows one Offline message */ /* 24.11 defaults: list Q, Combined + Full screen; the Screens page is not in the dock any more */
 var KEEPV={list:["M","O","P","Q","T"],status:[],cold:["L"],details:[]}; /* Edge overview / Edge details: no variants any more — the Views and Open as switches */
 Object.keys(SCREENS).forEach(function(k){var keep=KEEPV[k]||[];Object.keys(SCREENS[k].variants).forEach(function(v){if(keep.indexOf(v)<0)SCREENS[k].variants[v].hid=1})});
-var S=load();S.v=S.v||{};if(!S.rad8){S.rad="8";S.rad8=1}if(!S.logv1){S.logv="inline";S.logv1=1}if(!S.lagv1){S.lagv="stat";S.lagv1=1} /* 26.11: Statistics is the default charts variant */ /* 26.11: Logs "In the table" is the default */ /* 26.11: 8px corners are the default (once, also for saved states) */if(!S.warn){S.warn=S.v.list==="R"?"orange":(S.v.list==="S"||S.v.list==="U")?"accent":"accent"}if(S.v.list==="R"||S.v.list==="S")S.v.list="Q";if(S.v.list==="U")S.v.list="T"; /* colour variants became the Warning switch */if(KEEPV.list.indexOf(S.v.list)<0)S.v.list="T";S.pw=0;egModes();
+var S=load();S.v=S.v||{};if(!S.rad8){S.rad="8";S.rad8=1}if(!S.rad12){S.rad="12";S.rad12=1} /* 2.12: 12px corners are the default */if(!S.logv1){S.logv="inline";S.logv1=1}if(!S.lagv1){S.lagv="stat";S.lagv1=1} /* 26.11: Statistics is the default charts variant */ /* 26.11: Logs "In the table" is the default */ /* 26.11: 8px corners are the default (once, also for saved states) */if(!S.warn){S.warn=S.v.list==="R"?"orange":(S.v.list==="S"||S.v.list==="U")?"accent":"accent"}if(S.v.list==="R"||S.v.list==="S")S.v.list="Q";if(S.v.list==="U")S.v.list="T"; /* colour variants became the Warning switch */if(KEEPV.list.indexOf(S.v.list)<0)S.v.list="T";S.pw=0;egModes();
 function load(){try{var j=JSON.parse(localStorage.getItem("edges-proto-v10")||"null");if(j)return Object.assign(clone(DEF),j)}catch(e){}return clone(DEF)}
 function save(){try{localStorage.setItem("edges-proto-v10",JSON.stringify(S))}catch(e){}}
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -11325,7 +11325,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
   function mark(){var v=(window.egS&&egS().cvs)||"grey";[].forEach.call(document.querySelectorAll("#pdVis [data-vis]"),function(b){b.classList.toggle("on",b.getAttribute("data-vis")===v)});
     document.documentElement.classList.toggle("eg-cvw",v==="white")}
   document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#pdVis [data-vis]");if(!b)return;ev.preventDefault();ev.stopPropagation();
-    egS().cvs=b.getAttribute("data-vis");egS().rad=egS().cvs==="white"?"12":"8"; /* style 2: 12px corners, style 1: 8px */egSave();mark();egShow();(window.egRenderControls||function(){})()},true);
+    egS().cvs=b.getAttribute("data-vis");egS().rad="12"; /* 2.12: 12px corners in both styles (was 8px in style 1) */ /* style 2: 12px corners, style 1: 8px */egSave();mark();egShow();(window.egRenderControls||function(){})()},true);
   /* sits at the bottom-left of the content area, clear of the platform navigation (follows its open / collapsed width) */
   function pos(){var el=document.getElementById("pdVis"),m=document.querySelector(".tb-main");if(!el||!m)return;el.style.left=(Math.round(m.getBoundingClientRect().left)+16)+"px"}
   try{new ResizeObserver(pos).observe(document.querySelector(".tb-main"))}catch(e){}addEventListener("resize",pos);
@@ -11945,13 +11945,13 @@ html.eg-cvw body .tb-entity-table-content:has(>.table-container)>.mat-toolbar.ma
 </style>
 <style id="pd-fx106-css">
 /* 2.12 style 1: the Time range row on its own white card; the Activity title inside the white logs frame */
-html:not(.eg-cvw) body .eg-screen.on .eg-twrow.eg-twrow,html:not(.eg-cvw) body #egDrawer .eg-twrow.eg-twrow{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:8px;padding:16px!important;box-sizing:border-box;height:auto!important}
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-acth.eg-acth{background:#fff;border:1px solid rgba(0,0,0,.06);border-bottom:0;border-radius:8px 8px 0 0;padding:16px 16px 8px!important;margin-bottom:0!important}
+html:not(.eg-cvw) body .eg-screen.on .eg-twrow.eg-twrow,html:not(.eg-cvw) body #egDrawer .eg-twrow.eg-twrow{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:var(--eg-rad,12px);padding:16px!important;box-sizing:border-box;height:auto!important}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-acth.eg-acth{background:#fff;border:1px solid rgba(0,0,0,.06);border-bottom:0;border-radius:var(--eg-rad,12px) var(--eg-rad,12px) 0 0;padding:16px 16px 8px!important;margin-bottom:0!important}
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-acth+.eg-lnbar+.eg-gridcell.eg-gridlogs,
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-acth+.eg-lnbar+.eg-gridcell.eg-gridlogs>.tb-form-panel.tb-form-panel,
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-acth+.eg-gridcell.eg-gridlogs,
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-acth+.eg-gridcell.eg-gridlogs>.tb-form-panel.tb-form-panel{border-top-left-radius:0!important;border-top-right-radius:0!important;border-top:0!important}
-html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-acth~.eg-gridcell.eg-gridlogs.eg-gridlogs:is(*,.x.y.z),html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-acth~.eg-gridcell.eg-gridlogs.eg-gridlogs>.tb-form-panel.tb-form-panel.tb-form-panel:is(*,.x.y.z){border-radius:0 0 8px 8px!important;border-top:0!important}
+html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-acth~.eg-gridcell.eg-gridlogs.eg-gridlogs:is(*,.x.y.z),html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-acth~.eg-gridcell.eg-gridlogs.eg-gridlogs>.tb-form-panel.tb-form-panel.tb-form-panel:is(*,.x.y.z){border-radius:0 0 var(--eg-rad,12px) var(--eg-rad,12px)!important;border-top:0!important}
 </style>
 <style id="pd-fx107-css">
 /* 2.12 style 1: 8px between the cards (Time range, charts, Activity) */
@@ -11962,7 +11962,7 @@ html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-lgtabs .mdc-tab.mat-mdc-
 </style>
 <style id="pd-fx108-css">
 /* 2.12 style 1: 24px inner side padding in every card of the edge Overview (Time range, charts, value cards, Activity) */
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow{padding:16px 24px!important}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow{padding:16px 20px!important} /* 2.12: 4px less at the sides */
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vcpage .tb-form-panel.eg-chframe.eg-chframe.eg-chframe:not(.eg-msframe){padding-left:8px!important;padding-right:8px!important} /* its blocks carry 16px of their own */
 html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard) .eg-chsec>.tb-form-panel.eg-chframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe{padding-left:24px!important;padding-right:24px!important}
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vcpage .eg-vcards .eg-vcard.eg-vcard.eg-vcard.eg-vcard:not(.eg-dirvc *){padding-left:24px!important;padding-right:24px!important}
@@ -11973,7 +11973,7 @@ html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .mat-mdc-header
 </style>
 <style id="pd-fx109-css">
 /* 2.12 style 1: Time range joined to the chart card right under it (one card, a divider between) */
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow.eg-twjoined{margin-bottom:0!important;border-radius:8px 8px 0 0!important;border-bottom:1px solid rgba(0,0,0,.06)!important}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow.eg-twjoined{margin-bottom:0!important;border-radius:var(--eg-rad,12px) var(--eg-rad,12px) 0 0!important;border-bottom:1px solid rgba(0,0,0,.06)!important}
 html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .tb-form-panel.eg-chframe.eg-chframe.eg-twjoin:is(*,.x.y.z.w){border-top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important}
 </style>
 <script id="pd-fx109-js">
@@ -12123,5 +12123,45 @@ html.eg-cvw .eg-ai.eg-aidock.eg-aidock{border-radius:0!important}
 .tb-root.eg-aion .tb-workarea.tb-workarea{margin-right:var(--eg-aiw,360px)!important}
 .eg-aisplit.eg-aisplit{top:64px;bottom:0;right:calc(var(--eg-aiw,360px) - 4px)}
 .eg-aisplit.eg-aisplit::after{inset:0 2px}
+</style>
+<style id="pd-fx114-css">
+/* 2.12 style 1: the edge page sits 8px from the content edges (was 16px) */
+html:not(.eg-cvw) body .eg-screen[data-eg="page"]>.eg-fill.eg-fill{left:8px!important;right:8px!important;bottom:8px!important}
+html:not(.eg-cvw) body .eg-screen[data-eg="page"] .tb-page-body.tb-page-body{padding-top:8px!important;padding-bottom:8px!important}
+/* 2.12 a divider above the edge tabs; the docked AI starts on the same line */
+.eg-screen[data-eg="page"] .eg-pagecol>.tb-page-tabs.tb-page-tabs{border-top:1px solid rgba(0,0,0,.12)!important}
+.eg-ai.eg-aidock.eg-aidock.eg-aidock{top:70px;border-top:1px solid rgba(0,0,0,.12);border-left:0}
+/* the line between the content and the docked AI: 2px by default, 4px green while dragging / on hover */
+.eg-aisplit.eg-aisplit.eg-aisplit{top:70px;width:8px;right:calc(var(--eg-aiw,360px) - 4px)}
+.eg-aisplit.eg-aisplit.eg-aisplit::after{inset:0 3px;background:rgba(0,0,0,.12);border-radius:0}
+.eg-aisplit.eg-aisplit.eg-aisplit:hover::after,.tb-root.eg-airesizing~.eg-aisplit.eg-aisplit::after,.eg-aisplit.eg-aisplit:active::after{inset:0 2px;background:#00695c;border-radius:2px}
+/* 2.12 AI button = the platform's new AI mark (ThingsBoard main, ai-theme.scss: .tb-ai-mark-button / .tb-ai-mark), icon only */
+.eg-aibtn.eg-aimarkbtn{position:relative;isolation:isolate;flex:none;display:inline-flex!important;align-items:center;justify-content:center;width:44px!important;min-width:44px!important;height:44px!important;padding:0!important;border:0!important;border-radius:12px!important;background:none!important;box-shadow:none!important;cursor:pointer;transition:background-color .16s ease,transform .16s cubic-bezier(.2,.8,.2,1)}
+.eg-aibtn.eg-aimarkbtn>*:not(.eg-aimark){display:none!important}
+.eg-aibtn.eg-aimarkbtn:active{transform:scale(.96)}
+.eg-aimark{--ai-hue:180;--m:36px;position:relative;isolation:isolate;pointer-events:none;display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--m);height:var(--m);border-radius:38%;
+  background:radial-gradient(80% 80% at 16% 10%,oklch(0.995 0.008 calc(var(--ai-hue) + 5) / 0.7),transparent 62%),radial-gradient(55% 55% at 0% 100%,color-mix(in oklab,oklch(0.87 0.06 calc(var(--ai-hue) - 20)) 45%,transparent),transparent 70%),linear-gradient(135deg in oklab,oklch(0.91 0.055 calc(var(--ai-hue) - 8)) 0%,oklch(0.935 0.045 calc(var(--ai-hue) + 25)) 38%,oklch(0.915 0.04 295) 70%,oklch(0.94 0.028 70) 100%);
+  background-size:240% 240%;box-shadow:inset -1px -1px 1px 0 oklch(1 0 0 / 0.75),inset 0 0 0 1px oklch(0.62 0.08 var(--ai-hue) / 0.14);animation:egAiIconFlow 8s ease-in-out infinite alternate;animation-play-state:paused;transition:box-shadow .25s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.eg-aimark::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#fff;opacity:.62;transition:opacity .25s ease}
+.eg-aimark>svg{width:calc(var(--m) * .66);height:calc(var(--m) * .66);display:block}
+.eg-aimark stop:nth-child(1){stop-color:oklch(0.46 0.065 175)}.eg-aimark stop:nth-child(2){stop-color:oklch(0.27 0.025 205)}.eg-aimark stop:nth-child(3){stop-color:oklch(0.19 0.015 295)}
+.eg-aibtn.eg-aimarkbtn:hover>.eg-aimark,.eg-aibtn.eg-aimarkbtn.eg-aibtn-on>.eg-aimark{animation-play-state:running}
+.eg-aibtn.eg-aimarkbtn:hover>.eg-aimark::before,.eg-aibtn.eg-aimarkbtn.eg-aibtn-on>.eg-aimark::before{opacity:0}
+.eg-aibtn.eg-aimarkbtn:hover>.eg-aimark{transform:scale(1.05);box-shadow:inset -1px -1px 1px 0 oklch(1 0 0 / 0.75),inset 0 0 0 1px oklch(0.62 0.08 180 / 0.14),0 3px 12px color-mix(in oklab,oklch(0.86 0.08 175) 60%,transparent)}
+.eg-aibtn.eg-aimarkbtn.eg-aibtn-on{background:rgba(0,0,0,.08)!important;box-shadow:none!important}
+@keyframes egAiIconFlow{0%{background-position:0% 0%}50%{background-position:100% 60%}100%{background-position:40% 100%}}
+@media (prefers-reduced-motion:reduce){.eg-aimark{animation:none}.eg-aibtn.eg-aimarkbtn,.eg-aimark{transition:none}}
+</style>
+<script id="pd-fx114-js">
+/* 2.12 the "Configure with AI" button becomes the platform's AI mark (icon only) */
+(function(){var n=0;
+  function dec(){[].forEach.call(document.querySelectorAll(".eg-aibtn:not(.eg-aimarkbtn)"),function(b){var id="egAiInk"+(++n);
+    b.classList.add("eg-aimarkbtn");b.setAttribute("title","AI assistant");b.setAttribute("aria-label","AI assistant");
+    b.insertAdjacentHTML("beforeend",'<span class="eg-aimark" aria-hidden="true"><svg viewBox="0 0 24 24"><defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="3" y1="2" x2="22" y2="22"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs><path fill="url(#'+id+')" d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25L19 15z"/></svg></span>')})}
+  var T=0;new MutationObserver(function(){clearTimeout(T);T=setTimeout(function(){try{dec()}catch(e){}},30)}).observe(document.body,{childList:true,subtree:true});try{dec()}catch(e){}
+})();
+</script>
+<style id="pd-fx115-css">
+html.eg-r8{--eg-rad:8px}
 </style>
 </body></html>
