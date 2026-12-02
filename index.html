@@ -11193,6 +11193,9 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     var top1=nice(Math.max.apply(null,(on("msadd")?d.A:[]).concat(on("msdel")?d.P:[]).concat([0.0001]))*1.1) /* the axis fits the lines that are shown */,y1=function(v){return T1+H1-v/top1*H1};
     var top2=nice(Math.max(1,Math.max.apply(null,d.Lg))*1.1),y2=function(v){return T2+H2-v/top2*H2};
     var top3=Math.max(1,Math.max.apply(null,d.T)),pts=function(a,y){return a.map(function(v,i){return x(i).toFixed(1)+","+y(v).toFixed(1)}).join(" ")};
+    /* 2.12: when the section is stacked (chart under the numbers), the axis and the label gutter take only the room their text needs */
+    if(sec&&getComputedStyle(sec).gridTemplateColumns.trim().split(/\s+/).length<2){var cv=draw.__cv||(draw.__cv=document.createElement("canvas").getContext("2d")),mw=function(t,f){cv.font=f||"12px Roboto, sans-serif";return Math.ceil(cv.measureText(String(t)).width)};
+      L=Math.max(mw(kf(top1)+"/min"),mw(kf(top2)),mw("0"))+8;R=Math.max(mw("added"),mw("delivered"),mw("pending"),mw("retries"),mw("failed"),mw(ft(d.Lg[n-1]),"500 13px Roboto, sans-serif"))+10}
     var s='';
     /* panel 1: added vs delivered (per minute); the gap where delivered is below added is shaded */
     s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T1+H1)+'" y2="'+(T1+H1)+'" stroke="'+GC+'"/><text x="'+(L-8)+'" y="'+(T1+4)+'" text-anchor="end" '+ax+'>'+kf(top1)+'/min</text><text x="'+(L-8)+'" y="'+(T1+H1+4)+'" text-anchor="end" '+ax+'>0</text>';
@@ -12397,5 +12400,10 @@ html:not(.eg-cvw) body .eg-screen[data-eg="page"] .eg-sidelay.eg-sidelay{column-
 /* 2.12 style 1: the page title block sits 8px from the top (top bar 64px instead of 70) */
 html:not(.eg-cvw) body mat-toolbar.tb-main-toolbar.tb-main-toolbar,html:not(.eg-cvw) body .tb-root mat-toolbar.tb-main-toolbar.tb-main-toolbar .mat-toolbar-tools.mat-toolbar-tools.mat-toolbar-tools{height:64px!important;min-height:64px!important;max-height:64px!important;margin:0!important;top:0!important}
 html:not(.eg-cvw) body .tb-root mat-toolbar.tb-main-toolbar .mat-toolbar-tools>div:first-child{align-self:flex-start!important;margin-top:8px!important}
+</style>
+<style id="pd-fx122-css">
+/* 2.12 stacked Statistics: direction title and status on one row, the status at the end */
+@container (max-width:680px){.eg-ms-sec.eg-ms-sec>.eg-ms-head.eg-ms-head{flex-direction:row!important;flex-wrap:nowrap;align-items:center!important;justify-content:space-between;gap:12px!important}
+  .eg-ms-sec.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill.eg-vpill{margin:0 0 0 auto!important;flex:none}}
 </style>
 </body></html>
