@@ -9303,7 +9303,7 @@ function statusParts(id){
             '<div class="eg-ms-tot"><div class="eg-ms-k">'+TWL2+'</div><div class="eg-ms-row"><span>Delivered</span><b class="zero">0</b></div><div class="eg-ms-row"><span>Retries</span><b class="zero">0</b></div><div class="eg-ms-row"><span>Failed</span><b class="zero">0</b></div></div>'+
             '</div><div class="eg-ms-right"><div class="eg-ms-empty"><span class="eg-ms-empt">No messages '+(TWL2.charAt(0).toLowerCase()+TWL2.slice(1)).replace(/^last/,"in the last")+'</span>'+(seen?'<span class="eg-ms-emps">The edge is inactive. Last data received '+seen+'.</span>':'')+'</div></div></div>'};
         var msSec=function(dir){var se=kSer(dir),up=dir==="up",OLD=false,offH=+e.off||0,endM=14*60+32-offH*60; /* 2.12: an inactive edge that reported until it went offline shows the period before that moment */
-          if(!se&&!e.st&&offH>0){var c0=kCfg(dir);c0.flat=false;c0.st=1;try{se=egSeries(c0)}catch(x){se=null}OLD=!!se}
+          /* 2.12: when the whole window is after the edge went offline there is no data at all (the empty state); the "period before going offline" view was dropped: it did not match the longer windows */
           if(!se)return msEmpty(dir);
           var endHM=(function(){var m=((Math.round(endM)%1440)+1440)%1440;return ("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)})(),endDay=endM<0?"yesterday ":"";
           var N=se.Lg.length,K=Math.max(1,Math.ceil(N/160)),A=[],P=[],T=[],F=[],Lg=[],i,j;
@@ -11199,6 +11199,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     var KEY=W+"x"+NEED;if(!W||w.getAttribute("data-msw")===KEY)return;w.setAttribute("data-msw",KEY);
     var HD=(w.getAttribute("data-mshide")||"").split(",").filter(Boolean),on=function(k){return HD.indexOf(k)<0}; /* series turned off in the legend */
     var L=56,R=96 /* 1.12: a gutter on the right for all text labels */,n=d.A.length,HL=' stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"',x=function(i){return L+(n>1?i/(n-1):0)*(W-L-R)},ax='font-size="12" fill="rgba(0,0,0,.54)"',GC="#eeeeee",WARN="#e65100";if(!(Math.max.apply(null,d.Lg)>0))WARN="rgba(0,0,0,.38)"; /* no queue in the window: the pending line is neutral */
+    if(d.offF>0&&d.offF<1){var cut=Math.max(0,Math.floor(d.offF*(n-1))-1);["A","P","Lg","T","F"].forEach(function(k){d[k]=d[k].slice(0,cut+1)})} /* 2.12: no values after the edge went offline */
     var EX=Math.max(0,NEED-288),T1=10,H1=135+Math.round(EX*.7), /* 1.12: no gap above the chart — the onset note sits inside the plot */T2=T1+H1+18,H2=58+Math.round(EX*.3),T3=T2+H2+16,H3=25, /* 1.12: 10% lower */XA=T3+H3+20,H=XA+6;
     var top1=nice(Math.max.apply(null,(on("msadd")?d.A:[]).concat(on("msdel")?d.P:[]).concat([0.0001]))*1.1) /* the axis fits the lines that are shown */,y1=function(v){return T1+H1-v/top1*H1};
     var top2=nice(Math.max(1,Math.max.apply(null,d.Lg))*1.1),y2=function(v){return T2+H2-v/top2*H2};
@@ -11213,16 +11214,16 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     var gap='';for(var i=0;i<n;i++)if(d.A[i]>d.P[i]+.01){var j=i;while(j<n&&d.A[j]>d.P[j]+.01)j++;var a=d.A.slice(i,j),p=d.P.slice(i,j);
       gap+='<polygon data-s="gap" points="'+a.map(function(v,k){return x(i+k).toFixed(1)+","+y1(v).toFixed(1)}).join(" ")+" "+p.map(function(v,k){return x(j-1-k).toFixed(1)+","+y1(p[p.length-1-k]).toFixed(1)}).join(" ")+'" fill="'+WARN+'" fill-opacity=".14"/>';i=j}
     /* 29.11: delivered has an area fill down to 0 (the gap sits above it, so they never overlap) */
-    s+=(on("msdel")?'<polygon data-s="msdel" points="'+x(0)+','+(T1+H1)+' '+pts(d.P,y1)+' '+x(n-1)+','+(T1+H1)+'" fill="'+d.c+'" fill-opacity=".1"/>':'');
+    s+=(on("msdel")?'<polygon data-s="msdel" points="'+x(0)+','+(T1+H1)+' '+pts(d.P,y1)+' '+x(d.P.length-1)+','+(T1+H1)+'" fill="'+d.c+'" fill-opacity=".1"/>':'');
     s+=(on("gap")?gap:'')+(on("msadd")?'<polyline data-s="msadd" points="'+pts(d.A,y1)+'" fill="none" stroke="'+d.c+'" stroke-opacity=".6" stroke-width="2" stroke-dasharray="1.5 4" stroke-linecap="round"/>':'')+
       (on("msdel")?'<polyline data-s="msdel" points="'+pts(d.P,y1)+'" fill="none" stroke="'+d.c+'" stroke-width="2"/>':'');
     /* 29.11: no right margin — the end labels sit on the chart (white halo), added above its line, delivered below */
-    var ya=y1(d.A[n-1]),yd=y1(d.P[n-1]);if(on("msadd")&&on("msdel")&&Math.abs(ya-yd)<16){var m=(ya+yd)/2;ya=m-9;yd=m+9}
+    var ya=y1(d.A[d.A.length-1]),yd=y1(d.P[d.P.length-1]);if(on("msadd")&&on("msdel")&&Math.abs(ya-yd)<16){var m=(ya+yd)/2;ya=m-9;yd=m+9}
     s+=(on("msadd")?'<text x="'+(W-R+10)+'" y="'+(ya+4)+'" '+ax+'>added</text>':'')+(on("msdel")?'<text x="'+(W-R+10)+'" y="'+(yd+4)+'" font-size="12" fill="rgba(0,0,0,.87)">delivered</text>':'');
     /* panel 2: pending (queue size) */
     s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T2+H2)+'" y2="'+(T2+H2)+'" stroke="'+GC+'"/><text x="'+(L-8)+'" y="'+(T2+4)+'" text-anchor="end" '+ax+'>'+kf(top2)+'</text><text x="'+(L-8)+'" y="'+(T2+H2+4)+'" text-anchor="end" '+ax+'>0</text>'+
-      (on("pending")?'<polygon data-s="pending" points="'+x(0)+','+(T2+H2)+' '+pts(d.Lg,y2)+' '+x(n-1)+','+(T2+H2)+'" fill="'+WARN+'" fill-opacity=".1"/><polyline data-s="pending" points="'+pts(d.Lg,y2)+'" fill="none" stroke="'+WARN+'" stroke-width="2"/>'+
-      '<text x="'+(W-R+10)+'" y="'+(y2(d.Lg[n-1])+2)+'" font-size="13" font-weight="500" fill="rgba(0,0,0,.87)">'+ft(d.Lg[n-1])+'</text><text x="'+(W-R+10)+'" y="'+(y2(d.Lg[n-1])+17)+'" '+ax+'>pending</text>':'');
+      (on("pending")?'<polygon data-s="pending" points="'+x(0)+','+(T2+H2)+' '+pts(d.Lg,y2)+' '+x(d.Lg.length-1)+','+(T2+H2)+'" fill="'+WARN+'" fill-opacity=".1"/><polyline data-s="pending" points="'+pts(d.Lg,y2)+'" fill="none" stroke="'+WARN+'" stroke-width="2"/>'+
+      '<text x="'+(W-R+10)+'" y="'+(y2(d.Lg[d.Lg.length-1])+2)+'" font-size="13" font-weight="500" fill="rgba(0,0,0,.87)">'+(d.offF?'':ft(d.Lg[d.Lg.length-1]))+'</text><text x="'+(W-R+10)+'" y="'+(y2(d.Lg[d.Lg.length-1])+17)+'" '+ax+'>pending</text>':'');
     /* panel 3: retries (bars) and dropped messages (dots) */
     var bw=Math.max(1.5,Math.min(6,(W-L-R)/n*.6)),bars='',dots='';d.T.forEach(function(v,i){if(v>0)bars+='<rect data-s="ret" x="'+(x(i)-bw/2).toFixed(1)+'" y="'+(T3+H3-Math.max(2,v/top3*H3)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(2,v/top3*H3).toFixed(1)+'" fill="#ffc107"/>'});
     d.F.forEach(function(v,i){if(v>0)dots+='<circle data-s="fail" cx="'+x(i).toFixed(1)+'" cy="'+(T3-4)+'" r="2.5" fill="#d12730"/>'});if(!on("ret"))bars="";if(!on("fail"))dots="";
@@ -12503,6 +12504,29 @@ html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri):hover{border-col
 <style id="pd-fx134-css">
 /* 2.12 empty Statistics (an inactive edge that never reported in the period): the message fills the section, no outline */
 .eg-ms-nodata .eg-ms-right{align-self:stretch}
-.eg-ms-empty.eg-ms-empty{border:0!important;height:100%;min-height:200px;background:transparent}
+.eg-ms-empty.eg-ms-empty{border:0!important;height:100%;min-height:200px;background:rgba(0,0,0,.045);border-radius:0}
+</style>
+<style id="pd-fx136-css">
+/* 2.12 wide screens (Uplink and Downlink side by side): each direction uses the compact layout — the numbers in one row, the chart full width under them */
+@container egmet (min-width:1100px){
+.eg-ms-sec{grid-template-columns:1fr;gap:12px}
+  .eg-ms-left>:not(.eg-ms-tot){margin-left:0;margin-right:0}
+  .eg-ms-left{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,180px);grid-template-rows:auto;column-gap:20px;align-items:start}
+  .eg-ms-left>.eg-ms-now{grid-column:1;grid-row:1}
+  .eg-ms-sec.eg-ms-sec>.eg-ms-head{padding:0}
+  .eg-ms-left .eg-ms-big{margin-top:0;font-size:32px;line-height:40px}
+  .eg-ms-left>.eg-ms-tot{grid-column:2;grid-row:1}
+  :is(#egDrawer,.eg-pagecard) .eg-ms-left>.eg-ms-tot.eg-ms-tot{margin-top:0}
+  .eg-ms-sec>.eg-ms-left{display:grid;align-items:start}
+  .eg-ms-sec>.eg-ms-left>.eg-ms-tot{align-self:start}
+  .eg-ms-tot>.eg-ms-k{margin:0 0 2px}
+  .eg-ms-tot>.eg-ms-row{line-height:24px}
+.eg-ms-left>.eg-mslegend{grid-column:1/-1;grid-row:2;margin:12px 0 0!important}
+.eg-ms-sec>.eg-ms-head,.eg-ms-sec>.eg-ms-left,.eg-ms-sec>.eg-ms-right{grid-column:1;grid-row:auto}.eg-ms-sec.eg-ms-sec{grid-template-rows:none}
+.eg-ms-left.eg-ms-left>.eg-ms-now{padding-left:0}
+.eg-ms-sec>.eg-ms-left.eg-ms-left.eg-ms-left{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} /* 2.12: the summary takes half the frame */
+  .eg-ms-sec.eg-ms-sec>.eg-ms-head.eg-ms-head{flex-direction:row!important;flex-wrap:nowrap;align-items:center!important;justify-content:space-between;gap:12px!important}
+  .eg-ms-sec.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill.eg-vpill{margin:0 0 0 auto!important;flex:none}
+}
 </style>
 </body></html>
