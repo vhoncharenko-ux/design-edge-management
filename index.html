@@ -11973,7 +11973,7 @@ html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-lgtabs .mdc-tab.mat-mdc-
 </style>
 <style id="pd-fx108-css">
 /* 2.12 style 1: 24px inner side padding in every card of the edge Overview (Time range, charts, value cards, Activity) */
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow{padding:16px 12px!important} /* 2.12: in line with the Statistics sections (12px) */
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow{padding:16px 20px!important} /* 2.12: in line with the direction titles (12px + 8px) */
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vcpage .tb-form-panel.eg-chframe.eg-chframe.eg-chframe:not(.eg-msframe){padding-left:8px!important;padding-right:8px!important} /* its blocks carry 16px of their own */
 html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard) .eg-chsec>.tb-form-panel.eg-chframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe{padding-left:24px!important;padding-right:24px!important}
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vcpage .eg-vcards .eg-vcard.eg-vcard.eg-vcard.eg-vcard:not(.eg-dirvc *){padding-left:24px!important;padding-right:24px!important}
@@ -12433,7 +12433,13 @@ html:not(.eg-cvw) body .eg-screen[data-eg="list"]>.eg-fill.eg-fill.eg-fill{left:
 })();
 </script>
 <style id="pd-fx126-css">
-/* 2.12 stacked Statistics (chart under the numbers): 8px more at the sides of each direction */
-@container (max-width:680px){.eg-ms-sec.eg-ms-sec.eg-ms-sec{padding-left:8px!important;padding-right:8px!important;box-sizing:border-box}}
+/* 2.12 style 1: the title row and the numbers block (not the chart) sit 8px further in, in both layouts */
+html:not(.eg-cvw) .eg-ms-sec.eg-ms-sec>.eg-ms-head.eg-ms-head,html:not(.eg-cvw) .eg-ms-sec.eg-ms-sec>.eg-ms-left.eg-ms-left{margin-left:8px!important;margin-right:8px!important}
+</style>
+<style id="pd-fx128-css">
+/* 2.12 the charts column is never narrower than 420px; when there is no room, the General column moves under it */
+.eg-screen[data-eg="page"] .eg-sidelay.eg-sidelay:has(>.eg-sidemain):has(>.eg-sidewrap){flex-wrap:wrap!important;row-gap:8px}
+.eg-screen[data-eg="page"] .eg-sidelay>.eg-sidemain.eg-sidemain{min-width:420px!important;flex:999 1 420px!important}
+.eg-screen[data-eg="page"] .eg-sidelay>.eg-sidewrap.eg-sidewrap{flex:1 1 32%!important}
 </style>
 </body></html>
