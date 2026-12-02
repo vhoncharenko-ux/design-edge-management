@@ -12529,4 +12529,14 @@ html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri):hover{border-col
   .eg-ms-sec.eg-ms-sec>.eg-ms-head>.eg-vpill.eg-vpill.eg-vpill{margin:0 0 0 auto!important;flex:none}
 }
 </style>
+<script id="pd-fx137-js">
+/* 2.12 opening an edge always starts with the last 24 hours */
+(function(){var last=null;
+  function chk(){var S=window.egS&&egS();if(!S)return;var cur=S.edge&&S.screen!=="list"?S.edge:null;
+    if(cur&&cur!==last){last=cur;if(S.tw!=="24h"||window.__egTwCustom){S.tw="24h";window.__egTwCustom=null;try{egSave();egShow()}catch(e){}}}
+    else if(!cur)last=null}
+  var T=0;new MutationObserver(function(){clearTimeout(T);T=setTimeout(chk,0)}).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener("click",function(){setTimeout(chk,0)},true);chk();
+})();
+</script>
 </body></html>
