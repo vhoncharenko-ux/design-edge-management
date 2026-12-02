@@ -8196,7 +8196,7 @@ html.eg-cvw .eg-screen.on .eg-vcard.eg-vcard,html.eg-cvw #egDrawer .eg-vcard.eg-
 </div></div>
 <!-- ================= prototype controls (outside the product UI) ================= -->
 <div class="pd" id="pd">
-  <div class="pd-vis" id="pdVis"><div class="pd-vg"><button type="button" data-vis="grey" title="Style 1: grey canvas, white cards">1</button><button type="button" data-vis="white" title="Style 2: white canvas">2</button></div><div class="pd-vg"><span class="pd-vk" id="pdLagSeg" title="How the Overview shows traffic and lag">Charts</span><button type="button" class="t" data-lagv="dir" title="One chart per direction: pushed and added, with a small lag chart under it">By direction</button><button type="button" class="t" data-lagv="stat" title="Message statistics: per direction, pending now and its trend next to added vs delivered, pending and retries on one time axis">Statistics</button><button type="button" class="t" data-lagv="sep" title="Lag in its own chart">Separate</button><button type="button" class="t" data-lagv="comb" title="Lag inside the Traffic chart, same axis">In traffic</button></div><div class="pd-vg"><span class="pd-vk" title="How the edge page groups its tabs">Tabs</span><button type="button" class="t" data-tabg="plat" title="The platform's standard entity tabs">Platform</button><button type="button" class="t" data-tabg="task" title="Overview, Manage entities, Alarms, Entity data; Downlinks in Activity">By task</button></div></div>
+  <div class="pd-vis" id="pdVis"><div class="pd-vg"><button type="button" data-vis="grey" title="Style 1: grey canvas, white cards">1</button><button type="button" data-vis="white" title="Style 2: white canvas">2</button></div><div class="pd-vg"><span class="pd-vk" id="pdLagSeg" title="How the Overview shows traffic and lag">Charts</span><button type="button" class="t" data-lagv="dir" title="One chart per direction: pushed and added, with a small lag chart under it">By direction</button><button type="button" class="t" data-lagv="stat" title="Message statistics: per direction, pending now and its trend next to added vs delivered, pending and retries on one time axis">Statistics</button><button type="button" class="t" data-lagv="sep" title="Lag in its own chart">Separate</button><button type="button" class="t" data-lagv="comb" title="Lag inside the Traffic chart, same axis">In traffic</button></div><div class="pd-vg"><span class="pd-vk" title="How the edge page groups its tabs">Tabs</span><button type="button" class="t" data-tabg="plat" title="The platform's standard entity tabs">Platform</button><button type="button" class="t" data-tabg="task" title="Overview, Manage entities, Alarms, Entity data; Downlinks in Activity">By task</button></div><div class="pd-vg"><span class="pd-vk" title="Action buttons on the edge page (Upgrade, Sync, Connect agent, Copy ID)">Buttons</span><button type="button" class="t" data-btnv="cur" title="As now: 36px, 8px corners in style 2">Current</button><button type="button" class="t" data-btnv="reg" title="36px, 4px corners like the other platform buttons">Regular</button><button type="button" class="t" data-btnv="sm" title="32px high, 4px corners">Small</button></div></div>
   <div class="pd-left">
 <div class="pd-seg" title="Where a view opens: in the side panel over the list, or as a full-screen page"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M14 4v16"/></svg><span class="k">Open as</span><span class="pd-segs"><button data-pd="om" data-val="panel">Side panel</button><button data-pd="om" data-val="full">Full screen</button></span></div>
 <div class="pd-seg" title="Edge overview and Edge details: two separate views, or one combined view"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1"/><rect x="13" y="5" width="8" height="14" rx="1"/></svg><span class="k">Views</span><span class="pd-segs"><button data-pd="vm" data-val="sep">Separate</button><button data-pd="vm" data-val="comb">Combined</button></span></div>
@@ -9287,9 +9287,15 @@ function statusParts(id){
       /* 26.11 A/B "Lag": sep = its own chart (as before); comb = lag inside the Traffic chart; dir = one chart per direction, each with pushed, added and lag (one axis) */
       var LV=S.lagv||"stat";
       /* 26.11 variant "Statistics" (wireframe): one frame, a section per direction — status, pending now and its trend, totals on the left; added vs delivered, pending and retries / failures on one time axis on the right */
-      if(LV==="stat"&&!flat){
+      if(LV==="stat"){
         var TWL2={"1h":"Last hour","6h":"Last 6 hours","24h":"Last 24 hours","7d":"Last 7 days"}[TW]||"Last 24 hours";
-        var msSec=function(dir){var se=kSer(dir),up=dir==="up";if(!se)return "";
+        var msEmpty=function(dir){var up=dir==="up",oh=+e.off||0,m=((14*60+32-oh*60)%1440+1440)%1440,hm=("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2),seen=e.st?"":(oh>=14?"yesterday":"today")+" at "+hm; /* 2.12: inactive edge, nothing in the period — same frame, no chart */
+          return '<div class="eg-ms-sec eg-ms-nodata"><div class="eg-ms-head"><div class="eg-ms-t">'+(up?"Uplink":"Downlink")+' <span class="eg-ms-s">'+(up?"Edge → cloud":"Cloud → edge")+'</span></div>'+
+            '<span class="eg-vpill off">'+mi("cloud_off")+(e.st?"No data":"Inactive")+'</span></div><div class="eg-ms-left">'+
+            '<div class="eg-ms-now"><div class="eg-ms-big eg-vzero">—</div><div class="eg-ms-u">pending now</div></div>'+
+            '<div class="eg-ms-tot"><div class="eg-ms-k">'+TWL2+'</div><div class="eg-ms-row"><span>Delivered</span><b class="zero">0</b></div><div class="eg-ms-row"><span>Retries</span><b class="zero">0</b></div><div class="eg-ms-row"><span>Failed</span><b class="zero">0</b></div></div>'+
+            '</div><div class="eg-ms-right"><div class="eg-ms-empty"><span class="eg-ms-empt">No messages '+(TWL2.charAt(0).toLowerCase()+TWL2.slice(1)).replace(/^last/,"in the last")+'</span>'+(seen?'<span class="eg-ms-emps">The edge is inactive. Last data received '+seen+'.</span>':'')+'</div></div></div>'};
+        var msSec=function(dir){var se=kSer(dir),up=dir==="up";if(!se)return msEmpty(dir);
           var N=se.Lg.length,K=Math.max(1,Math.ceil(N/160)),A=[],P=[],T=[],F=[],Lg=[],i,j;
           for(i=0;i<N;i+=K){var a=0,pp=0,t=0,f=0,n=0;for(j=i;j<Math.min(N,i+K);j++){a+=se.A[j];pp+=se.P[j];t+=se.T[j];f+=se.Pm[j];n++}
             A.push(+(a/n/se.rep).toFixed(2));P.push(+(pp/n/se.rep).toFixed(2));T.push(t);F.push(f);Lg.push(Math.round(se.Lg[Math.min(N,i+K)-1]))}
@@ -11890,4 +11896,40 @@ html.eg-cvw body :is(#egDrawer,.eg-pagecard.eg-pagecard.eg-pagecard) .eg-tdframe
     window.egSelBarFor(fr,fr.querySelector(":scope>.eg-tdhead"),n,noun,[["delete","Delete"]])},true);
 })();
 </script>
+<style id="pd-fx99-css">
+/* 2.12 Buttons switch: Regular = 4px corners like the platform buttons; Small = 32px high */
+html.eg-btnreg body .eg-genacts .eg-ga.eg-ga.eg-ga,html.eg-btnsm body .eg-genacts .eg-ga.eg-ga.eg-ga{border-radius:4px!important}
+html.eg-btnsm body .eg-genacts .eg-ga.eg-ga.eg-ga{height:32px!important;padding:0 10px!important;gap:4px}
+html.eg-btnsm body .eg-genacts .eg-ga.eg-ga.eg-ga.icon{width:32px!important;padding:0!important}
+html.eg-btnsm body .eg-genacts .eg-ga .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important}
+/* 2.12 Edit mode tag: text with an icon, no pill */
+:is(#egDrawer,.eg-pagecard,.shell) .eg-fcard-t>.eg-edmode.eg-edmode.eg-edmode{background:transparent!important;padding:0!important;height:auto!important;border-radius:0!important}
+/* 2.12 Statistics: inactive edge with no data in the period */
+.eg-vpill.off{background:rgba(0,0,0,.06);color:rgba(0,0,0,.6)}
+.eg-ms-nodata .eg-ms-right{display:flex}
+.eg-ms-empty{flex:1;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;box-sizing:border-box;border:1px dashed rgba(0,0,0,.16);border-radius:8px;text-align:center}
+.eg-ms-empt{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.eg-ms-emps{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.38)}
+/* 2.12 the variant switches wrap upwards instead of covering the right-hand controls */
+.pd .pd-vis.pd-vis{flex-wrap:wrap-reverse;align-items:flex-end}
+</style>
+<script id="pd-fx99-js">
+/* 2.12 Buttons switch (S.btnv): cur / reg / sm */
+(function(){
+  function ap(){var v=(window.egS&&egS().btnv)||"cur",h=document.documentElement;h.classList.toggle("eg-btnreg",v==="reg");h.classList.toggle("eg-btnsm",v==="sm");
+    [].forEach.call(document.querySelectorAll("#pdVis [data-btnv]"),function(b){b.classList.toggle("on",b.getAttribute("data-btnv")===v)})}
+  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#pdVis [data-btnv]");if(!b)return;ev.preventDefault();ev.stopPropagation();egS().btnv=b.getAttribute("data-btnv");egSave();ap()},true);
+  ap();
+  function fit(){var v=document.getElementById("pdVis"),r=[].slice.call(document.querySelectorAll(".pd-bar .pd-row")).map(function(x){return x.getBoundingClientRect()}).filter(function(q){return q.width>0});if(!v)return;
+    var L=v.getBoundingClientRect().left,R=r.length?Math.min.apply(null,r.map(function(q){return q.left})):innerWidth-16;v.style.maxWidth=Math.max(240,R-L-12)+"px"}
+  addEventListener("resize",fit);document.addEventListener("click",function(){setTimeout(fit,50)});setTimeout(fit,300);setTimeout(fit,1500);
+})();
+</script>
+<style id="pd-fx99b-css">
+/* 2.12 style 2, Edges list: white page; the outline only around the table, the toolbar sits above it on white */
+html.eg-cvw body .tb-workarea:has(.eg-screen.on .tb-entity-table-content>.table-container){background:#fff!important}
+html.eg-cvw body .tb-entity-table-content.tb-entity-table-content.tb-entity-table-content.tb-entity-table-content:has(>.table-container){border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+html.eg-cvw body .tb-entity-table-content:has(>.table-container)>.mat-toolbar.mat-toolbar{background:transparent!important;padding-left:0!important;padding-right:0!important}
+html.eg-cvw body .tb-entity-table-content:has(>.table-container)>.table-container.table-container{border:1px solid rgba(0,0,0,.18)!important;border-radius:12px!important;overflow:auto;background:#fff}
+</style>
 </body></html>
