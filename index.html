@@ -11671,7 +11671,7 @@ html.eg-cvw :is(#egDrawer,.eg-pagecard) .eg-ms-div.eg-ms-divtop{display:block;ma
     if(!b){b=document.createElement("div");b.setAttribute("role","button");b.tabIndex=0;b.className="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button eg-twbtn";seg.parentNode.insertBefore(b,seg);seg.classList.add("eg-twhid")}
     var h=mi("schedule")+'<span class="mdc-button__label">'+label(seg)+'</span>'+mi("arrow_drop_down");if(b.innerHTML!==h)b.innerHTML=h;
     /* the period row gets a title and, under it, the span the charts cover */
-    var row=seg.parentNode;if(row&&row.classList.contains("eg-twrow")){var tt=row.querySelector(":scope>.eg-twttl");if(!tt){tt=document.createElement("div");tt.className="eg-twttl";tt.innerHTML='<div class="t">Time range</div><div class="d"></div>';row.insertBefore(tt,row.firstChild)}
+    var row=seg.parentNode;if(row&&row.classList.contains("eg-twrow")){var tt=row.querySelector(":scope>.eg-twttl");if(!tt){tt=document.createElement("div");tt.className="eg-twttl";tt.innerHTML='<div class="t">Traffic</div><div class="d"></div>' /* 2.12: "Traffic" instead of "Time range" */;row.insertBefore(tt,row.firstChild)}
       var c2=cur(seg),cu2=window.__egTwCustom,d=cu2&&cu2.tw===c2?cu2.label:rng(c2),dd=tt.querySelector(".d");if(dd.textContent!==d)dd.textContent=d}});
     /* 30.11: the period titles on the page follow the button — Statistics summary ("Last N hours") and the value-card periods ("24 h") */
     var sg=[].filter.call(document.querySelectorAll(".tb-toggle-header[data-seg]"),function(x){return x.querySelector("[data-tw]")&&x.offsetParent!==null||x.querySelector("[data-tw]")})[0],cu=window.__egTwCustom,on=!!(cu&&sg&&cur(sg)===cu.tw);
@@ -11826,7 +11826,7 @@ html.eg-cvw .eg-pagecol .eg-twrow.eg-twrow.eg-twrow{padding-left:12px!important;
 (function(){function dd(){var bc=document.querySelector("#egTitle .eg-bc");if(!bc)return;var cur=bc.querySelector(":scope>.cur"),h=document.querySelector("#egHdr2 .tb-page-h2")||document.querySelector(".eg-screen.on .tb-page-h2");
   var tt=h?[].filter.call(h.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join("").trim()||h.textContent.trim():"";var on=!!(cur&&tt&&cur.textContent.trim()===tt);if(bc.classList.contains("eg-bcdup")!==on)bc.classList.toggle("eg-bcdup",on)}
   var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){try{dd()}catch(e){}},0)}).observe(document.body,{childList:true,subtree:true,characterData:true});try{dd()}catch(e){}
-  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eg-aibtn");if(!b)return;ev.preventDefault();ev.stopPropagation();(window.egToast||function(){})("AI assistant: the window comes from the other prototype")},true);
+  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eg-aibtn");if(!b)return;ev.preventDefault();ev.stopPropagation();(window.egAiToggle||function(){})()},true);
 })();
 </script>
 
@@ -11995,4 +11995,125 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .tb-form-panel.eg-chfr
   addEventListener("resize",q);q();
 })();
 </script>
+<style id="pd-fx111-css">
+/* 2.12 AI assistant, ported from the Entity page prototype (review 01.12): a floating window you can drag by its header (default),
+   or docked as a column on the right that the content makes room for; the splitter changes its width */
+.tb-root.eg-aion .tb-workarea{margin-right:calc(var(--eg-aiw,360px) + 8px)!important;transition:margin-right .3s cubic-bezier(.25,.8,.25,1)}
+.tb-root.eg-airesizing .tb-workarea{transition:none!important}
+.tb-workarea{transition:margin-right .3s cubic-bezier(.25,.8,.25,1)}
+.eg-ai{position:fixed;top:72px;right:8px;bottom:8px;width:var(--eg-aiw,360px);z-index:2147481000;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;display:flex;flex-direction:column;overflow:hidden;font-family:Roboto,sans-serif;box-sizing:border-box}
+.eg-ai.eg-aifloat{top:auto;right:auto;bottom:auto;width:400px;height:min(640px,calc(100vh - 120px));border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22);border-color:rgba(0,0,0,.08)}
+.eg-aihead{display:flex;align-items:center;gap:2px;padding:6px}
+.eg-ai.eg-aifloat .eg-aihead{cursor:grab;border-bottom:1px solid rgba(0,0,0,.08);user-select:none}
+.eg-ai.eg-aifloat.dragging .eg-aihead{cursor:grabbing}
+.eg-aisep{width:1px;height:20px;background:rgba(0,0,0,.12);margin:0 6px}
+.eg-aititle{display:inline-flex;align-items:center;gap:4px;border:0;background:none;font:400 14px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;padding:0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.eg-aititle .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.6)}
+.eg-aihead .mdc-icon-button{width:36px!important;height:36px!important;padding:6px!important}
+.eg-aihead .mdc-icon-button .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.76)}
+.eg-aibody{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column}
+.eg-aiempty{margin:auto 0;padding:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.eg-aibot{color:var(--tb-primary-500,#00695c);margin-bottom:8px}
+.eg-aih{font:700 18px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-aip{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+.eg-aichips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px 20px}
+.eg-aichip{height:32px;padding:0 14px;border:1px solid rgba(0,0,0,.16);border-radius:16px;background:#fff;font:500 13px/30px Roboto,sans-serif;color:rgba(0,0,0,.76);cursor:pointer}
+.eg-aichip:hover{background:rgba(0,0,0,.04)}
+.eg-aiinput{position:relative;margin:8px 20px 20px;border:1px solid rgba(0,0,0,.2);border-radius:8px;padding:10px 44px 10px 14px}
+.eg-aiinput:focus-within{border-color:var(--tb-primary-500,#00695c)}
+.eg-aiinput textarea{width:100%;border:0;outline:0;resize:none;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);background:none;box-sizing:border-box}
+.eg-aisend{position:absolute!important;right:4px;bottom:4px}
+.eg-aisend .mat-icon{color:var(--tb-primary-500,#00695c)!important}
+.eg-aimsgs{display:flex;flex-direction:column;gap:10px;padding:8px 20px 16px;margin-top:auto}
+.eg-aimsg{max-width:85%;padding:8px 12px;border-radius:12px;font:400 14px/20px Roboto,sans-serif}
+.eg-aimsg.user{align-self:flex-end;background:rgba(0,105,92,.1);color:rgba(0,0,0,.87)}
+.eg-aimsg.bot{align-self:flex-start;background:#f5f5f5;color:rgba(0,0,0,.76)}
+.eg-aibtn.eg-aibtn-on{box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.eg-aisplit{position:fixed;top:72px;bottom:8px;right:calc(var(--eg-aiw,360px) + 8px);width:8px;z-index:2147481001;cursor:col-resize}
+.eg-aisplit::after{content:"";position:absolute;inset:8px 2px;border-radius:2px;background:transparent;transition:background .15s}
+.eg-aisplit:hover::after,.tb-root.eg-airesizing~.eg-aisplit::after,.eg-aisplit:active::after{background:#00695c}
+.eg-aisplit::before{content:"";position:absolute;z-index:1;top:50%;left:2px;width:4px;height:18px;margin-top:-9px;background:radial-gradient(circle,rgba(0,0,0,.45) 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y}
+.eg-aisplit:hover::before,.eg-aisplit:active::before{background:radial-gradient(circle,#fff 1.3px,transparent 1.6px) 50% 0/4px 6px repeat-y}
+@keyframes egAiFloatIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes egAiDockIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.eg-ai.eg-aifloat.eg-ai-enter{animation:egAiFloatIn .36s cubic-bezier(.2,.8,.2,1) both}
+.eg-ai.eg-aidock.eg-ai-enter{animation:egAiDockIn .4s cubic-bezier(.2,.8,.2,1) both}
+.eg-ai.eg-ai-leave{transition:opacity .26s ease,transform .26s cubic-bezier(.2,.8,.2,1);opacity:0!important;pointer-events:none}
+.eg-ai.eg-aifloat.eg-ai-leave{transform:translateY(12px) scale(.98)}
+.eg-ai.eg-aidock.eg-ai-leave{transform:translateX(24px)}
+html.eg-cvw .eg-ai.eg-aidock{border-radius:12px}
+@media (prefers-reduced-motion:reduce){.eg-ai.eg-ai-enter{animation:none}.eg-ai.eg-ai-leave{transition:none}}
+</style>
+<script id="pd-fx111-js">
+/* 2.12 AI assistant from the Entity page prototype: "Configure with AI" opens it; New chat · title · dock / float · minimize · close */
+(function(){
+  var AIBOT='<svg class="ep-aibot" viewBox="0 0 64 64" width="72" height="72" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M14 30a18 18 0 0 1 36 0"/><rect x="9" y="27" width="6" height="12" rx="3" fill="currentColor" stroke="none"/><rect x="49" y="27" width="6" height="12" rx="3" fill="currentColor" stroke="none"/><rect x="20" y="22" width="24" height="24" rx="2"/><path d="M26 22v-6M38 22v-6M26 46v8M38 46v8M14 40h6M44 40h6"/><circle cx="28" cy="33" r="2" fill="currentColor"/><circle cx="36" cy="33" r="2" fill="currentColor"/><path d="M28 39q4 3 8 0"/><path d="M50 38q0 8-12 8"/><circle cx="35" cy="46" r="3" fill="currentColor" stroke="none"/></svg>';
+  function S(){return window.egS?egS():{}}function sv(){try{egSave()}catch(e){}}
+  function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+n+'</mat-icon>'}
+  function q(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function fl(){return (S().aiMode||"float")==="float"}
+  function maxW(){return Math.max(300,Math.min(720,innerWidth-560))}
+  function ctx(){var s=S(),onEdge=!!s.edge&&s.screen!=="list"&&!!document.querySelector(".eg-screen.on .eg-twrow,#egDrawer.open");
+    var e=null;try{e=(window.EDGES||[]).filter(function(x){return x.id===s.edge})[0]}catch(x){}
+    var n=(document.querySelector("#egHdr2 .tb-page-h2,.eg-screen.on .tb-page-h2")||{}).textContent||"";
+    return onEdge?{key:"edge/"+s.edge,name:n.trim()||"this edge",sug:["Why is uplink delayed?","Sync this edge","Explain these charts"]}:{key:"list",name:"Edges",sug:["Which edges are lagging?","Set up a new edge"]}}
+  function html(){var c=ctx(),msgs=window.__egAiMsgs||[],f=fl();
+    var body=msgs.length?'<div class="eg-aimsgs">'+msgs.map(function(m){return '<div class="eg-aimsg '+m[0]+'">'+m[1]+'</div>'}).join("")+'</div>':
+      '<div class="eg-aiempty">'+AIBOT.replace('class="ep-aibot"','class="eg-aibot"')+'<div class="eg-aih">Hello! I\'m your AI Assistant</div><div class="eg-aip">I can help you set up and manage your Edges, Devices, Dashboards, Rule chains and Notifications — just describe what you need, and I\'ll handle the rest.</div></div>';
+    var t=msgs.length?String(msgs[0][1]).replace(/<[^>]+>/g,""):"New chat";
+    return '<div class="eg-aihead" title="'+(f?'Drag to move':'')+'"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="New chat" data-ai="new">'+mi("add")+'</button><span class="eg-aisep"></span>'+
+      '<button class="eg-aititle" type="button">'+q(t.slice(0,28))+(t.length>28?'…':'')+mi("expand_more")+'</button><span style="flex:1"></span>'+
+      '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+(f?'Dock to the side':'Float')+'" data-ai="mode">'+mi(f?"view_sidebar":"picture_in_picture")+'</button>'+
+      '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Minimize" data-ai="min">'+mi("remove")+'</button>'+
+      '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ai="close">'+mi("close")+'</button></div>'+
+      '<div class="eg-aibody">'+body+'</div>'+
+      (msgs.length?'':'<div class="eg-aichips">'+c.sug.map(function(x){return '<button class="eg-aichip" data-ai="sug">'+x+'</button>'}).join("")+'</div>')+
+      '<div class="eg-aiinput"><textarea rows="2" placeholder="Describe what you\'d like to set up..."></textarea><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-aisend" title="Send" data-ai="send">'+mi("send")+'</button></div>'}
+  function place(x,y){var el=document.getElementById("egAi");if(!el)return;x=Math.max(8,Math.min(innerWidth-el.offsetWidth-8,x));y=Math.max(8,Math.min(innerHeight-el.offsetHeight-8,y));el.style.left=x+"px";el.style.top=y+"px"}
+  function relayout(){setTimeout(function(){try{dispatchEvent(new Event("resize"))}catch(e){}},320)}
+  function split(on){var sp=document.getElementById("egAiSplit");if(!on){if(sp)sp.remove();return}
+    if(sp)return;sp=document.createElement("div");sp.id="egAiSplit";sp.className="eg-aisplit";sp.title="Drag to resize · double-click to reset";document.body.appendChild(sp);
+    var st=null,root=function(){return document.querySelector(".tb-root")};
+    sp.addEventListener("pointerdown",function(ev){st={x:ev.clientX,w:S().aiW||360};sp.setPointerCapture(ev.pointerId);root().classList.add("eg-airesizing");ev.preventDefault()});
+    sp.addEventListener("pointermove",function(ev){if(!st)return;var w=Math.round(Math.max(300,Math.min(maxW(),st.w+(st.x-ev.clientX))));S().aiW=w;document.documentElement.style.setProperty("--eg-aiw",w+"px")});
+    sp.addEventListener("pointerup",function(){if(!st)return;st=null;sv();root().classList.remove("eg-airesizing");try{dispatchEvent(new Event("resize"))}catch(e){}});
+    sp.addEventListener("dblclick",function(){S().aiW=0;sv();document.documentElement.style.setProperty("--eg-aiw","360px");relayout()})}
+  function render(){var s=S(),root=document.querySelector(".tb-root"),el=document.getElementById("egAi"),on=!!s.ai,f=fl();
+    if(root)root.classList.toggle("eg-aion",on&&!f);
+    [].forEach.call(document.querySelectorAll(".eg-aibtn"),function(b){b.classList.toggle("eg-aibtn-on",on)});
+    if(s.aiW&&s.aiW>maxW())s.aiW=maxW();document.documentElement.style.setProperty("--eg-aiw",(s.aiW||360)+"px");split(on&&!f);
+    if(!on){if(el&&!el.classList.contains("eg-ai-leave")){el.classList.add("eg-ai-leave");setTimeout(function(){if(el.parentNode&&!S().ai)el.remove()},280)}return}
+    var fresh=!el||el.classList.contains("eg-ai-leave");if(el&&fresh)el.remove();
+    if(fresh){el=document.createElement("aside");el.id="egAi";document.body.appendChild(el)}
+    el.className="eg-ai "+(f?"eg-aifloat":"eg-aidock")+(fresh?" eg-ai-enter":"");if(fresh)setTimeout(function(){el.classList.remove("eg-ai-enter")},420);if(!f){el.style.left="";el.style.top=""}
+    var c=ctx();if(window.__egAiKey!==c.key){window.__egAiMsgs=[];window.__egAiKey=c.key}
+    el.innerHTML=html();
+    if(f){if(s.aiPos)place(s.aiPos[0],s.aiPos[1]);else place(innerWidth-el.offsetWidth-24,innerHeight-el.offsetHeight-88)}}
+  function send(t){t=(t||"").trim();if(!t)return;var c=ctx();window.__egAiMsgs=(window.__egAiMsgs||[]).concat([["user",q(t)],["bot","Looking at <b>"+q(c.name)+"</b> … In the prototype the assistant doesn't answer — this shows where the conversation goes."]]);
+    var el=document.getElementById("egAi");if(el){el.innerHTML=html();var m=el.querySelector(".eg-aibody");m.scrollTop=m.scrollHeight}}
+  window.egAiToggle=function(){var s=S();s.ai=s.ai?0:1;sv();render();relayout()};
+  document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("#egAi [data-ai]");if(!t)return;ev.stopPropagation();var k=t.getAttribute("data-ai"),s=S();
+    if(k==="new"){window.__egAiMsgs=[];document.getElementById("egAi").innerHTML=html();return}
+    if(k==="mode"){s.aiMode=fl()?"dock":"float";sv();var keep=window.__egAiMsgs,el=document.getElementById("egAi");if(el)el.remove();render();window.__egAiMsgs=keep;document.getElementById("egAi").innerHTML=html();relayout();return}
+    if(k==="min"||k==="close"){if(k==="close")window.__egAiMsgs=[];s.ai=0;sv();render();relayout();return}
+    if(k==="sug"){send(t.textContent);return}
+    if(k==="send"){var ta=document.querySelector("#egAi textarea");send(ta&&ta.value);return}},true);
+  document.addEventListener("keydown",function(ev){if(ev.key==="Enter"&&!ev.shiftKey&&ev.target.closest&&ev.target.closest("#egAi textarea")){ev.preventDefault();send(ev.target.value)}});
+  (function(){var st=null;
+    document.addEventListener("pointerdown",function(ev){var h=ev.target.closest&&ev.target.closest("#egAi.eg-aifloat .eg-aihead");if(!h||ev.target.closest("button"))return;var el=document.getElementById("egAi"),r=el.getBoundingClientRect();st={dx:ev.clientX-r.left,dy:ev.clientY-r.top};el.classList.add("dragging");ev.preventDefault()});
+    document.addEventListener("pointermove",function(ev){if(st)place(ev.clientX-st.dx,ev.clientY-st.dy)});
+    document.addEventListener("pointerup",function(){if(!st)return;var el=document.getElementById("egAi"),r=el.getBoundingClientRect();S().aiPos=[Math.round(r.left),Math.round(r.top)];sv();st=null;el.classList.remove("dragging")});
+    addEventListener("resize",function(){var el=document.getElementById("egAi"),s=S();if(el&&fl()&&s.aiPos)place(s.aiPos[0],s.aiPos[1]);if(s.ai&&!fl()&&s.aiW>maxW()){s.aiW=maxW();document.documentElement.style.setProperty("--eg-aiw",s.aiW+"px")}})})();
+  /* the suggestions follow the page: re-render when you move between the list and an edge (only while the chat is empty) */
+  var lastK=null,T=0;new MutationObserver(function(){clearTimeout(T);T=setTimeout(function(){var s=S();if(!s.ai)return;var c=ctx();
+    var b=document.querySelector(".eg-aibtn");if(b&&!b.classList.contains("eg-aibtn-on"))b.classList.add("eg-aibtn-on");
+    var r=document.querySelector(".tb-root");if(r&&!fl()&&!r.classList.contains("eg-aion"))r.classList.add("eg-aion");
+    if(c.key!==lastK){lastK=c.key;if(!(window.__egAiMsgs||[]).length){window.__egAiKey=c.key;var el=document.getElementById("egAi");if(el&&!el.classList.contains("eg-ai-leave"))el.innerHTML=html()}}},80)}).observe(document.body,{childList:true,subtree:true});
+  setTimeout(render,300);
+})();
+</script>
+<style id="pd-fx112-css">
+/* 2.12: the period row is titled "Traffic"; no time span under it (the period button already says it) */
+.eg-twttl>.d{display:none!important}
+</style>
 </body></html>
