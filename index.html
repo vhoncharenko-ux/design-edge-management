@@ -11955,10 +11955,20 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-act
 </style>
 <style id="pd-fx107-css">
 /* 2.12 style 1: 8px between the cards (Time range, charts, Activity) */
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow{margin-bottom:-8px!important}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow{margin-bottom:8px!important}
 html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2.eg-vc2>.eg-acth.eg-acth.eg-acth{margin-top:8px!important}
-/* 2.12 Activity tabs: the first tab label lines up with the "Activity" title (16px in style 1, 12px in style 2) */
-html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-lgtabs .mdc-tab.mat-mdc-tab-link.mat-mdc-tab-link{padding:0 16px!important}
-html.eg-cvw body :is(.eg-screen.on,#egDrawer) .eg-lgtabs .mdc-tab.mat-mdc-tab-link.mat-mdc-tab-link{padding:0 12px!important}
+/* 2.12 Activity tabs (style 1 only): the first tab label lines up with the "Activity" title */
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-lgtabs .mdc-tab.mat-mdc-tab-link.mat-mdc-tab-link{padding:0 24px!important}
+</style>
+<style id="pd-fx108-css">
+/* 2.12 style 1: 24px inner side padding in every card of the edge Overview (Time range, charts, value cards, Activity) */
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-twrow.eg-twrow.eg-twrow{padding:16px 24px!important}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vcpage .tb-form-panel.eg-chframe.eg-chframe.eg-chframe:not(.eg-msframe){padding-left:8px!important;padding-right:8px!important} /* its blocks carry 16px of their own */
+html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard) .eg-chsec>.tb-form-panel.eg-chframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe{padding-left:24px!important;padding-right:24px!important}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vcpage .eg-vcards .eg-vcard.eg-vcard.eg-vcard.eg-vcard:not(.eg-dirvc *){padding-left:24px!important;padding-right:24px!important}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2.eg-vc2>.eg-acth.eg-acth.eg-acth{padding-left:24px!important;padding-right:24px!important}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .mat-mdc-header-cell.mat-mdc-header-cell:first-of-type,html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .mat-mdc-cell.mat-mdc-cell:first-of-type{padding-left:24px!important}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .eg-lgbar.eg-lgbar{padding-left:24px!important;padding-right:24px!important}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .mat-mdc-header-cell.mat-mdc-header-cell:last-of-type,html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-gridlogs .mat-mdc-cell.mat-mdc-cell:last-of-type{padding-right:24px!important}
 </style>
 </body></html>
