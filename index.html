@@ -11257,10 +11257,11 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       (mon("msadd")?'<circle cx="'+px+'" cy="'+m.y1(d.A[i])+'" r="5" fill="'+d.c+'" fill-opacity=".55"/>':'')+(mon("msdel")?'<circle cx="'+px+'" cy="'+m.y1(d.P[i])+'" r="5" fill="'+d.c+'"/>':'')+
       (mon("pending")?'<circle cx="'+px+'" cy="'+m.y2(d.Lg[i])+'" r="5" fill="'+pc+'"/>':'');
     svg.appendChild(g);
-    var row=function(c,l,v,dash){return '<div><i style="background:'+c+(dash?';opacity:.6':'')+'"></i>'+l+'<b>'+v+'</b></div>'},f1=function(v){return (Math.round(v*10)/10).toLocaleString("en-US")+"/min"};
+    var row=function(c,l,v,dash){return '<div><i'+(dash?' class="dash" style="--c:'+c+'"':' style="background:'+c+'"')+'></i>'+l+'<b>'+v+'</b></div>'},f1=function(v){return (Math.round(v*10)/10).toLocaleString("en-US")+"/min"},grp=function(t,b){return b?'<div class="eg-tipg">'+t+'</div>'+b:''};
     var tip=document.createElement("div");tip.className="eg-tip eg-mshv";
-    var body=(mon("msadd")?row(d.c,"Added",f1(d.A[i]),1):'')+(mon("msdel")?row(d.c,"Delivered",f1(d.P[i])):'')+
-      (mon("pending")?row(pc,"Pending",Math.round(d.Lg[i]).toLocaleString("en-US")):'')+(mon("ret")?row('#ffc107',"Retries",(d.T[i]||0).toLocaleString("en-US")):'')+(mon("fail")?row('#d12730',"Failed",(d.F[i]||0).toLocaleString("en-US")):'');
+    /* 2.12: grouped as on the chart — traffic, lag, failures; Added has a dashed swatch like its line */
+    var body=grp("Traffic",(mon("msadd")?row(d.c,"Added",f1(d.A[i]),1):'')+(mon("msdel")?row(d.c,"Delivered",f1(d.P[i])):''))+
+      grp("Lag",mon("pending")?row(pc,"Pending",Math.round(d.Lg[i]).toLocaleString("en-US")):'')+grp("Failures",(mon("ret")?row('#ffc107',"Retries",(d.T[i]||0).toLocaleString("en-US")):'')+(mon("fail")?row('#d12730',"Failed",(d.F[i]||0).toLocaleString("en-US")):''));
     if(!body){g.remove();return}
     tip.innerHTML='<div class="tt">'+tlab(d,i,m.n)+'</div>'+body;
     w.appendChild(tip);var left=px+12;if(left+tip.offsetWidth>w.clientWidth)left=px-12-tip.offsetWidth;tip.style.left=left+"px";tip.style.top=Math.max(0,Math.min(w.clientHeight-tip.offsetHeight,vy-tip.offsetHeight/2))+"px"});
@@ -12542,4 +12543,10 @@ html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri):hover{border-col
   document.addEventListener("click",function(){setTimeout(chk,0)},true);chk();
 })();
 </script>
+<style id="pd-fx139-css">
+/* 2.12 Statistics tooltip: groups (Traffic / Lag / Failures), a dashed swatch for Added */
+.eg-tip i.dash{background:repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px)!important;opacity:1}
+.eg-tip .eg-tipg{display:block!important;margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14);font:500 11px/16px Roboto,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.eg-tip .tt+.eg-tipg{margin-top:4px;padding-top:0;border-top:0}
+</style>
 </body></html>
