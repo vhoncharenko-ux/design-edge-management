@@ -12581,9 +12581,22 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
 .eg-lcbar{display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 8px 8px 16px;box-sizing:border-box;border-bottom:1px solid rgba(0,0,0,.12);flex-wrap:nowrap;overflow:hidden}
 .eg-lcbar>.eg-lcbtn{flex:none}
 .eg-lcbar>.eg-lclive,.eg-lcbar>.eg-lccount,.eg-lcbar>.eg-lcdrop{flex:none}
-.eg-lclive{display:inline-flex;align-items:center;gap:6px;font:500 12px/16px Roboto,sans-serif;letter-spacing:.4px;color:#198038}
-.eg-lclive i{width:8px;height:8px;border-radius:50%;background:#198038}
-.eg-logcon.eg-lcpaused .eg-lclive i{background:rgba(0,0,0,.38)}
+.eg-lclive{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:16px;box-sizing:border-box;background:rgba(25,128,56,.08);font:500 12px/16px Roboto,sans-serif;color:#198038;flex:none}
+.eg-logcon.eg-lcpaused .eg-lclive{background:rgba(0,0,0,.06);color:rgba(0,0,0,.54)}
+/* level switcher in the bar (the platform toggle), in place of the filter popover */
+.eg-lcbar .tb-toggle-header.eg-lclv{flex:none;margin:0}
+.eg-lcbar .tb-toggle-header.eg-lclv .tb-toggle{cursor:pointer}
+/* narrow card: the level switcher and Highlight move to a second row under the status and the buttons */
+.eg-logcon{container-type:inline-size}
+.eg-lcbrk{display:none}
+@container (max-width:900px){
+  .eg-lcbar{flex-wrap:wrap;row-gap:8px;overflow:visible}
+  .eg-lcbar .eg-lcbrk{display:block;order:9;flex:0 0 100%;height:0}
+  .eg-lcbar .eg-lclv{order:10}
+  .eg-lcbar .eg-lchl{order:11;flex:1 1 auto}
+  .eg-lcbar .eg-lcsep{display:none}
+}
+.eg-lclive i{width:6px;height:6px;border-radius:50%;background:currentColor}
 .eg-lccount{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:nowrap;font-variant-numeric:tabular-nums}
 .eg-lccount b{font-weight:500;color:rgba(0,0,0,.87)}
 .eg-lcdrop{font:500 12px/16px Roboto,sans-serif;color:#d12730;background:rgba(209,39,48,.08);border-radius:16px;padding:4px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -12626,6 +12639,16 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
   var D0=new Date(2026,11,4,14,20,2,101).getTime();
   function ts(t){var d=new Date(t),p=function(n,k){return ("000"+n).slice(-(k||2))};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())+","+p(d.getMilliseconds(),3)}
   function ln(t,th,lv,lg,msg){return ts(t)+" ["+th+"] "+(lv+"  ").slice(0,5)+" "+lg+" - "+msg}
+
+  /* 4.12: records of very different length, as in real container logs — long single lines, multi-line config dumps, stack traces */
+  var CFG=["allow.auto.create.topics = true","auto.commit.interval.ms = 5000","auto.offset.reset = earliest","bootstrap.servers = [kafka:9092]","check.crcs = true","client.dns.lookup = use_all_dns_ips","client.id = re-Main-consumer-513e07ba8814-3","client.rack = ","connections.max.idle.ms = 540000","default.api.timeout.ms = 60000","enable.auto.commit = false","enable.metrics.push = true","exclude.internal.topics = true","fetch.max.bytes = 52428800","fetch.max.wait.ms = 500","fetch.min.bytes = 1","group.id = re-Main-consumer","group.instance.id = null","group.protocol = classic","heartbeat.interval.ms = 3000","isolation.level = read_uncommitted","key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer","max.partition.fetch.bytes = 1048576","max.poll.interval.ms = 300000","max.poll.records = 2000","metadata.max.age.ms = 300000","receive.buffer.bytes = 65536","request.timeout.ms = 30000","retry.backoff.ms = 100","sasl.mechanism = GSSAPI","security.protocol = PLAINTEXT","send.buffer.bytes = 131072","session.timeout.ms = 10000","socket.connection.setup.timeout.max.ms = 30000","ssl.enabled.protocols = [TLSv1.2, TLSv1.3]","ssl.keystore.type = JKS","ssl.protocol = TLSv1.3","ssl.truststore.type = JKS","value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer"];
+  function extra(t){var k=Math.random(),th="tb-rule-engine-consumer-100-thread-"+(30+Math.floor(Math.random()*10))+" | QK(Main,TB_RULE_ENGINE,system)-"+(1+Math.floor(Math.random()*9)),cid="[Consumer clientId=re-Main-consumer-513e07ba8814-"+(1+Math.floor(Math.random()*9))+", groupId=re-Main-consumer] ";
+    if(k<.3)return [ln(t,th,"INFO","o.a.k.c.c.i.ConsumerCoordinator",cid+"Request joining group due to: need to re-join with the given member id: re-Main-consumer-513e07ba8814-3-4f9c1d2e-8b7a-4e51-9c3d-"+Math.random().toString(16).slice(2,14)+" and generation 47")];
+    if(k<.55)return [ln(t,th,"INFO","o.a.k.c.c.i.SubscriptionState",cid+"Resetting offset for partition tb_rule_engine.main."+Math.floor(Math.random()*10)+" to position FetchPosition{offset="+(1000+Math.floor(Math.random()*9000))+", offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:9092 (id: 1001 rack: null)], epoch=0}}.")];
+    if(k<.72)return [ln(t,th,"INFO","o.a.k.c.c.i.ConsumerRebalanceListenerInvoker",cid+"Adding newly assigned partitions: tb_rule_engine.main.0, tb_rule_engine.main.1, tb_rule_engine.main.2, tb_rule_engine.main.3, tb_rule_engine.main.4")];
+    if(k<.86){var a=[ln(t,"cloud-manager-2","WARN","o.t.s.s.c.GrpcCloudEventUplinkSender","Failed to send uplink batch, will retry in 5000 ms"),"java.util.concurrent.TimeoutException: Uplink batch was not acknowledged within 10000 ms","\tat org.thingsboard.server.service.cloud.GrpcCloudEventUplinkSender.lambda$sendBatch$3(GrpcCloudEventUplinkSender.java:212)","\tat java.base/java.util.concurrent.CompletableFuture$UniApply.tryFire(CompletableFuture.java:646)","\tat java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)"];
+      if(Math.random()<.5)a.push("\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)","\tat java.base/java.lang.Thread.run(Thread.java:1583)");return a}
+    var n=18+Math.floor(Math.random()*(CFG.length-18)),c=[ln(t,"main","INFO","o.a.k.c.consumer.ConsumerConfig","ConsumerConfig values:")];for(var i=0;i<n;i++)c.push("\t"+CFG[i]);c.push("");return c}
   if(!L.lines.length){var t=D0,a=[],r=function(){return 7+Math.floor(Math.random()*40)};
     a.push(ln(t,"main","INFO","o.t.s.ThingsboardEdgeInstallApplication","Starting ThingsBoard Edge v4.3.0"));t+=r();
     a.push(ln(t,"main","INFO","o.a.k.c.producer.ProducerConfig","ProducerConfig values:"));
@@ -12646,20 +12669,26 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
       else if(k<.84)a.push(ln(t,"tb-core-consumer-7","INFO","o.t.s.s.q.DefaultTbCoreConsumerService","Processed "+(200+Math.floor(Math.random()*300))+" telemetry messages"));
       else if(k<.93)a.push(ln(t,"cloud-manager-2","WARN","o.t.s.s.c.GrpcCloudEventUplinkSender","Uplink batch not acknowledged within 10s, retrying (attempt "+(2+Math.floor(Math.random()*3))+"/10)"));
       else a.push(ln(t,"downlink-1","INFO","o.t.s.s.c.DownlinkMessageService","Processed downlink: "+(1+Math.floor(Math.random()*30))+" msgs (ATTRIBUTES_UPDATED, RPC_CALL)"));
+      if(Math.random()<.18)extra(t+5).forEach(function(x){a.push(x)});
       if(Math.random()<.03)a.push("--- "+(20+Math.floor(Math.random()*80))+" lines ("+(5+Math.random()*20).toFixed(1)+" KiB) dropped over 5s by Docker Agent ---")}
     L.lines=a;L.t=t}
+  /* level of each line: a record starts with a timestamp; continuation lines (config dumps, stack traces) keep their record's level */
+  var LVR=/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d,\d{3} \[.*?\] (TRACE|DEBUG|INFO|WARN|ERROR)\b/;
+  function lvOf(s,prev){var m=LVR.exec(s);if(m)return m[1];if(/^--- /.test(s))return "SYS";return prev||"INFO"}
+  function shown(v){var f=L.lv||"all";if(f==="all"||v==="SYS")return true;if(f==="warn")return v==="WARN"||v==="ERROR";return v==="ERROR"}
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
   function lineHtml(s,i){var tx=esc(s),hit=false;if(L.hl){var q=L.hl.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),re=new RegExp(q.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),"gi");if(re.test(tx)){hit=true;tx=tx.replace(re,function(m){return "<mark>"+m+"</mark>"})}}
     return '<div class="eg-lcl'+(/^--- /.test(s)?" sys":"")+(hit?" hit":"")+'"><span class="no">'+(i+1)+'</span><span class="tx">'+tx+'</span></div>'}
   function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+n+'</mat-icon>'}
-  function bar(con){return '<div class="eg-lcfhead"><span class="t">Application logs</span><span class="c">'+con+'</span></div><div class="eg-lcbar"><span class="eg-lclive"><i></i>LIVE</span><span class="eg-lccount">· <b>0</b> lines</span><span class="eg-lcdrop">'+L.dropped+' dropped</span><span class="sp"></span><label class="eg-lchl">'+mi("search")+'<input placeholder="Highlight…" value="'+esc(L.hl).replace(/"/g,"&quot;")+'"></label><span class="eg-lcsep"></span>'+
-    '<button class="eg-lcbtn'+(L.wrap?" on":"")+'" data-lc="wrap" title="Wrap lines">'+mi("wrap_text")+'</button><button class="eg-lcbtn" data-lc="pause" title="Pause">'+mi(L.paused?"play_arrow":"pause")+'</button><button class="eg-lcbtn'+(L.follow?" on":"")+'" data-lc="follow" title="Follow new lines">'+mi("keyboard_double_arrow_down")+'</button><button class="eg-lcbtn" data-lc="copy" title="Copy all lines">'+mi("content_copy")+'</button><button class="eg-lcbtn" data-lc="dl" title="Download">'+mi("download")+'</button><button class="eg-lcbtn" data-lc="clear" title="Clear">'+mi("delete_sweep")+'</button><button class="eg-lcbtn" data-lc="full" title="Open full page">'+mi("open_in_full")+'</button></div>'}
+  function bar(con){return '<div class="eg-lcfhead"><span class="t">Application logs</span><span class="c">'+con+'</span></div><div class="eg-lcbar"><span class="eg-lclive"><i></i><span class="lt">'+(L.paused?"Paused":"Live")+'</span></span><span class="eg-lccount">· <b>0</b> lines</span><span class="eg-lcdrop">'+L.dropped+' dropped</span><span class="sp"></span><span class="eg-lcbrk"></span><div class="tb-toggle-header eg-lclv" data-seg>'+[["all","All"],["warn","Warn+"],["error","Error"]].map(function(o){return '<span class="tb-toggle'+((L.lv||"all")===o[0]?" checked":"")+'" data-lclv="'+o[0]+'">'+o[1]+'</span>'}).join("")+'</div><label class="eg-lchl">'+mi("search")+'<input placeholder="Highlight…" value="'+esc(L.hl).replace(/"/g,"&quot;")+'"></label><span class="eg-lcsep"></span>'+
+    '<button class="eg-lcbtn" data-lc="pause" title="Pause">'+mi(L.paused?"play_arrow":"pause")+'</button><button class="eg-lcbtn'+(L.follow?" on":"")+'" data-lc="follow" title="Follow new lines">'+mi("keyboard_double_arrow_down")+'</button><button class="eg-lcbtn" data-lc="copy" title="Copy all lines">'+mi("content_copy")+'</button><button class="eg-lcbtn" data-lc="dl" title="Download">'+mi("download")+'</button><button class="eg-lcbtn" data-lc="clear" title="Clear">'+mi("delete_sweep")+'</button><button class="eg-lcbtn" data-lc="full" title="Open full page">'+mi("open_in_full")+'</button></div>'}
   function cons(){return [].slice.call(document.querySelectorAll(".eg-logcon"))}
-  function fill(c){var b=c.querySelector(".eg-lcbody");b.innerHTML=L.lines.length?L.lines.map(lineHtml).join(""):'<div class="eg-lcempty">Waiting for new lines…</div>';count(c);if(L.follow)b.scrollTop=b.scrollHeight}
-  function count(c){var e=c.querySelector(".eg-lccount b");if(e)e.textContent=L.lines.length.toLocaleString("en-US");var d=c.querySelector(".eg-lcdrop");if(d)d.textContent=L.dropped.toLocaleString("en-US")+" dropped"}
+  function fill(c){var b=c.querySelector(".eg-lcbody"),pv=null,h=[],n=0;L.lines.forEach(function(x,i){pv=lvOf(x,pv);if(shown(pv)){h.push(lineHtml(x,i));if(pv!=="SYS")n++}});L.lastLv=pv;L.nShown=n;
+    b.innerHTML=h.length?h.join(""):'<div class="eg-lcempty">'+(L.lines.length?"No lines at this level yet":"Waiting for new lines…")+'</div>';count(c);if(L.follow)b.scrollTop=b.scrollHeight}
+  function count(c){var e=c.querySelector(".eg-lccount b");if(e)e.textContent=((L.lv||"all")==="all"?"":(L.nShown||0).toLocaleString("en-US")+" of ")+L.lines.length.toLocaleString("en-US");var d=c.querySelector(".eg-lcdrop");if(d)d.textContent=L.dropped.toLocaleString("en-US")+" dropped"}
   function decor(){var tbls=document.querySelectorAll(".eg-logtable");if(!tbls.length)return;
     [].forEach.call(tbls,function(tb){var meta=tb.parentNode.querySelector(".eg-logmeta"),ap=[].filter.call(document.querySelectorAll(".eg-screen.on a,#egDrawer.open a"),function(x){return /^tb-edge-/.test(x.textContent.trim())})[0],con=(meta&&(/of (\S+)/.exec(meta.textContent)||[])[1])||(ap?ap.textContent.trim()+"-0":"tb-edge-0");
-      var c=document.createElement("div");c.className="eg-logcon"+(L.paused?" eg-lcpaused":"")+(L.wrap?" eg-lcwrap":"");c.innerHTML=bar(con)+'<div class="eg-lcbody" tabindex="0"></div>';tb.parentNode.replaceChild(c,tb);
+      var c=document.createElement("div");c.className="eg-logcon eg-lcwrap"+(L.paused?" eg-lcpaused":""); /* lines always wrap (no wrap toggle) */c.innerHTML=bar(con)+'<div class="eg-lcbody" tabindex="0"></div>';tb.parentNode.replaceChild(c,tb);
       var b=c.querySelector(".eg-lcbody");b.addEventListener("scroll",function(){var atEnd=b.scrollHeight-b.scrollTop-b.clientHeight<24;if(atEnd!==L.follow&&!b.__prog){L.follow=atEnd;cons().forEach(function(x){var f=x.querySelector('[data-lc="follow"]');if(f)f.classList.toggle("on",L.follow)})}b.__prog=false});
       fill(c)});
     [].forEach.call(document.querySelectorAll(".eg-logviewer"),function(v){var acts=v.closest(".eg-panel-acts");if(acts&&!acts.classList.contains("eg-lcold")){acts.classList.add("eg-lcold");var lv=acts.previousElementSibling;if(lv&&lv.classList.contains("live"))lv.classList.add("eg-lcold")}})}
@@ -12669,22 +12698,24 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
   function tick(){setTimeout(tick,2500+Math.random()*4000);if(L.paused)return;var n=Math.random()<.8?1:2,add=[]; /* 4.12: calmer live tail, 1–2 lines every 2.5–6.5 s */
     for(var i=0;i<n;i++){L.t=(L.t||Date.now())+300+Math.floor(Math.random()*1400);var k=Math.random();
       add.push(k<.35?ln(L.t,"cloud-stats-1","INFO","o.t.s.s.c.s.CloudStatsService","Reported cloud stats: added="+(120+Math.floor(Math.random()*15))+", pushed="+(100+Math.floor(Math.random()*20))+", tmpFailed="+Math.floor(Math.random()*2)+", lag="+(1240+Math.floor(Math.random()*40))):k<.7?ln(L.t,"cloud-manager-2","INFO","o.t.s.s.c.GrpcCloudEventUplinkSender","Uplink batch sent: "+(80+Math.floor(Math.random()*40))+" msgs"):k<.9?ln(L.t,"tb-core-consumer-7","INFO","o.t.s.s.q.DefaultTbCoreConsumerService","Processed "+(200+Math.floor(Math.random()*300))+" telemetry messages"):ln(L.t,"cloud-manager-2","WARN","o.t.s.s.c.GrpcCloudEventUplinkSender","Uplink batch not acknowledged within 10s, retrying (attempt 2/10)"))}
+    if(Math.random()<.3){L.t+=200;add=add.concat(extra(L.t))}
     if(Math.random()<.03){var dn=20+Math.floor(Math.random()*80);L.dropped+=dn;add.push("--- "+dn+" lines ("+(dn*.25).toFixed(1)+" KiB) dropped over 5s by Docker Agent ---")}
     var base=L.lines.length;L.lines=L.lines.concat(add);
     if(L.lines.length>2000){L.lines=L.lines.slice(-2000);cons().forEach(fill);return}
-    cons().forEach(function(c){var b=c.querySelector(".eg-lcbody");if(!b)return;var em=b.querySelector(".eg-lcempty");if(em)em.remove();b.insertAdjacentHTML("beforeend",add.map(function(s,j){return lineHtml(s,base+j)}).join(""));count(c);if(L.follow){b.__prog=true;b.scrollTop=b.scrollHeight}})}
+    cons().forEach(function(c){var b=c.querySelector(".eg-lcbody");if(!b)return;var em=b.querySelector(".eg-lcempty");if(em)em.remove();var pv=L.lastLv,hh="",nn=0;add.forEach(function(x,j){pv=lvOf(x,pv);if(shown(pv)){hh+=lineHtml(x,base+j);if(pv!=="SYS")nn++}});b.insertAdjacentHTML("beforeend",hh);c.__nn=nn;c.__pv=pv;count(c);if(L.follow){b.__prog=true;b.scrollTop=b.scrollHeight}});var c0=cons()[0];if(c0&&c0.__pv!==undefined){L.lastLv=c0.__pv;L.nShown=(L.nShown||0)+(c0.__nn||0);cons().forEach(count)}}
   setTimeout(tick,1500);
   function full(c,on){if(on){var m=document.querySelector(".tb-site-content")||document.body,r=m.getBoundingClientRect();c.classList.add("eg-lcfull");c.style.left=r.left+"px";c.style.top="0px";c.style.right="0px";c.style.bottom="0px"}else{c.classList.remove("eg-lcfull");c.style.left=c.style.top=c.style.right=c.style.bottom=""}
     var f=c.querySelector('[data-lc="full"]');if(f){f.title=on?"Exit full page":"Open full page";f.querySelector(".mat-icon").textContent=on?"close_fullscreen":"open_in_full"}
     var b=c.querySelector(".eg-lcbody");if(b&&L.follow)b.scrollTop=b.scrollHeight}
   document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eg-lcbtn");if(!b)return;ev.preventDefault();ev.stopPropagation();var c=b.closest(".eg-logcon"),k=b.getAttribute("data-lc"),toast=window.egToast||function(){};
-    if(k==="pause"){L.paused=!L.paused;cons().forEach(function(x){x.classList.toggle("eg-lcpaused",L.paused);var p=x.querySelector('[data-lc="pause"]');p.title=L.paused?"Resume":"Pause";p.querySelector(".mat-icon").textContent=L.paused?"play_arrow":"pause"})}
+    if(k==="pause"){L.paused=!L.paused;cons().forEach(function(x){x.classList.toggle("eg-lcpaused",L.paused);var p=x.querySelector('[data-lc="pause"]');p.title=L.paused?"Resume":"Pause";p.querySelector(".mat-icon").textContent=L.paused?"play_arrow":"pause";var lt=x.querySelector(".eg-lclive .lt");if(lt)lt.textContent=L.paused?"Paused":"Live"})}
     else if(k==="wrap"){L.wrap=!L.wrap;cons().forEach(function(x){x.classList.toggle("eg-lcwrap",L.wrap);x.querySelector('[data-lc="wrap"]').classList.toggle("on",L.wrap);var bd=x.querySelector(".eg-lcbody");if(L.follow){bd.__prog=true;bd.scrollTop=bd.scrollHeight}})}
     else if(k==="follow"){L.follow=true;cons().forEach(function(x){x.querySelector('[data-lc="follow"]').classList.add("on");var bd=x.querySelector(".eg-lcbody");bd.__prog=true;bd.scrollTop=bd.scrollHeight})}
     else if(k==="copy"){try{navigator.clipboard.writeText(L.lines.join("\n"))}catch(e){}toast(L.lines.length.toLocaleString("en-US")+" lines copied")}
     else if(k==="dl"){toast("tb-edge.log downloaded ("+L.lines.length.toLocaleString("en-US")+" lines)")}
     else if(k==="clear"){L.lines=[];cons().forEach(fill)}
     else if(k==="full")full(c,!c.classList.contains("eg-lcfull"))},true);
+  document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-lclv]");if(!t)return;ev.preventDefault();ev.stopPropagation();L.lv=t.getAttribute("data-lclv");cons().forEach(function(x){[].forEach.call(x.querySelectorAll("[data-lclv]"),function(y){y.classList.toggle("checked",y.getAttribute("data-lclv")===L.lv)});fill(x)})},true);
   document.addEventListener("input",function(ev){var i=ev.target.closest&&ev.target.closest(".eg-lchl input");if(!i)return;L.hl=i.value;cons().forEach(function(c){var o=c.querySelector(".eg-lchl input");if(o!==i)o.value=L.hl;var b=c.querySelector(".eg-lcbody"),st=b.scrollTop;fill(c);var h=b.querySelector(".eg-lcl.hit");if(L.hl&&h&&c===i.closest(".eg-logcon")){L.follow=false;c.querySelector('[data-lc="follow"]').classList.remove("on");b.scrollTop=h.offsetTop-b.clientHeight/2}else if(!L.follow)b.scrollTop=st})});
   addEventListener("keydown",function(ev){if(ev.key==="Escape"){var c=document.querySelector(".eg-logcon.eg-lcfull");if(c)full(c,false)}});
 })();
