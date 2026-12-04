@@ -12440,9 +12440,9 @@ html:not(.eg-cvw) body .eg-screen[data-eg="list"]>.eg-fill.eg-fill.eg-fill{left:
 #egTable .eg-tbl:has(.eg-lagcell,.eg-lagnone) mat-header-cell.mat-column-net,#egTable .eg-tbl:has(.eg-lagcell,.eg-lagnone) mat-cell.mat-column-net{width:120px!important;min-width:120px!important;max-width:120px!important;flex:0 0 120px!important}
 </style>
 <script id="pd-fx123-js">
-(function(){function sync(){var v=(window.egS&&egS().netv)||"net";[].forEach.call(document.querySelectorAll("#pdVis [data-netv]"),function(b){var on=b.getAttribute("data-netv")===v;if(b.classList.contains("on")!==on)b.classList.toggle("on",on)})}
+(function(){function sync(){var v=(window.egS&&egS().netv)||"lag";[].forEach.call(document.querySelectorAll("#pdVis [data-netv]"),function(b){var on=b.getAttribute("data-netv")===v;if(b.classList.contains("on")!==on)b.classList.toggle("on",on)})}
   document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#pdVis [data-netv]");if(!b)return;ev.preventDefault();ev.stopPropagation();egS().netv=b.getAttribute("data-netv");egSave();egShow();sync()},true);
-  setTimeout(function(){try{var S=egS();if(!S.netv2){S.netv="lag";S.netv2=1;egSave();egShow()}}catch(e){}sync()},300); /* 2.12: Lag is the default list column */
+  setTimeout(function(){try{var S=egS();if(!S.netv3){S.netv="lag";S.netv2=1;S.netv3=1;egSave();egShow()}}catch(e){}sync()},300); /* 4.12: Lag is the default list column (reset once more, also for saved states) */
 })();
 </script>
 <style id="pd-fx126-css">
