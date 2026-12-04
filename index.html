@@ -12562,4 +12562,13 @@ html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-acth~.eg-gridcel
 /* 4.12 style 1: the Uplink / Downlink divider runs exactly to the card edges (the frame has 12px inside, not 16) */
 @container egmet (max-width:1099px){html:not(.eg-cvw) :is(#egDrawer,.eg-pagecard) .eg-msframe>.eg-ms-div.eg-ms-div:not(.eg-ms-divtop){margin-left:-12px!important;margin-right:-12px!important}}
 </style>
+<style id="pd-fx145-css">
+/* 4.12 style 1, logs on a viewer page: the tab bar and the logs table are one card (no gap, one outline) */
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-lnbar:not(.eg-lngone){border:1px solid rgba(0,0,0,.06);border-bottom:0;box-sizing:border-box;margin-top:8px!important}
+html:not(.eg-cvw) body :is(.eg-screen.on,#egDrawer) .eg-vc2>.eg-lnbar:not(.eg-lngone)+.eg-gridcell.eg-gridlogs.eg-gridlogs{margin-top:0!important}
+html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnbar:not(.eg-lngone)+.eg-gridcell.eg-gridlogs.eg-gridlogs.eg-gridlogs:is(*,.x.y.z.w.v),
+html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnbar:not(.eg-lngone)+.eg-gridcell.eg-gridlogs.eg-gridlogs.eg-gridlogs>.tb-form-panel.tb-form-panel.tb-form-panel.tb-form-panel:is(*,.x.y.z.w.v){border-top-left-radius:0!important;border-top-right-radius:0!important}
+/* 4.12 General rows a little lower: 44px (inputs 36px in edit mode, so the height doesn't jump) */
+:is(#egDrawer,.eg-pagecard,.shell) .eg-sidecol .eg-fcard .eg-frow.eg-frow.eg-frow{min-height:44px!important;height:44px!important}
+</style>
 </body></html>
