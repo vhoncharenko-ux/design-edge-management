@@ -11938,7 +11938,7 @@ html.eg-btnsm body .eg-genacts .eg-ga .mat-icon{font-size:16px!important;width:1
 <script id="pd-fx99-js">
 /* 2.12 Buttons switch (S.btnv): cur / reg / sm */
 (function(){
-  function ap(){var v=(window.egS&&egS().btnv)||"cur",h=document.documentElement;h.classList.toggle("eg-btnreg",v==="reg");h.classList.toggle("eg-btnsm",v==="sm");
+  function ap(){var S0=window.egS&&egS();if(S0&&!S0.btnv2){S0.btnv="sm";S0.btnv2=1;try{egSave()}catch(e){}} /* 4.12: Small buttons are the default (once, also for saved states) */var v=(window.egS&&egS().btnv)||"sm",h=document.documentElement;h.classList.toggle("eg-btnreg",v==="reg");h.classList.toggle("eg-btnsm",v==="sm");
     [].forEach.call(document.querySelectorAll("#pdVis [data-btnv]"),function(b){b.classList.toggle("on",b.getAttribute("data-btnv")===v)})}
   document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#pdVis [data-btnv]");if(!b)return;ev.preventDefault();ev.stopPropagation();egS().btnv=b.getAttribute("data-btnv");egSave();ap()},true);
   ap();
