@@ -12578,36 +12578,42 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
 .eg-logcon{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(0,0,0,.12);border-radius:8px;overflow:hidden;min-height:0}
 /* inside the logs card the console has no frame of its own: the card is the frame */
 .eg-logcon:not(.eg-lcfull){border:0;border-radius:0}
-.eg-lcbar{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 8px 6px 16px;border-bottom:1px solid rgba(0,0,0,.08);flex-wrap:wrap}
-.eg-lclive{display:inline-flex;align-items:center;gap:6px;font:500 13px/20px Roboto,sans-serif;letter-spacing:.02em;color:rgba(0,0,0,.87)}
+.eg-lcbar{display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 8px 8px 16px;box-sizing:border-box;border-bottom:1px solid rgba(0,0,0,.12);flex-wrap:nowrap;overflow:hidden}
+.eg-lcbar>.eg-lcbtn{flex:none}
+.eg-lcbar>.eg-lclive,.eg-lcbar>.eg-lccount,.eg-lcbar>.eg-lcdrop{flex:none}
+.eg-lclive{display:inline-flex;align-items:center;gap:6px;font:500 12px/16px Roboto,sans-serif;letter-spacing:.4px;color:#198038}
 .eg-lclive i{width:8px;height:8px;border-radius:50%;background:#198038}
 .eg-logcon.eg-lcpaused .eg-lclive i{background:rgba(0,0,0,.38)}
-.eg-lccount{font:400 13px/20px "Roboto Mono",monospace;color:rgba(0,0,0,.54);white-space:nowrap}
+.eg-lccount{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:nowrap;font-variant-numeric:tabular-nums}
 .eg-lccount b{font-weight:500;color:rgba(0,0,0,.87)}
-.eg-lcdrop{font:400 12px/18px "Roboto Mono",monospace;color:#d12730;background:rgba(209,39,48,.08);border-radius:4px;padding:1px 6px;white-space:nowrap}
+.eg-lcdrop{font:500 12px/16px Roboto,sans-serif;color:#d12730;background:rgba(209,39,48,.08);border-radius:16px;padding:4px 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .eg-lcbar .sp{flex:1 1 auto}
-.eg-lchl{display:flex;align-items:center;gap:6px;height:36px;width:220px;max-width:40vw;border:1px solid rgba(0,0,0,.12);border-radius:18px;padding:0 12px;box-sizing:border-box;color:rgba(0,0,0,.54)}
-.eg-lchl:focus-within{border-color:#00695c}
+.eg-lchl{display:flex;align-items:center;gap:8px;height:40px;flex:0 1 220px;min-width:110px;width:auto;border:1px solid rgba(0,0,0,.12);border-radius:4px;padding:0 12px;box-sizing:border-box;color:rgba(0,0,0,.54)}
+.eg-lchl:hover{border-color:rgba(0,0,0,.87)}
+.eg-lchl:focus-within{border-color:#00695c;box-shadow:inset 0 0 0 1px #00695c}
 .eg-lchl .mat-icon{font-size:18px;width:18px;height:18px}
 .eg-lchl input{border:0;outline:0;font:400 14px Roboto,sans-serif;width:100%;background:transparent;color:rgba(0,0,0,.87)}
-.eg-lcbtn{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:rgba(0,0,0,.54);display:inline-grid;place-items:center;cursor:pointer;padding:0}
+.eg-lcbtn{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:rgba(0,0,0,.54);display:inline-grid;place-items:center;cursor:pointer;padding:0}
 .eg-lcbtn:hover{background:rgba(0,0,0,.04);color:rgba(0,0,0,.87)}
-.eg-lcbtn .mat-icon{font-size:20px;width:20px;height:20px}
-.eg-lcbtn.on{background:rgba(0,105,92,.1);color:#00695c}
+.eg-lcbtn .mat-icon{font-size:24px;width:24px;height:24px}
+.eg-lcbtn.on{background:rgba(0,105,92,.08);color:#00695c}
 .eg-lcsep{width:1px;height:24px;background:rgba(0,0,0,.12);margin:0 2px}
-.eg-lcbody{flex:1 1 auto;height:420px;overflow:auto;font:400 12.5px/22px "Roboto Mono",ui-monospace,monospace;color:rgba(0,0,0,.87);padding:4px 0 8px}
+.eg-lcbody{flex:1 1 auto;height:420px;overflow:auto;font:400 13px/20px "Roboto Mono",ui-monospace,monospace;color:rgba(0,0,0,.87);padding:8px 0}
 .eg-lcl{display:flex;min-width:max-content}
-.eg-lcl:hover{background:rgba(0,0,0,.03)}
-.eg-lcl .no{flex:none;width:56px;padding-right:16px;text-align:right;color:rgba(0,0,0,.38);user-select:none;font-variant-numeric:tabular-nums}
+.eg-lcl:hover{background:rgba(0,0,0,.04)}
+.eg-lcl .no{flex:none;width:64px;padding-right:16px;text-align:right;color:rgba(0,0,0,.38);user-select:none;font-variant-numeric:tabular-nums}
 .eg-lcl .tx{white-space:pre;padding-right:16px}
+/* 4.12 wrap long lines (default; the wrap button turns it off) */
+.eg-logcon.eg-lcwrap .eg-lcl{min-width:0}
+.eg-logcon.eg-lcwrap .eg-lcl .tx{white-space:pre-wrap;overflow-wrap:anywhere;flex:1 1 auto;min-width:0}
 .eg-lcl.sys .tx{color:rgba(0,0,0,.54)}
-.eg-lcl mark{background:#ffe082;color:inherit;border-radius:2px}
-.eg-lcl.hit{background:rgba(255,224,130,.25)}
+.eg-lcl mark{background:rgba(255,193,7,.45);color:inherit;border-radius:2px}
+.eg-lcl.hit{background:rgba(0,105,92,.06)}
 .eg-lcempty{padding:32px 16px;color:rgba(0,0,0,.54);font:400 14px Roboto,sans-serif}
 /* full page: the console covers the content area (navigation stays), Esc or the button returns */
 .eg-logcon.eg-lcfull{position:fixed;z-index:60;border-radius:0;border:0;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 .eg-logcon.eg-lcfull .eg-lcbody{height:auto}
-.eg-lcfhead{display:none;align-items:center;gap:12px;padding:12px 16px 4px}
+.eg-lcfhead{display:none;align-items:center;gap:12px;padding:16px 16px 8px}
 .eg-logcon.eg-lcfull .eg-lcfhead{display:flex}
 .eg-lcfhead .t{font:500 20px/28px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .eg-lcfhead .c{font:400 13px "Roboto Mono",monospace;color:rgba(0,0,0,.54)}
@@ -12616,7 +12622,7 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
 </style>
 <script id="pd-fx149-js">
 (function(){
-  var L=window.__egLog||(window.__egLog={lines:[],dropped:257,paused:false,follow:true,hl:""});
+  var L=window.__egLog||(window.__egLog={lines:[],dropped:257,paused:false,follow:true,hl:"",wrap:true});
   var D0=new Date(2026,11,4,14,20,2,101).getTime();
   function ts(t){var d=new Date(t),p=function(n,k){return ("000"+n).slice(-(k||2))};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())+","+p(d.getMilliseconds(),3)}
   function ln(t,th,lv,lg,msg){return ts(t)+" ["+th+"] "+(lv+"  ").slice(0,5)+" "+lg+" - "+msg}
@@ -12647,23 +12653,23 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
     return '<div class="eg-lcl'+(/^--- /.test(s)?" sys":"")+(hit?" hit":"")+'"><span class="no">'+(i+1)+'</span><span class="tx">'+tx+'</span></div>'}
   function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+n+'</mat-icon>'}
   function bar(con){return '<div class="eg-lcfhead"><span class="t">Application logs</span><span class="c">'+con+'</span></div><div class="eg-lcbar"><span class="eg-lclive"><i></i>LIVE</span><span class="eg-lccount">· <b>0</b> lines</span><span class="eg-lcdrop">'+L.dropped+' dropped</span><span class="sp"></span><label class="eg-lchl">'+mi("search")+'<input placeholder="Highlight…" value="'+esc(L.hl).replace(/"/g,"&quot;")+'"></label><span class="eg-lcsep"></span>'+
-    '<button class="eg-lcbtn" data-lc="pause" title="Pause">'+mi(L.paused?"play_arrow":"pause")+'</button><button class="eg-lcbtn'+(L.follow?" on":"")+'" data-lc="follow" title="Follow new lines">'+mi("keyboard_double_arrow_down")+'</button><button class="eg-lcbtn" data-lc="copy" title="Copy all lines">'+mi("content_copy")+'</button><button class="eg-lcbtn" data-lc="dl" title="Download">'+mi("download")+'</button><button class="eg-lcbtn" data-lc="clear" title="Clear">'+mi("delete_sweep")+'</button><button class="eg-lcbtn" data-lc="full" title="Open full page">'+mi("open_in_full")+'</button></div>'}
+    '<button class="eg-lcbtn'+(L.wrap?" on":"")+'" data-lc="wrap" title="Wrap lines">'+mi("wrap_text")+'</button><button class="eg-lcbtn" data-lc="pause" title="Pause">'+mi(L.paused?"play_arrow":"pause")+'</button><button class="eg-lcbtn'+(L.follow?" on":"")+'" data-lc="follow" title="Follow new lines">'+mi("keyboard_double_arrow_down")+'</button><button class="eg-lcbtn" data-lc="copy" title="Copy all lines">'+mi("content_copy")+'</button><button class="eg-lcbtn" data-lc="dl" title="Download">'+mi("download")+'</button><button class="eg-lcbtn" data-lc="clear" title="Clear">'+mi("delete_sweep")+'</button><button class="eg-lcbtn" data-lc="full" title="Open full page">'+mi("open_in_full")+'</button></div>'}
   function cons(){return [].slice.call(document.querySelectorAll(".eg-logcon"))}
   function fill(c){var b=c.querySelector(".eg-lcbody");b.innerHTML=L.lines.length?L.lines.map(lineHtml).join(""):'<div class="eg-lcempty">Waiting for new lines…</div>';count(c);if(L.follow)b.scrollTop=b.scrollHeight}
   function count(c){var e=c.querySelector(".eg-lccount b");if(e)e.textContent=L.lines.length.toLocaleString("en-US");var d=c.querySelector(".eg-lcdrop");if(d)d.textContent=L.dropped.toLocaleString("en-US")+" dropped"}
   function decor(){var tbls=document.querySelectorAll(".eg-logtable");if(!tbls.length)return;
     [].forEach.call(tbls,function(tb){var meta=tb.parentNode.querySelector(".eg-logmeta"),ap=[].filter.call(document.querySelectorAll(".eg-screen.on a,#egDrawer.open a"),function(x){return /^tb-edge-/.test(x.textContent.trim())})[0],con=(meta&&(/of (\S+)/.exec(meta.textContent)||[])[1])||(ap?ap.textContent.trim()+"-0":"tb-edge-0");
-      var c=document.createElement("div");c.className="eg-logcon"+(L.paused?" eg-lcpaused":"");c.innerHTML=bar(con)+'<div class="eg-lcbody" tabindex="0"></div>';tb.parentNode.replaceChild(c,tb);
+      var c=document.createElement("div");c.className="eg-logcon"+(L.paused?" eg-lcpaused":"")+(L.wrap?" eg-lcwrap":"");c.innerHTML=bar(con)+'<div class="eg-lcbody" tabindex="0"></div>';tb.parentNode.replaceChild(c,tb);
       var b=c.querySelector(".eg-lcbody");b.addEventListener("scroll",function(){var atEnd=b.scrollHeight-b.scrollTop-b.clientHeight<24;if(atEnd!==L.follow&&!b.__prog){L.follow=atEnd;cons().forEach(function(x){var f=x.querySelector('[data-lc="follow"]');if(f)f.classList.toggle("on",L.follow)})}b.__prog=false});
       fill(c)});
     [].forEach.call(document.querySelectorAll(".eg-logviewer"),function(v){var acts=v.closest(".eg-panel-acts");if(acts&&!acts.classList.contains("eg-lcold")){acts.classList.add("eg-lcold");var lv=acts.previousElementSibling;if(lv&&lv.classList.contains("live"))lv.classList.add("eg-lcold")}})}
   var tmr=0;new MutationObserver(function(){clearTimeout(tmr);tmr=setTimeout(function(){try{decor()}catch(e){}},0)}).observe(document.body,{childList:true,subtree:true});
   try{decor()}catch(e){}
   /* live tail */
-  function tick(){setTimeout(tick,900+Math.random()*1800);if(L.paused)return;var n=1+Math.floor(Math.random()*3),add=[];
+  function tick(){setTimeout(tick,2500+Math.random()*4000);if(L.paused)return;var n=Math.random()<.8?1:2,add=[]; /* 4.12: calmer live tail, 1–2 lines every 2.5–6.5 s */
     for(var i=0;i<n;i++){L.t=(L.t||Date.now())+300+Math.floor(Math.random()*1400);var k=Math.random();
       add.push(k<.35?ln(L.t,"cloud-stats-1","INFO","o.t.s.s.c.s.CloudStatsService","Reported cloud stats: added="+(120+Math.floor(Math.random()*15))+", pushed="+(100+Math.floor(Math.random()*20))+", tmpFailed="+Math.floor(Math.random()*2)+", lag="+(1240+Math.floor(Math.random()*40))):k<.7?ln(L.t,"cloud-manager-2","INFO","o.t.s.s.c.GrpcCloudEventUplinkSender","Uplink batch sent: "+(80+Math.floor(Math.random()*40))+" msgs"):k<.9?ln(L.t,"tb-core-consumer-7","INFO","o.t.s.s.q.DefaultTbCoreConsumerService","Processed "+(200+Math.floor(Math.random()*300))+" telemetry messages"):ln(L.t,"cloud-manager-2","WARN","o.t.s.s.c.GrpcCloudEventUplinkSender","Uplink batch not acknowledged within 10s, retrying (attempt 2/10)"))}
-    if(Math.random()<.05){var dn=20+Math.floor(Math.random()*80);L.dropped+=dn;add.push("--- "+dn+" lines ("+(dn*.25).toFixed(1)+" KiB) dropped over 5s by Docker Agent ---")}
+    if(Math.random()<.03){var dn=20+Math.floor(Math.random()*80);L.dropped+=dn;add.push("--- "+dn+" lines ("+(dn*.25).toFixed(1)+" KiB) dropped over 5s by Docker Agent ---")}
     var base=L.lines.length;L.lines=L.lines.concat(add);
     if(L.lines.length>2000){L.lines=L.lines.slice(-2000);cons().forEach(fill);return}
     cons().forEach(function(c){var b=c.querySelector(".eg-lcbody");if(!b)return;var em=b.querySelector(".eg-lcempty");if(em)em.remove();b.insertAdjacentHTML("beforeend",add.map(function(s,j){return lineHtml(s,base+j)}).join(""));count(c);if(L.follow){b.__prog=true;b.scrollTop=b.scrollHeight}})}
@@ -12673,6 +12679,7 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
     var b=c.querySelector(".eg-lcbody");if(b&&L.follow)b.scrollTop=b.scrollHeight}
   document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eg-lcbtn");if(!b)return;ev.preventDefault();ev.stopPropagation();var c=b.closest(".eg-logcon"),k=b.getAttribute("data-lc"),toast=window.egToast||function(){};
     if(k==="pause"){L.paused=!L.paused;cons().forEach(function(x){x.classList.toggle("eg-lcpaused",L.paused);var p=x.querySelector('[data-lc="pause"]');p.title=L.paused?"Resume":"Pause";p.querySelector(".mat-icon").textContent=L.paused?"play_arrow":"pause"})}
+    else if(k==="wrap"){L.wrap=!L.wrap;cons().forEach(function(x){x.classList.toggle("eg-lcwrap",L.wrap);x.querySelector('[data-lc="wrap"]').classList.toggle("on",L.wrap);var bd=x.querySelector(".eg-lcbody");if(L.follow){bd.__prog=true;bd.scrollTop=bd.scrollHeight}})}
     else if(k==="follow"){L.follow=true;cons().forEach(function(x){x.querySelector('[data-lc="follow"]').classList.add("on");var bd=x.querySelector(".eg-lcbody");bd.__prog=true;bd.scrollTop=bd.scrollHeight})}
     else if(k==="copy"){try{navigator.clipboard.writeText(L.lines.join("\n"))}catch(e){}toast(L.lines.length.toLocaleString("en-US")+" lines copied")}
     else if(k==="dl"){toast("tb-edge.log downloaded ("+L.lines.length.toLocaleString("en-US")+" lines)")}
