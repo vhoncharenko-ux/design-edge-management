@@ -13363,6 +13363,12 @@ html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr{margin:4px 0 2p
 .eg-imradio.on .eg-mrd{border-color:#00695c}
 .eg-imradio.on .eg-mrd::after{content:"";width:10px;height:10px;border-radius:50%;background:#00695c}
 #egIcDlg .eg-imeths.rows .eg-ichev{display:none}
+
+/* fx199: the clear (x) inside a field stays a small 32px button */
+.eg-xclr button.eg-aeclr{position:absolute!important;right:4px!important;top:4px!important;width:32px!important;height:32px!important;padding:6px!important;display:grid!important;place-items:center;border-radius:50%;color:rgba(0,0,0,.54)!important;--mdc-icon-button-state-layer-size:32px;--mat-icon-button-state-layer-size:32px}
+.eg-xclr button.eg-aeclr>span{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;transform:none!important;border-radius:50%!important}
+.eg-xclr button.eg-aeclr>.mat-mdc-button-touch-target{display:none!important}
+.eg-xclr button.eg-aeclr .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important;margin:0!important;position:relative;z-index:1;color:rgba(0,0,0,.54)}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
