@@ -11467,7 +11467,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       var up=pc.querySelector('.eg-hdracts button[title^="Upgrade"]');
       var h=(up?'<button class="eg-ga pri" data-ga="up" title="'+up.title+'">'+mi("arrow_upward")+'<span>Upgrade</span></button>':'')+ /* 26.11: Upgrade first, the rest neutral */
         '<button class="eg-ga pri" data-ga="sync" title="Sync edge">'+mi("sync")+'<span>Sync</span></button>'+
-        '<button class="eg-ga" data-ga="install" title="Install this edge with a ThingsBoard Agent">'+mi("link")+'<span>Install with Agent</span></button>'+
+        '<button class="eg-ga" data-ga="install" title="Install ThingsBoard Edge for this edge">'+mi("link")+'<span>Install</span></button>'+
         '<button class="eg-ga" data-ga="copyid" title="Copy the edge ID">'+mi("content_copy")+'<span>Copy ID</span></button>'+ /* 1.12: Edge ID is a button here, not a row in General */
         '<button class="eg-ga icon" data-ga="more" title="More actions">'+mi("more_vert")+'</button>';
       /* Managed by: an edit button at the row end opens the same window */
@@ -11484,7 +11484,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     if(k==="sync")T("Sync started");
     else if(k==="copyid"){var idr=[].filter.call((pc||document).querySelectorAll(".eg-frow"),function(r){var l=r.querySelector(".eg-frow-l");return l&&l.textContent.trim()==="Edge ID"})[0],idv=idr?idr.querySelector(".eg-frow-v").textContent.replace("content_copy","").trim():"";try{navigator.clipboard.writeText(idv)}catch(e){}T("Edge ID copied")}
     else if(k==="up"){var u=pc&&pc.querySelector('.eg-hdracts button[title^="Upgrade"]');if(u)u.click()}
-    else if(k==="install"){if(window.egOpenInstall)window.egOpenInstall(null,null,"agent")}
+    else if(k==="install"){if(window.egOpenInstall)window.egOpenInstall(null)}
     else if(k==="more"){if(document.getElementById("egGaMenu")){closeMore();return}
       var m=document.createElement("div");m.id="egGaMenu";m.className="tb-hmenu eg-rowmenu";
       m.innerHTML='<button class="danger">'+mi("delete")+'<span>Delete edge</span></button>';
