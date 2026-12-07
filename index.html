@@ -12847,6 +12847,25 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 .eg-itr>.eg-iost.eg-iost{justify-self:start;margin-left:0!important;margin-right:0!important;width:auto!important}
 .eg-inewbtn.eg-inewbtn{flex:none;margin:0 -8px 0 0}
 .eg-inewbtn .mat-icon{margin-right:8px}
+/* 7.12 platform instructions: intro, optional blocks folded, offline-agent card, read-only key / secret rows */
+.eg-iintro{margin:0 0 16px!important}
+.eg-isec .c p{margin:0 0 8px}
+.eg-isec .c .eg-icode+p,.eg-isec .c .eg-icode+.eg-icode,.eg-isec .c .eg-icode+details{margin-top:8px}
+.eg-iopt{margin-top:8px;border:1px solid rgba(0,0,0,.12);border-radius:8px}
+.eg-iopt summary{list-style:none;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 8px;cursor:pointer;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+.eg-iopt summary::-webkit-details-marker{display:none}
+.eg-iopt summary .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.54);transition:transform .15s}
+.eg-iopt[open] summary .mat-icon{transform:rotate(90deg)}
+.eg-iopt .b{padding:0 12px 12px}
+.eg-ioff{display:flex;align-items:flex-start;gap:12px;padding:16px;border:1px solid rgba(0,0,0,.12);border-radius:8px;margin-bottom:20px}
+.eg-ioff>.mat-icon{color:#d12730;flex:none}
+.eg-ioff b{display:block;font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-ioff span{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.eg-iro{flex:1 1 auto;min-width:0;height:40px;display:flex;align-items:center;padding:0 12px;border:1px solid rgba(0,0,0,.06);border-radius:4px;background:rgba(0,0,0,.03);font:400 14px "Roboto Mono",monospace;color:rgba(0,0,0,.54);box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eg-icp{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:none;color:rgba(0,0,0,.54);cursor:pointer;display:grid;place-items:center}
+.eg-icp:hover{background:rgba(0,0,0,.04)}
+.eg-icp .mat-icon{font-size:20px!important;width:20px!important;height:20px!important}
+.eg-iradio.offl .nm{color:rgba(0,0,0,.6)}
 .eg-ifst{flex:1 1 auto;display:flex;align-items:center;gap:8px;margin:0 16px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76);min-width:0}
 .eg-ifst.ok{color:#198038}
 .eg-ifst b{font-weight:500}
@@ -12895,90 +12914,124 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 <script id="pd-fx157-js">
 (function(){
   function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+n+'</mat-icon>'}
-  function code(t){return '<div class="eg-icode"><pre>'+t+'</pre><button class="eg-icopy" title="Copy">'+mi("content_copy")+'</button></div>'}
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+  function code(t){return '<div class="eg-icode"><pre>'+esc(t)+'</pre><button class="eg-icopy" title="Copy">'+mi("content_copy")+'</button></div>'}
   function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,"-")}
   function btn(cls,l,prim,dis,ic,end){return '<button class="mdc-button mat-mdc-button-base '+(prim?'mdc-button--unelevated mat-mdc-unelevated-button eg-iprim':'mat-mdc-button')+' '+cls+'"'+(dis?' disabled':'')+'>'+(ic&&!end?mi(ic):'')+'<span class="mdc-button__label">'+l+'</span>'+(ic&&end?mi(ic):'')+'</button>'}
-  /* every method: Method · three own steps · Connect */
+  /* demo credentials, stable per name (the platform shows the real key and secret so the commands work after copying) */
+  function rnd(seed){var h=2166136261;for(var i=0;i<seed.length;i++){h^=seed.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h=Math.imul(h^(h>>>15),2246822507);h=Math.imul(h^(h>>>13),3266489909);h^=h>>>16;return (h>>>0)/4294967296}}
+  function key(seed){var r=rnd("k"+seed),x="";for(var i=0;i<32;i++)x+="0123456789abcdef"[Math.floor(r()*16)];return x.slice(0,8)+"-"+x.slice(8,12)+"-"+x.slice(12,16)+"-"+x.slice(16,20)+"-"+x.slice(20)}
+  function sec(seed){var r=rnd("s"+seed),x="";for(var i=0;i<20;i++)x+="abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(r()*36)];return x}
+  var VER="4.4.0.2",HOST="thingsboard.cloud",PORT="7070";
   var M={agent:{t:"ThingsBoard Agent",d:"Installs, upgrades and monitors the edge from the cloud.",st:["Method","Agent","Configure","Install","Connect"]},
-    docker:{t:"Docker",d:"Docker Compose on any machine with Docker.",st:["Method","Prepare","Configure","Start","Connect"]},
-    ubuntu:{t:"Ubuntu",d:".deb package, runs as a system service.",st:["Method","Java","Install","Configure","Connect"]},
-    centos:{t:"CentOS / RHEL",d:".rpm package, runs as a system service.",st:["Method","Java","Install","Configure","Connect"]}};
+    docker:{t:"Docker",d:"Docker Compose on any machine with Docker.",st:[]},
+    ubuntu:{t:"Ubuntu",d:".deb package, runs as a system service.",st:[]},
+    centos:{t:"CentOS / RHEL",d:".rpm package, runs as a system service.",st:[]}};
   var D={};
-  function labels(){return D.m?M[D.m].st:["Method","Prepare","Configure","Install","Connect"]}
-  /* 7.12: the method screen has no stepper; after the choice the stepper shows the method's own four steps */
+  function labels(){return M.agent.st}
   function stepper(){var cur=D.step-1;return '<div class="eg-istepper">'+labels().slice(1).map(function(l,i){var c=i<cur?"done":i===cur?"on":"";
     return (i?'<div class="eg-isline"></div>':'')+'<div class="eg-istep '+c+'"><span class="eg-isicon">'+(i<cur?mi("check"):(i+1))+'</span><span class="eg-islabel">'+l+'</span></div>'}).join("")+'</div>'}
-  function fld(l,v,x){return '<div class="eg-ifield"><label>'+l+'</label><span class="v">'+v+'</span>'+(x||'')+'</div>'}
-  function cfg(){return 'CLOUD_ROUTING_KEY: <span class="k2">************</span>\nCLOUD_ROUTING_SECRET: <span class="k2">************</span>\nCLOUD_RPC_HOST: thingsboard.cloud\nCLOUD_RPC_PORT: 7070'}
-  /* 7.12: the icons of the platform's install dialog — smart_toy, docker.svg, mdi:ubuntu, mdi:centos */
   var IC={agent:mi("smart_toy"),docker:'<svg viewBox="0.5 0 24 24" width="24" height="24"><path fill="currentColor" d="M11.75 3a.25.25 0 0 0-.25.25v1.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-1.5a.25.25 0 0 0-.25-.25h-1.5Zm-6 3a.25.25 0 0 0-.25.25v1.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-1.5A.25.25 0 0 0 7.25 6h-1.5Zm3 0a.25.25 0 0 0-.25.25v1.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-1.5a.25.25 0 0 0-.25-.25h-1.5Zm3 0a.25.25 0 0 0-.25.25v1.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-1.5a.25.25 0 0 0-.25-.25h-1.5Zm7.49 1.15-.227.326c-.284.437-.49.918-.612 1.423-.23.967-.09 1.874.403 2.65-.596.33-1.611.444-1.804.451H1.5a1 1 0 0 0-1 1c0 1 .217 2.462.693 3.758.545 1.422 1.356 2.47 2.41 3.11 1.18.72 3.1 1.132 5.275 1.132.982.003 1.964-.086 2.93-.265a12.277 12.277 0 0 0 3.823-1.383 10.513 10.513 0 0 0 2.61-2.126c1.252-1.412 1.998-2.985 2.553-4.382l.007-.004c1.498.06 2.405-.519 2.894-1 .31-.292.55-.649.707-1.043l.098-.286-.236-.186c-.065-.051-.673-.509-1.954-.509-.339.002-.677.031-1.01.087-.248-1.692-1.653-2.518-1.716-2.555l-.345-.198ZM2.75 9a.25.25 0 0 0-.25.25v1.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-1.5A.25.25 0 0 0 4.25 9h-1.5Zm3 0a.25.25 0 0 0-.25.25v1.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-1.5A.25.25 0 0 0 7.25 9h-1.5Zm3 0a.25.25 0 0 0-.25.25v1.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-1.5a.25.25 0 0 0-.25-.25h-1.5Zm3 0a.25.25 0 0 0-.25.25v1.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-1.5a.25.25 0 0 0-.25-.25h-1.5Zm3 0a.25.25 0 0 0-.25.25v1.5c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-1.5a.25.25 0 0 0-.25-.25h-1.5Z"/></svg>',ubuntu:'<svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2A10,10 0 0,1 22,12M14.34,7.74C14.92,8.07 15.65,7.87 16,7.3C16.31,6.73 16.12,6 15.54,5.66C14.97,5.33 14.23,5.5 13.9,6.1C13.57,6.67 13.77,7.41 14.34,7.74M11.88,15.5C11.35,15.5 10.85,15.39 10.41,15.18L9.57,16.68C10.27,17 11.05,17.22 11.88,17.22C12.37,17.22 12.83,17.15 13.28,17.03C13.36,16.54 13.64,16.1 14.1,15.84C14.56,15.57 15.08,15.55 15.54,15.72C16.43,14.85 17,13.66 17.09,12.33L15.38,12.31C15.22,14.1 13.72,15.5 11.88,15.5M11.88,8.5C13.72,8.5 15.22,9.89 15.38,11.69L17.09,11.66C17,10.34 16.43,9.15 15.54,8.28C15.08,8.45 14.55,8.42 14.1,8.16C13.64,7.9 13.36,7.45 13.28,6.97C12.83,6.85 12.37,6.78 11.88,6.78C11.05,6.78 10.27,6.97 9.57,7.32L10.41,8.82C10.85,8.61 11.35,8.5 11.88,8.5M8.37,12C8.37,10.81 8.96,9.76 9.86,9.13L9,7.65C7.94,8.36 7.15,9.43 6.83,10.69C7.21,11 7.45,11.47 7.45,12C7.45,12.53 7.21,13 6.83,13.31C7.15,14.56 7.94,15.64 9,16.34L9.86,14.87C8.96,14.24 8.37,13.19 8.37,12M14.34,16.26C13.77,16.59 13.57,17.32 13.9,17.9C14.23,18.47 14.97,18.67 15.54,18.34C16.12,18 16.31,17.27 16,16.7C15.65,16.12 14.92,15.93 14.34,16.26M5.76,10.8C5.1,10.8 4.56,11.34 4.56,12C4.56,12.66 5.1,13.2 5.76,13.2C6.43,13.2 6.96,12.66 6.96,12C6.96,11.34 6.43,10.8 5.76,10.8Z"/></svg>',centos:'<svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19.07 14.93L22 12L19.07 9.07V4.93H14.93L12 2L9.07 4.93H4.93V9.07L2 12L4.93 14.93V19.07H9.07L12 22L14.93 19.07H19.07V14.93M21.41 12L19.07 14.34V12.46H13.69L13.23 12L13.69 11.54H19.07V9.66L21.41 12M18.66 14.76L17.32 16.09L14.11 12.87H18.66V14.76M12.46 13.1L12 12.65L11.54 13.1V12.46H10.9L11.36 12L10.9 11.54H11.54V10.9L12 11.36L12.46 10.9V11.54H13.1L12.65 12L13.1 12.46H12.46V13.1M14.11 11.13L17.32 7.91L18.66 9.24V11.13H14.11M18.66 5.35V8.65L17.32 7.32L13.5 11.13H12.87V10.5L16.68 6.68L15.35 5.35H18.66M12.87 9.89V5.35H14.76L16.09 6.68L12.87 9.89M12 2.59L14.34 4.93H12.46V10.31L12 10.77L11.54 10.31V4.93H9.66L12 2.59M11.13 9.89L7.91 6.68L9.24 5.35H11.13V9.89M5.35 5.35H8.65L7.32 6.68L11.13 10.5V11.13H10.5L6.68 7.32L5.35 8.65V5.35M5.35 9.24L6.68 7.91L9.89 11.13H5.35V9.24M2.59 12L4.93 9.66V11.54H10.31L10.77 12L10.31 12.46H4.93V14.34L2.59 12M9.89 12.87L6.68 16.09L5.35 14.76V12.87H9.89M5.35 18.66V15.35L6.68 16.68L10.5 12.87H11.13V13.5L7.32 17.32L8.65 18.65H5.35M11.13 14.11V18.66H9.24L7.91 17.32L11.13 14.11M12 21.41L9.66 19.07H11.54V13.69L12 13.23L12.46 13.69V19.07H14.34L12 21.41M12.87 14.11L16.09 17.32L14.76 18.66H12.87V14.11M15.35 18.66L16.68 17.32L12.87 13.5V12.87H13.5L17.32 16.68L18.65 15.35V18.66H15.35Z"/></svg>'};
   function card(k){var m=M[k];return '<div role="button" tabindex="0" class="eg-imeth" data-im="'+k+'"><span class="ic">'+IC[k]+'</span><span class="tx"><span class="t">'+m.t+'</span><span class="d">'+m.d+'</span></span>'+mi("chevron_right").replace('class="','class="eg-ichev ')+'</div>'}
   function wait(){var n=D.e.n;return D.conn?'<div class="eg-iwait ok">'+mi("check_circle")+'<span><b>'+n+' is connected.</b> First sync done: devices, dashboards and rule chains are on the edge.</span></div>'
     :'<div class="eg-iwait"><span class="eg-ispin"></span><span>Waiting for <b>'+n+'</b> to connect… This updates by itself.</span></div>'}
-  function body(){var e=D.e,v=e.v,s=D.step,h="";
+  /* a numbered step, and an optional block folded under it (as "[Optional]" in the platform's instructions) */
+  function S(t,h){return {t:t,h:h}}
+  function opt(t,h){return '<details class="eg-iopt"><summary>'+mi("chevron_right")+'<span>'+t+'</span></summary><div class="b">'+h+'</div></details>'}
+  function P(t){return '<p>'+t+'</p>'}
+  function uiStep(){return S("Open ThingsBoard Edge UI",P('Once the edge has started, open its web interface at <code>http://localhost:8080</code> (or <code>:18080</code> if you changed the bind ports). Log in with your <b>tenant credentials</b> from ThingsBoard Cloud.'))}
+  function ports(file){return opt("Running on the same machine as the ThingsBoard server? Change the bind ports",P('Make sure ports <b>18080</b>, <b>11883</b> and <b>15683–15688</b> are free, then run:')+code(file?"sed -i 's/8080:8080/18080:8080/; s/1883:1883/11883:1883/; s/5683-5688:5683-5688\\/udp/15683-15688:5683-5688\\/udp/' docker-compose.yml"
+      :"sudo sh -c 'cat <<EOL >> /etc/tb-edge/conf/tb-edge.conf\nexport HTTP_BIND_PORT=18080\nexport MQTT_BIND_PORT=11883\nexport COAP_BIND_PORT=15683\nexport LWM2M_ENABLED=false\nexport SNMP_ENABLED=false\nexport INTEGRATIONS_RPC_PORT=19090\nEOL'"))}
+  /* 7.12: the content of the platform's instructions (edge/instructions/install/{docker,ubuntu,centos}/instructions.md, 4.4), one screen */
+  function manual(){var e=D.e,K=key(e.n),SC=sec(e.n),deb=D.m==="ubuntu";
+    var conf="sudo sh -c 'cat <<EOL >> /etc/tb-edge/conf/tb-edge.conf\nexport CLOUD_ROUTING_KEY="+K+"\nexport CLOUD_ROUTING_SECRET="+SC+"\nexport CLOUD_RPC_HOST="+HOST+"\nexport CLOUD_RPC_PORT="+PORT+"\nexport CLOUD_RPC_SSL_ENABLED=true\nEOL'";
+    var pgc=opt("Changed the default PostgreSQL settings? Add the connection",code("sudo sh -c 'cat <<EOL >> /etc/tb-edge/conf/tb-edge.conf\nexport SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/tb_edge\nexport SPRING_DATASOURCE_USERNAME=postgres\nexport SPRING_DATASOURCE_PASSWORD=<PUT_YOUR_POSTGRESQL_PASSWORD_HERE>\nEOL'")+P('Replace <b>PUT_YOUR_POSTGRESQL_PASSWORD_HERE</b> with your PostgreSQL user password.'));
+    var java=S("Install Java 25 (OpenJDK)",code(deb?"sudo apt update && sudo apt install openjdk-25-jdk":"sudo dnf install -y java-25-openjdk")+P('Make it the default and check the version:')+code("sudo update-alternatives --config java\njava -version"));
+    var L,intro;
+    if(D.m==="docker"){intro='Install <a href="https://docs.docker.com/engine/install/" target="_blank">Docker CE</a> and <a href="https://docs.docker.com/compose/install/" target="_blank">Docker Compose</a> first. This setup uses the in-memory queue and a PostgreSQL database.';
+      L=[S("Create the Docker Compose file",code("nano docker-compose.yml")+P('Add these lines. The key and secret of this edge are already in them.')+code('services:\n  mytbedge:\n    restart: always\n    image: "thingsboard/tb-edge-pe:'+VER+'EDGEPE"\n    ports:\n      - "8080:8080"\n      - "1883:1883"\n      - "5683-5688:5683-5688/udp"\n    environment:\n      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tb-edge\n      EDGE_LICENSE_INSTANCE_DATA_FILE: /data/instance-edge-license.data\n      CLOUD_ROUTING_KEY: '+K+'\n      CLOUD_ROUTING_SECRET: '+SC+'\n      CLOUD_RPC_HOST: '+HOST+'\n      CLOUD_RPC_PORT: '+PORT+'\n      CLOUD_RPC_SSL_ENABLED: true\n    volumes:\n      - tb-edge-data:/data\n      - tb-edge-logs:/var/log/tb-edge\n  postgres:\n    restart: always\n    image: "postgres:16"\n    ports:\n      - "5432"\n    environment:\n      POSTGRES_DB: tb-edge\n      POSTGRES_PASSWORD: postgres\n    volumes:\n      - tb-edge-postgres-data:/var/lib/postgresql/data\n\nvolumes:\n  tb-edge-data:\n    name: tb-edge-data\n  tb-edge-logs:\n    name: tb-edge-logs\n  tb-edge-postgres-data:\n    name: tb-edge-postgres-data')+ports(1)),
+        S("Start ThingsBoard Edge",P('From the folder with <code>docker-compose.yml</code>:')+code("docker compose up -d && docker compose logs -f mytbedge")),uiStep()]}
+    else if(deb){intro='Requires <b>Ubuntu 22.04 LTS or newer</b> (OpenJDK 25). This setup uses a PostgreSQL database.';
+      L=[java,S("Configure the database",P('Install PostgreSQL 16:')+code("sudo apt install -y postgresql-common\nsudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh\nsudo apt update\nsudo apt -y install postgresql-16\nsudo service postgresql start")+P('Set the password of the main PostgreSQL user, then create the <code>tb_edge</code> database:')+code('sudo -u postgres psql -c "\\password"\necho "CREATE DATABASE tb_edge;" | psql -U postgres -d postgres -h 127.0.0.1 -W')),
+        S("Install ThingsBoard Edge",code("wget https://dist.thingsboard.io/tb-edge-"+VER+"pe.deb\nsudo dpkg -i tb-edge-"+VER+"pe.deb")),
+        S("Configure ThingsBoard Edge",P('Add the connection to the cloud:')+code(conf)+pgc+ports(0)),
+        S("Run the installation script",code("sudo /usr/share/tb-edge/bin/install/install.sh")),
+        S("Start ThingsBoard Edge",code("sudo service tb-edge start")),uiStep()]}
+    else{intro='Requires <b>RHEL / CentOS 9 or 10</b> (OpenJDK 25). This setup uses a PostgreSQL database.';
+      L=[S("Install the tools",code("sudo dnf install -y nano wget")),java,
+        S("Configure the database",P('Update the system and add the PostgreSQL repository for your version:')+code("sudo dnf update")+code("# RHEL/CentOS 9\nsudo dnf -y install https://download.postgresql.org/pub/repos/yum/reporpms/EL-9-x86_64/pgdg-redhat-repo-latest.noarch.rpm")+code("# RHEL/CentOS 10\nsudo dnf -y install https://download.postgresql.org/pub/repos/yum/reporpms/EL-10-x86_64/pgdg-redhat-repo-latest.noarch.rpm")+
+          P('Install and initialise PostgreSQL 16:')+code("sudo dnf -qy module disable postgresql && \\\nsudo dnf -y install postgresql16 postgresql16-server postgresql16-contrib && \\\nsudo /usr/pgsql-16/bin/postgresql-16-setup initdb && \\\nsudo systemctl enable --now postgresql-16")+
+          P('Set the password, switch local connections to MD5 and create the <code>tb_edge</code> database:')+code('sudo -u postgres psql -c "\\password"\nsudo sed -i \'s/^host\\s\\+all\\s\\+all\\s\\+127\\.0\\.0\\.1\\/32\\s\\+ident/host    all             all             127.0.0.1\\/32            md5/\' /var/lib/pgsql/16/data/pg_hba.conf\nsudo systemctl restart postgresql-16.service && psql -U postgres -d postgres -h 127.0.0.1 -W -c "CREATE DATABASE tb_edge;"')),
+        S("Install ThingsBoard Edge",code("wget https://dist.thingsboard.io/tb-edge-"+VER+"pe.rpm\nsudo rpm -Uvh tb-edge-"+VER+"pe.rpm")),
+        S("Configure ThingsBoard Edge",P('Add the connection to the cloud:')+code(conf)+pgc+ports(0)),
+        S("Run the installation script",code("sudo /usr/share/tb-edge/bin/install/install.sh")),
+        S("Start ThingsBoard Edge",code("sudo service tb-edge start")),uiStep()]}
+    return '<p class="eg-iexpl eg-iintro">'+intro+'</p>'+L.map(function(x,i){return '<div class="eg-isec"><span class="n">'+(i+1)+'</span><span class="h">'+x.t+'</span><div class="c">'+x.h+'</div></div>'}).join("")}
+  /* the agent's own start command (platform: "Run the agent container") */
+  function agentCmd(n){return "docker run -d \\\n  --name=tb-agent \\\n  --restart=always \\\n  -v /var/run/docker.sock:/var/run/docker.sock:ro \\\n  -v tb-agent-data:/root/.tb-agent \\\n  -v /:/host:ro \\\n  -e TB_SERVER_ADDR="+HOST+":"+PORT+" \\\n  -e TB_RPC_SSL_ENABLED=true \\\n  -e TB_AGENT_ROUTING_KEY="+key("agent:"+n)+" \\\n  -e TB_AGENT_ROUTING_SECRET="+sec("agent:"+n)+" \\\n  thingsboard/tb-remote-agent:1.0.4"}
+  function agentStart(){var n=D.ag,off=!D.agNew;
+    return (off?'<div class="eg-ioff">'+mi("cancel")+'<div><b>'+esc(n)+' is offline</b><span>It is not reachable right now. Start it on the target machine again; the connection resumes once the agent is back.</span></div></div>'
+        :'<h3 class="eg-ihead">Start '+esc(n)+' on the target machine</h3><p class="eg-iexpl">Run this command on the machine where the edge will run. The agent connects to ThingsBoard and appears as Online.</p>')+
+      '<div class="eg-isec"><span class="n">1</span><span class="h">Make sure Docker is installed on the target machine</span><div class="c"></div></div>'+
+      '<div class="eg-isec"><span class="n">2</span><span class="h">'+(off?'Run the agent container again':'Run the agent container')+'</span><div class="c">'+code(agentCmd(n))+'</div></div>'}
+  function agentNew(){var n=D.agName||"";return '<h3 class="eg-ihead">Add agent</h3><div class="eg-irows">'+
+      '<div class="eg-irow"><span class="lb">Name*</span><input class="eg-iin eg-iagname" placeholder="e.g. agent-plant-kyiv" value="'+esc(n)+'"></div>'+
+      '<div class="eg-irow"><span class="lb">Routing key</span><span class="eg-iro">'+key("agent:"+(n||"new"))+'</span><button class="eg-icp" title="Copy">'+mi("content_copy")+'</button></div>'+
+      '<div class="eg-irow"><span class="lb">Secret</span><span class="eg-iro">'+sec("agent:"+(n||"new"))+'</span><button class="eg-icp" title="Copy">'+mi("content_copy")+'</button></div>'+
+      '<div class="eg-irow"><span class="lb">Agent profile*</span><span class="eg-isel"><select class="eg-iin"><option selected>default</option></select></span></div>'+
+      '<div class="eg-irow"><span class="lb">Description</span><input class="eg-iin" placeholder="Optional"></div></div>'}
+  function body(){var e=D.e,s=D.step;
     if(s===0)return '<h3 class="eg-ihead">How will this edge run on the target machine?</h3><p class="eg-iexpl">You install <b>ThingsBoard Edge</b> for <b>'+e.n+'</b> on a machine at the site — a gateway, server or industrial PC. It runs the rule engine and dashboards locally, keeps devices working when the internet connection drops, and syncs data with the cloud when it is back.</p><div class="eg-imeths rows">'+card("agent")+card("docker")+card("ubuntu")+card("centos")+'</div>';
-    if(s===4)return '<h3 class="eg-ihead">'+(D.m==="agent"?'The agent started the edge':'Start the edge on the machine')+'</h3><p class="eg-itext">It connects to the cloud with its key and secret.</p>'+
-      (D.m==="docker"?code('docker compose logs -f mytbedge'):D.m!=="agent"?code('sudo service tb-edge start'):'')+wait();
-    if(D.m==="agent"){
-      /* 7.12: agents as radio rows (no dropdown); offline agents can't take the install */
-      if(s===1){var A=window.egAgents().slice().sort(function(x,y){return (y.on?1:0)-(x.on?1:0)}),nw="agent-"+slug(e.n).replace(/-\d+$/,"");
-        /* 7.12: a full-width table with its own scroll and a sticky header, as the platform tables */
-        return '<div class="eg-iheadrow"><h3 class="eg-ihead">Select the agent running on the target machine</h3><button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button mat-primary eg-inewbtn" data-agr="'+nw+' (new)">'+mi("add")+'<span class="mdc-button__label">Create new agent</span></button></div><div class="eg-itbl"><div class="eg-itr eg-ith"><span></span><span>Agent</span><span>Status</span></div>'+A.map(function(a){var on=D.ag===a.n;return '<label class="eg-itr eg-iradio'+(a.on?'':' off')+(on?' on':'')+'" data-agr="'+a.n+'"><span class="rd"></span><span class="nm">'+a.n+'</span><span class="eg-iost"><i class="eg-idot'+(a.on?' on':'')+'"></i>'+(a.on?'Online':'Offline')+'</span></label>'}).join("")+'</div>'}
-      /* 7.12: the application as rows, as the cards on the page (label | value) */
-      if(s===2)return '<h3 class="eg-ihead">Review the application the agent will run on '+D.ag+'</h3><div class="eg-irows">'+
-        '<div class="eg-irow"><span class="lb">Application name</span><input class="eg-iin" value="tb-edge-'+slug(e.n)+'"></div>'+
-        '<div class="eg-irow"><span class="lb">Edge version</span><span class="eg-isel"><select class="eg-iin"><option selected>4.4.0PE (latest)</option><option>4.3.0PE</option><option>4.2.0PE</option></select></span></div>'+
-        '<div class="eg-irow"><span class="lb">Cloud host</span><input class="eg-iin" value="thingsboard.cloud"></div>'+
-        '<div class="eg-irow"><span class="lb">Cloud RPC port</span><input class="eg-iin" value="7070"></div>'+
-        '<div class="eg-irow"><span class="lb">Edge key / secret</span><span class="vv">Filled in automatically</span></div></div>';
-      var L=["Save application","Pull image","Create container","Start edge"];
-      return '<h3 class="eg-ihead">The agent saves the application and installs it on the target machine</h3><div class="eg-iprog">'+L.map(function(l,i){var c=i<D.inst?"done":(D.go&&i===D.inst)?"run":"";
-        return '<div class="eg-ipr '+c+'">'+(c==="done"?mi("check_circle"):c==="run"?'<span class="eg-ispin"></span>':mi("radio_button_unchecked"))+'<span>'+l+'</span></div>'}).join("")+'</div>'}
-    if(D.m!=="agent"){var dk=D.m==="docker",deb=D.m==="ubuntu",S2=dk?[["Prepare","Docker and Docker Compose must be installed on the machine. Check:",code('docker --version\ndocker compose version')],
-        ["Configure",'Create <code>docker-compose.yml</code> in a new folder. The key and secret of this edge are already in it.',code('services:\n  mytbedge:\n    restart: always\n    image: "thingsboard/tb-edge-pe:'+v+'PE"\n    ports:\n      - "8080:8080"\n      - "1883:1883"\n    environment:\n      '+cfg().replace(/\n/g,"\n      ")+'\n    volumes:\n      - tb-edge-data:/data\n      - tb-edge-logs:/var/log/tb-edge')],
-        ["Start","From the same folder:",code('docker compose up -d')]]
-      :[["Install Java 17","",code(deb?'sudo apt update\nsudo apt install openjdk-17-jdk-headless':'sudo dnf install java-17-openjdk-headless')],
-        ["Install the edge","",code(deb?'wget https://dist.thingsboard.io/tb-edge-'+v+'pe.deb\nsudo dpkg -i tb-edge-'+v+'pe.deb':'wget https://dist.thingsboard.io/tb-edge-'+v+'pe.rpm\nsudo rpm -Uvh tb-edge-'+v+'pe.rpm')],
-        ["Configure",'Add the connection settings to <code>/etc/tb-edge/conf/tb-edge.conf</code>:',code(cfg().replace(/: /g,"=").replace(/^/gm,"export "))],
-        ["Start","",code('sudo service tb-edge start')]];
-      /* 7.12 manual install: all commands on one screen, the connection check under them */
-      return S2.map(function(x,i){return '<div class="eg-isec"><span class="n">'+(i+1)+'</span><span class="h">'+x[0]+'</span><div class="c">'+(x[1]?'<p>'+x[1]+'</p>':'')+x[2]+'</div></div>'}).join("")}
-    if(D.m==="docker"){
-      if(s===1)return '<p class="eg-itext">Docker and Docker Compose must be installed on the machine. Check:</p>'+code('docker --version\ndocker compose version');
-      if(s===2)return '<p class="eg-itext">Create <code>docker-compose.yml</code> in a new folder. The key and secret of this edge are already in it.</p>'+code('services:\n  mytbedge:\n    restart: always\n    image: "thingsboard/tb-edge-pe:'+v+'PE"\n    ports:\n      - "8080:8080"\n      - "1883:1883"\n    environment:\n      '+cfg().replace(/\n/g,"\n      ")+'\n    volumes:\n      - tb-edge-data:/data\n      - tb-edge-logs:/var/log/tb-edge');
-      return '<p class="eg-itext">Start the edge from the same folder:</p>'+code('docker compose up -d')}
-    var deb=D.m==="ubuntu";
-    if(s===1)return '<p class="eg-itext">Install Java 17:</p>'+code(deb?'sudo apt update\nsudo apt install openjdk-17-jdk-headless':'sudo dnf install java-17-openjdk-headless');
-    if(s===2)return '<p class="eg-itext">Download and install the edge package:</p>'+code(deb?'wget https://dist.thingsboard.io/tb-edge-'+v+'pe.deb\nsudo dpkg -i tb-edge-'+v+'pe.deb':'wget https://dist.thingsboard.io/tb-edge-'+v+'pe.rpm\nsudo rpm -Uvh tb-edge-'+v+'pe.rpm');
-    return '<p class="eg-itext">Add the connection settings to <code>/etc/tb-edge/conf/tb-edge.conf</code>:</p>'+code(cfg().replace(/: /g,"=").replace(/^/gm,"export "))}
-  function foot(){var s=D.step,back=s>0&&!(D.go&&D.inst<4)?btn("eg-iback","Back",0,0,"chevron_left"):'<span></span>',r;
-    if(s===4||(s>=1&&D.m!=="agent"))r=btn("eg-idone",D.conn?"Done":"Close",!!D.conn);
-    else if(D.m==="agent"&&s===3)r=D.inst>=4?btn("eg-inext","Next",1,0,"chevron_right",1):btn("eg-iinst","Install",1,!!D.go);
-    else r=btn("eg-inext","Next",1,s===0?!D.m:(D.m==="agent"&&s===1&&!D.ag),"chevron_right",1);
-    var st=(s>=1&&D.m&&D.m!=="agent")?'<span class="eg-ifst'+(D.conn?' ok':'')+'">'+(D.conn?mi("check_circle")+'<b>'+D.e.n+' is connected</b> · first sync done':'<span class="eg-ispin"></span>Waiting for <b>'+D.e.n+'</b> to connect…')+'</span>':''; /* manual: the live connection check sits in the footer, always in view */
+    if(D.m!=="agent")return manual();
+    if(s===4)return '<h3 class="eg-ihead">The agent started the edge</h3><p class="eg-itext">It connects to the cloud with its key and secret. Then its own UI opens at <code>http://localhost:8080</code> on that machine — log in with your tenant credentials.</p>'+wait();
+    if(s===1){if(D.sub==="new")return agentNew();if(D.sub==="start")return agentStart();
+      var A=window.egAgents().slice().sort(function(x,y){return (y.on?1:0)-(x.on?1:0)});
+      return '<div class="eg-iheadrow"><h3 class="eg-ihead">Select the agent running on the target machine</h3><button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button mat-primary eg-inewbtn">'+mi("add")+'<span class="mdc-button__label">Create new agent</span></button></div><div class="eg-itbl"><div class="eg-itr eg-ith"><span></span><span>Agent</span><span>Status</span></div>'+A.map(function(a){var on=D.ag===a.n;return '<label class="eg-itr eg-iradio'+(a.on?'':' offl')+(on?' on':'')+'" data-agr="'+a.n+'" data-on="'+(a.on?1:0)+'"><span class="rd"></span><span class="nm">'+a.n+'</span><span class="eg-iost"><i class="eg-idot'+(a.on?' on':'')+'"></i>'+(a.on?'Online':'Offline')+'</span></label>'}).join("")+'</div>'}
+    if(s===2)return '<h3 class="eg-ihead">Review the application the agent will run on '+esc(D.ag)+'</h3><div class="eg-irows">'+
+      '<div class="eg-irow"><span class="lb">Application name</span><input class="eg-iin" value="tb-edge-'+slug(e.n)+'"></div>'+
+      '<div class="eg-irow"><span class="lb">Edge version</span><span class="eg-isel"><select class="eg-iin"><option selected>'+VER+'EDGEPE (latest)</option><option>4.3.0.5EDGEPE</option></select></span></div>'+
+      '<div class="eg-irow"><span class="lb">Cloud host</span><input class="eg-iin" value="'+HOST+'"></div>'+
+      '<div class="eg-irow"><span class="lb">Cloud RPC port</span><input class="eg-iin" value="'+PORT+'"></div>'+
+      '<div class="eg-irow"><span class="lb">Edge key / secret</span><span class="vv">Filled in automatically</span></div></div>';
+    var L=["Save application","Pull image","Create container","Start edge"];
+    return '<h3 class="eg-ihead">The agent saves the application and installs it on the target machine</h3><div class="eg-iprog">'+L.map(function(l,i){var c=i<D.inst?"done":(D.go&&i===D.inst)?"run":"";
+      return '<div class="eg-ipr '+c+'">'+(c==="done"?mi("check_circle"):c==="run"?'<span class="eg-ispin"></span>':mi("radio_button_unchecked"))+'<span>'+l+'</span></div>'}).join("")+'</div>'}
+  function foot(){var s=D.step,r,st="",back=btn("eg-iback","Back",0,0,"chevron_left");
+    if(D.m!=="agent"){r=btn("eg-idone",D.conn?"Done":"Close",!!D.conn);st='<span class="eg-ifst'+(D.conn?' ok':'')+'">'+(D.conn?mi("check_circle")+'<b>'+D.e.n+' is connected</b> · first sync done':'<span class="eg-ispin"></span>Waiting for <b>'+D.e.n+'</b> to connect…')+'</span>'}
+    else if(s===1&&D.sub==="new")r=btn("eg-iadd","Add",1,!(D.agName||"").trim());
+    else if(s===1&&D.sub==="start"){r=btn("eg-inext","Next",1,!D.agUp,"chevron_right",1);st='<span class="eg-ifst'+(D.agUp?' ok':'')+'">'+(D.agUp?mi("check_circle")+'<b>'+esc(D.ag)+' is online</b>':'<span class="eg-ispin"></span>Waiting for <b>'+esc(D.ag)+'</b> to come online…')+'</span>'}
+    else if(s===1)r=btn("eg-inext","Next",1,!D.ag,"chevron_right",1);
+    else if(s===3){if(D.go&&D.inst<4)back='<span></span>';r=D.inst>=4?btn("eg-inext","Next",1,0,"chevron_right",1):btn("eg-iinst","Install",1,!!D.go)}
+    else if(s===4)r=btn("eg-idone",D.conn?"Done":"Close",!!D.conn);
+    else r=btn("eg-inext","Next",1,0,"chevron_right",1);
     return back+st+'<span class="r">'+r+'</span>'}
-  function render(){var d=document.getElementById("egIcDlg");if(!d)return;var h2=d.querySelector(".eg-dlg-head h2");if(h2)h2.textContent=D.step===0||!D.m?"Install edge":{agent:"Install with ThingsBoard Agent",docker:"Install with Docker",ubuntu:"Install on Ubuntu",centos:"Install on CentOS / RHEL"}[D.m];var it=d.querySelector(".eg-itabs");var noSt=D.step===0||D.m!=="agent";it.style.display=noSt?"none":"";it.innerHTML=noSt?"":stepper(); /* the stepper only for the agent: manual install is one screen */d.querySelector(".eg-ibody").innerHTML=body();var ft=d.querySelector(".eg-dlg-foot");ft.style.display=D.step===0?"none":"";ft.innerHTML=D.step===0?"":foot(); /* the method screen has no footer: the card is the action */
-    if((D.step===4||(D.step>=1&&D.m!=="agent"))&&!D.conn&&!D.ct)D.ct=setTimeout(function(){D.conn=1;render()},3500)}
-  function close(){var b=document.getElementById("egIcBd");if(b)b.remove();var p=document.getElementById("egIcDD");if(p)p.remove();clearInterval(D.t);clearTimeout(D.ct)}
-  window.egOpenInstall=function(id){close();D={m:"",step:0,ag:"",inst:0,e:window.egIcEdge(id)};
+  function render(){var d=document.getElementById("egIcDlg");if(!d)return;var h2=d.querySelector(".eg-dlg-head h2");if(h2)h2.textContent=D.step===0||!D.m?"Install edge":{agent:"Install with ThingsBoard Agent",docker:"Install with Docker",ubuntu:"Install on Ubuntu",centos:"Install on CentOS / RHEL"}[D.m];
+    var it=d.querySelector(".eg-itabs"),noSt=D.step===0||D.m!=="agent";it.style.display=noSt?"none":"";it.innerHTML=noSt?"":stepper();
+    var bd=d.querySelector(".eg-ibody"),st=bd.scrollTop,same=bd.__k===D.m+D.step+D.sub;bd.innerHTML=body();bd.__k=D.m+D.step+D.sub;if(same)bd.scrollTop=st;
+    var ft=d.querySelector(".eg-dlg-foot");ft.style.display=D.step===0?"none":"";ft.innerHTML=D.step===0?"":foot();
+    if((D.step===4||(D.step>=1&&D.m!=="agent"))&&!D.conn&&!D.ct)D.ct=setTimeout(function(){D.conn=1;render()},3500);
+    if(D.m==="agent"&&D.step===1&&D.sub==="start"&&!D.agUp&&!D.at)D.at=setTimeout(function(){D.agUp=1;render()},4000)}
+  function close(){var b=document.getElementById("egIcBd");if(b)b.remove();clearInterval(D.t);clearTimeout(D.ct);clearTimeout(D.at)}
+  window.egOpenInstall=function(id){close();D={m:"",step:0,ag:"",sub:"",inst:0,e:window.egIcEdge(id)};
     var bd=document.createElement("div");bd.id="egIcBd";bd.className="eg-dlg-bd";
     bd.innerHTML='<div class="eg-dlg" id="egIcDlg" role="dialog" aria-label="Install edge"><div class="eg-dlg-head"><h2>Install edge</h2><button class="eg-dlg-x" title="Close">'+mi("close")+'</button></div>'+
       '<div class="eg-itabs"></div><div class="eg-ibody"></div><div class="eg-dlg-foot"></div></div>';
     document.body.appendChild(bd);render();
+    bd.addEventListener("input",function(ev){if(ev.target.classList.contains("eg-iagname")){D.agName=ev.target.value;var a=bd.querySelector(".eg-iadd");if(a)a.disabled=!D.agName.trim();
+      var ro=bd.querySelectorAll(".eg-iro");if(ro.length===2){ro[0].textContent=key("agent:"+(D.agName||"new"));ro[1].textContent=sec("agent:"+(D.agName||"new"))}}});
     bd.addEventListener("click",function(ev){var t=ev.target;
       if(t===bd||t.closest(".eg-dlg-x")||t.closest(".eg-idone")){close();return}
-      var ar=t.closest("[data-agr]");if(ar){if(ar.classList.contains("off"))return;D.ag=ar.getAttribute("data-agr");render();return}
-      var mc=t.closest("[data-im]");if(mc){if(D.m!==mc.getAttribute("data-im")){D.m=mc.getAttribute("data-im");D.ag="";D.inst=0;D.go=0}D.step=1;render();return} /* 7.12: a click on a method card goes straight on */
-      if(t.closest(".eg-icopy")){var b=t.closest(".eg-icopy");b.innerHTML=mi("check");setTimeout(function(){b.innerHTML=mi("content_copy")},1200);return}
-      if(t.closest(".eg-icreate")){ev.stopPropagation();D.ag="agent-"+slug(D.e.n).replace(/-\d+$/,"")+" (new)";render();return}
-      var f=t.closest(".eg-iagent");if(f){var p=document.getElementById("egIcDD");if(p){p.remove();f.classList.remove("open");return}
-        f.classList.add("open");p=document.createElement("div");p.id="egIcDD";p.className="eg-icdd";
-        var A=window.egAgents();p.innerHTML=A.map(function(a){return '<div class="eg-ddopt eg-iopt'+(D.ag===a.n?' sel':'')+'" data-ag="'+a.n+'"><span class="eg-idot'+(a.on?' on':'')+'"></span>'+a.n+'<span class="eg-iost">'+(a.on?'Online':'Offline')+'</span></div>'}).join("")||'<div class="eg-ddopt">No agents yet</div>';
-        var r=f.getBoundingClientRect();p.style.left=r.left+"px";p.style.top=(r.bottom+4)+"px";p.style.width=r.width+"px";document.body.appendChild(p);
-        p.addEventListener("click",function(e2){var o=e2.target.closest("[data-ag]");if(!o)return;D.ag=o.getAttribute("data-ag");p.remove();render()});return}
-      var dd=document.getElementById("egIcDD");if(dd){dd.remove();var o=bd.querySelector(".eg-iagent.open");if(o)o.classList.remove("open")}
-      if(t.closest(".eg-inext")&&!t.closest("[disabled]")){D.step++;render();return}
-      if(t.closest(".eg-iback")){D.step=D.m!=="agent"?0:D.step-1;if(D.step<4){clearTimeout(D.ct);D.ct=0;D.conn=0}render();return}
+      if(t.closest("summary"))return;
+      var ar=t.closest("[data-agr]");if(ar){D.ag=ar.getAttribute("data-agr");D.agOn=ar.getAttribute("data-on")==="1";D.agNew=0;render();return}
+      if(t.closest(".eg-inewbtn")){D.sub="new";D.agName="";render();var i=bd.querySelector(".eg-iagname");if(i)i.focus();return}
+      if(t.closest(".eg-iadd")&&!t.closest("[disabled]")){D.ag=D.agName.trim();D.agNew=1;D.sub="start";D.agUp=0;clearTimeout(D.at);D.at=0;render();return}
+      var mc=t.closest("[data-im]");if(mc){if(D.m!==mc.getAttribute("data-im")){D.m=mc.getAttribute("data-im");D.ag="";D.sub="";D.inst=0;D.go=0}D.step=1;render();return}
+      var cp=t.closest(".eg-icopy,.eg-icp");if(cp){cp.innerHTML=mi("check");setTimeout(function(){cp.innerHTML=mi("content_copy")},1200);return}
+      if(t.closest(".eg-inext")&&!t.closest("[disabled]")){
+        if(D.step===1&&!D.sub&&D.ag&&!D.agOn){D.sub="start";D.agUp=0;clearTimeout(D.at);D.at=0;render();return} /* offline agent: start it again first */
+        D.step++;D.sub="";render();return}
+      if(t.closest(".eg-iback")){if(D.m==="agent"&&D.step===1&&D.sub){D.sub="";clearTimeout(D.at);D.at=0;render();return}
+        D.step=D.m!=="agent"?0:D.step-1;if(D.step<4){clearTimeout(D.ct);D.ct=0;D.conn=0}render();return}
       if(t.closest(".eg-iinst")&&!t.closest("[disabled]")){D.inst=0;D.go=1;render();D.t=setInterval(function(){D.inst++;render();if(D.inst>=4){clearInterval(D.t);D.go=0;render()}},800);return}
     });
     document.addEventListener("keydown",function k(ev){if(ev.key==="Escape"){close();document.removeEventListener("keydown",k)}})};
