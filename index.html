@@ -13154,8 +13154,8 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
   function step1(){return window.egXBan("edge")+'<div class="eg-irows eg-xform">'+
       row("Name*",'<input class="eg-iin eg-aename" placeholder="e.g. Plant Kyiv" value="'+esc(A.name)+'">')+
       row("Edge type*",'<span class="eg-isel"><select class="eg-iin eg-aetype">'+TYPES.map(function(t){return '<option'+(t===A.type?" selected":"")+'>'+t+'</option>'}).join("")+'</select></span>')+
-      row("Edge key",'<span class="eg-iro">'+A.key+'</span><button type="button" class="eg-icp" title="Copy">'+mi("content_copy")+'</button>')+
-      row("Edge secret",'<span class="eg-iro">'+A.sec+'</span><button type="button" class="eg-icp" title="Copy">'+mi("content_copy")+'</button>')+
+      row("Edge key",'<span class="eg-xsec2" data-v="'+A.key+'">'+"•".repeat(16)+'</span><button type="button" class="eg-xeye" title="Show">'+mi("visibility")+'</button><button type="button" class="eg-icp" title="Copy">'+mi("content_copy")+'</button>')+
+      row("Edge secret",'<span class="eg-xsec2" data-v="'+A.sec+'">'+"•".repeat(16)+'</span><button type="button" class="eg-xeye" title="Show">'+mi("visibility")+'</button><button type="button" class="eg-icp" title="Copy">'+mi("content_copy")+'</button>')+
       row("Label",'<input class="eg-iin eg-aelabel" placeholder="Optional" value="'+esc(A.label)+'">')+
       row("Description",'<input class="eg-iin eg-aedesc" placeholder="Optional" value="'+esc(A.desc)+'">')+ownerRows()+'</div>'}
   function chips(){return A.groups.map(function(g,i){return '<span class="eg-xchip">'+esc(g)+'<button type="button" data-rmg="'+i+'" title="Remove">'+mi("close")+'</button></span>'}).join("")}
@@ -13197,7 +13197,8 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       if(t===bd||t.closest(".eg-dlg-x")||t.closest(".eg-aecancel")){bd.remove();return}
       if(!t.closest(".eg-xchips"))dd(null);
       if(t.closest(".eg-aehelp")){if(hid("edge")&&A.step===1)window.egXToggle("edge",true);else toast("Help page — not wired in this prototype");return}
-      var cp=t.closest(".eg-icp");if(cp){cp.innerHTML=mi("check");setTimeout(function(){cp.innerHTML=mi("content_copy")},1200);return}
+      var ey=t.closest(".eg-xeye");if(ey){var sv=ey.previousElementSibling,shown=ey.classList.toggle("on");sv.textContent=shown?sv.getAttribute("data-v"):"•".repeat(16);sv.classList.toggle("shown",shown);ey.innerHTML=mi(shown?"visibility_off":"visibility");ey.title=shown?"Hide":"Show";return}
+      var cp=t.closest(".eg-icp");if(cp){var sv2=cp.parentNode.querySelector(".eg-xsec2");try{sv2&&navigator.clipboard&&navigator.clipboard.writeText(sv2.getAttribute("data-v")).catch(function(){})}catch(x){}cp.innerHTML=mi("check");setTimeout(function(){cp.innerHTML=mi("content_copy")},1200);toast((cp.closest(".eg-irow").querySelector(".lb").textContent)+" copied");return}
       if(t.closest(".eg-aenext")&&!t.closest("[disabled]")){A.step=2;render();return}
       if(t.closest(".eg-aeback")){A.step=1;render();return}
       var st=t.closest("[data-aestep]");if(st){var k=+st.getAttribute("data-aestep");if(k===1||A.name.trim()){A.step=k;render()}return}
@@ -13451,6 +13452,56 @@ html body #egIcDlg .eg-imeths.rows .eg-imeth .ic .eg-tbag .bot .mat-icon{font-si
 html body .eg-tbag{color:inherit!important}
 html body .eg-tbag .bot{box-shadow:none!important}
 html body #egIcDlg .eg-imeths.rows .eg-imeth .ic .eg-tbag .bot .mat-icon{color:inherit!important}
+
+/* fx214: Groups toolbar spaced like the Edges toolbar (12px sides, 16px search→Filter, 12px refresh→Add) + Filter */
+#egGroups mat-toolbar{padding:0 12px!important}
+#egGroups .mat-toolbar-tools{gap:0!important}
+#egGroups .eg-gfilter{margin-left:16px;position:relative}
+#egGroups .eg-grefresh{margin-left:auto}
+#egGroups .pl-3{padding-left:12px!important}
+.eg-gfdot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#00695c}
+.eg-gfpop{position:fixed;z-index:2147480001;min-width:200px;padding:8px 0;background:#fff;border-radius:4px;box-shadow:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12);font:400 14px/20px Roboto,sans-serif}
+.eg-gfpop .h{padding:8px 16px 4px;font-weight:500;color:rgba(0,0,0,.87)}
+.eg-gfpop label{display:flex;align-items:center;gap:12px;height:40px;padding:0 16px;cursor:pointer;color:rgba(0,0,0,.87)}
+.eg-gfpop label:hover{background:rgba(0,0,0,.04)}
+.eg-gfpop input{accent-color:#00695c;width:18px;height:18px;margin:0}
+/* fx214: Install dialog: a fixed height only while a list is shown (methods, agents table); the short steps fit their content */
+#egIcDlg{height:auto!important;max-height:min(720px,calc(100vh - 48px))!important}
+#egIcDlg:has(.eg-itbl),#egIcDlg:has(.eg-imeths){height:min(720px,calc(100vh - 48px))!important}
+/* fx214: Material-like select (trigger + panel) instead of the browser dropdown */
+.eg-msel{position:relative;flex:1 1 auto;min-width:0;height:40px;display:flex;align-items:center;padding:0 36px 0 12px;border:1px solid rgba(0,0,0,.12);border-radius:4px;background:#fff;box-sizing:border-box;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;user-select:none}
+.eg-msel:hover{border-color:rgba(0,0,0,.87)}
+.eg-msel.open{border-color:#00695c;box-shadow:inset 0 0 0 1px #00695c}
+.eg-msel .v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eg-msel .ar{position:absolute;right:12px;top:50%;margin-top:-2px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:5px solid rgba(0,0,0,.54)}
+.eg-msel.open .ar{border-top-color:#00695c}
+.eg-msel.dis{color:rgba(0,0,0,.38);cursor:default;background:rgba(0,0,0,.02)}
+.eg-mselp{position:fixed;z-index:2147480002;max-height:256px;overflow:auto;padding:8px 0;background:#fff;border-radius:4px;box-shadow:0 5px 5px -3px rgba(0,0,0,.2),0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12)}
+.eg-mselp .o{height:48px;display:flex;align-items:center;padding:0 16px;font:400 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer;white-space:nowrap}
+.eg-mselp .o:hover{background:rgba(0,0,0,.04)}
+.eg-mselp .o.sel{color:#00695c;background:rgba(0,105,92,.08)}
+select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important}
+
+/* fx216: Link agent application — two table steps, same look as the agent step of Install */
+#egLkDlg{width:min(800px,calc(100vw - 48px))!important;height:min(640px,calc(100vh - 48px))!important;max-height:none!important}
+#egLkDlg .eg-itabs{height:64px;padding:0 24px;display:flex;align-items:center;box-sizing:border-box;flex:none}
+#egLkDlg .eg-istepper{padding:0;flex:1 1 auto}
+#egLkDlg .eg-isicon{display:inline-flex!important;align-items:center;justify-content:center;line-height:1}
+#egLkDlg .eg-isicon .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;margin:0!important}
+#egLkDlg .eg-ibody{flex:1 1 auto!important;min-height:0;display:flex;flex-direction:column;padding:4px 24px 0!important;overflow:hidden}
+#egLkDlg .eg-ihead{margin:4px 0 16px;font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);flex:none}
+#egLkDlg .eg-itbl{margin:0 -24px;border-top:1px solid rgba(0,0,0,.12);flex:1 1 auto;min-height:0;overflow:auto}
+#egLkDlg .eg-lktbl .eg-itr{grid-template-columns:52px minmax(0,1fr) 140px 120px}
+#egLkDlg .eg-itbl:has(+.eg-iexpl){flex:0 1 auto}
+.eg-lkln{margin-left:8px;font-size:12px;color:rgba(0,0,0,.54)}
+
+/* fx217: Add edge: key and secret as masked plain text with show / copy, like the edge page */
+.eg-xsec2{flex:1 1 auto;min-width:0;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);letter-spacing:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.eg-xsec2.shown{font-family:"Roboto Mono",monospace;letter-spacing:0;font-size:13px}
+.eg-xeye.eg-xeye{flex:none;position:relative;width:40px!important;height:40px!important;padding:0!important;border:0;background:none;border-radius:50%;color:rgba(0,0,0,.54);cursor:pointer;display:inline-grid!important;place-items:center}
+.eg-xeye.eg-xeye>span{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;transform:none!important;border-radius:50%!important}
+.eg-xeye.eg-xeye>.mat-mdc-button-touch-target{display:none!important}
+.eg-xeye .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;margin:0!important;position:relative;z-index:1}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
@@ -13501,13 +13552,13 @@ html body #egIcDlg .eg-imeths.rows .eg-imeth .ic .eg-tbag .bot .mat-icon{color:i
   /* ---------- groups table ---------- */
   function cb(on,cls,attr){return '<span class="eg-gcb'+(on===1?" on":on===2?" mix":"")+(cls?" "+cls:"")+'"'+(attr||"")+'></span>'}
   function renderGroups(){var sc=document.getElementById("egGroups");if(!sc)return;
-    var q=UI.q.toLowerCase(),L=G().filter(function(g){return !g.all&&(!q||g.n.toLowerCase().indexOf(q)>=0)});
+    var q=UI.q.toLowerCase(),L=G().filter(function(g){return !g.all&&(!q||g.n.toLowerCase().indexOf(q)>=0)&&(!UI.vis||(UI.vis==="pub")===!!g.pub)});
     var selN=Object.keys(UI.sel).filter(function(k){return UI.sel[k]}).length,selectable=L.filter(function(g){return !g.all});
     var allSel=selectable.length&&selectable.every(function(g){return UI.sel[g.id]});
     sc.classList.toggle("sel",selN>0);
     var keepQ=document.activeElement&&document.activeElement.id==="egGQ";
     sc.innerHTML='<div class="eg-gfill"><div class="tb-entity-table-content tb-outlined-border"><mat-toolbar class="mat-toolbar mat-mdc-table-toolbar"><div class="mat-toolbar-tools">'+
-      '<label class="eg-search eg-tsearch eg-gnorm"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">search</mat-icon><input id="egGQ" placeholder="Search edge groups" autocomplete="off" value="'+esc(UI.q)+'"></label>'+
+      '<label class="eg-search eg-tsearch eg-gnorm"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">search</mat-icon><input id="egGQ" placeholder="Search edge groups" autocomplete="off" value="'+esc(UI.q)+'"></label>'+'<button type="button" class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button mat-primary eg-gnorm eg-gfilter'+(UI.vis?' on':'')+'">'+mi("filter_list")+'<span class="mdc-button__label">Filter</span>'+(UI.vis?'<i class="eg-gfdot"></i>':'')+'</button>'+
       '<span class="eg-gsel">'+selN+' edge group'+(selN===1?"":"s")+' selected</span><span class="flex-1" style="flex:1"></span>'+
       '<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-gdelsel" title="Delete edge groups">'+mi("delete")+'</button>'+
       '<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-gnorm eg-grefresh" title="Refresh">'+mi("refresh")+'</button>'+
@@ -13526,14 +13577,15 @@ html body #egIcDlg .eg-imeths.rows .eg-imeth .ic .eg-tbag .bot .mat-icon{color:i
   function row(lb,ctl){return '<div class="eg-irow"><span class="lb">'+lb+'</span>'+ctl+'</div>'}
   var D={};
   var CUST=["Customer A","Customer B","Customer C"];
-  function dlgBody(){if(D.step===1)return '<div class="eg-irows eg-xform">'+row("Name*",'<input class="eg-iin eg-agname" placeholder="e.g. Plant edges" value="'+esc(D.n)+'"'+(D.all?" disabled":"")+'>')+row("Description",'<input class="eg-iin eg-agdesc" placeholder="Optional" value="'+esc(D.d)+'">')+'</div>';
-    return '<div class="eg-irows eg-xform">'+row("Share",'<label class="eg-xcheck"><input type="checkbox" class="eg-agsh"'+(D.sh?" checked":"")+'>Share this group with a customer</label>')+
+  function dlgBody(){var det=row("Name*",'<input class="eg-iin eg-agname" placeholder="e.g. Plant edges" value="'+esc(D.n)+'"'+(D.all?" disabled":"")+'>')+row("Description",'<input class="eg-iin eg-agdesc" placeholder="Optional" value="'+esc(D.d)+'">');
+    if(D.edit)return '<div class="eg-irows eg-xform">'+det+'</div>';
+    return '<div class="eg-irows eg-xform">'+det+'<div class="eg-xsec"><span class="t">Share</span><span class="o">Optional</span></div>'+row("Share",'<label class="eg-xcheck"><input type="checkbox" class="eg-agsh"'+(D.sh?" checked":"")+'>Share this group with a customer</label>')+
       (D.sh?row("Customer*",'<span class="eg-isel"><select class="eg-iin eg-agcu">'+CUST.map(function(c){return '<option'+(c===D.cu?" selected":"")+'>'+c+'</option>'}).join("")+'</select></span>')+
       row("Permissions",'<span class="eg-xradio"><label><input type="radio" name="egAgPm" value="read"'+(D.pm!=="write"?" checked":"")+'>Read</label><label><input type="radio" name="egAgPm" value="write"'+(D.pm==="write"?" checked":"")+'>Write</label></span>'):'')+'</div>'}
-  function dlgStepper(){if(D.edit)return '';var d=D.step>1;return '<div class="eg-istepper"><div class="eg-istep '+(d?"done":"on")+'" data-agstep="1"><span class="eg-isicon">'+(d?mi("check"):"1")+'</span><span class="eg-islabel">Group details</span></div><div class="eg-isline"></div><div class="eg-istep '+(d?"on":"")+'" data-agstep="2"><span class="eg-isicon">2</span><span class="eg-islabel">Share<small>Optional</small></span></div></div>'}
+  function dlgStepper(){return ''; /* fx215: one page, no steps */var d=D.step>1;return '<div class="eg-istepper"><div class="eg-istep '+(d?"done":"on")+'" data-agstep="1"><span class="eg-isicon">'+(d?mi("check"):"1")+'</span><span class="eg-islabel">Group details</span></div><div class="eg-isline"></div><div class="eg-istep '+(d?"on":"")+'" data-agstep="2"><span class="eg-isicon">2</span><span class="eg-islabel">Share<small>Optional</small></span></div></div>'}
   function dlgFoot(){var ok=!!(D.n||"").trim();if(D.edit)return btn("eg-agcancel","Cancel")+'<span class="r">'+btn("eg-agsave","Save","p",!ok)+'</span>';
-    return (D.step===1?btn("eg-agcancel","Cancel"):btn("eg-agback","Back",0,0,"chevron_left"))+'<span class="r">'+(D.step===1?btn("eg-agnext","Next: Share","s",!ok):"")+btn("eg-agadd","Add","p",!ok)+'</span>'}
-  function dlgRender(){var d=document.getElementById("egAgDlg");if(!d)return;var t=d.querySelector(".eg-itabs");t.innerHTML=dlgStepper();t.style.display=D.edit?"none":"";d.querySelector(".eg-ibody").innerHTML=dlgBody();d.querySelector(".eg-dlg-foot").innerHTML=dlgFoot()}
+    return btn("eg-agcancel","Cancel")+'<span class="r">'+btn("eg-agadd","Add","p",!ok)+'</span>'}
+  function dlgRender(){var d=document.getElementById("egAgDlg");if(!d)return;var t=d.querySelector(".eg-itabs");t.innerHTML=dlgStepper();t.style.display="none";d.querySelector(".eg-ibody").innerHTML=dlgBody();d.querySelector(".eg-dlg-foot").innerHTML=dlgFoot()}
   function openDlg(g){var o=document.getElementById("egAgBd");if(o)o.remove();
     D=g?{edit:1,id:g.id,all:g.all,n:g.n,d:g.d,step:1}:{step:1,n:"",d:"",sh:0,cu:CUST[0],pm:"read"};
     var bd=document.createElement("div");bd.id="egAgBd";bd.className="eg-dlg-bd";
@@ -13562,6 +13614,10 @@ html body #egIcDlg .eg-imeths.rows .eg-imeth .ic .eg-tbag .bot .mat-icon{color:i
     if(t.closest&&t.closest("#egHdr2 .eg-gcr")){e.stopImmediatePropagation();e.preventDefault();var bl=document.querySelector('#egHdr2 .eg-bc a[data-go="list"]');setMode("groups");if(bl)bl.click();return}
     if(t.closest&&t.closest("#egGrpBar [data-gback],#egGrpHdr [data-gback]")){e.stopImmediatePropagation();setMode("groups");return}
     var sc=t.closest&&t.closest("#egGroups");if(!sc)return;if(!t.closest("input"))e.stopImmediatePropagation();
+    if(t.closest(".eg-gfilter")){var fp=document.getElementById("egGfPop");if(fp){fp.remove();return}var r=t.closest(".eg-gfilter").getBoundingClientRect();fp=document.createElement("div");fp.id="egGfPop";fp.className="eg-gfpop";
+      fp.innerHTML='<div class="h">Visibility</div>'+[["","All groups"],["pub","Public"],["priv","Private"]].map(function(o){return '<label><input type="radio" name="egGfv" value="'+o[0]+'"'+((UI.vis||"")===o[0]?" checked":"")+'>'+o[1]+'</label>'}).join("");
+      fp.style.top=(r.bottom+4)+"px";fp.style.left=r.left+"px";document.body.appendChild(fp);
+      fp.addEventListener("change",function(ev){UI.vis=ev.target.value;fp.remove();renderGroups()});return}
     if(t.closest(".eg-gadd")){openDlg(null);return}
     if(t.closest(".eg-grefresh")){renderGroups();return}
     if(t.closest(".eg-gdelsel")){confirmDel(Object.keys(UI.sel).filter(function(k){return UI.sel[k]}));return}
@@ -13578,6 +13634,7 @@ html body #egIcDlg .eg-imeths.rows .eg-imeth .ic .eg-tbag .bot .mat-icon{color:i
     if(t.closest(".c-ac"))return;
     UI.sel={};setMode(g.all?"":"g:"+g.id)},true);
   document.addEventListener("input",function(e){if(e.target&&e.target.id==="egGQ"){UI.q=e.target.value;renderGroups()}});
+  document.addEventListener("mousedown",function(e){var fp=document.getElementById("egGfPop");if(fp&&!fp.contains(e.target)&&!(e.target.closest&&e.target.closest(".eg-gfilter")))fp.remove()},true);
   document.addEventListener("keydown",function(e){if(e.key==="Escape"){var a=document.getElementById("egAgBd");if(a)a.remove()}});
 
   /* fx197: an edge opened from a group shows the group as its parent crumb */
@@ -13634,28 +13691,34 @@ html body #egIcDlg .eg-imeths.rows .eg-imeth .ic .eg-tbag .bot .mat-icon{color:i
     e.preventDefault();e.stopImmediatePropagation();if(window.egOpenInstall)window.egOpenInstall(null,null,"agent")},true);
 })();
 </script><script id="pd-fx206-js">
-/* fx206: "Link to an existing agent app" opens a dialog: agent -> its Edge application -> Link */
+/* fx206/fx216: "Link to an existing agent app" — two steps, both picked from tables: 1 agent, 2 its Edge application */
 (function(){
   function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font">'+n+'</mat-icon>'}
   function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  function btn(cls,l,p,dis){return '<button type="button" class="mdc-button mat-mdc-button-base '+(p?"mdc-button--unelevated mat-mdc-unelevated-button eg-iprim":"mat-mdc-button")+' mat-primary '+cls+'"'+(dis?" disabled":"")+'><span class="mdc-button__label">'+l+'</span></button>'}
-  function row(lb,c){return '<div class="eg-irow"><span class="lb">'+lb+'</span>'+c+'</div>'}
-  function apps(a){var n=(a.n||"").replace(/^agent-/,"");var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return h%3===0?[]:h%3===1?["tb-edge-"+n]:["tb-edge-"+n,"tb-edge-"+n+"-b"]}
+  function btn(cls,l,p,dis,ic,end){return '<button type="button" class="mdc-button mat-mdc-button-base '+(p?"mdc-button--unelevated mat-mdc-unelevated-button eg-iprim":"mat-mdc-button")+' mat-primary '+cls+'"'+(dis?" disabled":"")+'>'+(ic&&!end?mi(ic):'')+'<span class="mdc-button__label">'+l+'</span>'+(ic&&end?mi(ic):'')+'</button>'}
+  function apps(a){var n=(a.n||"").replace(/^agent-/,"");var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;
+    var base=[{n:"tb-edge-"+n,t:"Edge",st:a.on?"Running":"Stopped",ln:h%4===0?"Factory-118":""}];if(h%3===2)base.push({n:"tb-gateway-"+n,t:"IoT Gateway",st:a.on?"Running":"Stopped",ln:""});if(h%5===1)base.push({n:"tb-edge-"+n+"-b",t:"Edge",st:"Running",ln:""});return base}
   var D={};
-  function body(){var A=(window.egAgents?window.egAgents():[]),a=A.filter(function(x){return x.n===D.ag})[0],L=a?apps(a):[];
-    if(L.indexOf(D.app)<0)D.app=L[0]||"";
-    return '<p class="eg-iexpl" style="margin:0 0 8px">Pick the agent application that already runs <b>'+esc(D.e)+'</b>. Its logs, version and upgrades then show on this edge.</p><div class="eg-irows eg-xform">'+
-      row("Agent*",'<span class="eg-isel"><select class="eg-iin eg-lkag"><option value="">Select an agent</option>'+A.map(function(x){return '<option value="'+esc(x.n)+'"'+(x.n===D.ag?" selected":"")+'>'+esc(x.n)+(x.on?"":" (offline)")+'</option>'}).join("")+'</select></span>')+
-      row("Application*",D.ag?(L.length?'<span class="eg-isel"><select class="eg-iin eg-lkapp">'+L.map(function(x){return '<option'+(x===D.app?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select></span>':'<span class="eg-lknone">No Edge applications on this agent</span>'):'<span class="eg-isel"><select class="eg-iin" disabled><option>Select an agent first</option></select></span>')+'</div>'}
-  function foot(){return btn("eg-lkcancel","Cancel")+'<span class="r">'+btn("eg-lkgo","Link",1,!(D.ag&&D.app))+'</span>'}
-  function render(){var d=document.getElementById("egLkDlg");if(!d)return;d.querySelector(".eg-ibody").innerHTML=body();d.querySelector(".eg-dlg-foot").innerHTML=foot()}
-  function open(){var o=document.getElementById("egLkBd");if(o)o.remove();var e=window.egIcEdge?window.egIcEdge(null):{n:"this edge"};D={e:e.n,ag:"",app:""};
+  function stepper(){var d=D.step>1;return '<div class="eg-istepper"><div class="eg-istep '+(d?"done":"on")+'"><span class="eg-isicon">'+(d?mi("check"):"1")+'</span><span class="eg-islabel">Agent</span></div><div class="eg-isline"></div><div class="eg-istep '+(d?"on":"")+'"><span class="eg-isicon">2</span><span class="eg-islabel">Application</span></div></div>'}
+  function body(){var A=(window.egAgents?window.egAgents():[]).slice().sort(function(x,y){return (y.on?1:0)-(x.on?1:0)});
+    if(D.step===1)return '<h3 class="eg-ihead">Select the agent that runs '+esc(D.e)+'</h3><div class="eg-itbl"><div class="eg-itr eg-ith"><span></span><span>Agent</span><span>Status</span></div>'+
+      A.map(function(a){var on=D.ag===a.n;return '<label class="eg-itr eg-iradio'+(a.on?'':' offl')+(on?' on':'')+'" data-lkag="'+esc(a.n)+'"><span class="rd"></span><span class="nm">'+esc(a.n)+'</span><span class="eg-iost"><i class="eg-idot'+(a.on?' on':'')+'"></i>'+(a.on?'Online':'Offline')+'</span></label>'}).join("")+'</div>';
+    var a=A.filter(function(x){return x.n===D.ag})[0],L=a?apps(a):[];
+    return '<h3 class="eg-ihead">Select the Edge application on '+esc(D.ag)+'</h3><div class="eg-itbl eg-lktbl"><div class="eg-itr eg-ith"><span></span><span>Application</span><span>Type</span><span>Status</span></div>'+
+      L.map(function(x){var dis=x.t!=="Edge"||!!x.ln,on=D.app===x.n;return '<label class="eg-itr eg-iradio'+(dis?' off':'')+(on?' on':'')+'" data-lkapp="'+esc(x.n)+'"'+(dis?' data-dis="1"':'')+'><span class="rd"></span><span class="nm">'+esc(x.n)+(x.ln?'<span class="eg-lkln">linked to '+esc(x.ln)+'</span>':'')+'</span><span>'+x.t+'</span><span class="eg-iost"><i class="eg-idot'+(x.st==="Running"?' on':'')+'"></i>'+x.st+'</span></label>'}).join("")+'</div>'+
+      (L.some(function(x){return x.t==="Edge"&&!x.ln})?'':'<p class="eg-iexpl" style="margin:16px 0 0">No free Edge application on this agent. Go back and pick another agent, or install a new one with <b>Install with Agent</b>.</p>')}
+  function foot(){return (D.step===1?btn("eg-lkcancel","Cancel"):btn("eg-lkback","Back",0,0,"chevron_left"))+'<span class="r">'+(D.step===1?btn("eg-lknext","Next",1,!D.ag,"chevron_right",1):btn("eg-lkgo","Link",1,!D.app))+'</span>'}
+  function render(){var d=document.getElementById("egLkDlg");if(!d)return;d.querySelector(".eg-itabs").innerHTML=stepper();d.querySelector(".eg-ibody").innerHTML=body();d.querySelector(".eg-dlg-foot").innerHTML=foot()}
+  function open(){var o=document.getElementById("egLkBd");if(o)o.remove();var e=window.egIcEdge?window.egIcEdge(null):{n:"this edge"};D={e:e.n,ag:"",app:"",step:1};
     var bd=document.createElement("div");bd.id="egLkBd";bd.className="eg-dlg-bd";
-    bd.innerHTML='<div class="eg-dlg" id="egLkDlg" role="dialog" aria-label="Link agent application"><div class="eg-dlg-head"><h2>Link agent application</h2><span class="r"><button type="button" class="eg-dlg-x mdc-icon-button" title="Close">'+mi("close")+'</button></span></div><div class="eg-ibody"></div><div class="eg-dlg-foot"></div></div>';
+    bd.innerHTML='<div class="eg-dlg" id="egLkDlg" role="dialog" aria-label="Link agent application"><div class="eg-dlg-head"><h2>Link agent application</h2><span class="r"><button type="button" class="eg-dlg-x mdc-icon-button" title="Close">'+mi("close")+'</button></span></div><div class="eg-itabs"></div><div class="eg-ibody"></div><div class="eg-dlg-foot"></div></div>';
     document.body.appendChild(bd);render();
-    bd.addEventListener("change",function(ev){var t=ev.target;if(t.classList.contains("eg-lkag")){D.ag=t.value;D.app="";render()}else if(t.classList.contains("eg-lkapp")){D.app=t.value;bd.querySelector(".eg-dlg-foot").innerHTML=foot()}});
     bd.addEventListener("click",function(ev){var t=ev.target;
       if(t===bd||t.closest(".eg-dlg-x")||t.closest(".eg-lkcancel")){bd.remove();return}
+      var ra=t.closest("[data-lkag]");if(ra){ev.preventDefault();var n=ra.getAttribute("data-lkag");if(D.ag!==n){D.ag=n;D.app=""}render();return}
+      var rp=t.closest("[data-lkapp]");if(rp){ev.preventDefault();if(!rp.hasAttribute("data-dis")){D.app=rp.getAttribute("data-lkapp");render()}return}
+      if(t.closest(".eg-lknext")&&!t.closest("[disabled]")){D.step=2;render();return}
+      if(t.closest(".eg-lkback")){D.step=1;render();return}
       if(t.closest(".eg-lkgo")&&!t.closest("[disabled]")){bd.remove();if(window.egToast)window.egToast(D.e+" linked to "+D.app+" on "+D.ag)}})}
   window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button,a");if(!b)return;
     var lab=(b.querySelector(".mdc-button__label")||b).textContent.replace(/\s+/g," ").trim();if(lab!=="Link to an existing agent app")return;
@@ -13674,5 +13737,24 @@ html body #egIcDlg .eg-imeths.rows .eg-imeth .ic .eg-tbag .bot .mat-icon{color:i
     try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(function(){})}catch(x){}
     var ic=b.querySelector(".mat-icon");if(ic){ic.textContent="check";setTimeout(function(){ic.textContent="content_copy"},1200)}
     if(window.egToast)window.egToast("Commands copied")},true);
+})();
+</script><script id="pd-fx214-js">
+/* fx214: selects in the dialogs get a Material-style trigger and options panel; the native select stays as the value holder */
+(function(){
+  var SEL='#egIcDlg select, #egAeDlg select, #egAgDlg select, #egLkDlg select';
+  function txt(sel){var o=sel.options[sel.selectedIndex];return o?o.textContent:""}
+  function wrap(){[].forEach.call(document.querySelectorAll(SEL),function(sel){
+    var tr=sel.nextElementSibling&&sel.nextElementSibling.classList.contains("eg-msel")?sel.nextElementSibling:null;
+    if(!tr){tr=document.createElement("div");tr.className="eg-msel";tr.tabIndex=0;tr.innerHTML='<span class="v"></span><i class="ar"></i>';sel.classList.add("eg-mhid");sel.parentNode.insertBefore(tr,sel.nextSibling)}
+    var v=tr.querySelector(".v");if(v.textContent!==txt(sel))v.textContent=txt(sel);tr.classList.toggle("dis",sel.disabled)})}
+  function close(){var p=document.getElementById("egMselP");if(p)p.remove();[].forEach.call(document.querySelectorAll(".eg-msel.open"),function(t){t.classList.remove("open")})}
+  function open(tr){close();var sel=tr.previousElementSibling;if(!sel||sel.disabled)return;var r=tr.getBoundingClientRect(),p=document.createElement("div");p.id="egMselP";p.className="eg-mselp";
+    p.innerHTML=[].map.call(sel.options,function(o,i){return '<div class="o'+(i===sel.selectedIndex?" sel":"")+'" data-i="'+i+'">'+o.textContent.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})+'</div>'}).join("");
+    p.style.left=r.left+"px";p.style.minWidth=r.width+"px";document.body.appendChild(p);var h=p.offsetHeight;p.style.top=(r.bottom+4+h>innerHeight?Math.max(8,r.top-4-h):r.bottom+4)+"px";tr.classList.add("open");
+    p.addEventListener("mousedown",function(e){var o=e.target.closest(".o");if(!o)return;e.preventDefault();e.stopPropagation();sel.selectedIndex=+o.getAttribute("data-i");sel.dispatchEvent(new Event("change",{bubbles:true}));close();wrap()})}
+  window.addEventListener("click",function(e){var tr=e.target.closest&&e.target.closest(".eg-msel");if(tr){e.preventDefault();e.stopImmediatePropagation();if(tr.classList.contains("open"))close();else open(tr);return}
+    if(!(e.target.closest&&e.target.closest("#egMselP")))close()},true);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")close()},true);
+  new MutationObserver(function(){wrap()}).observe(document.body,{childList:true,subtree:true});
 })();
 </script></body></html>
