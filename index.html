@@ -10521,7 +10521,7 @@ document.addEventListener("click",function(ev){var t=ev.target,b=t.closest&&t.cl
      if(cnt){if(!bd){bd=document.createElement("span");bd.className="eg-bellbadge";b.appendChild(bd)}if(bd.textContent!==String(cnt))bd.textContent=cnt}else if(bd)bd.remove()}
  }finally{busy=0}}
  new MutationObserver(apply).observe(document.body,{childList:true,subtree:true});apply();
- document.addEventListener("click",function(ev){var pop=document.getElementById("egBellPop"),b=ev.target.closest&&ev.target.closest('.mat-toolbar-tools button[title="Notifications"]');
+ document.addEventListener("click",function(ev){var pop=document.getElementById("egBellPop"),b=ev.target.closest&&ev.target.closest('.mat-toolbar-tools button[title="Notifications"],.eg-lcfright button[title="Notifications"]');
    if(pop&&!(ev.target.closest&&ev.target.closest("#egBellPop"))){pop.remove();if(b){ev.stopPropagation();return}}
    if(ev.target.closest&&ev.target.closest("#egBellPop [data-ball]")){var bd=document.querySelector(".eg-bellbadge");if(bd)bd.remove();var p2=document.getElementById("egBellPop");p2&&p2.remove();window.egToast&&window.egToast("All notifications marked as read");return}
    var rd=ev.target.closest&&ev.target.closest("#egBellPop .bread");if(rd){ev.stopPropagation();var it=rd.closest(".bi");if(it)it.remove();document.querySelectorAll(".eg-bellbadge").forEach(function(bd){var n=(parseInt(bd.textContent,10)||1)-1;if(n>0)bd.textContent=n;else bd.remove()});var bl=document.querySelector("#egBellPop .bl");if(bl&&!bl.children.length)bl.outerHTML='<div class="be">No notifications</div>';return}
@@ -13513,6 +13513,10 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
 .eg-xmorebtn:hover{text-decoration:underline}
 .eg-irows.eg-xform .eg-irow.eg-irow:has(+.eg-xmore){border-bottom:0}
 .eg-irows.eg-xform .eg-xmore:has(.on){border-bottom:1px solid rgba(0,0,0,.06)}
+
+/* fx219: right-hand toolbar buttons inside the full-page logs header */
+.eg-lcfhead .eg-lcfright{margin-left:auto;display:flex;align-items:center;gap:4px}
+.eg-lcfhead .eg-lcfright .eg-aibtn{margin-right:8px}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
@@ -13672,7 +13676,11 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
     var nmEl=document.querySelector('#egHdr2 [data-f="name"]'),nm="Edge";if(nmEl){var tn=[].filter.call(nmEl.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()});nm=tn.length?tn[tn.length-1].textContent.trim():nmEl.textContent.trim()}
     var gc=document.querySelector("#egHdr2 .eg-gcr"),pa=document.querySelector('#egHdr2 .eg-bc a[data-go="list"]');
     var h=(gc?'<a data-lcnav="groups">Edge groups</a>'+mi("chevron_right"):'')+'<a data-lcnav="list">'+esc(pa?pa.textContent:"Edges")+'</a>'+mi("chevron_right")+'<a data-lcnav="edge">'+esc(nm)+'</a>';
-    if(cr.innerHTML!==h)cr.innerHTML=h})}
+    if(cr.innerHTML!==h)cr.innerHTML=h;
+    /* fx219: the page toolbar's right-hand buttons (AI, help, fullscreen, notifications) stay reachable over the full-page logs */
+    var hd=cr.closest(".eg-lcfhead");if(hd&&!hd.querySelector(".eg-lcfright")){var tools=document.querySelector(".tb-main-toolbar .mat-toolbar-tools");if(tools){var right=document.createElement("div");right.className="eg-lcfright";
+      var src=[].filter.call(tools.children,function(n){return n.tagName==="BUTTON"||n.id==="egHelpSlot"});var btns=[];src.forEach(function(n){if(n.tagName==="BUTTON")btns.push(n);else [].forEach.call(n.querySelectorAll("button"),function(b){btns.push(b)})});
+      btns.forEach(function(b,i){var c=b.cloneNode(true);c.removeAttribute("id");c.setAttribute("data-lcproxy",i);if(c.getAttribute("title")!=="Notifications")c.addEventListener("click",function(ev){ev.preventDefault();ev.stopPropagation();btns[i].click()});right.appendChild(c)});hd.appendChild(right)}}})}
   new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t.classList&&t.classList.contains("eg-logcon")){fill();return}}}).observe(document.body,{attributes:true,attributeFilter:["class"],subtree:true});
   setTimeout(function(){var tb=document.querySelector(".tb-main-toolbar");if(tb)new MutationObserver(function(){if(document.querySelector(".eg-lcfull"))fill()}).observe(tb,{childList:true,subtree:true})},0);
   /* fx202: "Open log viewer" opens only the full-page console, not the old Log viewer sub-page underneath it */
