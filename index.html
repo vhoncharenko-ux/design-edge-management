@@ -13408,6 +13408,10 @@ html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr .col{gap:2px;tr
 #egLkDlg .eg-dlg-foot{height:64px;padding:0 16px 0 8px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(0,0,0,.12);box-sizing:border-box}
 #egLkDlg .eg-dlg-foot .r{display:flex;gap:8px}
 .eg-lknone{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+
+/* fx207: list and Groups list: the right-hand icons sit where they are on the edge page (8px from the edge); the title keeps its 32px inset */
+html body:has(.eg-screen[data-eg="list"].on) .tb-main-toolbar{padding:0 8px!important}
+html body:has(.eg-screen[data-eg="list"].on) .tb-main-toolbar .mat-toolbar-tools{padding:0 0 0 24px!important}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
