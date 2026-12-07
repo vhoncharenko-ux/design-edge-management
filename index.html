@@ -12796,6 +12796,15 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 .eg-imgrp+.eg-imeths{margin-bottom:20px}
 .eg-imeths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .eg-imeths.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* 7.12: four methods in one row — vertical cards: icon and radio on top, then name and description */
+.eg-imeths.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.eg-imeths.four .eg-imeth{flex-direction:column;gap:12px;padding:16px}
+.eg-imeths.four .eg-imeth .rd{position:absolute;top:16px;right:16px;margin:0}
+.eg-imeths.four .eg-imeth .ic{width:32px;height:32px}
+.eg-imeths.four .eg-imeth .ic svg,.eg-imeths.four .eg-imeth .ic .mat-icon{width:32px!important;height:32px!important;font-size:32px!important}
+.eg-imeths.four .eg-imeth .t{display:block}
+.eg-imeths.four .eg-imeth .rec{display:inline-block;margin-top:4px}
+@media(max-width:720px){.eg-imeths.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .eg-imeth{position:relative;display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid rgba(0,0,0,.12);border-radius:8px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .eg-imeth:hover{border-color:rgba(0,0,0,.38)}
 .eg-imeth.on{border-color:#00695c;box-shadow:inset 0 0 0 1px #00695c;background:rgba(0,105,92,.04)}
@@ -12822,7 +12831,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
   function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,"-")}
   function btn(cls,l,prim,dis,ic,end){return '<button class="mdc-button mat-mdc-button-base '+(prim?'mdc-button--unelevated mat-mdc-unelevated-button eg-iprim':'mat-mdc-button')+' '+cls+'"'+(dis?' disabled':'')+'>'+(ic&&!end?mi(ic):'')+'<span class="mdc-button__label">'+l+'</span>'+(ic&&end?mi(ic):'')+'</button>'}
   /* every method: Method · three own steps · Connect */
-  var M={agent:{t:"ThingsBoard Agent",d:"Installs, upgrades and monitors the edge from the cloud. Logs stream to this page.",st:["Method","Agent","Configure","Install","Connect"]},
+  var M={agent:{t:"ThingsBoard Agent",d:"Installs, upgrades and monitors the edge from the cloud.",st:["Method","Agent","Configure","Install","Connect"]},
     docker:{t:"Docker",d:"Docker Compose on any machine with Docker.",st:["Method","Prepare","Configure","Start","Connect"]},
     ubuntu:{t:"Ubuntu",d:".deb package, runs as a system service.",st:["Method","Java","Install","Configure","Connect"]},
     centos:{t:"CentOS / RHEL",d:".rpm package, runs as a system service.",st:["Method","Java","Install","Configure","Connect"]}};
@@ -12839,7 +12848,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
   function wait(){var n=D.e.n;return D.conn?'<div class="eg-iwait ok">'+mi("check_circle")+'<span><b>'+n+' is connected.</b> First sync done: devices, dashboards and rule chains are on the edge.</span></div>'
     :'<div class="eg-iwait"><span class="eg-ispin"></span><span>Waiting for <b>'+n+'</b> to connect… This updates by itself.</span></div>'}
   function body(){var e=D.e,v=e.v,s=D.step,h="";
-    if(s===0)return '<p class="eg-itext">How will this edge run on the target machine?</p><div class="eg-imeths two">'+card("agent")+card("docker")+card("ubuntu")+card("centos")+'</div>';
+    if(s===0)return '<p class="eg-itext">How will this edge run on the target machine?</p><div class="eg-imeths four">'+card("agent")+card("docker")+card("ubuntu")+card("centos")+'</div>';
     if(s===4)return '<p class="eg-itext">'+(D.m==="agent"?'The agent started the edge. It connects to the cloud with its key and secret.':'Start the edge on the machine if you have not yet. It connects to the cloud with its key and secret.')+'</p>'+
       (D.m==="docker"?code('docker compose logs -f mytbedge'):D.m!=="agent"?code('sudo service tb-edge start'):'')+wait();
     if(D.m==="agent"){
