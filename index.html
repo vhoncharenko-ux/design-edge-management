@@ -13346,7 +13346,7 @@ html.eg-xh-install .eg-xshow-install{display:inline-grid}
     {id:"g5",n:"Pilot sites",d:"Test and pilot installations",pub:0,ct:"2026-11-02 08:55",types:["Lab"]}];
   function G(){var s=S();if(!s.grps||!s.grps.length){s.grps=JSON.parse(JSON.stringify(DEF));save()}return s.grps}
   function byId(id){return G().filter(function(g){return g.id===id})[0]}
-  window.egGroupNames=function(){return G().map(function(g){return g.n})};
+  window.egGroupNames=function(){return G().filter(function(g){return !g.all}).map(function(g){return g.n})};
   var UI={q:"",sel:{}};
   function now(){var d=new Date(),p=function(x){return (x<10?"0":"")+x};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())}
 
@@ -13375,13 +13375,13 @@ html.eg-xh-install .eg-xshow-install{display:inline-grid}
   /* ---------- groups table ---------- */
   function cb(on,cls,attr){return '<span class="eg-gcb'+(on===1?" on":on===2?" mix":"")+(cls?" "+cls:"")+'"'+(attr||"")+'></span>'}
   function renderGroups(){var sc=document.getElementById("egGroups");if(!sc)return;
-    var q=UI.q.toLowerCase(),L=G().filter(function(g){return !q||g.n.toLowerCase().indexOf(q)>=0});
+    var q=UI.q.toLowerCase(),L=G().filter(function(g){return !g.all&&(!q||g.n.toLowerCase().indexOf(q)>=0)});
     var selN=Object.keys(UI.sel).filter(function(k){return UI.sel[k]}).length,selectable=L.filter(function(g){return !g.all});
     var allSel=selectable.length&&selectable.every(function(g){return UI.sel[g.id]});
     sc.classList.toggle("sel",selN>0);
     var keepQ=document.activeElement&&document.activeElement.id==="egGQ";
     sc.innerHTML='<div class="eg-gfill"><div class="tb-entity-table-content tb-outlined-border"><mat-toolbar class="mat-toolbar mat-mdc-table-toolbar"><div class="mat-toolbar-tools">'+
-      '<span class="eg-gtitle eg-gnorm">Edge groups</span><label class="eg-search eg-tsearch eg-gnorm"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">search</mat-icon><input id="egGQ" placeholder="Search edge groups" autocomplete="off" value="'+esc(UI.q)+'"></label>'+
+      '<label class="eg-search eg-tsearch eg-gnorm"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">search</mat-icon><input id="egGQ" placeholder="Search edge groups" autocomplete="off" value="'+esc(UI.q)+'"></label>'+
       '<span class="eg-gsel">'+selN+' edge group'+(selN===1?"":"s")+' selected</span><span class="flex-1" style="flex:1"></span>'+
       '<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-gdelsel" title="Delete edge groups">'+mi("delete")+'</button>'+
       '<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-gnorm eg-grefresh" title="Refresh">'+mi("refresh")+'</button>'+
