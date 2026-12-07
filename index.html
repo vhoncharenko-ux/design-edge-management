@@ -12820,6 +12820,14 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 .eg-iin:focus{outline:0;border-color:#00695c;box-shadow:inset 0 0 0 1px #00695c}
 .eg-isel{flex:1 1 auto;display:flex}
 .eg-isel select{width:100%}
+#egIcDlg .eg-ihead.eg-ihead{margin:4px 0 16px!important;font:500 16px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;letter-spacing:.15px!important}
+#egIcDlg .eg-ibody:has(.eg-imeths.four){padding-bottom:32px} /* 7.12: the method screen has no footer — more air at the bottom */
+/* 7.12: the copy button stays inside its code block — 32px action area, no 48px ripple / touch target */
+#egIcDlg .eg-icode{position:relative}
+#egIcDlg .eg-icode .eg-icopy.eg-icopy{position:absolute;top:6px;right:6px;width:32px!important;height:32px!important;padding:6px!important;--mdc-icon-button-state-layer-size:32px;display:inline-flex;align-items:center;justify-content:center}
+#egIcDlg .eg-icode .eg-icopy :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-button-touch-target){width:32px!important;height:32px!important;inset:0!important;transform:none!important;border-radius:50%}
+#egIcDlg .eg-icode .eg-icopy .mat-icon{font-size:18px!important;width:18px!important;height:18px!important}
+#egIcDlg .eg-icode pre{padding-right:48px}
 .eg-ifst{flex:1 1 auto;display:flex;align-items:center;gap:8px;margin:0 16px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76);min-width:0}
 .eg-ifst.ok{color:#198038}
 .eg-ifst b{font-weight:500}
@@ -12881,7 +12889,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
   function wait(){var n=D.e.n;return D.conn?'<div class="eg-iwait ok">'+mi("check_circle")+'<span><b>'+n+' is connected.</b> First sync done: devices, dashboards and rule chains are on the edge.</span></div>'
     :'<div class="eg-iwait"><span class="eg-ispin"></span><span>Waiting for <b>'+n+'</b> to connect… This updates by itself.</span></div>'}
   function body(){var e=D.e,v=e.v,s=D.step,h="";
-    if(s===0)return '<p class="eg-itext">How will this edge run on the target machine?</p><div class="eg-imeths four">'+card("agent")+card("docker")+card("ubuntu")+card("centos")+'</div>';
+    if(s===0)return '<h3 class="eg-ihead">How will this edge run on the target machine?</h3><div class="eg-imeths four">'+card("agent")+card("docker")+card("ubuntu")+card("centos")+'</div>';
     if(s===4)return '<p class="eg-itext">'+(D.m==="agent"?'The agent started the edge. It connects to the cloud with its key and secret.':'Start the edge on the machine if you have not yet. It connects to the cloud with its key and secret.')+'</p>'+
       (D.m==="docker"?code('docker compose logs -f mytbedge'):D.m!=="agent"?code('sudo service tb-edge start'):'')+wait();
     if(D.m==="agent"){
