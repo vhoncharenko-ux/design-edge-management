@@ -12825,7 +12825,10 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 .eg-isel{flex:1 1 auto;display:flex}
 .eg-isel select{width:100%}
 #egIcDlg .eg-ihead.eg-ihead{margin:4px 0 16px!important;font:500 16px/24px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important;letter-spacing:.15px!important}
-#egIcDlg .eg-ibody:has(.eg-imeths.four){padding-bottom:32px} /* 7.12: the method screen has no footer — more air at the bottom */
+#egIcDlg .eg-ibody:has(.eg-imeths.four){padding:24px 24px 40px} /* 7.12: taller method screen */
+.eg-iexpl{margin:-8px 0 20px;max-width:640px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.eg-iexpl b{font-weight:500;color:rgba(0,0,0,.87)}
+.eg-imeths.four .eg-imeth{min-height:184px;padding:20px 16px} /* 7.12: the method screen has no footer — more air at the bottom */
 /* 7.12: the copy button stays inside its code block — 32px action area, no 48px ripple / touch target */
 #egIcDlg .eg-icode{position:relative}
 #egIcDlg .eg-icode .eg-icopy.eg-icopy{position:absolute;top:6px;right:6px;width:32px!important;height:32px!important;padding:6px!important;--mdc-icon-button-state-layer-size:32px;display:inline-flex;align-items:center;justify-content:center}
@@ -12904,7 +12907,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
   function wait(){var n=D.e.n;return D.conn?'<div class="eg-iwait ok">'+mi("check_circle")+'<span><b>'+n+' is connected.</b> First sync done: devices, dashboards and rule chains are on the edge.</span></div>'
     :'<div class="eg-iwait"><span class="eg-ispin"></span><span>Waiting for <b>'+n+'</b> to connect… This updates by itself.</span></div>'}
   function body(){var e=D.e,v=e.v,s=D.step,h="";
-    if(s===0)return '<h3 class="eg-ihead">How will this edge run on the target machine?</h3><div class="eg-imeths four">'+card("agent")+card("docker")+card("ubuntu")+card("centos")+'</div>';
+    if(s===0)return '<h3 class="eg-ihead">How will this edge run on the target machine?</h3><p class="eg-iexpl">You install <b>ThingsBoard Edge</b> for <b>'+e.n+'</b> on a machine at the site — a gateway, server or industrial PC. It runs the rule engine and dashboards locally, keeps devices working when the internet connection drops, and syncs data with the cloud when it is back.</p><div class="eg-imeths four">'+card("agent")+card("docker")+card("ubuntu")+card("centos")+'</div>';
     if(s===4)return '<h3 class="eg-ihead">'+(D.m==="agent"?'The agent started the edge':'Start the edge on the machine')+'</h3><p class="eg-itext">It connects to the cloud with its key and secret.</p>'+
       (D.m==="docker"?code('docker compose logs -f mytbedge'):D.m!=="agent"?code('sudo service tb-edge start'):'')+wait();
     if(D.m==="agent"){
