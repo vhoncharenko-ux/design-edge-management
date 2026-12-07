@@ -9013,10 +9013,10 @@ function statusParts(id){
   window.__egAsgBy=window.__egAsgBy||{};window.__egAsgBy[e.id]=asg;
   var actsPlat='<div class="eg-actrow">'+(S.peek===2?[]:["Open details page"]).concat(D.noUpg?[]:["Upgrade to "+D.upg]).concat(["Manage user groups","Manage asset groups","Manage device groups","Manage entity view groups","Manage dashboard groups","Manage scheduler events","Manage rule chains","Manage integrations","Manage owner and groups","Delete edge"]).map(function(l){return obtn(l,/^Upgrade/.test(l)?"arrow_upward":"")}).join("")+'</div>'+
     '<div class="eg-actrow">'+cbtn2("Copy Edge Id","content_paste_go")+cbtn2("Copy Edge key","content_paste_go")+cbtn2("Copy Edge secret","content_paste_go")+cbtn2("Sync Edge","sync")+'</div>'+
-    (e.m?'<div class="eg-actrow">'+obtn("Managed application","apps",' data-ic="1"')+'</div>':'')+'<div class="eg-actrow">'+obtn("Install &amp; Connect Instructions","info_outline",' data-ic="1"')+'</div>';
+    (e.m?'<div class="eg-actrow">'+obtn("Managed application","apps",' data-ic="1"')+'</div>':'')+'<div class="eg-actrow">'+obtn("Install with Agent","install_desktop",' data-ic="1"')+'</div>';
   var acts='<div class="eg-actrow">'+obtn("Open details page")+obtn("Sync edge")+(D.logs&&e.st?obtn("Open log viewer"):"")+(D.noUpg?"":obtn("Upgrade to "+D.upg,"arrow_upward"))+'</div><div class="eg-actrow">'+cbtn("Copy edge Id")+'</div>';
   if(S.v.status==="E"){acts=actsPlat;
-    if(DV!=="A")acts='<div class="eg-actrow eg-actsplit"><div class="eg-actleft">'+(DG?[]:["Edge overview"]).concat(D.noUpg?[]:["Upgrade"]).map(function(l){return obtn(l,/^Upgrade/.test(l)?"arrow_upward":l==="Edge overview"?"query_stats":"",l==="Edge overview"?' data-openstatus="1"':/^Upgrade/.test(l)?' title="Upgrade to '+D.upg+'"':'')}).join("")+(e.m&&DV!=="D"&&DV!=="F"?obtn("Managed application","apps",' data-ic="1"'):'')+obtn("Install &amp; Connect Instructions","install_desktop",' data-ic="1"')+'</div>'+
+    if(DV!=="A")acts='<div class="eg-actrow eg-actsplit"><div class="eg-actleft">'+(DG?[]:["Edge overview"]).concat(D.noUpg?[]:["Upgrade"]).map(function(l){return obtn(l,/^Upgrade/.test(l)?"arrow_upward":l==="Edge overview"?"query_stats":"",l==="Edge overview"?' data-openstatus="1"':/^Upgrade/.test(l)?' title="Upgrade to '+D.upg+'"':'')}).join("")+(e.m&&DV!=="D"&&DV!=="F"?obtn("Managed application","apps",' data-ic="1"'):'')+obtn("Install with Agent","install_desktop",' data-ic="1"')+'</div>'+
       (DV==="D"||DV==="F"?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button eg-asgmenu"'+(e.m?' data-mapp="1"':'')+'>'+mi("build")+'<span class="mdc-button__label">Manage</span>'+mi("arrow_drop_down")+'</button>':'')+'</div>'+
       (DV==="E"?asgChips:'')}
   if(DW2)acts=acts.replace(' data-openstatus="1"',' data-opendash="1" title="Open the edge dashboard on the full page"').replace('>Edge overview</span>','>Open dashboard</span>');
@@ -9711,7 +9711,7 @@ function openRowMenu(btn,id){window.__egMenuEdge=id;
       setTimeout(function(){if(!(window.egMngOpen&&window.egMngOpen(ty))&&window.egOpenAsg)window.egOpenAsg(ty,n)},250)}); /* 4.12: the edge page, Manage entities tab, this type; the full-page table only when there is no such tab */
     return}
   var RM=ROWMENU;if(0){var comb=S.vm==="comb"; /* the main actions of an edge, for the current views mode */
-    RM=(comb?[]:[["query_stats","Edge overview","ov"],["info_outline","Edge details","det"]]) /* Combined: the row itself opens the edge */.concat(e.up?[["arrow_upward","Upgrade to 4.4.0"]]:[]).concat([["sync","Sync edge"],null,["install_desktop","Install & Connect Instructions","install"],["content_copy","Copy Edge key","copy"],["content_copy","Copy Edge secret","copy"],null,["delete","Delete","","danger"]])}
+    RM=(comb?[]:[["query_stats","Edge overview","ov"],["info_outline","Edge details","det"]]) /* Combined: the row itself opens the edge */.concat(e.up?[["arrow_upward","Upgrade to 4.4.0"]]:[]).concat([["sync","Sync edge"],null,["install_desktop","Install edge","install"],["content_copy","Copy Edge key","copy"],["content_copy","Copy Edge secret","copy"],null,["delete","Delete","","danger"]])}
   m.innerHTML=RM.map(function(it){if(!it)return '<div class="tb-hmenu-sep"></div>';
     return '<button class="'+(it[3]||"")+'" data-rm="'+(it[2]||"")+'" data-rl="'+it[1]+'">'+mi(it[0])+'<span>'+it[1]+'</span></button>'}).join("");
   document.body.appendChild(m);
@@ -13015,7 +13015,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     if((D.step===4||(D.step>=1&&D.m!=="agent"))&&!D.conn&&!D.ct)D.ct=setTimeout(function(){D.conn=1;render()},3500);
     if(D.m==="agent"&&D.step===1&&D.sub==="start"&&!D.agUp&&!D.at)D.at=setTimeout(function(){D.agUp=1;render()},4000)}
   function close(){var b=document.getElementById("egIcBd");if(b)b.remove();clearInterval(D.t);clearTimeout(D.ct);clearTimeout(D.at)}
-  window.egOpenInstall=function(id,nm){close();D={m:"",step:0,ag:"",sub:"",inst:0,e:window.egIcEdge(id)};if(nm)D.e={n:nm,v:D.e.v,ag:""};
+  window.egOpenInstall=function(id,nm,meth){close();D={m:"",step:0,ag:"",sub:"",inst:0,e:window.egIcEdge(id)};if(nm)D.e={n:nm,v:D.e.v,ag:""};if(meth){D.m=meth;D.pick=meth;D.step=1} /* fx205: open straight on a method */
     var bd=document.createElement("div");bd.id="egIcBd";bd.className="eg-dlg-bd";
     bd.innerHTML='<div class="eg-dlg" id="egIcDlg" role="dialog" aria-label="Install ThingsBoard Edge"><div class="eg-dlg-head"><h2>Install ThingsBoard Edge</h2><button type="button" class="eg-ichelp mdc-icon-button" title="Help">'+mi("help")+'</button><button class="eg-dlg-x" title="Close">'+mi("close")+'</button></div>'+
       '<div class="eg-itabs"></div><div class="eg-ibody"></div><div class="eg-dlg-foot"></div></div>';
@@ -13395,6 +13395,19 @@ html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr .col{gap:2px;tr
 
 /* fx204: no Notification center sub-page in this prototype: its button is gone */
 .eg-notecenter{display:none!important}
+
+/* fx205: Sync is tinted green like Upgrade next to it */
+.eg-ga.pri{background:rgba(0,105,92,.08)!important}
+
+/* fx206: Link agent application dialog */
+#egLkDlg{width:min(640px,calc(100vw - 48px));height:auto;max-height:calc(100vh - 48px)}
+#egLkDlg>.eg-dlg-head,#egLkDlg>.eg-dlg-foot{flex:none}
+#egLkDlg .eg-dlg-head{height:64px;min-height:64px;padding:0 8px 0 24px;border-bottom:1px solid rgba(0,0,0,.12)}
+#egLkDlg .eg-dlg-head .r{display:flex;align-items:center}
+#egLkDlg .eg-ibody{padding:16px 24px 8px;overflow:auto}
+#egLkDlg .eg-dlg-foot{height:64px;padding:0 16px 0 8px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(0,0,0,.12);box-sizing:border-box}
+#egLkDlg .eg-dlg-foot .r{display:flex;gap:8px}
+.eg-lknone{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
@@ -13568,5 +13581,43 @@ html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr .col{gap:2px;tr
   window.addEventListener("click",function(e){var t=e.target;
     if(t.closest&&t.closest(".eg-notecenter")){e.preventDefault();e.stopImmediatePropagation();return}
     var v=t.closest&&t.closest("#egBellPop [data-bview]");if(v){e.preventDefault();e.stopImmediatePropagation();var p=document.getElementById("egBellPop");if(p)p.remove();if(window.egToast)window.egToast("“View all” → the platform Notification center — not wired in this prototype")}},true);
+})();
+</script><script id="pd-fx205-js">
+/* fx205: every "Install with Agent" opens the Install ThingsBoard Edge dialog straight on the Agent method */
+(function(){
+  window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button,a");if(!b)return;
+    var lab=(b.querySelector(".mdc-button__label")||b).textContent.replace(/\s+/g," ").trim();
+    if(!/^Install with Agent$/.test(lab)&&!(b.classList.contains("eg-flink")&&/Install with Agent/.test(lab)))return;
+    e.preventDefault();e.stopImmediatePropagation();if(window.egOpenInstall)window.egOpenInstall(null,null,"agent")},true);
+})();
+</script><script id="pd-fx206-js">
+/* fx206: "Link to an existing agent app" opens a dialog: agent -> its Edge application -> Link */
+(function(){
+  function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font">'+n+'</mat-icon>'}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function btn(cls,l,p,dis){return '<button type="button" class="mdc-button mat-mdc-button-base '+(p?"mdc-button--unelevated mat-mdc-unelevated-button eg-iprim":"mat-mdc-button")+' mat-primary '+cls+'"'+(dis?" disabled":"")+'><span class="mdc-button__label">'+l+'</span></button>'}
+  function row(lb,c){return '<div class="eg-irow"><span class="lb">'+lb+'</span>'+c+'</div>'}
+  function apps(a){var n=(a.n||"").replace(/^agent-/,"");var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;return h%3===0?[]:h%3===1?["tb-edge-"+n]:["tb-edge-"+n,"tb-edge-"+n+"-b"]}
+  var D={};
+  function body(){var A=(window.egAgents?window.egAgents():[]),a=A.filter(function(x){return x.n===D.ag})[0],L=a?apps(a):[];
+    if(L.indexOf(D.app)<0)D.app=L[0]||"";
+    return '<p class="eg-iexpl" style="margin:0 0 8px">Pick the agent application that already runs <b>'+esc(D.e)+'</b>. Its logs, version and upgrades then show on this edge.</p><div class="eg-irows eg-xform">'+
+      row("Agent*",'<span class="eg-isel"><select class="eg-iin eg-lkag"><option value="">Select an agent</option>'+A.map(function(x){return '<option value="'+esc(x.n)+'"'+(x.n===D.ag?" selected":"")+'>'+esc(x.n)+(x.on?"":" (offline)")+'</option>'}).join("")+'</select></span>')+
+      row("Application*",D.ag?(L.length?'<span class="eg-isel"><select class="eg-iin eg-lkapp">'+L.map(function(x){return '<option'+(x===D.app?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select></span>':'<span class="eg-lknone">No Edge applications on this agent</span>'):'<span class="eg-isel"><select class="eg-iin" disabled><option>Select an agent first</option></select></span>')+'</div>'}
+  function foot(){return btn("eg-lkcancel","Cancel")+'<span class="r">'+btn("eg-lkgo","Link",1,!(D.ag&&D.app))+'</span>'}
+  function render(){var d=document.getElementById("egLkDlg");if(!d)return;d.querySelector(".eg-ibody").innerHTML=body();d.querySelector(".eg-dlg-foot").innerHTML=foot()}
+  function open(){var o=document.getElementById("egLkBd");if(o)o.remove();var e=window.egIcEdge?window.egIcEdge(null):{n:"this edge"};D={e:e.n,ag:"",app:""};
+    var bd=document.createElement("div");bd.id="egLkBd";bd.className="eg-dlg-bd";
+    bd.innerHTML='<div class="eg-dlg" id="egLkDlg" role="dialog" aria-label="Link agent application"><div class="eg-dlg-head"><h2>Link agent application</h2><span class="r"><button type="button" class="eg-dlg-x mdc-icon-button" title="Close">'+mi("close")+'</button></span></div><div class="eg-ibody"></div><div class="eg-dlg-foot"></div></div>';
+    document.body.appendChild(bd);render();
+    bd.addEventListener("change",function(ev){var t=ev.target;if(t.classList.contains("eg-lkag")){D.ag=t.value;D.app="";render()}else if(t.classList.contains("eg-lkapp")){D.app=t.value;bd.querySelector(".eg-dlg-foot").innerHTML=foot()}});
+    bd.addEventListener("click",function(ev){var t=ev.target;
+      if(t===bd||t.closest(".eg-dlg-x")||t.closest(".eg-lkcancel")){bd.remove();return}
+      if(t.closest(".eg-lkgo")&&!t.closest("[disabled]")){bd.remove();if(window.egToast)window.egToast(D.e+" linked to "+D.app+" on "+D.ag)}})}
+  window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button,a");if(!b)return;
+    var lab=(b.querySelector(".mdc-button__label")||b).textContent.replace(/\s+/g," ").trim();if(lab!=="Link to an existing agent app")return;
+    e.preventDefault();e.stopImmediatePropagation();open()},true);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=document.getElementById("egLkBd");if(b)b.remove()}});
+  window.egOpenLinkApp=open;
 })();
 </script></body></html>
