@@ -12631,6 +12631,23 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
 .eg-logcon.eg-lcwrap .eg-lcl{min-width:0}
 .eg-logcon.eg-lcwrap .eg-lcl .tx{white-space:pre-wrap;overflow-wrap:anywhere;flex:1 1 auto;min-width:0}
 .eg-lcl.sys .tx{color:rgba(0,0,0,.54)}
+/* 7.12 code-editor look: grey gutter with line numbers, coloured tokens */
+.eg-lcbody{background:linear-gradient(to right,#ebebeb 64px,#fff 64px)!important}
+.eg-lcl .no{color:#999}
+.eg-lcl:hover .no{color:rgba(0,0,0,.76)}
+.eg-lcl .ts{color:#318495}
+.eg-lcl .th{color:rgba(0,0,0,.54)}
+.eg-lcl .lv{font-weight:500}
+.eg-lcl .lv.info{color:#198038}.eg-lcl .lv.debug,.eg-lcl .lv.trace{color:rgba(0,0,0,.54)}
+.eg-lcl .lv.warn{color:#c35c00}.eg-lcl .lv.error{color:#d12730}
+.eg-lcl .lg{color:#000080}
+.eg-lcl .k{color:#000080}
+.eg-lcl .nu{color:#0000cd}
+.eg-lcl .kw{color:#a626a4}
+.eg-lcl .op{color:rgba(0,0,0,.54)}
+.eg-lcl .st{color:rgba(0,0,0,.54)}
+.eg-lcl .ex{color:#d12730}
+.eg-lcl.sys .tx,.eg-lcl .sys{color:rgba(0,0,0,.54);font-style:italic}
 .eg-lcl mark{background:rgba(255,193,7,.45);color:inherit;border-radius:2px}
 .eg-lcl.hit{background:rgba(0,105,92,.06)}
 .eg-lcempty{padding:32px 16px;color:rgba(0,0,0,.54);font:400 14px Roboto,sans-serif}
@@ -12689,7 +12706,19 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
   function shown(v){var f=L.lv||"all";if(f==="all")return true;if(v==="SYS")return false;if(f==="warn")return v==="WARN"||v==="ERROR";return v==="ERROR"}
   function lvSwitch(){return '<div class="tb-toggle-header eg-lclv" data-seg>'+[["all","All"],["warn","Warn+"],["error","Error"]].map(function(o){return '<span class="tb-toggle'+((L.lv||"all")===o[0]?" checked":"")+'" data-lclv="'+o[0]+'">'+o[1]+'</span>'}).join("")+'</div>'}
   function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-  function lineHtml(s,i){var tx=esc(s),hit=false;if(L.hl){var q=L.hl.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),re=new RegExp(q.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),"gi");if(re.test(tx)){hit=true;tx=tx.replace(re,function(m){return "<mark>"+m+"</mark>"})}}
+  /* 7.12: colours as the platform's code editor (Ace): timestamp, thread, level, logger, numbers, config keys, stack traces */
+  function sp(c,t){return '<span class="'+c+'">'+t+'</span>'}
+  function nums(t){return t.replace(/(^|[^\w.#-])(-?\d+(?:\.\d+)?)(?![\w.])/g,function(m,a,n){return a+sp("nu",n)})}
+  function kv(t){return nums(t).replace(/(^|[\s,(])([A-Za-z][\w.]*)=(?!")/g,function(m,a,k){return a+sp("k",k)+sp("op","=")})}
+  function syn(raw){var m=/^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d,\d{3}) (\[.*?\]) (TRACE|DEBUG|INFO|WARN|ERROR)(\s+)(\S+)( - )([\s\S]*)$/.exec(raw);
+    if(m)return sp("ts",esc(m[1]))+" "+sp("th",esc(m[2]))+" "+sp("lv "+m[3].toLowerCase(),m[3])+m[4]+sp("lg",esc(m[5]))+sp("op",m[6])+kv(esc(m[7]));
+    if(/^--- /.test(raw))return sp("sys",esc(raw));
+    if((m=/^(\t+)([\w.]+)( = )(.*)$/.exec(raw)))return m[1]+sp("k",esc(m[2]))+sp("op",m[3])+(/^(true|false|null)$/.test(m[4])?sp("kw",m[4]):/^-?\d+$/.test(m[4])?sp("nu",m[4]):m[4].indexOf("class ")===0?sp("kw","class")+" "+sp("lg",esc(m[4].slice(6))):esc(m[4]));
+    if(/^\s+at /.test(raw)||/^\s+\.\.\. /.test(raw))return sp("st",esc(raw));
+    if(/^(Caused by: )?[\w.$]+(Exception|Error)\b/.test(raw))return sp("ex",esc(raw));
+    return esc(raw)}
+  function lineHtml(s,i){var tx=syn(s),hit=false;if(L.hl){var q=L.hl.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),re=new RegExp(q.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),"gi");
+      tx=tx.split(/(<[^>]+>)/).map(function(part){if(part.charAt(0)==="<")return part;return part.replace(re,function(m){hit=true;return "<mark>"+m+"</mark>"})}).join("")}
     return '<div class="eg-lcl'+(/^--- /.test(s)?" sys":"")+(hit?" hit":"")+'"><span class="no">'+(i+1)+'</span><span class="tx">'+tx+'</span></div>'}
   function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+n+'</mat-icon>'}
   function bar(con){return '<div class="eg-lcfhead"><span class="t">Application logs</span><span class="c">'+con+'</span></div><div class="eg-lctools"><label class="eg-lchl">'+mi("search")+'<input placeholder="Search logs" value="'+esc(L.hl).replace(/"/g,"&quot;")+'"></label>'+lvSwitch()+'</div><div class="eg-lcbar"><span class="eg-lclive"><i></i><span class="lt">'+(L.paused?"Paused":"Live")+'</span></span><span class="eg-lccount">· <b>0</b> lines</span><span class="eg-lcdrop">'+L.dropped+' dropped</span><span class="sp"></span>'+
