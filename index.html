@@ -12075,7 +12075,7 @@ html.eg-cvw .eg-ai.eg-aidock{border-radius:12px}
   function S(){return window.egS?egS():{}}function sv(){try{egSave()}catch(e){}}
   function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+n+'</mat-icon>'}
   function q(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  function fl(){return (S().aiMode||"float")==="float"}
+  function fl(){var s=S();if(s&&!s.aiMode2){s.aiMode="dock";s.aiMode2=1;sv()} /* 7.12: the AI opens as the side panel by default; Window only via A/B → AI */return (s.aiMode||"dock")==="float"}
   function maxW(){return Math.max(300,Math.min(720,innerWidth-560))}
   function ctx(){var s=S(),onEdge=!!s.edge&&s.screen!=="list"&&!!document.querySelector(".eg-screen.on .eg-twrow,#egDrawer.open");
     var e=null;try{e=(window.EDGES||[]).filter(function(x){return x.id===s.edge})[0]}catch(x){}
@@ -12087,7 +12087,7 @@ html.eg-cvw .eg-ai.eg-aidock{border-radius:12px}
     var t=msgs.length?String(msgs[0][1]).replace(/<[^>]+>/g,""):"New chat";
     return '<div class="eg-aihead" title="'+(f?'Drag to move':'')+'"><button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="New chat" data-ai="new">'+mi("add")+'</button><span class="eg-aisep"></span>'+
       '<button class="eg-aititle" type="button">'+q(t.slice(0,28))+(t.length>28?'…':'')+mi("expand_more")+'</button><span style="flex:1"></span>'+
-      '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="'+(f?'Dock to the side':'Float')+'" data-ai="mode">'+mi(f?"view_sidebar":"picture_in_picture")+'</button>'+
+      
       '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Minimize" data-ai="min">'+mi("remove")+'</button>'+
       '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base" title="Close" data-ai="close">'+mi("close")+'</button></div>'+
       '<div class="eg-aibody">'+body+'</div>'+
@@ -12332,7 +12332,7 @@ html.eg-r8{--eg-rad:8px}
     if(!t)return;ev.stopPropagation();var k=t.getAttribute("data-aip"),el=document.getElementById("egAip"),s=S();
     if(k==="close"){s.ai=0;sv();window.egAiPanel(false);[].forEach.call(document.querySelectorAll(".eg-aibtn"),function(b){b.classList.remove("eg-aibtn-on")});return}
     if(k==="full"){var on=!el.classList.contains("full"),m=document.querySelector(".tb-main");if(on){el.style.left=(m?m.getBoundingClientRect().left:0)+"px";el.style.width="auto"}else{el.style.left="";el.style.width=""}el.classList.toggle("full",on);rerender();return}
-    if(k==="menu"){if(menu){menu.remove();return}el.querySelector(".eg-aip-head").insertAdjacentHTML("beforeend",'<div class="eg-aip-menu"><button type="button" data-aip="new">'+mi("add")+'New chat</button><button type="button" data-aip="none">'+mi("history")+'All chats</button><button type="button" data-aip="float">'+mi("picture_in_picture")+'Open as a window</button></div>');return}
+    if(k==="menu"){if(menu){menu.remove();return}el.querySelector(".eg-aip-head").insertAdjacentHTML("beforeend",'<div class="eg-aip-menu"><button type="button" data-aip="new">'+mi("add")+'New chat</button><button type="button" data-aip="none">'+mi("history")+'All chats</button></div>');return}
     if(k==="new"){msgs=[];rerender();return}
     if(k==="float"){s.aiMode="float";sv();window.egAiPanel(false);s.ai=0;if(window.egAiToggle)egAiToggle();return}
     if(k==="ask"){send(t.getAttribute("data-msg"));return}
@@ -12350,7 +12350,7 @@ html.eg-r8{--eg-rad:8px}
     document.addEventListener("dblclick",function(ev){if(ev.target.closest&&ev.target.closest("#egAip .eg-aip-grip")){S().aipW=0;sv();document.documentElement.style.setProperty("--tb-ai-panel-w","364px")}})})();
   /* the welcome follows the page; the switch in the bottom bar picks Window / Panel */
   var T=0;new MutationObserver(function(){clearTimeout(T);T=setTimeout(function(){var el=document.getElementById("egAip");if(el&&el.classList.contains("open")&&!msgs.length&&welcome().key!==key)rerender();
-    var v=(S().aiMode||"float");[].forEach.call(document.querySelectorAll("#pdVis [data-aiv]"),function(b){var on=b.getAttribute("data-aiv")===v;if(b.classList.contains("on")!==on)b.classList.toggle("on",on)})},80)}).observe(document.body,{childList:true,subtree:true});
+    var v=(S().aiMode||"dock");[].forEach.call(document.querySelectorAll("#pdVis [data-aiv]"),function(b){var on=b.getAttribute("data-aiv")===v;if(b.classList.contains("on")!==on)b.classList.toggle("on",on)})},80)}).observe(document.body,{childList:true,subtree:true});
   document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#pdVis [data-aiv]");if(!b)return;ev.preventDefault();ev.stopPropagation();var s=S(),v=b.getAttribute("data-aiv"),was=!!s.ai;
     s.aiMode=v;sv();[].forEach.call(document.querySelectorAll("#pdVis [data-aiv]"),function(x){x.classList.toggle("on",x===b)});
     if(was&&window.egAiToggle){s.ai=1;egAiToggle();egAiToggle()}},true);
@@ -12586,9 +12586,16 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
 /* level switcher in the bar (the platform toggle), in place of the filter popover */
 .eg-lcbar .tb-toggle-header.eg-lclv{flex:none;margin:0}
 .eg-lcbar .tb-toggle-header.eg-lclv .tb-toggle{cursor:pointer}
-/* the switcher sits in the row above (tabs / panel title); in the console bar only when there is no such row, or on the full page */
-.eg-logcon.eg-lcext:not(.eg-lcfull) .eg-lcbar .eg-lclv{display:none}
-.eg-lnacts .eg-lclv,.eg-panel-acts~.eg-lclv{margin:0 0 0 auto}
+/* 7.12: "Open log viewer" in the tab row replaces the console's own full-page button; a tools row with search takes the switcher and Highlight */
+.eg-logcon.eg-lcr1:not(.eg-lcfull) .eg-lcbar [data-lc="full"]{display:none}
+/* tools row (search + level switcher), as the platform tables: the console's own, unless the layout already has one */
+.eg-lctools{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;box-sizing:border-box;border-bottom:1px solid rgba(0,0,0,.12)}
+.eg-lctools .eg-lchl{flex:0 1 320px;min-width:160px}
+.eg-lctools .eg-lclv{flex:none;margin:0}
+.eg-lctools .eg-lchl .mat-icon{font-size:24px;width:24px;height:24px}
+.eg-logcon.eg-lcr2:not(.eg-lcfull) .eg-lctools{display:none}
+.eg-lgacts-logs .eg-lclv{flex:none;margin:0}
+.eg-lcopen .mat-icon{margin-left:8px;margin-right:0}
 /* the logs card is taller; the console fills it */
 .eg-grid4.eg-lntabbed>.eg-gridcell.eg-gridlogs:has(.eg-logcon){height:760px!important;min-height:760px!important}
 .eg-gridcell .tb-form-panel:has(>.eg-logcon){display:flex;flex-direction:column}
@@ -12630,7 +12637,7 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
 .eg-lcfhead .t{font:500 20px/28px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .eg-lcfhead .c{font:400 13px "Roboto Mono",monospace;color:rgba(0,0,0,.54)}
 /* the table-era tools (Live pill, level filter, Open log viewer) are replaced by the console's own bar */
-.eg-lcold{display:none!important}
+html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 </style>
 <script id="pd-fx149-js">
 (function(){
@@ -12680,21 +12687,24 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
   function lineHtml(s,i){var tx=esc(s),hit=false;if(L.hl){var q=L.hl.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),re=new RegExp(q.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"),"gi");if(re.test(tx)){hit=true;tx=tx.replace(re,function(m){return "<mark>"+m+"</mark>"})}}
     return '<div class="eg-lcl'+(/^--- /.test(s)?" sys":"")+(hit?" hit":"")+'"><span class="no">'+(i+1)+'</span><span class="tx">'+tx+'</span></div>'}
   function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+n+'</mat-icon>'}
-  function bar(con){return '<div class="eg-lcfhead"><span class="t">Application logs</span><span class="c">'+con+'</span></div><div class="eg-lcbar"><span class="eg-lclive"><i></i><span class="lt">'+(L.paused?"Paused":"Live")+'</span></span><span class="eg-lccount">· <b>0</b> lines</span><span class="eg-lcdrop">'+L.dropped+' dropped</span><span class="sp"></span>'+lvSwitch()+'<label class="eg-lchl">'+mi("search")+'<input placeholder="Highlight…" value="'+esc(L.hl).replace(/"/g,"&quot;")+'"></label><span class="eg-lcsep"></span>'+
+  function bar(con){return '<div class="eg-lcfhead"><span class="t">Application logs</span><span class="c">'+con+'</span></div><div class="eg-lctools"><label class="eg-lchl">'+mi("search")+'<input placeholder="Search logs" value="'+esc(L.hl).replace(/"/g,"&quot;")+'"></label>'+lvSwitch()+'</div><div class="eg-lcbar"><span class="eg-lclive"><i></i><span class="lt">'+(L.paused?"Paused":"Live")+'</span></span><span class="eg-lccount">· <b>0</b> lines</span><span class="eg-lcdrop">'+L.dropped+' dropped</span><span class="sp"></span>'+
     '<button class="eg-lcbtn" data-lc="pause" title="Pause">'+mi(L.paused?"play_arrow":"pause")+'</button><button class="eg-lcbtn'+(L.follow?" on":"")+'" data-lc="follow" title="Follow new lines">'+mi("keyboard_double_arrow_down")+'</button><button class="eg-lcbtn" data-lc="copy" title="Copy all lines">'+mi("content_copy")+'</button><button class="eg-lcbtn" data-lc="dl" title="Download">'+mi("download")+'</button><button class="eg-lcbtn" data-lc="clear" title="Clear">'+mi("delete_sweep")+'</button><button class="eg-lcbtn" data-lc="full" title="Open full page">'+mi("open_in_full")+'</button></div>'}
   function cons(){return [].slice.call(document.querySelectorAll(".eg-logcon"))}
   function fill(c){var b=c.querySelector(".eg-lcbody"),pv=null,h=[],n=0;L.lines.forEach(function(x,i){pv=lvOf(x,pv);if(shown(pv)){h.push(lineHtml(x,i));if(pv!=="SYS")n++}});L.lastLv=pv;L.nShown=n;
     b.innerHTML=h.length?h.join(""):'<div class="eg-lcempty">'+(L.lines.length?"No lines at this level yet":"Waiting for new lines…")+'</div>';count(c);if(L.follow)b.scrollTop=b.scrollHeight}
   function count(c){var e=c.querySelector(".eg-lccount b");if(e)e.textContent=((L.lv||"all")==="all"?"":(L.nShown||0).toLocaleString("en-US")+" of ")+L.lines.length.toLocaleString("en-US");var d=c.querySelector(".eg-lcdrop");if(d)d.textContent=L.dropped.toLocaleString("en-US")+" dropped"}
-  function decor(){var tbls=document.querySelectorAll(".eg-logtable");if(!tbls.length)return;
+  function decor(){var tbls=document.querySelectorAll(".eg-logtable");
     [].forEach.call(tbls,function(tb){var meta=tb.parentNode.querySelector(".eg-logmeta"),ap=[].filter.call(document.querySelectorAll(".eg-screen.on a,#egDrawer.open a"),function(x){return /^tb-edge-/.test(x.textContent.trim())})[0],con=(meta&&(/of (\S+)/.exec(meta.textContent)||[])[1])||(ap?ap.textContent.trim()+"-0":"tb-edge-0");
       var c=document.createElement("div");c.className="eg-logcon eg-lcwrap"+(L.paused?" eg-lcpaused":""); /* lines always wrap (no wrap toggle) */c.innerHTML=bar(con)+'<div class="eg-lcbody" tabindex="0"></div>';tb.parentNode.replaceChild(c,tb);
       var b=c.querySelector(".eg-lcbody");b.addEventListener("scroll",function(){var atEnd=b.scrollHeight-b.scrollTop-b.clientHeight<24;if(atEnd!==L.follow&&!b.__prog){L.follow=atEnd;cons().forEach(function(x){var f=x.querySelector('[data-lc="follow"]');if(f)f.classList.toggle("on",L.follow)})}b.__prog=false});
       fill(c)});
-    [].forEach.call(document.querySelectorAll(".eg-logviewer"),function(v){var acts=v.closest(".eg-panel-acts");if(acts&&!acts.classList.contains("eg-lcold")){acts.classList.add("eg-lcold");var lv=acts.previousElementSibling;if(lv&&lv.classList.contains("live"))lv.classList.add("eg-lcold");
-      /* 4.12: the level switcher takes the filter's place in the row above the logs (tab row or panel title) */
-      var host=acts.parentNode;if(host&&!host.querySelector(".eg-lclv")){host.insertAdjacentHTML("beforeend",lvSwitch());var c2=host.closest(".eg-grid4,.tb-form-panel");c2=c2&&c2.querySelector(".eg-logcon");if(c2)c2.classList.add("eg-lcext")}}});
-    cons().forEach(function(c){var g=c.closest(".eg-grid4,.eg-gridcell,.tb-form-panel");if(g&&(g.querySelector(".eg-lnacts[data-for=logs] .eg-lclv")||(g.closest(".eg-grid4")&&g.closest(".eg-grid4").querySelector(".eg-lnacts[data-for=logs] .eg-lclv"))))c.classList.add("eg-lcext")})}
+    [].forEach.call(document.querySelectorAll(".eg-logviewer"),function(v){var acts=v.closest(".eg-panel-acts");if(acts&&!acts.classList.contains("eg-lcold")){acts.classList.add("eg-lcold");var lv=acts.previousElementSibling;if(lv&&lv.classList.contains("live"))lv.classList.add("eg-lcold")}});
+    /* 7.12 one structure in every layout: row 1 (tabs) — only "Open log viewer"; a tools row (search + Filter) — the level switcher instead of Filter, no Pause / Download (the console bar has them) */
+    cons().forEach(function(c){if(c.classList.contains("eg-lcfull"))return;var g=c.closest(".eg-grid4")||c.closest(".tb-form-panel")||c.parentNode;
+      var r1s=[].slice.call(g.querySelectorAll('.eg-lglive,.eg-lnacts[data-for="logs"]')),r1=r1s.filter(function(x){return !x.closest(".eg-lngone")&&x.offsetParent})[0]||r1s.filter(function(x){return !x.closest(".eg-lngone")})[0]||g.querySelector(".eg-inhdr");
+      if(r1){[].forEach.call((r1.closest(".eg-inhdr,.eg-lnbar")||r1).querySelectorAll(".live,.eg-lclv"),function(x){if(!x.closest(".eg-logcon"))x.classList.add("eg-lcold")});if(!r1.querySelector(".eg-lcopen"))r1.insertAdjacentHTML("beforeend",'<button class="mdc-button mat-mdc-button-base mat-mdc-button mat-primary eg-lcopen" title="Open the logs on the whole page"><span class="mdc-button__label">Open log viewer</span>'+mi("arrow_forward").replace("<mat-icon",'<mat-icon iconpositionend')+'</button>');c.classList.add("eg-lcr1")}
+      var r2=g.querySelector(".eg-lgacts-logs");
+      if(r2){var f=r2.querySelector(".eg-lvf");if(f&&!f.classList.contains("eg-lcold")){f.classList.add("eg-lcold");f.insertAdjacentHTML("afterend",lvSwitch())}[].forEach.call(r2.querySelectorAll('[data-lgx="pause"],[data-lgx="dl"]'),function(x){x.classList.add("eg-lcold")});var q=r2.querySelector(".eg-lgsearch input");if(q&&L.hl&&!q.value)q.value=L.hl;c.classList.add("eg-lcr2")}})}
   var tmr=0;new MutationObserver(function(){clearTimeout(tmr);tmr=setTimeout(function(){try{decor()}catch(e){}},0)}).observe(document.body,{childList:true,subtree:true});
   try{decor()}catch(e){}
   /* live tail */
@@ -12718,7 +12728,9 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
     else if(k==="dl"){toast("tb-edge.log downloaded ("+L.lines.length.toLocaleString("en-US")+" lines)")}
     else if(k==="clear"){L.lines=[];cons().forEach(fill)}
     else if(k==="full")full(c,!c.classList.contains("eg-lcfull"))},true);
+  document.addEventListener("click",function(ev){var o=ev.target.closest&&ev.target.closest(".eg-lcopen");if(!o)return;ev.preventDefault();ev.stopPropagation();var g=o.closest(".eg-grid4")||o.closest(".tb-form-panel")||document,c=g.querySelector(".eg-logcon");if(c)full(c,true)},true);
   document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest("[data-lclv]");if(!t)return;ev.preventDefault();ev.stopPropagation();L.lv=t.getAttribute("data-lclv");[].forEach.call(document.querySelectorAll("[data-lclv]"),function(y){y.classList.toggle("checked",y.getAttribute("data-lclv")===L.lv)});cons().forEach(fill)},true);
+  document.addEventListener("input",function(ev){var q=ev.target.closest&&ev.target.closest(".eg-lgacts-logs .eg-lgsearch input");if(!q)return;L.hl=q.value;cons().forEach(function(c){var o=c.querySelector(".eg-lchl input");if(o)o.value=L.hl;fill(c)})},true);
   document.addEventListener("input",function(ev){var i=ev.target.closest&&ev.target.closest(".eg-lchl input");if(!i)return;L.hl=i.value;cons().forEach(function(c){var o=c.querySelector(".eg-lchl input");if(o!==i)o.value=L.hl;var b=c.querySelector(".eg-lcbody"),st=b.scrollTop;fill(c);var h=b.querySelector(".eg-lcl.hit");if(L.hl&&h&&c===i.closest(".eg-logcon")){L.follow=false;c.querySelector('[data-lc="follow"]').classList.remove("on");b.scrollTop=h.offsetTop-b.clientHeight/2}else if(!L.follow)b.scrollTop=st})});
   addEventListener("keydown",function(ev){if(ev.key==="Escape"){var c=document.querySelector(".eg-logcon.eg-lcfull");if(c)full(c,false)}});
 })();
