@@ -12923,10 +12923,10 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
   function key(seed){var r=rnd("k"+seed),x="";for(var i=0;i<32;i++)x+="0123456789abcdef"[Math.floor(r()*16)];return x.slice(0,8)+"-"+x.slice(8,12)+"-"+x.slice(12,16)+"-"+x.slice(16,20)+"-"+x.slice(20)}
   function sec(seed){var r=rnd("s"+seed),x="";for(var i=0;i<20;i++)x+="abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(r()*36)];return x}
   var VER="4.4.0.2",HOST="thingsboard.cloud",PORT="7070";
-  var M={agent:{t:"ThingsBoard Agent",d:"Installs, upgrades and monitors the edge from the cloud.",st:["Method","Agent","Configure","Install","Connect"]},
-    docker:{t:"Docker",d:"Docker Compose on any machine with Docker.",st:[]},
-    ubuntu:{t:"Ubuntu",d:".deb package, runs as a system service.",st:[]},
-    centos:{t:"CentOS / RHEL",d:".rpm package, runs as a system service.",st:[]}};
+  var M={agent:{t:"ThingsBoard Agent",d:"Installs, upgrades and monitors the edge from the cloud",st:["Method","Agent","Configure","Install","Connect"]},
+    docker:{t:"Docker",d:"Docker Compose on any machine with Docker",st:[]},
+    ubuntu:{t:"Ubuntu",d:".deb package, runs as a system service",st:[]},
+    centos:{t:"CentOS / RHEL",d:".rpm package, runs as a system service",st:[]}};
   var D={};
   function labels(){return M.agent.st}
   function stepper(){var cur=D.step-1;return '<div class="eg-istepper">'+labels().slice(1).map(function(l,i){var c=i<cur?"done":i===cur?"on":"";
