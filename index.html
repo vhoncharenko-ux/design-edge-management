@@ -13382,6 +13382,9 @@ html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr{margin:4px 0 2p
 .eg-lccrumb a{color:rgba(0,0,0,.54);cursor:pointer;border:0!important;text-decoration:none}
 .eg-lccrumb a:hover{color:#00695c}
 .eg-lccrumb .mat-icon{font-size:16px;width:16px;height:16px;line-height:16px;color:rgba(0,0,0,.38)}
+
+/* fx202: inside the old Log viewer sub-page the console brings its own tools: no second search row, no second Pause / Download */
+.eg-subpage:has(.eg-logcon) .eg-subtools,.eg-subpage:has(.eg-logcon) .eg-subacts{display:none!important}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
@@ -13538,6 +13541,9 @@ html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr{margin:4px 0 2p
     if(cr.innerHTML!==h)cr.innerHTML=h})}
   new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t.classList&&t.classList.contains("eg-logcon")){fill();return}}}).observe(document.body,{attributes:true,attributeFilter:["class"],subtree:true});
   setTimeout(function(){var tb=document.querySelector(".tb-main-toolbar");if(tb)new MutationObserver(function(){if(document.querySelector(".eg-lcfull"))fill()}).observe(tb,{childList:true,subtree:true})},0);
+  /* fx202: "Open log viewer" opens only the full-page console, not the old Log viewer sub-page underneath it */
+  window.addEventListener("click",function(e){var o=e.target.closest&&e.target.closest(".eg-lcopen");if(!o)return;e.preventDefault();e.stopImmediatePropagation();
+    var g=o.closest(".eg-grid4")||o.closest(".tb-form-panel")||document,c=g.querySelector(".eg-logcon");var f=c&&c.querySelector('.eg-lcbar [data-lc="full"]');if(f&&!c.classList.contains("eg-lcfull"))f.click()},true);
   function exitFull(c){var f=c&&c.querySelector('.eg-lcbar [data-lc="full"]');if(f)f.click()}
   window.addEventListener("click",function(e){var bb=e.target.closest&&e.target.closest(".eg-lcback");if(bb){e.preventDefault();e.stopImmediatePropagation();exitFull(bb.closest(".eg-logcon"));return}
     var a=e.target.closest&&e.target.closest(".eg-lccrumb [data-lcnav]");if(!a)return;e.preventDefault();e.stopImmediatePropagation();
