@@ -12835,7 +12835,8 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 #egIcDlg .eg-icode .eg-icopy :is(.mat-mdc-button-persistent-ripple,.mat-focus-indicator,.mat-mdc-button-touch-target){width:32px!important;height:32px!important;inset:0!important;transform:none!important;border-radius:50%}
 #egIcDlg .eg-icode .eg-icopy .mat-icon{font-size:18px!important;width:18px!important;height:18px!important}
 #egIcDlg .eg-icode pre{padding-right:48px}
-#egIcDlg .eg-itbl{margin:0 -24px;border-top:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.12);max-height:min(320px,calc(100vh - 360px));overflow:auto}
+#egIcDlg .eg-ibody:has(.eg-itbl){padding-bottom:0} /* 7.12: the table runs into the footer — no gap, the footer line closes it */
+#egIcDlg .eg-itbl{margin:0 -24px;border-top:1px solid rgba(0,0,0,.12);border-bottom:0;max-height:min(320px,calc(100vh - 360px));overflow:auto}
 .eg-itr{display:grid;grid-template-columns:52px minmax(0,1fr) 140px;align-items:center;min-height:52px;padding:0 24px 0 12px;box-sizing:border-box;border-top:1px solid rgba(0,0,0,.08);font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .eg-itr .rd{justify-self:center}
 .eg-ith{position:sticky;top:0;z-index:1;background:#fff;min-height:40px;font-size:12px!important;border-top:0;border-bottom:1px solid rgba(0,0,0,.12);font-weight:500;color:rgba(0,0,0,.54)}
