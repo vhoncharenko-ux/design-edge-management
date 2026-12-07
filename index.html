@@ -13412,6 +13412,13 @@ html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr .col{gap:2px;tr
 /* fx207: list and Groups list: the right-hand icons sit where they are on the edge page (8px from the edge); the title keeps its 32px inset */
 html body:has(.eg-screen[data-eg="list"].on) .tb-main-toolbar{padding:0 8px!important}
 html body:has(.eg-screen[data-eg="list"].on) .tb-main-toolbar .mat-toolbar-tools{padding:0 0 0 24px!important}
+
+/* fx208: copy button inside the host commands block */
+.eg-empty .host .eg-console{position:relative;padding-right:48px!important}
+.eg-hcopy.eg-hcopy{position:absolute!important;top:6px;right:6px;width:32px!important;height:32px!important;padding:6px!important;display:grid!important;place-items:center;border-radius:50%;color:rgba(0,0,0,.54)!important}
+.eg-hcopy.eg-hcopy>span{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;transform:none!important;border-radius:50%!important}
+.eg-hcopy.eg-hcopy>.mat-mdc-button-touch-target{display:none!important}
+.eg-hcopy .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important;margin:0!important;position:relative;z-index:1}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
@@ -13623,5 +13630,17 @@ html body:has(.eg-screen[data-eg="list"].on) .tb-main-toolbar .mat-toolbar-tools
     e.preventDefault();e.stopImmediatePropagation();open()},true);
   document.addEventListener("keydown",function(e){if(e.key==="Escape"){var b=document.getElementById("egLkBd");if(b)b.remove()}});
   window.egOpenLinkApp=open;
+})();
+</script><script id="pd-fx208-js">
+/* fx208: copy button on the host commands in the "No logs" state */
+(function(){
+  function add(){[].forEach.call(document.querySelectorAll(".eg-empty .host .eg-console"),function(c){if(c.querySelector(".eg-hcopy"))return;
+    var b=document.createElement("button");b.type="button";b.className="eg-hcopy mdc-icon-button";b.title="Copy";b.innerHTML='<mat-icon class="mat-icon notranslate material-icons mat-ligature-font">content_copy</mat-icon>';c.appendChild(b)})}
+  new MutationObserver(function(){add()}).observe(document.body,{childList:true,subtree:true});add();
+  window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".eg-hcopy");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+    var c=b.closest(".eg-console"),t=[].map.call(c.childNodes,function(n){return n===b?"":n.textContent}).join("").trim();
+    try{navigator.clipboard&&navigator.clipboard.writeText(t).catch(function(){})}catch(x){}
+    var ic=b.querySelector(".mat-icon");if(ic){ic.textContent="check";setTimeout(function(){ic.textContent="content_copy"},1200)}
+    if(window.egToast)window.egToast("Commands copied")},true);
 })();
 </script></body></html>
