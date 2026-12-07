@@ -12730,7 +12730,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       tx=tx.split(/(<[^>]+>)/).map(function(part){if(part.charAt(0)==="<")return part;return part.replace(re,function(m){hit=true;return "<mark>"+m+"</mark>"})}).join("")}
     return '<div class="eg-lcl'+(/^--- /.test(s)?" sys":"")+(hit?" hit":"")+'"><span class="no">'+(i+1)+'</span><span class="tx">'+tx+'</span></div>'}
   function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+n+'</mat-icon>'}
-  function bar(con){return '<div class="eg-lcfhead"><span class="t">Application logs</span><span class="c">'+con+'</span></div><div class="eg-lctools"><label class="eg-lchl">'+mi("search")+'<input placeholder="Search logs" value="'+esc(L.hl).replace(/"/g,"&quot;")+'"></label>'+lvSwitch()+'</div><div class="eg-lcbar"><span class="eg-lclive"><i></i><span class="lt">'+(L.paused?"Paused":"Live")+'</span></span><span class="eg-lccount">· <b>0</b> lines</span><span class="eg-lcdrop">'+L.dropped+' dropped</span><span class="sp"></span>'+
+  function bar(con){return '<div class="eg-lcfhead"><button type="button" class="eg-lcback mdc-icon-button" title="Back to the edge">'+mi("arrow_back")+'</button><div class="col"><span class="eg-lccrumb"></span><span class="tl"><span class="t">Application logs</span><span class="c">'+con+'</span></span></div></div><div class="eg-lctools"><label class="eg-lchl">'+mi("search")+'<input placeholder="Search logs" value="'+esc(L.hl).replace(/"/g,"&quot;")+'"></label>'+lvSwitch()+'</div><div class="eg-lcbar"><span class="eg-lclive"><i></i><span class="lt">'+(L.paused?"Paused":"Live")+'</span></span><span class="eg-lccount">· <b>0</b> lines</span><span class="eg-lcdrop">'+L.dropped+' dropped</span><span class="sp"></span>'+
     '<button class="eg-lcbtn" data-lc="pause" title="Pause">'+mi(L.paused?"play_arrow":"pause")+'</button><button class="eg-lcbtn'+(L.follow?" on":"")+'" data-lc="follow" title="Follow new lines (auto-scroll). Scroll up to pause it">'+mi("keyboard_double_arrow_down")+'</button><button class="eg-lcbtn" data-lc="copy" title="Copy all lines">'+mi("content_copy")+'</button><button class="eg-lcbtn" data-lc="dl" title="Download">'+mi("download")+'</button><button class="eg-lcbtn" data-lc="clear" title="Clear">'+mi("delete_sweep")+'</button><button class="eg-lcbtn" data-lc="full" title="Open full page">'+mi("open_in_full")+'</button></div>'}
   function cons(){return [].slice.call(document.querySelectorAll(".eg-logcon"))}
   function fill(c){var b=c.querySelector(".eg-lcbody"),pv=null,h=[],n=0;L.lines.forEach(function(x,i){pv=lvOf(x,pv);if(shown(pv)){h.push(lineHtml(x,i));if(pv!=="SYS")n++}});L.lastLv=pv;L.nShown=n;
@@ -13373,6 +13373,15 @@ html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr{margin:4px 0 2p
 /* fx200: a banner without a picture: text only */
 .eg-xban:not(:has(.pic)) .tx{flex:1 1 auto;max-width:620px}
 .eg-xban:not(:has(.pic)){padding-right:96px}
+
+/* fx201: the full-page log viewer gets the page header: back arrow, breadcrumbs, title */
+.eg-logcon.eg-lcfull .eg-lcfhead{padding:4px 16px 4px 8px!important;min-height:64px;box-sizing:border-box;gap:12px}
+.eg-lcfhead .col{display:flex;flex-direction:column;min-width:0}
+.eg-lcfhead .tl{display:flex;align-items:baseline;gap:12px}
+.eg-lccrumb{display:inline-flex;align-items:center;gap:4px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.eg-lccrumb a{color:rgba(0,0,0,.54);cursor:pointer;border:0!important;text-decoration:none}
+.eg-lccrumb a:hover{color:#00695c}
+.eg-lccrumb .mat-icon{font-size:16px;width:16px;height:16px;line-height:16px;color:rgba(0,0,0,.38)}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
@@ -13509,10 +13518,32 @@ html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr{margin:4px 0 2p
       if(g&&!has){var c=document.createElement("a");c.className="eg-gcr";c.textContent="Edge groups";var sp=document.createElement("span");sp.className="eg-gsep";sp.innerHTML=mi("chevron_right");a.parentNode.insertBefore(c,a);a.parentNode.insertBefore(sp,a)}
       if(!g&&has){pre.previousElementSibling&&pre.previousElementSibling.classList.contains("eg-gcr")&&pre.previousElementSibling.remove();pre.remove()}})}
   function wrapHdr(){var o=window.egHdr2;if(!o||o.__grp)return;var w=function(){var r=o.apply(this,arguments);try{crumb()}catch(e){}return r};w.__grp=1;window.egHdr2=w}
-  function boot(){ensure();watch();apply();wrapHdr();setTimeout(wrapHdr,1500)}
+  window.egGrpCrumb=crumb;
+  function boot(){ensure();watch();apply();wrapHdr();setTimeout(wrapHdr,1500);
+    var tb=document.querySelector(".tb-main-toolbar");if(tb)new MutationObserver(function(){crumb()}).observe(tb,{childList:true,subtree:true})}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else setTimeout(boot,0);
   /* the list re-renders its table container: keep the observer attached */
   setInterval(function(){var t=document.getElementById("egTable");if(t&&t!==watch.t){watch.t=t;watch();filter()}},800);
   window.egGroupsMode=setMode;
+})();
+</script><script id="pd-fx201-js">
+/* fx201: crumbs of the full-page log viewer follow the page path (Edges / Edge groups > group) and end with the edge */
+(function(){
+  function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font">'+n+'</mat-icon>'}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function fill(){if(window.egGrpCrumb)try{window.egGrpCrumb()}catch(e){}[].forEach.call(document.querySelectorAll(".eg-logcon.eg-lcfull .eg-lccrumb"),function(cr){
+    var nmEl=document.querySelector('#egHdr2 [data-f="name"]'),nm="Edge";if(nmEl){var tn=[].filter.call(nmEl.childNodes,function(n){return n.nodeType===3&&n.textContent.trim()});nm=tn.length?tn[tn.length-1].textContent.trim():nmEl.textContent.trim()}
+    var gc=document.querySelector("#egHdr2 .eg-gcr"),pa=document.querySelector('#egHdr2 .eg-bc a[data-go="list"]');
+    var h=(gc?'<a data-lcnav="groups">Edge groups</a>'+mi("chevron_right"):'')+'<a data-lcnav="list">'+esc(pa?pa.textContent:"Edges")+'</a>'+mi("chevron_right")+'<a data-lcnav="edge">'+esc(nm)+'</a>';
+    if(cr.innerHTML!==h)cr.innerHTML=h})}
+  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t.classList&&t.classList.contains("eg-logcon")){fill();return}}}).observe(document.body,{attributes:true,attributeFilter:["class"],subtree:true});
+  setTimeout(function(){var tb=document.querySelector(".tb-main-toolbar");if(tb)new MutationObserver(function(){if(document.querySelector(".eg-lcfull"))fill()}).observe(tb,{childList:true,subtree:true})},0);
+  function exitFull(c){var f=c&&c.querySelector('.eg-lcbar [data-lc="full"]');if(f)f.click()}
+  window.addEventListener("click",function(e){var bb=e.target.closest&&e.target.closest(".eg-lcback");if(bb){e.preventDefault();e.stopImmediatePropagation();exitFull(bb.closest(".eg-logcon"));return}
+    var a=e.target.closest&&e.target.closest(".eg-lccrumb [data-lcnav]");if(!a)return;e.preventDefault();e.stopImmediatePropagation();
+    exitFull(a.closest(".eg-logcon"));
+    var k=a.getAttribute("data-lcnav");setTimeout(function(){
+      if(k==="list"){var l=document.querySelector('#egHdr2 .eg-bc a[data-go="list"]');if(l)l.click()}
+      else if(k==="groups"){var g=document.querySelector("#egHdr2 .eg-gcr");if(g)g.click()}},0)},true);
 })();
 </script></body></html>
