@@ -10349,9 +10349,11 @@ document.addEventListener("scroll",function(ev){var tc=ev.target;if(!tc||tc.id!=
   function has(e,c){return e.classList.contains(c)}
   function add(e){for(var i=1;i<arguments.length;i++)if(!e.classList.contains(arguments[i]))e.classList.add(arguments[i])} /* no-op when present: a redundant classList.add still fires a mutation record */
   /* ---- buttons: mat-button / mat-stroked-button / mat-flat-button / mat-icon-button / mat-fab ---- */
+  /* fx179: a button that holds only an icon is an icon button (round state layer), not a text button with a 64px min width */
+  function iconOnly(b){if(b.classList.contains("mdc-button")||b.classList.contains("eg-iprim"))return false;var k=[].filter.call(b.childNodes,function(n){return n.nodeType===1||(n.nodeType===3&&n.textContent.trim())});return k.length===1&&k[0].classList&&k[0].classList.contains("mat-icon")}
   function upButton(b){
     if(b.querySelector(":scope>.mat-mdc-button-persistent-ripple"))return syncBtn(b);
-    if(has(b,"eg-tabarrow"))return;var fab=has(b,"eg-editfab"),icon=!fab&&(has(b,"mdc-icon-button")||has(b,"tb-help-btn")||has(b,"eg-dlg-x")||has(b,"eg-icopy"));
+    if(has(b,"eg-tabarrow"))return;var fab=has(b,"eg-editfab"),icon=!fab&&(has(b,"mdc-icon-button")||has(b,"tb-help-btn")||has(b,"eg-dlg-x")||has(b,"eg-icopy")||iconOnly(b));
     if(fab)add(b,"mdc-fab","mat-mdc-fab","mat-accent","mat-mdc-button-base");
     else if(icon)add(b,"mdc-icon-button","mat-mdc-icon-button","mat-mdc-button-base","mat-unthemed");
     else{
@@ -12981,7 +12983,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       '<div class="eg-irow"><span class="lb">Agent profile*</span><span class="eg-isel"><select class="eg-iin"><option selected>default</option></select></span></div>'+
       '<div class="eg-irow"><span class="lb">Description</span><input class="eg-iin" placeholder="Optional"></div></div>'}
   function body(){var e=D.e,s=D.step;
-    if(s===0)return (window.egXBan?window.egXBan("install",{d:'You install <b>ThingsBoard Edge</b> for <b>'+e.n+'</b> on a machine at the site — a gateway, server or industrial PC. It runs the rule engine and dashboards locally, keeps devices working when the connection drops and syncs with the cloud when it is back.'}):'')+'<h3 class="eg-ihead">How will this edge run on the target machine?'+(window.egXBan?'<button type="button" class="eg-xshow eg-xshow-install" data-xk="install" title="What you are installing">'+'<mat-icon class="mat-icon notranslate material-icons mat-ligature-font">help_outline</mat-icon></button>':'')+'</h3><div class="eg-imeths rows">'+card("agent")+card("docker")+card("ubuntu")+card("centos")+'</div>';
+    if(s===0)return (window.egXBan?window.egXBan("install",{d:'You install <b>ThingsBoard Edge</b> for <b>'+e.n+'</b> on a machine at the site — a gateway, server or industrial PC. It runs the rule engine and dashboards locally, keeps devices working when the connection drops and syncs with the cloud when it is back.'}):'')+'<h3 class="eg-ihead">How will this edge run on the target machine?'+'</h3><div class="eg-imeths rows">'+card("agent")+card("docker")+card("ubuntu")+card("centos")+'</div>';
     if(D.m!=="agent")return manual();
     if(s===4)return '<h3 class="eg-ihead">The agent started the edge</h3><p class="eg-itext">It connects to the cloud with its key and secret. Then its own UI opens at <code>http://localhost:8080</code> on that machine — log in with your tenant credentials.</p>'+wait();
     if(s===1){if(D.sub==="new")return agentNew();if(D.sub==="start")return agentStart();
@@ -13014,7 +13016,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
   function close(){var b=document.getElementById("egIcBd");if(b)b.remove();clearInterval(D.t);clearTimeout(D.ct);clearTimeout(D.at)}
   window.egOpenInstall=function(id,nm){close();D={m:"",step:0,ag:"",sub:"",inst:0,e:window.egIcEdge(id)};if(nm)D.e={n:nm,v:D.e.v,ag:""};
     var bd=document.createElement("div");bd.id="egIcBd";bd.className="eg-dlg-bd";
-    bd.innerHTML='<div class="eg-dlg" id="egIcDlg" role="dialog" aria-label="Install edge"><div class="eg-dlg-head"><h2>Install edge</h2><button class="eg-dlg-x" title="Close">'+mi("close")+'</button></div>'+
+    bd.innerHTML='<div class="eg-dlg" id="egIcDlg" role="dialog" aria-label="Install edge"><div class="eg-dlg-head"><h2>Install edge</h2><button type="button" class="eg-ichelp mdc-icon-button" title="Help">'+mi("help")+'</button><button class="eg-dlg-x" title="Close">'+mi("close")+'</button></div>'+
       '<div class="eg-itabs"></div><div class="eg-ibody"></div><div class="eg-dlg-foot"></div></div>';
     document.body.appendChild(bd);render();
     bd.addEventListener("input",function(ev){if(ev.target.classList.contains("eg-iagname")){D.agName=ev.target.value;var a=bd.querySelector(".eg-iadd");if(a)a.disabled=!D.agName.trim();
@@ -13114,14 +13116,16 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     install:{t:"What you are installing",d:"",l:"https://thingsboard.io/docs/edge/"},
     edge:{t:"What an edge is",d:'<b>ThingsBoard Edge</b> runs at the site — on a gateway, server or industrial PC. It processes device data locally, keeps working when the internet drops and syncs with the cloud when it is back. Here you create its record; the <b>key</b> and <b>secret</b> connect it later.',l:"https://thingsboard.io/docs/edge/"},
     agent:{t:"What an agent does",d:'A small service you start once on the target machine. It connects to ThingsBoard with the <b>routing key</b> and <b>secret</b>, then installs, starts and upgrades edges there for you.',l:"https://thingsboard.io/docs/"}};
-  var OVR={};var FB={install:'',agent:'<h3 class="eg-ihead">Add agent<button type="button" class="eg-xshow" data-xk="agent" title="What an agent does">'+mi("help_outline")+'</button></h3>',edge:''};
+  var OVR={};var FB={install:'',agent:'<h3 class="eg-ihead">Add agent</h3>',edge:''};
   function hid(k){try{return !!((window.egS().xban||{})[k])}catch(e){return false}}
   function setHid(k,v){try{var S=window.egS();S.xban=S.xban||{};S.xban[k]=v?1:0;window.egSave()}catch(e){}}
   function ban(k){var x=TXT[k],o=OVR[k]||{};x={t:o.t||x.t,d:o.d||x.d,l:o.l||x.l};return '<div class="eg-xban"><div class="tx"><h3 class="t">'+x.t+'</h3><p class="d">'+x.d+'</p><a class="lnk" href="'+x.l+'" target="_blank" rel="noopener">Learn more in the documentation'+mi("open_in_new")+'</a></div><div class="pic">'+SVG[k]+'</div><button type="button" class="hide" data-xk="'+k+'" title="Hide this explanation; the (?) brings it back">Hide</button></div>'}
   window.egXBan=function(k,o){if(o)OVR[k]=o;document.documentElement.classList.toggle('eg-xh-'+k,hid(k));return '<div class="eg-xslot" data-xk="'+k+'">'+(hid(k)?FB[k]:ban(k))+'</div>'};
   window.egXToggle=function(k,show){setHid(k,!show);document.documentElement.classList.toggle('eg-xh-'+k,!show);[].forEach.call(document.querySelectorAll('.eg-xslot[data-xk="'+k+'"]'),function(sl){sl.innerHTML=show?ban(k):FB[k]})};
   document.addEventListener("click",function(e){var h=e.target.closest(".eg-xban .hide");if(h){e.stopPropagation();window.egXToggle(h.getAttribute("data-xk"),false);return}
-    var s=e.target.closest(".eg-xshow");if(s){e.stopPropagation();window.egXToggle(s.getAttribute("data-xk"),true)}},true);
+    var s=e.target.closest(".eg-xshow");if(s){e.stopPropagation();window.egXToggle(s.getAttribute("data-xk"),true);return}
+    var hp=e.target.closest(".eg-ichelp");if(hp){e.stopPropagation();var sl=[].filter.call(document.querySelectorAll("#egIcDlg .eg-xslot"),function(x){return !x.querySelector(".eg-xban")})[0];
+      if(sl)window.egXToggle(sl.getAttribute("data-xk"),true);else toast("Help page — not wired in this prototype")}},true);
 
   /* ---------- Add edge menu (as in the platform) ---------- */
   function closeMenu(){var m=document.getElementById("egAddMenu");if(m)m.remove()}
@@ -13309,6 +13313,16 @@ html.eg-xh-install .eg-xshow-install{display:inline-grid}
 #egIcDlg .eg-ibody:has(.eg-itbl){display:flex;flex-direction:column}
 #egIcDlg .eg-ibody:has(.eg-itbl)>.eg-iheadrow{flex:none}
 #egIcDlg .eg-itbl.eg-itbl{max-height:none!important;flex:1 1 auto;min-height:0}
+
+/* fx179: small round (?) next to a heading */
+.eg-xshow.mdc-icon-button{width:32px!important;height:32px!important;padding:4px!important;margin-left:4px!important;vertical-align:middle;display:inline-grid!important;place-items:center}
+.eg-xshow.mdc-icon-button>span{border-radius:50%!important}
+.eg-xshow.mdc-icon-button .mat-mdc-button-touch-target{display:none!important}
+.eg-xshow.mdc-icon-button .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
+
+/* fx179: the dialog header (?) next to the close button */
+#egIcDlg .eg-dlg-head .eg-ichelp{margin-left:auto}
+#egIcDlg .eg-dlg-head .eg-ichelp .mat-icon{font-size:24px!important;width:24px!important;height:24px!important}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
