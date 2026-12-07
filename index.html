@@ -12735,4 +12735,102 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
   addEventListener("keydown",function(ev){if(ev.key==="Escape"){var c=document.querySelector(".eg-logcon.eg-lcfull");if(c)full(c,false)}});
 })();
 </script>
+<style id="pd-fx157-css">
+/* 7.12 Install dialog: step 1 picks the method (cards, not tabs); every method has the same five steps: Method · 3 own steps · Connect.
+   Title row, stepper row and footer are one height (64px) */
+#egIcDlg .eg-dlg-head{height:64px;min-height:64px;padding:0 8px 0 24px;border-bottom:1px solid rgba(0,0,0,.12)}
+#egIcDlg .eg-itabs{height:64px;padding:0 24px;display:flex;align-items:center;border-bottom:1px solid rgba(0,0,0,.12);box-sizing:border-box}
+#egIcDlg .eg-itabs .eg-istepper{padding:0;flex:1 1 auto}
+#egIcDlg .eg-dlg-foot{height:64px;padding:0 16px 0 8px;align-items:center;justify-content:space-between;border-top:1px solid rgba(0,0,0,.12);box-sizing:border-box}
+#egIcDlg .eg-dlg-foot .r{display:flex;gap:8px}
+#egIcDlg .eg-ibody{padding:20px 24px}
+.eg-imgrp{font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);margin:0 0 8px}
+.eg-imgrp+.eg-imeths{margin-bottom:20px}
+.eg-imeths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.eg-imeths.one{grid-template-columns:minmax(0,1fr)}
+.eg-imeth{position:relative;display:flex;gap:12px;align-items:flex-start;padding:16px;border:1px solid rgba(0,0,0,.12);border-radius:8px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.eg-imeth:hover{border-color:rgba(0,0,0,.38)}
+.eg-imeth.on{border-color:#00695c;box-shadow:inset 0 0 0 1px #00695c;background:rgba(0,105,92,.04)}
+.eg-imeth .rd{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,.54);box-sizing:border-box;margin-top:2px;position:relative}
+.eg-imeth.on .rd{border-color:#00695c}
+.eg-imeth.on .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#00695c}
+.eg-imeth .t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.eg-imeth .tx{display:flex;flex-direction:column;min-width:0}
+.eg-imeth .d{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);margin-top:2px}
+.eg-imeth .rec{font:500 12px/16px Roboto,sans-serif;color:#00695c;background:rgba(0,105,92,.08);border-radius:16px;padding:2px 8px}
+.eg-iwait{display:flex;align-items:center;gap:12px;padding:16px;border-radius:8px;background:rgba(0,0,0,.04);font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76);margin-top:16px}
+.eg-iwait.ok{background:rgba(25,128,56,.08);color:#198038}
+.eg-iwait .mat-icon{flex:none}
+.eg-iwait b{font-weight:500;color:inherit}
+@media(max-width:720px){.eg-imeths{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script id="pd-fx157-js">
+(function(){
+  function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+n+'</mat-icon>'}
+  function code(t){return '<div class="eg-icode"><pre>'+t+'</pre><button class="eg-icopy" title="Copy">'+mi("content_copy")+'</button></div>'}
+  function slug(n){return n.toLowerCase().replace(/[^a-z0-9]+/g,"-")}
+  function btn(cls,l,prim,dis,ic,end){return '<button class="mdc-button mat-mdc-button-base '+(prim?'mdc-button--unelevated mat-mdc-unelevated-button eg-iprim':'mat-mdc-button')+' '+cls+'"'+(dis?' disabled':'')+'>'+(ic&&!end?mi(ic):'')+'<span class="mdc-button__label">'+l+'</span>'+(ic&&end?mi(ic):'')+'</button>'}
+  /* every method: Method · three own steps · Connect */
+  var M={agent:{t:"ThingsBoard Agent",d:"Installs, upgrades and monitors the edge from the cloud. Logs stream to this page.",st:["Method","Agent","Configure","Install","Connect"]},
+    docker:{t:"Docker",d:"Docker Compose on any machine with Docker.",st:["Method","Prepare","Configure","Start","Connect"]},
+    ubuntu:{t:"Ubuntu",d:".deb package, runs as a system service.",st:["Method","Java","Install","Configure","Connect"]},
+    centos:{t:"CentOS / RHEL",d:".rpm package, runs as a system service.",st:["Method","Java","Install","Configure","Connect"]}};
+  var D={};
+  function labels(){return D.m?M[D.m].st:["Method","Prepare","Configure","Install","Connect"]}
+  function stepper(){return '<div class="eg-istepper">'+labels().map(function(l,i){var c=i<D.step?"done":i===D.step?"on":"";
+    return (i?'<div class="eg-isline"></div>':'')+'<div class="eg-istep '+c+'"><span class="eg-isicon">'+(i<D.step?mi("check"):(i+1))+'</span><span class="eg-islabel">'+l+'</span></div>'}).join("")+'</div>'}
+  function fld(l,v,x){return '<div class="eg-ifield"><label>'+l+'</label><span class="v">'+v+'</span>'+(x||'')+'</div>'}
+  function cfg(){return 'CLOUD_ROUTING_KEY: <span class="k2">************</span>\nCLOUD_ROUTING_SECRET: <span class="k2">************</span>\nCLOUD_RPC_HOST: thingsboard.cloud\nCLOUD_RPC_PORT: 7070'}
+  function card(k){var m=M[k];return '<div role="radio" tabindex="0" aria-checked="'+(D.m===k)+'" class="eg-imeth'+(D.m===k?' on':'')+'" data-im="'+k+'"><span class="rd"></span><span class="tx"><span class="t">'+m.t+(k==="agent"?'<span class="rec">Recommended</span>':'')+'</span><span class="d">'+m.d+'</span></span></div>'}
+  function wait(){var n=D.e.n;return D.conn?'<div class="eg-iwait ok">'+mi("check_circle")+'<span><b>'+n+' is connected.</b> First sync done: devices, dashboards and rule chains are on the edge.</span></div>'
+    :'<div class="eg-iwait"><span class="eg-ispin"></span><span>Waiting for <b>'+n+'</b> to connect… This updates by itself.</span></div>'}
+  function body(){var e=D.e,v=e.v,s=D.step,h="";
+    if(s===0)return '<p class="eg-itext">How will this edge run on the target machine?</p><div class="eg-imgrp">Managed</div><div class="eg-imeths one">'+card("agent")+'</div><div class="eg-imgrp">Manual install</div><div class="eg-imeths">'+card("docker")+card("ubuntu")+card("centos")+'</div>';
+    if(s===4)return '<p class="eg-itext">'+(D.m==="agent"?'The agent started the edge. It connects to the cloud with its key and secret.':'Start the edge on the machine if you have not yet. It connects to the cloud with its key and secret.')+'</p>'+
+      (D.m==="docker"?code('docker compose logs -f mytbedge'):D.m!=="agent"?code('sudo service tb-edge start'):'')+wait();
+    if(D.m==="agent"){
+      if(s===1)return '<p class="eg-itext">Select the agent running on the target machine, or create a new one.</p><div class="eg-ifield eg-iagent'+(D.ag?'':' empty')+'" tabindex="0"><label>Agent</label><span class="v">'+(D.ag||'')+'</span><a class="eg-icreate">Create new</a>'+mi("arrow_drop_down")+'</div>';
+      if(s===2)return '<p class="eg-itext">Review the application the agent will run on <b>'+D.ag+'</b>.</p><div class="eg-igrid">'+fld("Application name","tb-edge-"+slug(e.n))+fld("Edge version",v+"PE",mi("arrow_drop_down"))+fld("Cloud host","thingsboard.cloud")+fld("Cloud RPC port","7070")+'</div><div class="eg-isub">Edge credentials are filled in automatically.</div>';
+      var L=["Save application","Pull image","Create container","Start edge"];
+      return '<p class="eg-itext">The agent saves the application and installs it on the target machine.</p><div class="eg-iprog">'+L.map(function(l,i){var c=i<D.inst?"done":(D.go&&i===D.inst)?"run":"";
+        return '<div class="eg-ipr '+c+'">'+(c==="done"?mi("check_circle"):c==="run"?'<span class="eg-ispin"></span>':mi("radio_button_unchecked"))+'<span>'+l+'</span></div>'}).join("")+'</div>'}
+    if(D.m==="docker"){
+      if(s===1)return '<p class="eg-itext">Docker and Docker Compose must be installed on the machine. Check:</p>'+code('docker --version\ndocker compose version');
+      if(s===2)return '<p class="eg-itext">Create <code>docker-compose.yml</code> in a new folder. The key and secret of this edge are already in it.</p>'+code('services:\n  mytbedge:\n    restart: always\n    image: "thingsboard/tb-edge-pe:'+v+'PE"\n    ports:\n      - "8080:8080"\n      - "1883:1883"\n    environment:\n      '+cfg().replace(/\n/g,"\n      ")+'\n    volumes:\n      - tb-edge-data:/data\n      - tb-edge-logs:/var/log/tb-edge');
+      return '<p class="eg-itext">Start the edge from the same folder:</p>'+code('docker compose up -d')}
+    var deb=D.m==="ubuntu";
+    if(s===1)return '<p class="eg-itext">Install Java 17:</p>'+code(deb?'sudo apt update\nsudo apt install openjdk-17-jdk-headless':'sudo dnf install java-17-openjdk-headless');
+    if(s===2)return '<p class="eg-itext">Download and install the edge package:</p>'+code(deb?'wget https://dist.thingsboard.io/tb-edge-'+v+'pe.deb\nsudo dpkg -i tb-edge-'+v+'pe.deb':'wget https://dist.thingsboard.io/tb-edge-'+v+'pe.rpm\nsudo rpm -Uvh tb-edge-'+v+'pe.rpm');
+    return '<p class="eg-itext">Add the connection settings to <code>/etc/tb-edge/conf/tb-edge.conf</code>:</p>'+code(cfg().replace(/: /g,"=").replace(/^/gm,"export "))}
+  function foot(){var s=D.step,back=s>0&&!(D.go&&D.inst<4)?btn("eg-iback","Back",0,0,"chevron_left"):'<span></span>',r;
+    if(s===4)r=btn("eg-idone",D.conn?"Done":"Close",!!D.conn);
+    else if(D.m==="agent"&&s===3)r=D.inst>=4?btn("eg-inext","Next",1,0,"chevron_right",1):btn("eg-iinst","Install",1,!!D.go);
+    else r=btn("eg-inext","Next",1,s===0?!D.m:(D.m==="agent"&&s===1&&!D.ag),"chevron_right",1);
+    return back+'<span class="r">'+r+'</span>'}
+  function render(){var d=document.getElementById("egIcDlg");if(!d)return;d.querySelector(".eg-itabs").innerHTML=stepper();d.querySelector(".eg-ibody").innerHTML=body();d.querySelector(".eg-dlg-foot").innerHTML=foot();
+    if(D.step===4&&!D.conn&&!D.ct)D.ct=setTimeout(function(){D.conn=1;render()},3500)}
+  function close(){var b=document.getElementById("egIcBd");if(b)b.remove();var p=document.getElementById("egIcDD");if(p)p.remove();clearInterval(D.t);clearTimeout(D.ct)}
+  window.egOpenInstall=function(id){close();D={m:"",step:0,ag:"",inst:0,e:window.egIcEdge(id)};
+    var bd=document.createElement("div");bd.id="egIcBd";bd.className="eg-dlg-bd";
+    bd.innerHTML='<div class="eg-dlg" id="egIcDlg" role="dialog" aria-label="Install &amp; Connect Instructions"><div class="eg-dlg-head"><h2>Install &amp; Connect Instructions</h2><button class="eg-dlg-x" title="Close">'+mi("close")+'</button></div>'+
+      '<div class="eg-itabs"></div><div class="eg-ibody"></div><div class="eg-dlg-foot"></div></div>';
+    document.body.appendChild(bd);render();
+    bd.addEventListener("click",function(ev){var t=ev.target;
+      if(t===bd||t.closest(".eg-dlg-x")||t.closest(".eg-idone")){close();return}
+      var mc=t.closest("[data-im]");if(mc){if(D.m!==mc.getAttribute("data-im")){D.m=mc.getAttribute("data-im");D.ag="";D.inst=0;D.go=0}render();return}
+      if(t.closest(".eg-icopy")){var b=t.closest(".eg-icopy");b.innerHTML=mi("check");setTimeout(function(){b.innerHTML=mi("content_copy")},1200);return}
+      if(t.closest(".eg-icreate")){ev.stopPropagation();D.ag="agent-"+slug(D.e.n).replace(/-\d+$/,"")+" (new)";render();return}
+      var f=t.closest(".eg-iagent");if(f){var p=document.getElementById("egIcDD");if(p){p.remove();f.classList.remove("open");return}
+        f.classList.add("open");p=document.createElement("div");p.id="egIcDD";p.className="eg-icdd";
+        var A=window.egAgents();p.innerHTML=A.map(function(a){return '<div class="eg-ddopt eg-iopt'+(D.ag===a.n?' sel':'')+'" data-ag="'+a.n+'"><span class="eg-idot'+(a.on?' on':'')+'"></span>'+a.n+'<span class="eg-iost">'+(a.on?'Online':'Offline')+'</span></div>'}).join("")||'<div class="eg-ddopt">No agents yet</div>';
+        var r=f.getBoundingClientRect();p.style.left=r.left+"px";p.style.top=(r.bottom+4)+"px";p.style.width=r.width+"px";document.body.appendChild(p);
+        p.addEventListener("click",function(e2){var o=e2.target.closest("[data-ag]");if(!o)return;D.ag=o.getAttribute("data-ag");p.remove();render()});return}
+      var dd=document.getElementById("egIcDD");if(dd){dd.remove();var o=bd.querySelector(".eg-iagent.open");if(o)o.classList.remove("open")}
+      if(t.closest(".eg-inext")&&!t.closest("[disabled]")){D.step++;render();return}
+      if(t.closest(".eg-iback")){D.step--;if(D.step<4){clearTimeout(D.ct);D.ct=0;D.conn=0}render();return}
+      if(t.closest(".eg-iinst")&&!t.closest("[disabled]")){D.inst=0;D.go=1;render();D.t=setInterval(function(){D.inst++;render();if(D.inst>=4){clearInterval(D.t);D.go=0;render()}},800);return}
+    });
+    document.addEventListener("keydown",function k(ev){if(ev.key==="Escape"){close();document.removeEventListener("keydown",k)}})};
+})();
+</script>
 </body></html>
