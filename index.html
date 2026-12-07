@@ -12744,6 +12744,19 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 #egIcDlg .eg-dlg-foot{height:64px;padding:0 16px 0 8px;align-items:center;justify-content:space-between;border-top:1px solid rgba(0,0,0,.12);box-sizing:border-box}
 #egIcDlg .eg-dlg-foot .r{display:flex;gap:8px}
 #egIcDlg .eg-ibody{padding:20px 24px}
+/* 7.12: the dialog takes the height of its content (no empty sheet); long instructions scroll inside */
+#egIcDlg{height:auto;max-height:min(720px,calc(100vh - 48px))}
+#egIcDlg .eg-ibody{flex:0 1 auto;min-height:0;overflow:auto}
+.eg-isec{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 12px;margin-bottom:20px}
+.eg-isec .n{width:24px;height:24px;border-radius:50%;background:#00695c;color:#fff;font:500 12px/24px Roboto,sans-serif;text-align:center}
+.eg-isec .h{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-isec .c{grid-column:2}
+.eg-isec .c p{margin:0 0 8px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76)}
+.eg-isec .c .eg-icode{margin:0}
+.eg-ifst{flex:1 1 auto;display:flex;align-items:center;gap:8px;margin:0 16px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76);min-width:0}
+.eg-ifst.ok{color:#198038}
+.eg-ifst b{font-weight:500}
+.eg-ifst .mat-icon{font-size:20px;width:20px;height:20px}
 .eg-imgrp{font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);margin:0 0 8px}
 .eg-imgrp+.eg-imeths{margin-bottom:20px}
 .eg-imeths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -12777,8 +12790,9 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     centos:{t:"CentOS / RHEL",d:".rpm package, runs as a system service.",st:["Method","Java","Install","Configure","Connect"]}};
   var D={};
   function labels(){return D.m?M[D.m].st:["Method","Prepare","Configure","Install","Connect"]}
-  function stepper(){return '<div class="eg-istepper">'+labels().map(function(l,i){var c=i<D.step?"done":i===D.step?"on":"";
-    return (i?'<div class="eg-isline"></div>':'')+'<div class="eg-istep '+c+'"><span class="eg-isicon">'+(i<D.step?mi("check"):(i+1))+'</span><span class="eg-islabel">'+l+'</span></div>'}).join("")+'</div>'}
+  /* 7.12: the method screen has no stepper; after the choice the stepper shows the method's own four steps */
+  function stepper(){var cur=D.step-1;return '<div class="eg-istepper">'+labels().slice(1).map(function(l,i){var c=i<cur?"done":i===cur?"on":"";
+    return (i?'<div class="eg-isline"></div>':'')+'<div class="eg-istep '+c+'"><span class="eg-isicon">'+(i<cur?mi("check"):(i+1))+'</span><span class="eg-islabel">'+l+'</span></div>'}).join("")+'</div>'}
   function fld(l,v,x){return '<div class="eg-ifield"><label>'+l+'</label><span class="v">'+v+'</span>'+(x||'')+'</div>'}
   function cfg(){return 'CLOUD_ROUTING_KEY: <span class="k2">************</span>\nCLOUD_ROUTING_SECRET: <span class="k2">************</span>\nCLOUD_RPC_HOST: thingsboard.cloud\nCLOUD_RPC_PORT: 7070'}
   function card(k){var m=M[k];return '<div role="radio" tabindex="0" aria-checked="'+(D.m===k)+'" class="eg-imeth'+(D.m===k?' on':'')+'" data-im="'+k+'"><span class="rd"></span><span class="tx"><span class="t">'+m.t+(k==="agent"?'<span class="rec">Recommended</span>':'')+'</span><span class="d">'+m.d+'</span></span></div>'}
@@ -12794,6 +12808,15 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       var L=["Save application","Pull image","Create container","Start edge"];
       return '<p class="eg-itext">The agent saves the application and installs it on the target machine.</p><div class="eg-iprog">'+L.map(function(l,i){var c=i<D.inst?"done":(D.go&&i===D.inst)?"run":"";
         return '<div class="eg-ipr '+c+'">'+(c==="done"?mi("check_circle"):c==="run"?'<span class="eg-ispin"></span>':mi("radio_button_unchecked"))+'<span>'+l+'</span></div>'}).join("")+'</div>'}
+    if(D.m!=="agent"){var dk=D.m==="docker",deb=D.m==="ubuntu",S2=dk?[["Prepare","Docker and Docker Compose must be installed on the machine. Check:",code('docker --version\ndocker compose version')],
+        ["Configure",'Create <code>docker-compose.yml</code> in a new folder. The key and secret of this edge are already in it.',code('services:\n  mytbedge:\n    restart: always\n    image: "thingsboard/tb-edge-pe:'+v+'PE"\n    ports:\n      - "8080:8080"\n      - "1883:1883"\n    environment:\n      '+cfg().replace(/\n/g,"\n      ")+'\n    volumes:\n      - tb-edge-data:/data\n      - tb-edge-logs:/var/log/tb-edge')],
+        ["Start","From the same folder:",code('docker compose up -d')]]
+      :[["Install Java 17","",code(deb?'sudo apt update\nsudo apt install openjdk-17-jdk-headless':'sudo dnf install java-17-openjdk-headless')],
+        ["Install the edge","",code(deb?'wget https://dist.thingsboard.io/tb-edge-'+v+'pe.deb\nsudo dpkg -i tb-edge-'+v+'pe.deb':'wget https://dist.thingsboard.io/tb-edge-'+v+'pe.rpm\nsudo rpm -Uvh tb-edge-'+v+'pe.rpm')],
+        ["Configure",'Add the connection settings to <code>/etc/tb-edge/conf/tb-edge.conf</code>:',code(cfg().replace(/: /g,"=").replace(/^/gm,"export "))],
+        ["Start","",code('sudo service tb-edge start')]];
+      /* 7.12 manual install: all commands on one screen, the connection check under them */
+      return S2.map(function(x,i){return '<div class="eg-isec"><span class="n">'+(i+1)+'</span><span class="h">'+x[0]+'</span><div class="c">'+(x[1]?'<p>'+x[1]+'</p>':'')+x[2]+'</div></div>'}).join("")}
     if(D.m==="docker"){
       if(s===1)return '<p class="eg-itext">Docker and Docker Compose must be installed on the machine. Check:</p>'+code('docker --version\ndocker compose version');
       if(s===2)return '<p class="eg-itext">Create <code>docker-compose.yml</code> in a new folder. The key and secret of this edge are already in it.</p>'+code('services:\n  mytbedge:\n    restart: always\n    image: "thingsboard/tb-edge-pe:'+v+'PE"\n    ports:\n      - "8080:8080"\n      - "1883:1883"\n    environment:\n      '+cfg().replace(/\n/g,"\n      ")+'\n    volumes:\n      - tb-edge-data:/data\n      - tb-edge-logs:/var/log/tb-edge');
@@ -12803,12 +12826,13 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     if(s===2)return '<p class="eg-itext">Download and install the edge package:</p>'+code(deb?'wget https://dist.thingsboard.io/tb-edge-'+v+'pe.deb\nsudo dpkg -i tb-edge-'+v+'pe.deb':'wget https://dist.thingsboard.io/tb-edge-'+v+'pe.rpm\nsudo rpm -Uvh tb-edge-'+v+'pe.rpm');
     return '<p class="eg-itext">Add the connection settings to <code>/etc/tb-edge/conf/tb-edge.conf</code>:</p>'+code(cfg().replace(/: /g,"=").replace(/^/gm,"export "))}
   function foot(){var s=D.step,back=s>0&&!(D.go&&D.inst<4)?btn("eg-iback","Back",0,0,"chevron_left"):'<span></span>',r;
-    if(s===4)r=btn("eg-idone",D.conn?"Done":"Close",!!D.conn);
+    if(s===4||(s>=1&&D.m!=="agent"))r=btn("eg-idone",D.conn?"Done":"Close",!!D.conn);
     else if(D.m==="agent"&&s===3)r=D.inst>=4?btn("eg-inext","Next",1,0,"chevron_right",1):btn("eg-iinst","Install",1,!!D.go);
     else r=btn("eg-inext","Next",1,s===0?!D.m:(D.m==="agent"&&s===1&&!D.ag),"chevron_right",1);
-    return back+'<span class="r">'+r+'</span>'}
-  function render(){var d=document.getElementById("egIcDlg");if(!d)return;d.querySelector(".eg-itabs").innerHTML=stepper();d.querySelector(".eg-ibody").innerHTML=body();d.querySelector(".eg-dlg-foot").innerHTML=foot();
-    if(D.step===4&&!D.conn&&!D.ct)D.ct=setTimeout(function(){D.conn=1;render()},3500)}
+    var st=(s>=1&&D.m&&D.m!=="agent")?'<span class="eg-ifst'+(D.conn?' ok':'')+'">'+(D.conn?mi("check_circle")+'<b>'+D.e.n+' is connected</b> · first sync done':'<span class="eg-ispin"></span>Waiting for <b>'+D.e.n+'</b> to connect…')+'</span>':''; /* manual: the live connection check sits in the footer, always in view */
+    return back+st+'<span class="r">'+r+'</span>'}
+  function render(){var d=document.getElementById("egIcDlg");if(!d)return;var it=d.querySelector(".eg-itabs");var noSt=D.step===0||D.m!=="agent";it.style.display=noSt?"none":"";it.innerHTML=noSt?"":stepper(); /* the stepper only for the agent: manual install is one screen */d.querySelector(".eg-ibody").innerHTML=body();d.querySelector(".eg-dlg-foot").innerHTML=foot();
+    if((D.step===4||(D.step>=1&&D.m!=="agent"))&&!D.conn&&!D.ct)D.ct=setTimeout(function(){D.conn=1;render()},3500)}
   function close(){var b=document.getElementById("egIcBd");if(b)b.remove();var p=document.getElementById("egIcDD");if(p)p.remove();clearInterval(D.t);clearTimeout(D.ct)}
   window.egOpenInstall=function(id){close();D={m:"",step:0,ag:"",inst:0,e:window.egIcEdge(id)};
     var bd=document.createElement("div");bd.id="egIcBd";bd.className="eg-dlg-bd";
@@ -12827,7 +12851,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
         p.addEventListener("click",function(e2){var o=e2.target.closest("[data-ag]");if(!o)return;D.ag=o.getAttribute("data-ag");p.remove();render()});return}
       var dd=document.getElementById("egIcDD");if(dd){dd.remove();var o=bd.querySelector(".eg-iagent.open");if(o)o.classList.remove("open")}
       if(t.closest(".eg-inext")&&!t.closest("[disabled]")){D.step++;render();return}
-      if(t.closest(".eg-iback")){D.step--;if(D.step<4){clearTimeout(D.ct);D.ct=0;D.conn=0}render();return}
+      if(t.closest(".eg-iback")){D.step=D.m!=="agent"?0:D.step-1;if(D.step<4){clearTimeout(D.ct);D.ct=0;D.conn=0}render();return}
       if(t.closest(".eg-iinst")&&!t.closest("[disabled]")){D.inst=0;D.go=1;render();D.t=setInterval(function(){D.inst++;render();if(D.inst>=4){clearInterval(D.t);D.go=0;render()}},800);return}
     });
     document.addEventListener("keydown",function k(ev){if(ev.key==="Escape"){close();document.removeEventListener("keydown",k)}})};
