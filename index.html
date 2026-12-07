@@ -13425,10 +13425,10 @@ html body:has(.eg-screen[data-eg="list"].on) .tb-main-toolbar .mat-toolbar-tools
 .eg-subtable .eg-tbl-empty{position:absolute!important;left:0!important;right:0!important;top:56px!important;bottom:0!important;width:auto!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;white-space:normal!important;padding:24px!important;box-sizing:border-box}
 /* fx209: full-page logs: the container name in the title font, grey */
 .eg-lcfhead .tl .c{font:500 20px/28px Roboto,sans-serif!important;color:rgba(0,0,0,.54)!important}
-/* fx209: Application logs keeps one height: offline and "no agent" states as tall as the live console, content centred */
-.eg-gridcell.eg-gridcell.eg-gridlogs:has(.eg-empty){min-height:760px!important;height:auto!important}
-.eg-gridcell.eg-gridcell.eg-gridlogs:has(.eg-empty)>.tb-form-panel{display:flex!important;flex-direction:column!important;height:auto!important;min-height:760px!important;box-sizing:border-box}
-.eg-gridcell.eg-gridcell.eg-gridlogs:has(.eg-empty)>.tb-form-panel>.eg-empty,.eg-gridcell.eg-gridcell.eg-gridlogs .eg-empty[data-lgp]{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+/* fx212: the offline state is as tall as the "no agent" state (that one keeps its natural height), content centred */
+.eg-gridcell.eg-gridcell.eg-gridlogs:has(.eg-empty-off){min-height:384px!important;height:auto!important}
+.eg-gridcell.eg-gridcell.eg-gridlogs:has(.eg-empty-off)>.tb-form-panel{display:flex!important;flex-direction:column!important;height:auto!important;min-height:384px!important;box-sizing:border-box}
+.eg-gridcell.eg-gridcell.eg-gridlogs:has(.eg-empty-off)>.tb-form-panel>.eg-empty-off,.eg-gridcell.eg-gridcell.eg-gridlogs .eg-empty-off[data-lgp]{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:center;justify-content:center!important}
 
 /* fx209: one line under the logs / notifications tabs (the panel's own top border doubled it into a shadow) */
 html body :is(#egDrawer,.eg-pagecard,.shell,.eg-vcpage) .eg-vc2.eg-vc2.eg-lntabbed>.eg-lnbar~.eg-gridcell.eg-gridcell.eg-gridcell>.tb-form-panel.tb-form-panel.tb-form-panel.tb-form-panel:is(*,.x.y.z.w.v){border-top:0!important}
@@ -13446,6 +13446,11 @@ html body :is(#egDrawer,.eg-pagecard,.shell,.eg-vcpage) .eg-vc2.eg-vc2.eg-lntabb
 html body #egIcDlg .eg-imeths.rows .eg-imeth .ic .eg-tbag>svg{width:28px!important;height:28px!important}
 html body #egIcDlg .eg-imeths.rows .eg-imeth .ic .eg-tbag .bot .mat-icon{font-size:14px!important;width:14px!important;height:14px!important;line-height:14px!important}
 #egIcDlg .eg-imeths.rows .eg-imeth .ic:has(.eg-tbag){overflow:visible}
+
+/* fx212: the Agent icon takes the row colour (grey, green when selected) like the other icons; the robot badge has no outline */
+html body .eg-tbag{color:inherit!important}
+html body .eg-tbag .bot{box-shadow:none!important}
+html body #egIcDlg .eg-imeths.rows .eg-imeth .ic .eg-tbag .bot .mat-icon{color:inherit!important}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
