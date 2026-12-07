@@ -12650,11 +12650,11 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
 .eg-lcl.sys .tx,.eg-lcl .sys{color:rgba(0,0,0,.54);font-style:italic}
 /* 7.12: no always-on Follow toggle — "Jump to latest" appears only after you scroll up (auto-scroll is then paused) */
 .eg-logcon{position:relative}
-.eg-lcbar [data-lc="follow"]{display:none!important}
+/* 7.12: Follow is back in the bar, as in the agent's Container logs (highlighted while on); no extra pill */
 .eg-lcjump.eg-lcjump{display:none;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:auto;height:32px;border-radius:16px;padding:0 14px 0 10px;gap:6px;align-items:center;background:#fff;color:#00695c;font:500 14px/20px Roboto,sans-serif;box-shadow:0 2px 4px -1px rgba(0,0,0,.2),0 4px 5px 0 rgba(0,0,0,.14),0 1px 10px 0 rgba(0,0,0,.12);z-index:2}
 .eg-lcjump.eg-lcjump:hover{background:#f2f7f6;color:#00695c}
 .eg-lcjump .mat-icon{font-size:18px!important;width:18px!important;height:18px!important}
-.eg-logcon:has(.eg-lcbar [data-lc="follow"]:not(.on)) .eg-lcjump{display:inline-flex}
+
 .eg-lcl mark{background:rgba(255,193,7,.45);color:inherit;border-radius:2px}
 .eg-lcl.hit{background:rgba(0,105,92,.06)}
 .eg-lcempty{padding:32px 16px;color:rgba(0,0,0,.54);font:400 14px Roboto,sans-serif}
@@ -12729,7 +12729,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     return '<div class="eg-lcl'+(/^--- /.test(s)?" sys":"")+(hit?" hit":"")+'"><span class="no">'+(i+1)+'</span><span class="tx">'+tx+'</span></div>'}
   function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+n+'</mat-icon>'}
   function bar(con){return '<div class="eg-lcfhead"><span class="t">Application logs</span><span class="c">'+con+'</span></div><div class="eg-lctools"><label class="eg-lchl">'+mi("search")+'<input placeholder="Search logs" value="'+esc(L.hl).replace(/"/g,"&quot;")+'"></label>'+lvSwitch()+'</div><div class="eg-lcbar"><span class="eg-lclive"><i></i><span class="lt">'+(L.paused?"Paused":"Live")+'</span></span><span class="eg-lccount">· <b>0</b> lines</span><span class="eg-lcdrop">'+L.dropped+' dropped</span><span class="sp"></span>'+
-    '<button class="eg-lcbtn" data-lc="pause" title="Pause">'+mi(L.paused?"play_arrow":"pause")+'</button><button class="eg-lcbtn'+(L.follow?" on":"")+'" data-lc="follow" title="Follow new lines">'+mi("keyboard_double_arrow_down")+'</button><button class="eg-lcbtn" data-lc="copy" title="Copy all lines">'+mi("content_copy")+'</button><button class="eg-lcbtn" data-lc="dl" title="Download">'+mi("download")+'</button><button class="eg-lcbtn" data-lc="clear" title="Clear">'+mi("delete_sweep")+'</button><button class="eg-lcbtn" data-lc="full" title="Open full page">'+mi("open_in_full")+'</button></div>'}
+    '<button class="eg-lcbtn" data-lc="pause" title="Pause">'+mi(L.paused?"play_arrow":"pause")+'</button><button class="eg-lcbtn'+(L.follow?" on":"")+'" data-lc="follow" title="Follow new lines (auto-scroll). Scroll up to pause it">'+mi("keyboard_double_arrow_down")+'</button><button class="eg-lcbtn" data-lc="copy" title="Copy all lines">'+mi("content_copy")+'</button><button class="eg-lcbtn" data-lc="dl" title="Download">'+mi("download")+'</button><button class="eg-lcbtn" data-lc="clear" title="Clear">'+mi("delete_sweep")+'</button><button class="eg-lcbtn" data-lc="full" title="Open full page">'+mi("open_in_full")+'</button></div>'}
   function cons(){return [].slice.call(document.querySelectorAll(".eg-logcon"))}
   function fill(c){var b=c.querySelector(".eg-lcbody"),pv=null,h=[],n=0;L.lines.forEach(function(x,i){pv=lvOf(x,pv);if(shown(pv)){h.push(lineHtml(x,i));if(pv!=="SYS")n++}});L.lastLv=pv;L.nShown=n;
     b.innerHTML=h.length?h.join(""):'<div class="eg-lcempty">'+(L.lines.length?"No lines at this level yet":"Waiting for new lines…")+'</div>';count(c);if(L.follow)b.scrollTop=b.scrollHeight}
@@ -12780,6 +12780,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 <style id="pd-fx157-css">
 /* 7.12 Install dialog: step 1 picks the method (cards, not tabs); every method has the same five steps: Method · 3 own steps · Connect.
    Title row, stepper row and footer are one height (64px) */
+#egIcDlg>.eg-dlg-head,#egIcDlg>.eg-itabs,#egIcDlg>.eg-dlg-foot{flex:none}
 #egIcDlg .eg-dlg-head{height:64px;min-height:64px;padding:0 8px 0 24px;border-bottom:1px solid rgba(0,0,0,.12)}
 #egIcDlg .eg-itabs{height:64px;padding:0 24px;display:flex;align-items:center;border-bottom:1px solid rgba(0,0,0,.12);box-sizing:border-box}
 #egIcDlg .eg-itabs .eg-istepper{padding:0;flex:1 1 auto}
@@ -12795,6 +12796,30 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 .eg-isec .c{grid-column:2}
 .eg-isec .c p{margin:0 0 8px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76)}
 .eg-isec .c .eg-icode{margin:0}
+.eg-irows{border:1px solid rgba(0,0,0,.12);border-radius:8px;overflow:hidden}
+.eg-irow{display:flex;align-items:center;gap:16px;min-height:52px;padding:6px 16px;box-sizing:border-box;border-top:1px solid rgba(0,0,0,.08);font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-irow:first-child{border-top:0}
+.eg-irow .lb{flex:0 0 180px;color:rgba(0,0,0,.54)}
+.eg-irow .vv{color:rgba(0,0,0,.54)}
+.eg-irow .nm{flex:1 1 auto;font-weight:500}
+.eg-iradio{cursor:pointer}
+.eg-iradio:hover{background:rgba(0,0,0,.04)}
+.eg-iradio.on{background:rgba(0,105,92,.06)}
+.eg-iradio .rd{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid rgba(0,0,0,.54);box-sizing:border-box;position:relative}
+.eg-iradio.on .rd{border-color:#00695c}
+.eg-iradio.on .rd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#00695c}
+.eg-iradio.off{cursor:default;color:rgba(0,0,0,.38)}
+.eg-iradio.off:hover{background:none}
+.eg-iradio.off .rd{border-color:rgba(0,0,0,.26)}
+.eg-iradio .eg-iost{display:inline-flex;align-items:center;gap:6px;color:rgba(0,0,0,.54)}
+.eg-iradio .eg-idot{width:8px;height:8px;border-radius:50%;background:rgba(0,0,0,.26);display:inline-block}
+.eg-iradio .eg-idot.on{background:#198038}
+.eg-inew .nm{color:#00695c}
+.eg-iin{flex:1 1 auto;height:40px;border:1px solid rgba(0,0,0,.12);border-radius:4px;padding:0 12px;font:400 14px Roboto,sans-serif;color:rgba(0,0,0,.87);background:#fff;box-sizing:border-box;min-width:0}
+.eg-iin:hover{border-color:rgba(0,0,0,.87)}
+.eg-iin:focus{outline:0;border-color:#00695c;box-shadow:inset 0 0 0 1px #00695c}
+.eg-isel{flex:1 1 auto;display:flex}
+.eg-isel select{width:100%}
 .eg-ifst{flex:1 1 auto;display:flex;align-items:center;gap:8px;margin:0 16px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.76);min-width:0}
 .eg-ifst.ok{color:#198038}
 .eg-ifst b{font-weight:500}
@@ -12860,8 +12885,17 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     if(s===4)return '<p class="eg-itext">'+(D.m==="agent"?'The agent started the edge. It connects to the cloud with its key and secret.':'Start the edge on the machine if you have not yet. It connects to the cloud with its key and secret.')+'</p>'+
       (D.m==="docker"?code('docker compose logs -f mytbedge'):D.m!=="agent"?code('sudo service tb-edge start'):'')+wait();
     if(D.m==="agent"){
-      if(s===1)return '<p class="eg-itext">Select the agent running on the target machine, or create a new one.</p><div class="eg-ifield eg-iagent'+(D.ag?'':' empty')+'" tabindex="0"><label>Agent</label><span class="v">'+(D.ag||'')+'</span><a class="eg-icreate">Create new</a>'+mi("arrow_drop_down")+'</div>';
-      if(s===2)return '<p class="eg-itext">Review the application the agent will run on <b>'+D.ag+'</b>.</p><div class="eg-igrid">'+fld("Application name","tb-edge-"+slug(e.n))+fld("Edge version",v+"PE",mi("arrow_drop_down"))+fld("Cloud host","thingsboard.cloud")+fld("Cloud RPC port","7070")+'</div><div class="eg-isub">Edge credentials are filled in automatically.</div>';
+      /* 7.12: agents as radio rows (no dropdown); offline agents can't take the install */
+      if(s===1){var A=window.egAgents().slice().sort(function(x,y){return (y.on?1:0)-(x.on?1:0)}),nw="agent-"+slug(e.n).replace(/-\d+$/,"");
+        return '<p class="eg-itext">Select the agent running on the target machine.</p><div class="eg-irows">'+A.map(function(a){var on=D.ag===a.n;return '<label class="eg-irow eg-iradio'+(a.on?'':' off')+(on?' on':'')+'" data-agr="'+a.n+'"><span class="rd"></span><span class="nm">'+a.n+'</span><span class="eg-iost"><i class="eg-idot'+(a.on?' on':'')+'"></i>'+(a.on?'Online':'Offline')+'</span></label>'}).join("")+
+          '<label class="eg-irow eg-iradio eg-inew'+(D.ag===nw+" (new)"?' on':'')+'" data-agr="'+nw+' (new)"><span class="rd"></span><span class="nm">Create new agent</span><span class="eg-iost">Install the agent on the machine first</span></label></div>'}
+      /* 7.12: the application as rows, as the cards on the page (label | value) */
+      if(s===2)return '<p class="eg-itext">Review the application the agent will run on <b>'+D.ag+'</b>.</p><div class="eg-irows">'+
+        '<div class="eg-irow"><span class="lb">Application name</span><input class="eg-iin" value="tb-edge-'+slug(e.n)+'"></div>'+
+        '<div class="eg-irow"><span class="lb">Edge version</span><span class="eg-isel"><select class="eg-iin"><option selected>4.4.0PE (latest)</option><option>4.3.0PE</option><option>4.2.0PE</option></select></span></div>'+
+        '<div class="eg-irow"><span class="lb">Cloud host</span><input class="eg-iin" value="thingsboard.cloud"></div>'+
+        '<div class="eg-irow"><span class="lb">Cloud RPC port</span><input class="eg-iin" value="7070"></div>'+
+        '<div class="eg-irow"><span class="lb">Edge key / secret</span><span class="vv">Filled in automatically</span></div></div>';
       var L=["Save application","Pull image","Create container","Start edge"];
       return '<p class="eg-itext">The agent saves the application and installs it on the target machine.</p><div class="eg-iprog">'+L.map(function(l,i){var c=i<D.inst?"done":(D.go&&i===D.inst)?"run":"";
         return '<div class="eg-ipr '+c+'">'+(c==="done"?mi("check_circle"):c==="run"?'<span class="eg-ispin"></span>':mi("radio_button_unchecked"))+'<span>'+l+'</span></div>'}).join("")+'</div>'}
@@ -12898,6 +12932,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     document.body.appendChild(bd);render();
     bd.addEventListener("click",function(ev){var t=ev.target;
       if(t===bd||t.closest(".eg-dlg-x")||t.closest(".eg-idone")){close();return}
+      var ar=t.closest("[data-agr]");if(ar){if(ar.classList.contains("off"))return;D.ag=ar.getAttribute("data-agr");render();return}
       var mc=t.closest("[data-im]");if(mc){if(D.m!==mc.getAttribute("data-im")){D.m=mc.getAttribute("data-im");D.ag="";D.inst=0;D.go=0}D.step=1;render();return} /* 7.12: a click on a method card goes straight on */
       if(t.closest(".eg-icopy")){var b=t.closest(".eg-icopy");b.innerHTML=mi("check");setTimeout(function(){b.innerHTML=mi("content_copy")},1200);return}
       if(t.closest(".eg-icreate")){ev.stopPropagation();D.ag="agent-"+slug(D.e.n).replace(/-\d+$/,"")+" (new)";render();return}
