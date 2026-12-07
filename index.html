@@ -13007,7 +13007,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     else if(s===4)r=btn("eg-idone",D.conn?"Done":"Close",!!D.conn);
     else r=btn("eg-inext","Next",1,0,"chevron_right",1);
     return back+st+'<span class="r">'+r+'</span>'}
-  function render(){var d=document.getElementById("egIcDlg");if(!d)return;var h2=d.querySelector(".eg-dlg-head h2");if(h2)h2.textContent=D.step===0||!D.m?"Install edge":{agent:"Install with ThingsBoard Agent",docker:"Install with Docker",ubuntu:"Install on Ubuntu",centos:"Install on CentOS / RHEL"}[D.m];
+  function render(){var d=document.getElementById("egIcDlg");if(!d)return;var h2=d.querySelector(".eg-dlg-head h2");if(h2)h2.textContent=D.step===0||!D.m?"Install ThingsBoard Edge":{agent:"Install ThingsBoard Edge with Agent",docker:"Install ThingsBoard Edge with Docker",ubuntu:"Install ThingsBoard Edge on Ubuntu",centos:"Install ThingsBoard Edge on CentOS / RHEL"}[D.m];
     var it=d.querySelector(".eg-itabs"),noSt=D.step===0||D.m!=="agent";it.style.display=noSt?"none":"";it.innerHTML=noSt?"":stepper();
     var bd=d.querySelector(".eg-ibody"),st=bd.scrollTop,same=bd.__k===D.m+D.step+D.sub;bd.innerHTML=body();bd.__k=D.m+D.step+D.sub;if(same)bd.scrollTop=st;
     var ft=d.querySelector(".eg-dlg-foot");ft.style.display=D.step===0?"none":"";ft.innerHTML=D.step===0?"":foot();
@@ -13016,7 +13016,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
   function close(){var b=document.getElementById("egIcBd");if(b)b.remove();clearInterval(D.t);clearTimeout(D.ct);clearTimeout(D.at)}
   window.egOpenInstall=function(id,nm){close();D={m:"",step:0,ag:"",sub:"",inst:0,e:window.egIcEdge(id)};if(nm)D.e={n:nm,v:D.e.v,ag:""};
     var bd=document.createElement("div");bd.id="egIcBd";bd.className="eg-dlg-bd";
-    bd.innerHTML='<div class="eg-dlg" id="egIcDlg" role="dialog" aria-label="Install edge"><div class="eg-dlg-head"><h2>Install edge</h2><button type="button" class="eg-ichelp mdc-icon-button" title="Help">'+mi("help")+'</button><button class="eg-dlg-x" title="Close">'+mi("close")+'</button></div>'+
+    bd.innerHTML='<div class="eg-dlg" id="egIcDlg" role="dialog" aria-label="Install ThingsBoard Edge"><div class="eg-dlg-head"><h2>Install ThingsBoard Edge</h2><button type="button" class="eg-ichelp mdc-icon-button" title="Help">'+mi("help")+'</button><button class="eg-dlg-x" title="Close">'+mi("close")+'</button></div>'+
       '<div class="eg-itabs"></div><div class="eg-ibody"></div><div class="eg-dlg-foot"></div></div>';
     document.body.appendChild(bd);render();
     bd.addEventListener("input",function(ev){if(ev.target.classList.contains("eg-iagname")){D.agName=ev.target.value;var a=bd.querySelector(".eg-iadd");if(a)a.disabled=!D.agName.trim();
