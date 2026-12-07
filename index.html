@@ -13385,6 +13385,16 @@ html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr{margin:4px 0 2p
 
 /* fx202: inside the old Log viewer sub-page the console brings its own tools: no second search row, no second Pause / Download */
 .eg-subpage:has(.eg-logcon) .eg-subtools,.eg-subpage:has(.eg-logcon) .eg-subacts{display:none!important}
+
+/* fx203: group page header lines up with the edge page header (crumb y10, title y32) */
+html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr .col{gap:2px;transform:translateY(2px)}
+
+/* fx203: full-page logs header: back arrow, crumb and title on the same spots as the edge page header */
+.eg-logcon.eg-lcfull .eg-lcfhead .col{gap:2px;transform:translateY(3px)}
+.eg-logcon.eg-lcfull .eg-lcfhead .eg-lcback{transform:translateY(1px)}
+
+/* fx204: no Notification center sub-page in this prototype: its button is gone */
+.eg-notecenter{display:none!important}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
@@ -13551,5 +13561,12 @@ html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr{margin:4px 0 2p
     var k=a.getAttribute("data-lcnav");setTimeout(function(){
       if(k==="list"){var l=document.querySelector('#egHdr2 .eg-bc a[data-go="list"]');if(l)l.click()}
       else if(k==="groups"){var g=document.querySelector("#egHdr2 .eg-gcr");if(g)g.click()}},0)},true);
+})();
+</script><script id="pd-fx204-js">
+/* fx204: the Notification center sub-page is removed; the bell's View all is the platform inbox (not wired here) */
+(function(){
+  window.addEventListener("click",function(e){var t=e.target;
+    if(t.closest&&t.closest(".eg-notecenter")){e.preventDefault();e.stopImmediatePropagation();return}
+    var v=t.closest&&t.closest("#egBellPop [data-bview]");if(v){e.preventDefault();e.stopImmediatePropagation();var p=document.getElementById("egBellPop");if(p)p.remove();if(window.egToast)window.egToast("“View all” → the platform Notification center — not wired in this prototype")}},true);
 })();
 </script></body></html>
