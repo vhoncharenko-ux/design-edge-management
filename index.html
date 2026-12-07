@@ -12782,7 +12782,10 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
    Title row, stepper row and footer are one height (64px) */
 #egIcDlg>.eg-dlg-head,#egIcDlg>.eg-itabs,#egIcDlg>.eg-dlg-foot{flex:none}
 #egIcDlg .eg-dlg-head{height:64px;min-height:64px;padding:0 8px 0 24px;border-bottom:1px solid rgba(0,0,0,.12)}
-#egIcDlg .eg-itabs{height:64px;padding:0 24px;display:flex;align-items:center;border-bottom:1px solid rgba(0,0,0,.12);box-sizing:border-box}
+#egIcDlg .eg-itabs{height:64px;padding:0 24px;display:flex;align-items:center;border-bottom:0;box-sizing:border-box} /* 7.12: no divider under the stepper, as in the platform */
+#egIcDlg .eg-itabs:not([style*="none"])+.eg-ibody{padding-top:4px} /* 7.12: the content starts right under the stepper */
+#egIcDlg .eg-isicon{display:inline-flex!important;align-items:center;justify-content:center;line-height:1}
+#egIcDlg .eg-isicon .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;margin:0!important}
 #egIcDlg .eg-itabs .eg-istepper{padding:0;flex:1 1 auto}
 #egIcDlg .eg-dlg-foot{height:64px;padding:0 16px 0 8px;align-items:center;justify-content:space-between;border-top:1px solid rgba(0,0,0,.12);box-sizing:border-box}
 #egIcDlg .eg-dlg-foot .r{display:flex;gap:8px}
@@ -12832,7 +12835,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 #egIcDlg .eg-itbl{margin:0 -24px;border-top:1px solid rgba(0,0,0,.12);border-bottom:1px solid rgba(0,0,0,.12);max-height:min(320px,calc(100vh - 360px));overflow:auto}
 .eg-itr{display:grid;grid-template-columns:52px minmax(0,1fr) 140px;align-items:center;min-height:52px;padding:0 24px 0 12px;box-sizing:border-box;border-top:1px solid rgba(0,0,0,.08);font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .eg-itr .rd{justify-self:center}
-.eg-ith{position:sticky;top:0;z-index:1;background:#fff;min-height:56px;border-top:0;border-bottom:1px solid rgba(0,0,0,.12);font-weight:500;color:rgba(0,0,0,.54)}
+.eg-ith{position:sticky;top:0;z-index:1;background:#fff;min-height:40px;font-size:12px!important;border-top:0;border-bottom:1px solid rgba(0,0,0,.12);font-weight:500;color:rgba(0,0,0,.54)}
 .eg-ith+.eg-itr{border-top:0}
 .eg-itr .nm{font-weight:400}
 .eg-iheadrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
