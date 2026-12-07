@@ -13329,6 +13329,18 @@ html.eg-xh-install .eg-xshow-install{display:inline-grid}
 .eg-irows.eg-xform .eg-xsec .t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .eg-irows.eg-xform .eg-xsec .o{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
 .eg-irows.eg-xform .eg-irow:has(+.eg-xsec){border-bottom:0!important}
+
+/* fx196: the group page uses the page header (back arrow, parent crumb, title) like the edge page, not a bar in the card */
+html.eg-gm-one #egGrpBar{display:none!important}
+#egGrpHdr{display:none}
+html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) #egGrpHdr{display:flex;align-items:center;gap:12px;margin:8px 0 2px}
+html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) .tb-main-toolbar .tb-breadcrumb{display:none!important}
+html.eg-gm-one body:has(.eg-screen[data-eg="list"].on) nav.tb-router-tabs{display:none!important}
+#egGrpHdr .col{display:flex;flex-direction:column}
+#egGrpHdr .crumb{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);cursor:pointer;border:0!important;text-decoration:none}
+#egGrpHdr .crumb:hover{color:#00695c}
+#egGrpHdr .ttl{display:flex;align-items:center;gap:12px}
+#egGrpHdr .nm{font:500 20px/28px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
@@ -13362,7 +13374,11 @@ html.eg-xh-install .eg-xshow-install{display:inline-grid}
     var card=document.querySelector('.eg-screen[data-eg="list"] .tb-entity-table-content');
     if(card&&!document.getElementById("egGrpBar")){var b=document.createElement("div");b.id="egGrpBar";card.insertBefore(b,card.firstChild)}
     var tc=document.getElementById("egTable");if(tc&&!document.getElementById("egGEmpty")){var e=document.createElement("div");e.id="egGEmpty";e.textContent="No edges in this group yet";tc.parentNode.insertBefore(e,tc.nextSibling)}}
-  function bar(g){var b=document.getElementById("egGrpBar");if(!b||!g)return;
+  function hdr(g){var t=document.querySelector(".tb-main-toolbar .mat-toolbar-tools");if(!t)return;var h=document.getElementById("egGrpHdr");
+    if(!h){h=document.createElement("div");h.id="egGrpHdr";t.insertBefore(h,t.firstChild)}
+    if(!g){h.innerHTML="";return}
+    h.innerHTML='<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-gback" data-gback title="Back to edge groups">'+mi("arrow_back")+'</button><div class="col"><a class="crumb" data-gback>Edge groups</a><div class="ttl"><span class="nm">'+esc(g.n)+'</span>'+(g.pub?'<span class="eg-status neutral">Public</span>':'')+'</div></div>'}
+  function bar(g){hdr(g);var b=document.getElementById("egGrpBar");if(!b||!g)return;
     b.innerHTML='<button type="button" class="bk" data-gback title="Back to edge groups">'+mi("arrow_back")+'</button><span class="crumb" data-gback>Edge groups</span>'+mi("chevron_right").replace('mat-icon ','mat-icon sep ')+'<span class="nm">'+esc(g.n)+'</span>'+(g.pub?'<span class="pub">Public</span>':'')+(g.d?'<span class="ds">'+esc(g.d)+'</span>':'')}
   function inG(g,type){return g.all||(g.types||[]).indexOf(type)>=0||(g.members||[]).indexOf(type)>=0}
   var busy=0;
@@ -13433,7 +13449,7 @@ html.eg-xh-install .eg-xshow-install{display:inline-grid}
   window.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-gtab]");if(!a)return;e.preventDefault();e.stopImmediatePropagation();
     var to=a.getAttribute("data-gtab")==="groups"?"groups":"";if(to===""&&mode()==="")return;UI.sel={};setMode(to)},true);
   window.addEventListener("click",function(e){var t=e.target;
-    if(t.closest&&t.closest("#egGrpBar [data-gback]")){e.stopImmediatePropagation();setMode("groups");return}
+    if(t.closest&&t.closest("#egGrpBar [data-gback],#egGrpHdr [data-gback]")){e.stopImmediatePropagation();setMode("groups");return}
     var sc=t.closest&&t.closest("#egGroups");if(!sc)return;if(!t.closest("input"))e.stopImmediatePropagation();
     if(t.closest(".eg-gadd")){openDlg(null);return}
     if(t.closest(".eg-grefresh")){renderGroups();return}
