@@ -8118,8 +8118,8 @@ html.eg-cvw .eg-screen.on .eg-vcard.eg-vcard,html.eg-cvw #egDrawer .eg-vcard.eg-
   </div></mat-toolbar>
 
   <nav class="mat-mdc-tab-nav-bar mat-mdc-tab-header tb-router-tabs flex-1"><div class="mat-mdc-tab-link-container"><div class="mat-mdc-tab-list"><div class="mat-mdc-tab-links">
-    <a class="mdc-tab mat-mdc-tab-link mat-mdc-focus-indicator mdc-tab--active mat-mdc-tab-label-active"><span class="mdc-tab__content"><span class="mdc-tab__text-label"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">router</mat-icon><span>All</span></span></span><span class="mdc-tab-indicator mdc-tab-indicator--active"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a>
-    <a class="mdc-tab mat-mdc-tab-link mat-mdc-focus-indicator eg-tabnoclick" aria-disabled="true"><span class="mdc-tab__content"><span class="mdc-tab__text-label"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">workspaces</mat-icon><span>Groups</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a>
+    <a class="mdc-tab mat-mdc-tab-link mat-mdc-focus-indicator mdc-tab--active mat-mdc-tab-label-active" data-gtab="all"><span class="mdc-tab__content"><span class="mdc-tab__text-label"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">router</mat-icon><span>All</span></span></span><span class="mdc-tab-indicator mdc-tab-indicator--active"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a>
+    <a class="mdc-tab mat-mdc-tab-link mat-mdc-focus-indicator" data-gtab="groups"><span class="mdc-tab__content"><span class="mdc-tab__text-label"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">workspaces</mat-icon><span>Groups</span></span></span><span class="mdc-tab-indicator"><span class="mdc-tab-indicator__content mdc-tab-indicator__content--underline"></span></span></a>
   </div></div></div></nav>
 
   <div class="tb-workarea">
@@ -13066,22 +13066,22 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 .eg-addmenu button:hover{background:rgba(0,0,0,.04)}
 .eg-addmenu .mat-icon{color:rgba(0,0,0,.87)}
 /* Add edge dialog */
-#egAeDlg{height:auto;max-height:min(760px,calc(100vh - 48px))}
-#egAeDlg>.eg-dlg-head,#egAeDlg>.eg-itabs,#egAeDlg>.eg-dlg-foot{flex:none}
-#egAeDlg .eg-dlg-head{height:64px;min-height:64px;padding:0 8px 0 24px;border-bottom:1px solid rgba(0,0,0,.12)}
-#egAeDlg .eg-dlg-head .r{display:flex;align-items:center;gap:0}
-#egAeDlg .eg-dlg-head button{width:40px;height:40px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:rgba(0,0,0,.87)}
-#egAeDlg .eg-dlg-head button:hover{background:rgba(0,0,0,.04)}
-#egAeDlg .eg-itabs{height:72px;padding:0 24px;display:flex;align-items:center;box-sizing:border-box}
-#egAeDlg .eg-istepper{padding:0;flex:1 1 auto}
-#egAeDlg .eg-isicon{display:inline-flex!important;align-items:center;justify-content:center;line-height:1}
-#egAeDlg .eg-isicon .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;margin:0!important}
-#egAeDlg .eg-islabel small{display:block;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
-#egAeDlg .eg-istep{cursor:pointer}
-#egAeDlg .eg-ibody{flex:0 1 auto;min-height:0;overflow:auto;padding:0 24px 20px}
-#egAeDlg .eg-dlg-foot{height:64px;padding:0 16px 0 8px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(0,0,0,.12);box-sizing:border-box}
-#egAeDlg .eg-dlg-foot .r{display:flex;gap:8px}
-#egAeDlg .eg-xstroke{border:1px solid rgba(0,0,0,.12)!important;padding:0 15px!important}
+#egAeDlg,#egAgDlg{height:auto;max-height:min(760px,calc(100vh - 48px))}
+#egAeDlg>.eg-dlg-head,#egAgDlg>.eg-dlg-head,#egAeDlg>.eg-itabs,#egAgDlg>.eg-itabs,#egAeDlg>.eg-dlg-foot,#egAgDlg>.eg-dlg-foot{flex:none}
+#egAeDlg .eg-dlg-head,#egAgDlg .eg-dlg-head{height:64px;min-height:64px;padding:0 8px 0 24px;border-bottom:1px solid rgba(0,0,0,.12)}
+#egAeDlg .eg-dlg-head .r,#egAgDlg .eg-dlg-head .r{display:flex;align-items:center;gap:0}
+#egAeDlg .eg-dlg-head button,#egAgDlg .eg-dlg-head button{width:40px;height:40px;border:0;background:none;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:rgba(0,0,0,.87)}
+#egAeDlg .eg-dlg-head button:hover,#egAgDlg .eg-dlg-head button:hover{background:rgba(0,0,0,.04)}
+#egAeDlg .eg-itabs,#egAgDlg .eg-itabs{height:72px;padding:0 24px;display:flex;align-items:center;box-sizing:border-box}
+#egAeDlg .eg-istepper,#egAgDlg .eg-istepper{padding:0;flex:1 1 auto}
+#egAeDlg .eg-isicon,#egAgDlg .eg-isicon{display:inline-flex!important;align-items:center;justify-content:center;line-height:1}
+#egAeDlg .eg-isicon .mat-icon,#egAgDlg .eg-isicon .mat-icon{font-size:16px!important;width:16px!important;height:16px!important;line-height:16px!important;margin:0!important}
+#egAeDlg .eg-islabel small,#egAgDlg .eg-islabel small{display:block;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+#egAeDlg .eg-istep,#egAgDlg .eg-istep{cursor:pointer}
+#egAeDlg .eg-ibody,#egAgDlg .eg-ibody{flex:0 1 auto;min-height:0;overflow:auto;padding:0 24px 20px}
+#egAeDlg .eg-dlg-foot,#egAgDlg .eg-dlg-foot{height:64px;padding:0 16px 0 8px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(0,0,0,.12);box-sizing:border-box}
+#egAeDlg .eg-dlg-foot .r,#egAgDlg .eg-dlg-foot .r{display:flex;gap:8px}
+#egAeDlg .eg-xstroke,#egAgDlg .eg-xstroke{border:1px solid rgba(0,0,0,.12)!important;padding:0 15px!important}
 .eg-xclr{position:relative;flex:1 1 auto;display:flex;min-width:0}
 .eg-xclr .eg-iin{width:100%;padding-right:40px}
 .eg-xclr button{position:absolute;right:4px;top:4px;width:32px;height:32px;border:0;background:none;border-radius:50%;color:rgba(0,0,0,.54);cursor:pointer;display:grid;place-items:center}
@@ -13097,9 +13097,9 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
 .eg-xdd button:hover,.eg-xdd button.on{background:rgba(0,0,0,.04)}
 .eg-xdd .none{padding:8px 16px;font:400 14px/22px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 .eg-xdd .none a{color:#106cc8;cursor:pointer;text-decoration:none;border-bottom:1px solid rgba(16,108,200,.4)}
-#egAeDlg .eg-itabs.eg-itabs{border-bottom:0}
-#egAeDlg .eg-dlg-head button .mat-icon{font-size:24px;width:24px;height:24px;line-height:24px}
-#egAeDlg .eg-ibody:has(.eg-aeowner){min-height:300px}
+#egAeDlg .eg-itabs.eg-itabs,#egAgDlg .eg-itabs.eg-itabs{border-bottom:0}
+#egAeDlg .eg-dlg-head button .mat-icon,#egAgDlg .eg-dlg-head button .mat-icon{font-size:24px;width:24px;height:24px;line-height:24px}
+#egAeDlg .eg-ibody:has(.eg-aeowner),#egAgDlg .eg-ibody:has(.eg-aeowner){min-height:300px}
 .eg-xban .pic{padding-top:20px}
 /* fx174: no counters in the Manage entities list */
 .eg-mn{display:none!important}
@@ -13161,7 +13161,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     d.querySelector(".eg-itabs").innerHTML=stepper();d.querySelector(".eg-ibody").innerHTML=A.step===1?step1():step2();d.querySelector(".eg-dlg-foot").innerHTML=foot()}
   function syncFoot(){var d=document.getElementById("egAeDlg");if(d)d.querySelector(".eg-dlg-foot").innerHTML=foot()}
   function dd(q){var box=document.querySelector("#egAeDlg .eg-xchips");if(!box)return;var o=box.querySelector(".eg-xdd");if(o)o.remove();if(q===null)return;
-    var L=GROUPS.filter(function(g){return A.groups.indexOf(g)<0&&g.toLowerCase().indexOf(q.toLowerCase())>=0});
+    var L=(window.egGroupNames?window.egGroupNames():GROUPS).filter(function(g){return A.groups.indexOf(g)<0&&g.toLowerCase().indexOf(q.toLowerCase())>=0});
     var m=document.createElement("div");m.className="eg-xdd";
     m.innerHTML=L.length?L.map(function(g,i){return '<button type="button" data-addg="'+esc(g)+'"'+(i===0?' class="on"':'')+'>'+esc(g)+'</button>'}).join(""):'<div class="none">No entity groups found'+(q.trim()?'<br><a data-newg="'+esc(q.trim())+'">Create a new one!</a>':'')+'</div>';
     box.appendChild(m)}
@@ -13199,5 +13199,203 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       if(t.closest(".eg-xchips")){var gi=bd.querySelector(".eg-aegrp");if(gi&&t!==gi)gi.focus();return}
       if(t.closest(".eg-aeadd")&&!t.closest("[disabled]")){done();return}})}
   window.egOpenAddEdge=openAdd;
+})();
+</script><style id="pd-fx175">
+/* fx175 -- Groups tab: edge groups table, group page = the edges list filtered to the group */
+#egGroups{display:none}
+html.eg-gm-groups .tb-workarea:has(> .eg-screen[data-eg="list"].on)>#egGroups{display:block}
+html.eg-gm-groups .tb-workarea>.eg-screen[data-eg="list"].on{display:none!important}
+#egGroups .eg-gfill{position:absolute;inset:12px;display:flex;flex-direction:column}
+#egGroups .tb-entity-table-content{background:#fff;border-radius:8px;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#egGroups .table-container{flex:1 1 auto;overflow:auto}
+#egGroups mat-toolbar{height:64px;padding:0 12px 0 16px;border-radius:8px 8px 0 0;background:#fff;display:flex;align-items:center}
+#egGroups .mat-toolbar-tools{display:flex;align-items:center;gap:12px;width:100%;height:64px;padding:0}
+#egGroups .eg-gtitle{font:500 20px/28px Roboto,sans-serif;color:rgba(0,0,0,.87);margin-right:8px;white-space:nowrap}
+#egGroups .eg-gsel{display:none;font:500 16px/24px Roboto,sans-serif;color:#00695c}
+#egGroups.sel .eg-gsel{display:inline}
+#egGroups.sel .eg-gnorm{display:none!important}
+#egGroups .eg-gdelsel{display:none}
+#egGroups.sel .eg-gdelsel{display:inline-block}
+#egGroups .eg-gtbl{display:table;width:100%;border-collapse:separate;table-layout:auto}
+#egGroups .eg-gtbl>*{display:table-row}
+#egGroups .eg-gtbl>*>*{display:table-cell;vertical-align:middle;padding:0 12px;border-bottom:1px solid rgba(0,0,0,.12);font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);white-space:nowrap}
+#egGroups .eg-gtbl>.hd>*{height:56px;font:500 14px/22px Roboto,sans-serif;background:#fff;position:sticky;top:0;z-index:1}
+#egGroups .eg-gtbl>.rw{height:52px;cursor:pointer}
+#egGroups .eg-gtbl>.rw:hover>*{background:rgba(0,0,0,.04)}
+#egGroups .eg-gtbl>.rw.on>*{background:rgba(0,105,92,.06)}
+#egGroups .eg-gtbl .c-sel{width:40px;padding-right:0}
+#egGroups .eg-gtbl .c-ct{width:150px}
+#egGroups .eg-gtbl .c-nm{font-weight:500;width:25%}
+#egGroups .eg-gtbl .c-ds{color:rgba(0,0,0,.6);white-space:normal;width:40%}
+#egGroups .eg-gtbl .c-pb{width:60px;text-align:center}
+#egGroups .eg-gtbl .c-pb .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.54)}
+#egGroups .eg-gtbl .c-ac{width:1%;text-align:right;padding-right:4px}
+#egGroups .eg-gtbl .c-ac button{width:40px;height:40px;border:0;background:none;border-radius:50%;color:rgba(0,0,0,.54);cursor:pointer;display:inline-grid;place-items:center;vertical-align:middle}
+#egGroups .eg-gtbl .c-ac button:hover{background:rgba(0,0,0,.06)}
+#egGroups .eg-gtbl .c-ac button[disabled]{visibility:hidden}
+#egGroups .eg-gtbl .c-ac .mat-icon{font-size:20px;width:20px;height:20px}
+#egGroups .eg-gtbl .c-ac .sp{display:inline-block;width:40px}
+.eg-gcb{width:18px;height:18px;border:2px solid rgba(0,0,0,.54);border-radius:2px;box-sizing:border-box;display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle;background:#fff}
+.eg-gcb.on{background:#00695c;border-color:#00695c}
+.eg-gcb.on::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.eg-gcb.mix{background:#00695c;border-color:#00695c}
+.eg-gcb.mix::after{content:"";width:8px;height:2px;background:#fff}
+#egGroups .eg-gempty{padding:48px 0;text-align:center;color:rgba(0,0,0,.54);font:400 14px/20px Roboto,sans-serif}
+/* group page: header bar above the list toolbar */
+#egGrpBar{display:none;align-items:center;gap:4px;height:56px;padding:0 16px 0 4px;border-bottom:1px solid rgba(0,0,0,.08);flex:none}
+html.eg-gm-one #egGrpBar{display:flex}
+#egGrpBar .bk{width:40px;height:40px;border:0;background:none;border-radius:50%;cursor:pointer;color:rgba(0,0,0,.54);display:grid;place-items:center}
+#egGrpBar .bk:hover{background:rgba(0,0,0,.06)}
+#egGrpBar .crumb{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);cursor:pointer}
+#egGrpBar .crumb:hover{color:#00695c;text-decoration:underline}
+#egGrpBar .sep{color:rgba(0,0,0,.38);font-size:18px;width:18px;height:18px}
+#egGrpBar .nm{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egGrpBar .ds{margin-left:12px;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#egGrpBar .pub{margin-left:8px;height:24px;padding:0 8px;border-radius:12px;background:rgba(0,105,92,.08);color:#00695c;font:500 12px/24px Roboto,sans-serif}
+html.eg-gm-one #egKpis,html.eg-gm-one #egTabs{display:none!important}
+html.eg-gm-one #egTable .mat-mdc-row.eg-gout{display:none!important}
+#egGEmpty{display:none;padding:48px 0;text-align:center;color:rgba(0,0,0,.54);font:400 14px/20px Roboto,sans-serif}
+html.eg-gm-one #egGEmpty.on{display:block}
+/* Add edge group dialog */
+#egAgDlg{width:min(640px,calc(100vw - 48px))}
+.eg-xradio{display:flex;gap:24px;align-items:center;flex:1 1 auto}
+.eg-xradio label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:400 14px/20px Roboto,sans-serif}
+.eg-xradio input,.eg-xcheck input{accent-color:#00695c;width:18px;height:18px;margin:0}
+.eg-xcheck{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font:400 14px/20px Roboto,sans-serif;flex:1 1 auto}
+.eg-xconf{width:min(480px,calc(100vw - 48px))!important}
+.eg-dlg.eg-xconf{height:auto!important}
+html.eg-gm-one .tb-entity-table-content:has(#egGEmpty.on) #egTable{flex:0 0 auto!important}
+.eg-xconf .eg-ibody{padding:16px 24px 8px!important;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.eg-xconf .eg-dlg-head{border-bottom:0!important}
+.eg-xconf .eg-dlg-head h2{font:500 18px/26px Roboto,sans-serif!important;white-space:normal;padding-top:16px}
+</style><script id="pd-fx175-js">
+/* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
+(function(){
+  function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font">'+n+'</mat-icon>'}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function toast(m){if(window.egToast)window.egToast(m)}
+  function S(){try{return window.egS()}catch(e){return {}}}
+  function save(){try{window.egSave()}catch(e){}}
+  var DEF=[
+    {id:"all",n:"All",d:"",pub:0,ct:"2026-06-02 10:14",all:1},
+    {id:"g1",n:"Plant edges",d:"Factories and production lines",pub:0,ct:"2026-09-14 11:20",types:["Factory"]},
+    {id:"g2",n:"Retail stores",d:"Edges in retail stores",pub:0,ct:"2026-09-21 16:05",types:["Retail"]},
+    {id:"g3",n:"Fleet & logistics",d:"Vehicle and warehouse gateways",pub:0,ct:"2026-10-03 09:42",types:["Fleet","Logistics"]},
+    {id:"g4",n:"Energy sites",d:"Solar, wind, mining and utility sites",pub:1,ct:"2026-10-17 13:30",types:["Energy","Utilities","Mining"]},
+    {id:"g5",n:"Pilot sites",d:"Test and pilot installations",pub:0,ct:"2026-11-02 08:55",types:["Lab"]}];
+  function G(){var s=S();if(!s.grps||!s.grps.length){s.grps=JSON.parse(JSON.stringify(DEF));save()}return s.grps}
+  function byId(id){return G().filter(function(g){return g.id===id})[0]}
+  window.egGroupNames=function(){return G().map(function(g){return g.n})};
+  var UI={q:"",sel:{}};
+  function now(){var d=new Date(),p=function(x){return (x<10?"0":"")+x};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes())}
+
+  /* ---------- mode: "" (All) | "groups" | "g:<id>" ---------- */
+  function mode(){return S().gm||""}
+  function setMode(m){var s=S();s.gm=m;save();apply();if(m!=="groups"&&window.egShow)setTimeout(function(){try{window.egShow()}catch(e){}apply()},0)}
+  function apply(){var m=mode(),h=document.documentElement,g=m.indexOf("g:")===0?byId(m.slice(2)):null;
+    if(m.indexOf("g:")===0&&!g){m="groups";S().gm=m}
+    h.classList.toggle("eg-gm-groups",m==="groups");h.classList.toggle("eg-gm-one",!!g);
+    [].forEach.call(document.querySelectorAll("a[data-gtab]"),function(a){var on=(a.getAttribute("data-gtab")==="groups")===(m!=="");a.classList.toggle("mdc-tab--active",on);a.classList.toggle("mat-mdc-tab-label-active",on);var ind=a.querySelector(".mdc-tab-indicator");if(ind)ind.classList.toggle("mdc-tab-indicator--active",on)});
+    ensure();if(m==="groups")renderGroups();bar(g);filter()}
+  function ensure(){var wa=document.querySelector(".tb-workarea");if(wa&&!document.getElementById("egGroups")){var sc=document.createElement("section");sc.id="egGroups";wa.appendChild(sc)}
+    var card=document.querySelector('.eg-screen[data-eg="list"] .tb-entity-table-content');
+    if(card&&!document.getElementById("egGrpBar")){var b=document.createElement("div");b.id="egGrpBar";card.insertBefore(b,card.firstChild)}
+    var tc=document.getElementById("egTable");if(tc&&!document.getElementById("egGEmpty")){var e=document.createElement("div");e.id="egGEmpty";e.textContent="No edges in this group yet";tc.parentNode.insertBefore(e,tc.nextSibling)}}
+  function bar(g){var b=document.getElementById("egGrpBar");if(!b||!g)return;
+    b.innerHTML='<button type="button" class="bk" data-gback title="Back to edge groups">'+mi("arrow_back")+'</button><span class="crumb" data-gback>Edge groups</span>'+mi("chevron_right").replace('mat-icon ','mat-icon sep ')+'<span class="nm">'+esc(g.n)+'</span>'+(g.pub?'<span class="pub">Public</span>':'')+(g.d?'<span class="ds">'+esc(g.d)+'</span>':'')}
+  function inG(g,type){return g.all||(g.types||[]).indexOf(type)>=0||(g.members||[]).indexOf(type)>=0}
+  var busy=0;
+  function filter(){if(busy)return;busy=1;try{var m=mode(),g=m.indexOf("g:")===0?byId(m.slice(2)):null,vis=0;
+      [].forEach.call(document.querySelectorAll("#egTable .mat-mdc-row"),function(r){var tc=r.querySelector(".mat-column-type"),t=tc?tc.textContent.trim():"";var out=!!g&&!inG(g,t);if(r.classList.contains("eg-gout")!==out)r.classList.toggle("eg-gout",out);if(!out)vis++});
+      var e=document.getElementById("egGEmpty");if(e)e.classList.toggle("on",!!g&&vis===0)}finally{busy=0}}
+  var mo=new MutationObserver(function(){filter()});
+  function watch(){var t=document.getElementById("egTable");if(t){mo.disconnect();mo.observe(t,{childList:true,subtree:true})}}
+
+  /* ---------- groups table ---------- */
+  function cb(on,cls,attr){return '<span class="eg-gcb'+(on===1?" on":on===2?" mix":"")+(cls?" "+cls:"")+'"'+(attr||"")+'></span>'}
+  function renderGroups(){var sc=document.getElementById("egGroups");if(!sc)return;
+    var q=UI.q.toLowerCase(),L=G().filter(function(g){return !q||g.n.toLowerCase().indexOf(q)>=0});
+    var selN=Object.keys(UI.sel).filter(function(k){return UI.sel[k]}).length,selectable=L.filter(function(g){return !g.all});
+    var allSel=selectable.length&&selectable.every(function(g){return UI.sel[g.id]});
+    sc.classList.toggle("sel",selN>0);
+    var keepQ=document.activeElement&&document.activeElement.id==="egGQ";
+    sc.innerHTML='<div class="eg-gfill"><div class="tb-entity-table-content tb-outlined-border"><mat-toolbar class="mat-toolbar mat-mdc-table-toolbar"><div class="mat-toolbar-tools">'+
+      '<span class="eg-gtitle eg-gnorm">Edge groups</span><label class="eg-search eg-tsearch eg-gnorm"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">search</mat-icon><input id="egGQ" placeholder="Search edge groups" autocomplete="off" value="'+esc(UI.q)+'"></label>'+
+      '<span class="eg-gsel">'+selN+' edge group'+(selN===1?"":"s")+' selected</span><span class="flex-1" style="flex:1"></span>'+
+      '<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-gdelsel" title="Delete edge groups">'+mi("delete")+'</button>'+
+      '<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-gnorm eg-grefresh" title="Refresh">'+mi("refresh")+'</button>'+
+      '<div class="pl-3 eg-gnorm"><button type="button" class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button mat-primary eg-gadd">'+mi("add")+'<span class="mdc-button__label"> Add group </span></button></div>'+
+      '</div></mat-toolbar><div class="table-container"><div class="eg-gtbl"><div class="hd"><span class="c-sel">'+cb(allSel?1:selN?2:0,"eg-gall")+'</span><span class="c-ct">Created time</span><span class="c-nm">Name</span><span class="c-ds">Description</span><span class="c-pb">Public</span><span class="c-ac"></span></div>'+
+      L.map(function(g){var on=!!UI.sel[g.id];return '<div class="rw'+(on?" on":"")+'" data-gid="'+g.id+'"><span class="c-sel">'+(g.all?'':cb(on?1:0,"eg-grs"))+'</span><span class="c-ct">'+g.ct+'</span><span class="c-nm">'+esc(g.n)+'</span><span class="c-ds">'+esc(g.d)+'</span><span class="c-pb">'+mi(g.pub?"check_box":"check_box_outline_blank")+'</span><span class="c-ac">'+
+        '<button type="button" data-ga="share" title="Share">'+mi("assignment_ind")+'</button>'+
+        (g.pub?'<button type="button" data-ga="priv" title="Make private">'+mi("reply")+'</button>':'<button type="button" data-ga="pub" title="Make public">'+mi("share")+'</button>')+
+        '<button type="button" data-ga="edit" title="Edge group details">'+mi("edit")+'</button>'+
+        '<button type="button" data-ga="del" title="Delete edge group"'+(g.all?" disabled":"")+'>'+mi("delete")+'</button></span></div>'}).join("")+
+      '</div>'+(L.length?'':'<div class="eg-gempty">No edge groups found</div>')+'</div></div></div>';
+    if(keepQ){var i=document.getElementById("egGQ");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}}
+
+  /* ---------- dialogs ---------- */
+  function btn(cls,l,kind,dis,ic){return '<button type="button" class="mdc-button mat-mdc-button-base '+(kind==="p"?"mdc-button--unelevated mat-mdc-unelevated-button eg-iprim":kind==="s"?"mdc-button--outlined mat-mdc-outlined-button eg-xstroke":"mat-mdc-button")+' mat-primary '+cls+'"'+(dis?" disabled":"")+'>'+(ic?mi(ic):"")+'<span class="mdc-button__label">'+l+'</span></button>'}
+  function row(lb,ctl){return '<div class="eg-irow"><span class="lb">'+lb+'</span>'+ctl+'</div>'}
+  var D={};
+  var CUST=["Customer A","Customer B","Customer C"];
+  function dlgBody(){if(D.step===1)return '<div class="eg-irows eg-xform">'+row("Name*",'<input class="eg-iin eg-agname" placeholder="e.g. Plant edges" value="'+esc(D.n)+'"'+(D.all?" disabled":"")+'>')+row("Description",'<input class="eg-iin eg-agdesc" placeholder="Optional" value="'+esc(D.d)+'">')+'</div>';
+    return '<div class="eg-irows eg-xform">'+row("Share",'<label class="eg-xcheck"><input type="checkbox" class="eg-agsh"'+(D.sh?" checked":"")+'>Share this group with a customer</label>')+
+      (D.sh?row("Customer*",'<span class="eg-isel"><select class="eg-iin eg-agcu">'+CUST.map(function(c){return '<option'+(c===D.cu?" selected":"")+'>'+c+'</option>'}).join("")+'</select></span>')+
+      row("Permissions",'<span class="eg-xradio"><label><input type="radio" name="egAgPm" value="read"'+(D.pm!=="write"?" checked":"")+'>Read</label><label><input type="radio" name="egAgPm" value="write"'+(D.pm==="write"?" checked":"")+'>Write</label></span>'):'')+'</div>'}
+  function dlgStepper(){if(D.edit)return '';var d=D.step>1;return '<div class="eg-istepper"><div class="eg-istep '+(d?"done":"on")+'" data-agstep="1"><span class="eg-isicon">'+(d?mi("check"):"1")+'</span><span class="eg-islabel">Group details</span></div><div class="eg-isline"></div><div class="eg-istep '+(d?"on":"")+'" data-agstep="2"><span class="eg-isicon">2</span><span class="eg-islabel">Share<small>Optional</small></span></div></div>'}
+  function dlgFoot(){var ok=!!(D.n||"").trim();if(D.edit)return btn("eg-agcancel","Cancel")+'<span class="r">'+btn("eg-agsave","Save","p",!ok)+'</span>';
+    return (D.step===1?btn("eg-agcancel","Cancel"):btn("eg-agback","Back",0,0,"chevron_left"))+'<span class="r">'+(D.step===1?btn("eg-agnext","Next: Share","s",!ok):"")+btn("eg-agadd","Add","p",!ok)+'</span>'}
+  function dlgRender(){var d=document.getElementById("egAgDlg");if(!d)return;var t=d.querySelector(".eg-itabs");t.innerHTML=dlgStepper();t.style.display=D.edit?"none":"";d.querySelector(".eg-ibody").innerHTML=dlgBody();d.querySelector(".eg-dlg-foot").innerHTML=dlgFoot()}
+  function openDlg(g){var o=document.getElementById("egAgBd");if(o)o.remove();
+    D=g?{edit:1,id:g.id,all:g.all,n:g.n,d:g.d,step:1}:{step:1,n:"",d:"",sh:0,cu:CUST[0],pm:"read"};
+    var bd=document.createElement("div");bd.id="egAgBd";bd.className="eg-dlg-bd";
+    bd.innerHTML='<div class="eg-dlg" id="egAgDlg" role="dialog" aria-label="'+(g?"Edge group details":"Add edge group")+'"><div class="eg-dlg-head"><h2>'+(g?"Edge group details":"Add edge group")+'</h2><span class="r"><button type="button" class="eg-dlg-x" title="Close">'+mi("close")+'</button></span></div><div class="eg-itabs"></div><div class="eg-ibody"></div><div class="eg-dlg-foot"></div></div>';
+    document.body.appendChild(bd);dlgRender();var n=bd.querySelector(".eg-agname");if(n&&!g)n.focus();
+    bd.addEventListener("input",function(ev){var t=ev.target;if(t.classList.contains("eg-agname")){D.n=t.value;bd.querySelector(".eg-dlg-foot").innerHTML=dlgFoot()}else if(t.classList.contains("eg-agdesc"))D.d=t.value});
+    bd.addEventListener("change",function(ev){var t=ev.target;if(t.classList.contains("eg-agsh")){D.sh=t.checked?1:0;dlgRender()}else if(t.classList.contains("eg-agcu"))D.cu=t.value;else if(t.name==="egAgPm")D.pm=t.value});
+    bd.addEventListener("click",function(ev){var t=ev.target;
+      if(t===bd||t.closest(".eg-dlg-x")||t.closest(".eg-agcancel")){bd.remove();return}
+      if(t.closest(".eg-agnext")&&!t.closest("[disabled]")){D.step=2;dlgRender();return}
+      if(t.closest(".eg-agback")){D.step=1;dlgRender();return}
+      var st=t.closest("[data-agstep]");if(st){var k=+st.getAttribute("data-agstep");if(k===1||(D.n||"").trim()){D.step=k;dlgRender()}return}
+      if(t.closest(".eg-agadd")&&!t.closest("[disabled]")){var ng={id:"g"+Date.now(),n:D.n.trim(),d:(D.d||"").trim(),pub:0,ct:now(),types:[]};G().push(ng);save();bd.remove();renderGroups();toast("Edge group “"+ng.n+"” added"+(D.sh?" and shared with "+D.cu:""));return}
+      if(t.closest(".eg-agsave")&&!t.closest("[disabled]")){var gg=byId(D.id);if(gg){if(!gg.all)gg.n=D.n.trim();gg.d=(D.d||"").trim();save()}bd.remove();renderGroups();toast("Edge group saved");return}})}
+  function confirmDel(ids){var L=ids.map(byId).filter(Boolean);if(!L.length)return;var one=L.length===1;
+    var bd=document.createElement("div");bd.className="eg-dlg-bd";
+    bd.innerHTML='<div class="eg-dlg eg-xconf" role="alertdialog"><div class="eg-dlg-head"><h2>'+(one?"Are you sure you want to delete the edge group ‘"+esc(L[0].n)+"’?":"Are you sure you want to delete "+L.length+" edge groups?")+'</h2></div><div class="eg-ibody">Be careful, after the confirmation '+(one?"the edge group and all related data":"all selected edge groups and all related data")+' will become unrecoverable. The edges themselves stay in All.</div><div class="eg-dlg-foot" style="display:flex;justify-content:flex-end;gap:8px;padding:8px 16px 16px;border-top:0">'+btn("eg-cno","No")+btn("eg-cyes","Yes","p")+'</div></div>';
+    document.body.appendChild(bd);
+    bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-cno")){bd.remove();return}
+      if(t.closest(".eg-cyes")){var s=S();s.grps=G().filter(function(g){return ids.indexOf(g.id)<0||g.all});ids.forEach(function(i){delete UI.sel[i]});save();bd.remove();renderGroups();toast(one?"Edge group deleted":L.length+" edge groups deleted")}})}
+
+  /* ---------- events ---------- */
+  window.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-gtab]");if(!a)return;e.preventDefault();e.stopImmediatePropagation();
+    var to=a.getAttribute("data-gtab")==="groups"?"groups":"";if(to===""&&mode()==="")return;UI.sel={};setMode(to)},true);
+  window.addEventListener("click",function(e){var t=e.target;
+    if(t.closest&&t.closest("#egGrpBar [data-gback]")){e.stopImmediatePropagation();setMode("groups");return}
+    var sc=t.closest&&t.closest("#egGroups");if(!sc)return;if(!t.closest("input"))e.stopImmediatePropagation();
+    if(t.closest(".eg-gadd")){openDlg(null);return}
+    if(t.closest(".eg-grefresh")){renderGroups();return}
+    if(t.closest(".eg-gdelsel")){confirmDel(Object.keys(UI.sel).filter(function(k){return UI.sel[k]}));return}
+    if(t.closest(".eg-gall")){var L=G().filter(function(g){return !g.all}),all=L.every(function(g){return UI.sel[g.id]});L.forEach(function(g){UI.sel[g.id]=!all});renderGroups();return}
+    var r=t.closest("[data-gid]");if(!r)return;var g=byId(r.getAttribute("data-gid"));if(!g)return;
+    if(t.closest(".c-sel")){if(!g.all){UI.sel[g.id]=!UI.sel[g.id];renderGroups()}return}
+    var ac=t.closest("[data-ga]");if(ac){var k=ac.getAttribute("data-ga");
+      if(k==="share")toast("Share “"+g.n+"” — not wired in this prototype");
+      else if(k==="pub"){g.pub=1;save();renderGroups();toast("“"+g.n+"” is public now: anyone with the link can view its edges")}
+      else if(k==="priv"){g.pub=0;save();renderGroups();toast("“"+g.n+"” is private now")}
+      else if(k==="edit")openDlg(g);
+      else if(k==="del"&&!g.all)confirmDel([g.id]);
+      return}
+    if(t.closest(".c-ac"))return;
+    UI.sel={};setMode(g.all?"":"g:"+g.id)},true);
+  document.addEventListener("input",function(e){if(e.target&&e.target.id==="egGQ"){UI.q=e.target.value;renderGroups()}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){var a=document.getElementById("egAgBd");if(a)a.remove()}});
+
+  function boot(){ensure();watch();apply()}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else setTimeout(boot,0);
+  /* the list re-renders its table container: keep the observer attached */
+  setInterval(function(){var t=document.getElementById("egTable");if(t&&t!==watch.t){watch.t=t;watch();filter()}},800);
+  window.egGroupsMode=setMode;
 })();
 </script></body></html>
