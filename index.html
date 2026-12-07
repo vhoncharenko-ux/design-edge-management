@@ -12591,10 +12591,10 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
 /* tools row (search + level switcher), as the platform tables: the console's own, unless the layout already has one */
 .eg-lctools{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;box-sizing:border-box;border-bottom:1px solid rgba(0,0,0,.12)}
 .eg-lctools .eg-lchl{flex:0 1 320px;min-width:160px}
-.eg-lctools .eg-lclv{flex:none;margin:0}
+.eg-lctools .eg-lclv{flex:none;margin:0 0 0 auto}
 .eg-lctools .eg-lchl .mat-icon{font-size:24px;width:24px;height:24px}
 .eg-logcon.eg-lcr2:not(.eg-lcfull) .eg-lctools{display:none}
-.eg-lgacts-logs .eg-lclv{flex:none;margin:0}
+.eg-lgacts-logs .eg-lclv{flex:none;margin:0 0 0 auto} /* 7.12: the level switcher at the end of the tools row */
 .eg-lcopen .mat-icon{margin-left:8px;margin-right:0}
 /* the logs card is taller; the console fills it */
 .eg-grid4.eg-lntabbed>.eg-gridcell.eg-gridlogs:has(.eg-logcon){height:760px!important;min-height:760px!important}
@@ -12704,7 +12704,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       var r1s=[].slice.call(g.querySelectorAll('.eg-lglive,.eg-lnacts[data-for="logs"]')),r1=r1s.filter(function(x){return !x.closest(".eg-lngone")&&x.offsetParent})[0]||r1s.filter(function(x){return !x.closest(".eg-lngone")})[0]||g.querySelector(".eg-inhdr");
       if(r1){[].forEach.call((r1.closest(".eg-inhdr,.eg-lnbar")||r1).querySelectorAll(".live,.eg-lclv"),function(x){if(!x.closest(".eg-logcon"))x.classList.add("eg-lcold")});if(!r1.querySelector(".eg-lcopen"))r1.insertAdjacentHTML("beforeend",'<button class="mdc-button mat-mdc-button-base mat-mdc-button mat-primary eg-lcopen" title="Open the logs on the whole page"><span class="mdc-button__label">Open log viewer</span>'+mi("arrow_forward").replace("<mat-icon",'<mat-icon iconpositionend')+'</button>');c.classList.add("eg-lcr1")}
       var r2=g.querySelector(".eg-lgacts-logs");
-      if(r2){var f=r2.querySelector(".eg-lvf");if(f&&!f.classList.contains("eg-lcold")){f.classList.add("eg-lcold");f.insertAdjacentHTML("afterend",lvSwitch())}[].forEach.call(r2.querySelectorAll('[data-lgx="pause"],[data-lgx="dl"]'),function(x){x.classList.add("eg-lcold")});var q=r2.querySelector(".eg-lgsearch input");if(q&&L.hl&&!q.value)q.value=L.hl;c.classList.add("eg-lcr2")}})}
+      if(r2){var f=r2.querySelector(".eg-lvf");if(f&&!f.classList.contains("eg-lcold")){f.classList.add("eg-lcold");r2.insertAdjacentHTML("beforeend",lvSwitch())}[].forEach.call(r2.querySelectorAll('[data-lgx="pause"],[data-lgx="dl"]'),function(x){x.classList.add("eg-lcold")});var q=r2.querySelector(".eg-lgsearch input");if(q&&L.hl&&!q.value)q.value=L.hl;c.classList.add("eg-lcr2")}})}
   var tmr=0;new MutationObserver(function(){clearTimeout(tmr);tmr=setTimeout(function(){try{decor()}catch(e){}},0)}).observe(document.body,{childList:true,subtree:true});
   try{decor()}catch(e){}
   /* live tail */
