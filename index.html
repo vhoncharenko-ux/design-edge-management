@@ -13156,8 +13156,9 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       row("Edge type*",'<span class="eg-isel"><select class="eg-iin eg-aetype">'+TYPES.map(function(t){return '<option'+(t===A.type?" selected":"")+'>'+t+'</option>'}).join("")+'</select></span>')+
       row("Edge key",'<span class="eg-xsec2" data-v="'+A.key+'">'+"•".repeat(16)+'</span><button type="button" class="eg-xeye" title="Show">'+mi("visibility")+'</button><button type="button" class="eg-icp" title="Copy">'+mi("content_copy")+'</button>')+
       row("Edge secret",'<span class="eg-xsec2" data-v="'+A.sec+'">'+"•".repeat(16)+'</span><button type="button" class="eg-xeye" title="Show">'+mi("visibility")+'</button><button type="button" class="eg-icp" title="Copy">'+mi("content_copy")+'</button>')+
-      row("Label",'<input class="eg-iin eg-aelabel" placeholder="Optional" value="'+esc(A.label)+'">')+
-      row("Description",'<input class="eg-iin eg-aedesc" placeholder="Optional" value="'+esc(A.desc)+'">')+ownerRows()+'</div>'}
+      '<div class="eg-xmore"><span class="lb"></span><span role="button" tabindex="0" class="eg-xmorebtn'+(A.more?' on':'')+'">Label, description, owner &amp; groups'+mi(A.more?"expand_less":"expand_more")+'</span></div>'+
+      (A.more?row("Label",'<input class="eg-iin eg-aelabel" placeholder="Optional" value="'+esc(A.label)+'">')+
+      row("Description",'<input class="eg-iin eg-aedesc" placeholder="Optional" value="'+esc(A.desc)+'">')+ownerRows():'')+'</div>'}
   function chips(){return A.groups.map(function(g,i){return '<span class="eg-xchip">'+esc(g)+'<button type="button" data-rmg="'+i+'" title="Remove">'+mi("close")+'</button></span>'}).join("")}
   function ownerRows(){return '<div class="eg-xsec"><span class="t">Owner and groups</span><span class="o">Optional</span></div>'+step2().replace('<div class="eg-irows eg-xform">','').replace(/<\/div>$/,'')}
   function step2(){return '<div class="eg-irows eg-xform">'+
@@ -13197,6 +13198,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       if(t===bd||t.closest(".eg-dlg-x")||t.closest(".eg-aecancel")){bd.remove();return}
       if(!t.closest(".eg-xchips"))dd(null);
       if(t.closest(".eg-aehelp")){if(hid("edge")&&A.step===1)window.egXToggle("edge",true);else toast("Help page — not wired in this prototype");return}
+      if(t.closest(".eg-xmorebtn")){A.more=!A.more;render();var bdy=bd.querySelector(".eg-ibody");if(A.more&&bdy)setTimeout(function(){var f=bd.querySelector(".eg-aelabel");if(f)f.scrollIntoView({block:"nearest"})},0);return}
       var ey=t.closest(".eg-xeye");if(ey){var sv=ey.previousElementSibling,shown=ey.classList.toggle("on");sv.textContent=shown?sv.getAttribute("data-v"):"•".repeat(16);sv.classList.toggle("shown",shown);ey.innerHTML=mi(shown?"visibility_off":"visibility");ey.title=shown?"Hide":"Show";return}
       var cp=t.closest(".eg-icp");if(cp){var sv2=cp.parentNode.querySelector(".eg-xsec2");try{sv2&&navigator.clipboard&&navigator.clipboard.writeText(sv2.getAttribute("data-v")).catch(function(){})}catch(x){}cp.innerHTML=mi("check");setTimeout(function(){cp.innerHTML=mi("content_copy")},1200);toast((cp.closest(".eg-irow").querySelector(".lb").textContent)+" copied");return}
       if(t.closest(".eg-aenext")&&!t.closest("[disabled]")){A.step=2;render();return}
@@ -13502,6 +13504,15 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
 .eg-xeye.eg-xeye>span{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;transform:none!important;border-radius:50%!important}
 .eg-xeye.eg-xeye>.mat-mdc-button-touch-target{display:none!important}
 .eg-xeye .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;margin:0!important;position:relative;z-index:1}
+
+/* fx218: Add edge: the optional fields fold under a link row, as "Episode name & retention" in Episodes */
+.eg-irows.eg-xform .eg-xmore{display:flex;align-items:center;gap:16px;min-height:56px;margin:0 -24px;padding:8px 24px;box-sizing:border-box}
+.eg-irows.eg-xform .eg-xmore .lb{flex:0 0 180px}
+.eg-xmorebtn{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;font:500 14px/20px Roboto,sans-serif;color:#00695c}
+.eg-xmorebtn .mat-icon{font-size:20px!important;width:20px!important;height:20px!important;line-height:20px!important}
+.eg-xmorebtn:hover{text-decoration:underline}
+.eg-irows.eg-xform .eg-irow.eg-irow:has(+.eg-xmore){border-bottom:0}
+.eg-irows.eg-xform .eg-xmore:has(.on){border-bottom:1px solid rgba(0,0,0,.06)}
 </style><script id="pd-fx175-js">
 /* fx175 -- Groups tab (edge groups, as in the platform: Created time, Name, Description, Public; Share, Make public/private, Details, Delete) */
 (function(){
