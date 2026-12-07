@@ -12626,7 +12626,7 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
 .eg-lcl{display:flex;min-width:max-content}
 .eg-lcl:hover{background:rgba(0,0,0,.04)}
 .eg-lcl .no{flex:none;width:64px;padding-right:16px;text-align:right;color:rgba(0,0,0,.38);user-select:none;font-variant-numeric:tabular-nums}
-.eg-lcl .tx{white-space:pre;padding-right:16px}
+.eg-lcl .tx{white-space:pre;padding-right:16px;padding-left:12px} /* 7.12: white gap between the gutter and the text */
 /* 4.12 wrap long lines (default; the wrap button turns it off) */
 .eg-logcon.eg-lcwrap .eg-lcl{min-width:0}
 .eg-logcon.eg-lcwrap .eg-lcl .tx{white-space:pre-wrap;overflow-wrap:anywhere;flex:1 1 auto;min-width:0}
@@ -12648,6 +12648,13 @@ html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard,.shell) .eg-vc2.eg-vc2>.eg-lnb
 .eg-lcl .st{color:rgba(0,0,0,.54)}
 .eg-lcl .ex{color:#d12730}
 .eg-lcl.sys .tx,.eg-lcl .sys{color:rgba(0,0,0,.54);font-style:italic}
+/* 7.12: no always-on Follow toggle — "Jump to latest" appears only after you scroll up (auto-scroll is then paused) */
+.eg-logcon{position:relative}
+.eg-lcbar [data-lc="follow"]{display:none!important}
+.eg-lcjump.eg-lcjump{display:none;position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:auto;height:32px;border-radius:16px;padding:0 14px 0 10px;gap:6px;align-items:center;background:#fff;color:#00695c;font:500 14px/20px Roboto,sans-serif;box-shadow:0 2px 4px -1px rgba(0,0,0,.2),0 4px 5px 0 rgba(0,0,0,.14),0 1px 10px 0 rgba(0,0,0,.12);z-index:2}
+.eg-lcjump.eg-lcjump:hover{background:#f2f7f6;color:#00695c}
+.eg-lcjump .mat-icon{font-size:18px!important;width:18px!important;height:18px!important}
+.eg-logcon:has(.eg-lcbar [data-lc="follow"]:not(.on)) .eg-lcjump{display:inline-flex}
 .eg-lcl mark{background:rgba(255,193,7,.45);color:inherit;border-radius:2px}
 .eg-lcl.hit{background:rgba(0,105,92,.06)}
 .eg-lcempty{padding:32px 16px;color:rgba(0,0,0,.54);font:400 14px Roboto,sans-serif}
@@ -12729,7 +12736,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
   function count(c){var e=c.querySelector(".eg-lccount b");if(e)e.textContent=((L.lv||"all")==="all"?"":(L.nShown||0).toLocaleString("en-US")+" of ")+L.lines.length.toLocaleString("en-US");var d=c.querySelector(".eg-lcdrop");if(d)d.textContent=L.dropped.toLocaleString("en-US")+" dropped"}
   function decor(){var tbls=document.querySelectorAll(".eg-logtable");
     [].forEach.call(tbls,function(tb){var meta=tb.parentNode.querySelector(".eg-logmeta"),ap=[].filter.call(document.querySelectorAll(".eg-screen.on a,#egDrawer.open a"),function(x){return /^tb-edge-/.test(x.textContent.trim())})[0],con=(meta&&(/of (\S+)/.exec(meta.textContent)||[])[1])||(ap?ap.textContent.trim()+"-0":"tb-edge-0");
-      var c=document.createElement("div");c.className="eg-logcon eg-lcwrap"+(L.paused?" eg-lcpaused":""); /* lines always wrap (no wrap toggle) */c.innerHTML=bar(con)+'<div class="eg-lcbody" tabindex="0"></div>';tb.parentNode.replaceChild(c,tb);
+      var c=document.createElement("div");c.className="eg-logcon eg-lcwrap"+(L.paused?" eg-lcpaused":""); /* lines always wrap (no wrap toggle) */c.innerHTML=bar(con)+'<div class="eg-lcbody" tabindex="0"></div><button class="eg-lcbtn eg-lcjump" data-lc="follow" title="Scroll to the newest lines">'+mi("arrow_downward")+'<span>Jump to latest</span></button>';tb.parentNode.replaceChild(c,tb);
       var b=c.querySelector(".eg-lcbody");b.addEventListener("scroll",function(){var atEnd=b.scrollHeight-b.scrollTop-b.clientHeight<24;if(atEnd!==L.follow&&!b.__prog){L.follow=atEnd;cons().forEach(function(x){var f=x.querySelector('[data-lc="follow"]');if(f)f.classList.toggle("on",L.follow)})}b.__prog=false});
       fill(c)});
     [].forEach.call(document.querySelectorAll(".eg-logviewer"),function(v){var acts=v.closest(".eg-panel-acts");if(acts&&!acts.classList.contains("eg-lcold")){acts.classList.add("eg-lcold");var lv=acts.previousElementSibling;if(lv&&lv.classList.contains("live"))lv.classList.add("eg-lcold")}});
