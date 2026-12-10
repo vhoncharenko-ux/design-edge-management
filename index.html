@@ -13842,7 +13842,7 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
   function cols(){[].forEach.call(document.querySelectorAll("#egTable mat-row,#egTable mat-header-row"),function(r){var st=r.querySelector(":scope>.mat-column-status");if(!st)return;
     var end=r.querySelector(":scope>.mat-column-managed")||r.querySelector(":scope>.mat-column-actions");if(!end||st.nextElementSibling===end)return;r.insertBefore(st,end)})}
   /* Lag → Delayed in the interface (not in the log text, not in the prototype controls) */
-  var RX=[[/\bLagging edges\b/g,"Delayed edges"],[/\bNo lagging edges\b/g,"No delayed edges"],[/\bNo lag\b/g,"No delays"],[/\bLagging\b/g,"Delayed"],[/\blagging\b/g,"delayed"],[/\bLag\b/g,"Delayed"],[/\blag\b/g,"delayed"]];
+  var RX=[[/\bLagging edges\b/g,"Delayed edges"],[/\bNo lagging edges\b/g,"No delayed edges"],[/\bNo lag\b/g,"No delay"],[/\bLagging\b/g,"Delayed"],[/\blagging\b/g,"delayed"],[/\bLag\b/g,"Delay"],[/\blag\b/g,"delay"]];
   var SKIP="script,style,textarea,#pd,.pd,#pdVar,#pdHint,.eg-lcbody";
   function fx(t){var o=t;for(var i=0;i<RX.length;i++)t=t.replace(RX[i][0],RX[i][1]);return t===o?null:t}
   function walk(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;
