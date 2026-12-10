@@ -14328,6 +14328,14 @@ html.eg-agon #egAg{display:flex}
 #egAg .ep-ga.icon{width:32px;padding:0;border-radius:8px}
 #egAg .ag-tcp{border-radius:8px;padding:0 12px 0 10px}
 #egAg .ep-upban .eg-upbtn{border-radius:8px}
+
+/* fx241: Units on the application Overview as a table */
+#egAg .ep-card .ag-tw{overflow:visible}
+#egAg .ep-card .ag-t .h>span{height:48px;background:#fff}
+#egAg .ep-card .ag-t .h>span:first-child,#egAg .ep-card .ag-t .r>span:first-child{padding-left:20px}
+#egAg .ep-card .ag-t .r:last-child>span{border-bottom:0}
+#egAg .ep-un{gap:8px}
+#egAg .ep-un .mat-icon{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.38)}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14494,8 +14502,9 @@ html.eg-agon #egAg{display:flex}
       '<div class="ep-res ep-res3">'+[["CPU",m.cpu,"memory"],["Memory",m.mem,"developer_board"],["Volumes",m.vol,"folder"]].map(function(r){return '<div class="ep-m"><div class="k">'+mi(r[2])+r[0]+'</div><div class="v'+(on?'':' z')+'">'+(on?r[1]:"—")+'</div></div>'}).join("")+'</div></div>';
     var cont=U.filter(function(u){return u[1]==="container"}),rest=U.filter(function(u){return u[1]!=="container"});
     var un='<div class="ep-card"><div class="ep-ch"><span class="t">Units</span><span class="ep-n">'+U.length+'</span><span class="sp"></span><span class="ep-tb" role="button" data-agtabgo2="units">View all</span></div>'+
-      (U.length?'<div class="ep-apps">'+cont.map(function(u){var st=UST[u[3]];return '<div class="ep-unit"><span class="nm">'+mi("inventory_2")+esc(u[0])+'</span><span class="ag-mono">'+esc(u[2])+'</span><span>'+(st?'<span class="ag-st" style="color:'+st[1]+'">'+mi(st[0])+cap(u[3])+'</span>':'')+'</span><span class="ep-tb sm" role="button" data-unitlog="'+esc(u[0])+'">'+mi("description")+'Logs</span></div>'}).join("")+
-        (rest.length?'<div class="ep-unit ep-rest">'+rest.map(function(u){return '<span class="ag-chip">'+mi(u[1]==="volume"?"folder":"lan")+esc(u[0])+'</span>'}).join("")+'</div>':'')+'</div>'
+      (U.length?(function(){var VW=U.map(function(u){return u[1]==="volume"?(hh(ap.n+u[0])%5)+1:0}),VS=VW.reduce(function(x,y){return x+y},0)||1,VT=parseFloat(m.vol)||0;return grid("minmax(150px,1fr) 120px minmax(180px,1.4fr) 130px 64px",["Identifier","Type","Image / size","State",""],U.map(function(u,k){var st=UST[u[3]];
+          var det=u[1]==="container"?'<span class="ag-mono">'+esc(u[2])+'</span>':u[1]==="volume"?(A.on?(function(v){return v>=1?v.toFixed(1)+" GB":Math.round(v*1024)+" MB"})(VT*VW[k]/VS):'<span class="ag-mut">—</span>'):'<span class="ag-mut">bridge</span>';
+          return '<div class="r"><span class="ep-un">'+mi(u[1]==="container"?"inventory_2":u[1]==="volume"?"folder":"lan")+esc(u[0])+'</span><span>'+cap(u[1])+'</span><span>'+det+'</span><span>'+(st?'<span class="ag-st" style="color:'+st[1]+'">'+mi(st[0])+cap(u[3])+'</span>':'')+'</span><span class="acts">'+(u[1]==="container"?'<span class="ag-ib" role="button" data-unitlog="'+esc(u[0])+'" title="View container logs">'+mi("description")+'</span>':'')+'</span></div>'}),"No units")})()
         :'<div class="ep-empty">'+mi("inventory_2")+'<b>No units reported</b><span>The agent reports containers, volumes and networks once it is online.</span></div>')+'</div>';
     var cfg='<div class="ep-card"><div class="ep-ch"><span class="t">Docker Compose configuration</span><span class="sp"></span><span class="ep-tb" role="button" data-appact="update">'+mi("sync_alt")+'Update</span></div><div class="ep-cfg'+(X.cfgOpen?' open':'')+'">'+compose(ap)+(X.cfgOpen?'':'<div class="ep-fade"><span class="ep-tb" role="button" data-agact="cfgmore">'+mi("expand_more")+'Show all</span></div>')+'</div></div>';
     var side='<div class="ep-side">'+(nx?'<div class="ep-upban">'+mi("new_releases")+'<div class="t"><b>Upgrade available</b><span>'+(ap.t==="Edge"?"ThingsBoard Edge ":"")+esc(ap.next)+'</span></div><span class="eg-upbtn" role="button" data-appact="upgrade">'+mi("arrow_upward")+'<span>Upgrade</span></span></div>':'')+
