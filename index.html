@@ -11470,7 +11470,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       var up=pc.querySelector('.eg-hdracts button[title^="Upgrade"]');
       /* fx220: a new version is a banner over the actions (no Upgrade button); Install is filled while the edge was never installed */
       var ub=wrap.querySelector(":scope>.eg-upban"),uv=up?((up.title||"").match(/\d+\.\d+(\.\d+)?/)||["4.4.0"])[0]:"";
-      if(up){var ubh='<mat-icon class="mat-icon notranslate material-icons mat-ligature-font">new_releases</mat-icon><div class="t"><b>New version available</b><span>ThingsBoard Edge '+uv+'</span></div><span role="button" tabindex="0" class="eg-upbtn" data-ga="up" title="Upgrade this edge to '+uv+'">Upgrade</span>';
+      if(up){var ubh='<mat-icon class="mat-icon notranslate material-icons mat-ligature-font">new_releases</mat-icon><div class="t"><b>New version available</b><span>ThingsBoard Edge '+uv+'</span></div><span role="button" tabindex="0" class="eg-upbtn" data-ga="up" title="Upgrade this edge to '+uv+'">'+mi("arrow_upward")+'<span>Upgrade</span></span>';
         if(!ub){ub=document.createElement("div");ub.className="eg-upban";wrap.insertBefore(ub,wrap.firstChild)}if(ub.getAttribute("data-h")!==ubh){ub.innerHTML=ubh;ub.setAttribute("data-h",ubh)}}
       else if(ub)ub.remove();
       var ce=window.egCurEdge&&window.egCurEdge(),nw=!!(ce&&(ce.fresh||/^Never connected/.test(ce.sub||"")));
@@ -13800,6 +13800,8 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
 .eg-upban .t span{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
 .eg-upban .eg-upbtn{flex:none;height:32px;padding:0 12px;border-radius:4px;display:inline-flex;align-items:center;font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px;color:rgb(0,105,92);cursor:pointer;user-select:none}
 .eg-upban .eg-upbtn:hover{background:rgba(0,105,92,.08)}
+.eg-upban .eg-upbtn{gap:6px;padding:0 12px 0 10px}
+.eg-upban .eg-upbtn .mat-icon{font-size:18px;width:18px;height:18px;line-height:18px;color:inherit}
 .eg-sidewrap:has(>.eg-upban) .eg-uplink{display:none!important}
 /* Install on an edge that was never installed: filled primary */
 .eg-genacts .eg-ga.fill.fill.fill{background:rgb(0,105,92)!important;border-color:rgb(0,105,92)!important;color:#fff!important}
