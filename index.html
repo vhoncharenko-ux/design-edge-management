@@ -14134,6 +14134,32 @@ html.eg-agon #egAg{display:flex}
 /* Message delivery: the period is a switcher, not a dropdown */
 .eg-twrow .eg-twbtn.eg-twbtn{display:none!important}
 .eg-twrow .tb-toggle-header.eg-twhid.eg-twhid{display:flex!important}
+
+/* fx228: header as on the Edges pages */
+#egAg .ag-hd.sub{padding-left:8px;gap:4px}
+#egAg .ag-hd.top{padding-left:32px}
+#egAg .ag-back{width:48px;height:48px;border-radius:50%;display:inline-grid;place-items:center;cursor:pointer;color:rgba(0,0,0,.87);flex:none;transform:translateY(1px)}
+#egAg .ag-back:hover{background:rgba(0,0,0,.04)}
+#egAg .ag-col{display:flex;flex-direction:column;min-width:0;gap:2px;transform:translateY(3px)}
+#egAg .ag-hd.top .ag-col{transform:none}
+#egAg .ag-crumb{display:inline-flex;align-items:center;gap:4px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:nowrap}
+#egAg .ag-crumb a{color:rgba(0,0,0,.54);cursor:pointer;text-decoration:none;border:0!important}
+#egAg .ag-crumb a:hover{color:#00695c}
+#egAg .ag-crumb .mat-icon{font-size:16px;width:16px;height:16px;line-height:16px;color:rgba(0,0,0,.38)}
+#egAg .ag-title{display:flex;align-items:baseline;gap:12px;font:500 20px/28px Roboto,sans-serif;white-space:nowrap}
+#egAg .ag-title .c{color:rgba(0,0,0,.54)}
+#egAg .ag-tabs{padding:0 12px}
+#egAg .ag-tabs .ag-tab{padding:0 24px}
+#egAg .ag-dcard>.ag-db{padding:16px}
+
+#egAg .ag-q{display:inline-flex;align-items:center;gap:8px;height:40px;width:280px;padding:0 12px;border:1px solid rgba(0,0,0,.38);border-radius:4px;box-sizing:border-box;flex:none}
+#egAg .ag-q:focus-within{border-color:#00695c;box-shadow:inset 0 0 0 1px #00695c}
+#egAg .ag-q .mat-icon{color:rgba(0,0,0,.54)}
+#egAg .ag-q input{border:0;outline:0;flex:1;min-width:0;font:400 14px/20px Roboto,sans-serif;background:transparent}
+#egAg .ag-ch:has(>.ag-q){padding-left:12px}
+#egAg .ag-ch>.t:empty{display:none}
+#egAg .ag-ch>.t:empty+.sp{display:none}
+#egAg .ag-body{padding:12px}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14181,7 +14207,10 @@ html.eg-agon #egAg{display:flex}
   var ORI={"Installed":["file_download","#1565c0"],"Discovered":["podcasts","#326c57"],"Auto-provisioned":["settings_suggest","#6a1b9a"]};
   var UST={running:["check_circle","#2e7d32"],exited:["cancel","#c62828"],restarting:["autorenew","#f57c00"]};
   function bc(items){return '<div class="ag-bc">'+items.map(function(it,i){var last=i===items.length-1;return (i?'<span class="dv">&gt;</span>':'')+(last?'<span class="cur">'+esc(it[0])+'</span>':'<a data-agnav="'+it[1]+'">'+esc(it[0])+'</a>')}).join("")+'</div>'}
-  function head(items){return '<div class="ag-hd">'+bc(items)+'<div class="ag-right"></div></div>'}
+  function head(crumbs,title,sub){var back=crumbs.length>0; /* fx228: the header of the Edges pages — back arrow, crumb, title */
+    return '<div class="ag-hd'+(back?' sub':' top')+'">'+(back?'<span class="ag-back" role="button" tabindex="0" title="Back" data-agnav="'+crumbs[crumbs.length-1][1]+'">'+mi("arrow_back")+'</span>':'')+
+      '<div class="ag-col">'+(back?'<span class="ag-crumb">'+crumbs.map(function(c,i){return (i?mi("chevron_right"):"")+'<a data-agnav="'+c[1]+'">'+esc(c[0])+'</a>'}).join("")+'</span>':'')+
+      '<span class="ag-title">'+esc(title)+(sub?'<span class="c">'+esc(sub)+'</span>':'')+'</span></div><div class="ag-right"></div></div>'}
   function tabs(L,cur,cls){return '<div class="'+(cls||"ag-tabs")+'">'+L.map(function(t){return '<span class="ag-tab'+(t[0]===cur?' on':'')+'" data-'+(cls?"agdt":"agtab")+'="'+t[0]+'">'+(t[2]?mi(t[2]):"")+'<span>'+t[1]+'</span></span>'}).join("")+'</div>'}
   function strip(A,ap){var m=metrics((A?A.n:"")+(ap?ap.n:""),!!ap),off=A&&!A.on,h='<div class="ag-strip">';
     if(!ap)h+='<span class="ag-mc ag-img"><span class="main">'+mi("inventory_2")+'<span class="k">Image</span><span class="tag">'+(A.fresh?"not reported":"tb-remote-agent:"+A.img)+'</span></span>'+(A.upg?'<span class="seg up" role="button" data-agact="agup" title="Upgrade the agent to '+A.upg+'">'+mi("arrow_upward")+'Upgrade to '+A.upg+'</span>':'<span class="seg ok">'+mi("check_circle_outline")+'Up to date</span>')+'</span>';
@@ -14219,8 +14248,8 @@ html.eg-agon #egAg{display:flex}
   function vList(){var X=S(),Q=(X.q||"").toLowerCase(),L=agents().filter(function(a){return !Q||a.n.toLowerCase().indexOf(Q)>=0}).sort(function(a,b){return a.created<b.created?1:-1}),D=X.dw?agBy(X.dw):null;
     var rows=L.map(function(a){return '<div class="r click'+(D&&D.n===a.n?' sel':'')+'" data-agopen="'+esc(a.n)+'"><span class="ck"><i class="cb"></i></span><span>'+a.created+'</span><span>'+esc(a.n)+'</span><span><span class="ag-lk" data-agprof="1">'+esc(a.prof)+'</span></span><span></span><span>'+a.groups.map(function(g){return '<span class="ag-chip">'+esc(g)+'</span>'}).join("")+'</span><span>'+st(a.on)+'</span><span class="acts">'+
       '<span class="ag-ib'+(a.upg?'':' dis')+'" role="button" data-agrow="up" title="'+(a.upg?"Upgrade agent to "+a.upg:"Upgrade agent")+'">'+mi("arrow_upward")+'</span>'+ib("edit","Agent details",'data-agrow="edit"')+ib("delete","Delete agent",'data-agrow="del"')+'</span></div>'});
-    return head([["Edge management","edges"],["Agents","list"],["All","list"]])+'<div class="ag-body">'+
-      card("Agents",(X.qon?'<label class="eg-iq" style="margin-right:4px"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font">search</mat-icon><input class="ag-qin" placeholder="Search agents" value="'+esc(X.q||"")+'"></label>':'')+ib("refresh","Refresh",'data-agact="refresh"')+ib("search","Search",'data-agact="search"')+'<span class="ag-pbtn" role="button" data-agact="addag">'+mi("add")+'<span>Add agent</span></span>',
+    return head([],"Agents")+tabs([["all","All","memory"],["groups","Groups","workspaces"]],"all")+'<div class="ag-body">'+
+      card("",'<label class="ag-q">'+mi("search")+'<input class="ag-qin" placeholder="Search agents" value="'+esc(X.q||"")+'"></label><span class="sp"></span>'+ib("refresh","Refresh",'data-agact="refresh"')+'<span class="ag-pbtn" role="button" data-agact="addag">'+mi("add")+'<span>Add agent</span></span>',
         grid("52px 170px minmax(140px,1.2fr) minmax(110px,1fr) minmax(100px,.8fr) minmax(140px,1.2fr) 120px 140px",[["<i class=\"cb\"></i>","ck"],["Created time "+SRT],"Name","Agent profile","Customer","Groups","Status",""],rows,"No agents found"),L.length)+
       (D?drawer(D):"")+'</div>'}
   /* ---------- agent: Applications / Events ---------- */
@@ -14229,10 +14258,10 @@ html.eg-agon #egAg{display:flex}
         return '<div class="r click" data-agapp="'+esc(ap.n)+'"><span>'+esc(ap.n)+'</span><span><span class="ag-tch '+tc[1]+'">'+tc[0]+'</span></span><span>'+(ap.prof?'<span class="ag-lk" data-agprof="1">'+(ap.t==="Edge"?"Edge "+esc(ap.tpl):ap.t==="Gateway"?"Gateway "+esc(ap.tpl):esc(ap.prof))+'</span>':'')+'</span><span>'+(ap.tpl?esc(ap.tpl):'')+'</span>'+
           '<span><span class="ag-st" style="color:'+o[1]+'">'+mi(o[0])+ap.origin+'</span></span><span class="c">'+(ap.sync==="yes"?'<span class="ag-st" style="color:#2e7d32" title="In sync with the application profile">'+mi("sync")+'</span>':ap.sync==="no"?'<span class="ag-st" style="color:#e65100" title="Out of sync with the application profile">'+mi("sync_disabled")+'</span>':'<span class="ag-mut" title="No application profile assigned">—</span>')+'</span>'+
           '<span class="acts">'+ib("restart_alt","Restart",'data-appact="restart"')+ib("sync_alt","Update",'data-appact="update"')+'<span class="ag-ib'+(ap.next&&ap.t!=="Generic"?'':' dis')+'" role="button" data-appact="upgrade" title="'+(ap.next?"Upgrade to "+ap.next:"Upgrade")+'">'+mi("arrow_upward")+'</span>'+ib("delete","Delete",'data-appact="del"')+'</span></div>'});
-      b=strip(A)+'<div class="ag-body">'+card(A.n+": Applications",ib("refresh","Refresh",'data-agact="refresh"')+ib("search","Search")+'<span class="ag-pbtn" role="button" data-agact="addapp">'+mi("add")+'<span>Add application</span></span>',
-        grid("minmax(160px,1.3fr) 130px minmax(150px,1.1fr) minmax(110px,.8fr) 150px 110px 184px",["Name","Application type","Application profile","Template","Origin",["In Sync With App Profile","c"],""],rows,"No applications found"),A.apps.length,"list")+'</div>'}
-    else{var L=evData(A,null);b='<div class="ag-body">'+card(A.n+": Events",ib("filter_list","Filter")+ib("refresh","Refresh",'data-agact="refresh"')+ib("search","Search"),evGrid(L,true),L.length,"list")+'</div>'}
-    return head([["Edge management","edges"],["Agents","list"],["All","list"],[A.n,"agent"],[tab==="apps"?"Applications":"Events","agent"]])+tabs([["apps","Applications","apps"],["events","Events","history"]],tab)+b}
+      b=strip(A)+'<div class="ag-body">'+card("Applications",ib("refresh","Refresh",'data-agact="refresh"')+ib("search","Search")+'<span class="ag-pbtn" role="button" data-agact="addapp">'+mi("add")+'<span>Add application</span></span>',
+        grid("minmax(160px,1.3fr) 130px minmax(150px,1.1fr) minmax(110px,.8fr) 150px 110px 184px",["Name","Application type","Application profile","Template","Origin",["In Sync With App Profile","c"],""],rows,"No applications found"),A.apps.length)+'</div>'}
+    else{var L=evData(A,null);b='<div class="ag-body">'+card("Events",ib("filter_list","Filter")+ib("refresh","Refresh",'data-agact="refresh"')+ib("search","Search"),evGrid(L,true),L.length)+'</div>'}
+    return head([["Agents","list"]],A.n)+tabs([["apps","Applications"],["events","Events"]],tab)+b}
   /* ---------- application details page ---------- */
   function vApp(){var X=S(),A=agBy(X.ag),ap=A&&A.apps.filter(function(x){return x.n===X.app})[0];if(!ap){X.v=A?"agent":"list";return A?vAgent():vList()}var t=X.atab||"details",b="";
     if(t==="details"){var nx=ap.next&&ap.t!=="Generic";
@@ -14247,9 +14276,8 @@ html.eg-agon #egAg{display:flex}
     else if(t==="events"){var L=evData(A,ap);b='<div class="ag-card"><div class="ag-ch"><span class="t">Events</span><span class="sp"></span>'+ib("filter_list","Filter")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+evGrid(L,false)+foot(L.length)+'</div>'}
     else if(t==="attr")b='<div class="ag-card"><div class="ag-ch"><span class="t">Server attributes</span><span class="sp"></span>'+ib("add","Add")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid([],"Attributes")+foot(0)+'</div>';
     else b='<div class="ag-card"><div class="ag-ch"><span class="t">Latest telemetry</span><span class="sp"></span>'+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid(A.on?[["cpuUsage",metrics(A.n+ap.n,1).cpu,dt(A.h,0)],["memoryUsage",metrics(A.n+ap.n,1).mem,dt(A.h,0)],["volumesSize",metrics(A.n+ap.n,1).vol,dt(A.h,0)]]:[],"Telemetry")+foot(A.on?3:0)+'</div>';
-    return head([["Edge management","edges"],["Agents","list"],["All","list"],[A.n,"agent"],["Applications","agent"],[ap.n,"app"]])+tabs([["apps","Applications","apps"],["events","Events","history"]],"apps")+strip(A,ap)+
-      '<div class="ag-body"><div class="ag-dcard"><div class="ag-dh pg"><span class="ag-ib dk" role="button" data-agnav="agent" title="Back">'+mi("arrow_back")+'</span><div><div class="nm">'+esc(ap.n)+'</div><div class="sb">Application details</div></div>'+ib("help","Help")+'<span class="sp"></span><span class="ag-fab" role="button" data-agact="edit" title="Edit" style="bottom:-28px">'+mi("edit")+'</span></div>'+
-      tabs([["details","Details"],["units","Units"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"]],t,"ag-dt")+'<div class="ag-db'+(t==="details"?'':' tbl')+'">'+b+'</div></div></div>'}
+    return head([["Agents","list"],[A.n,"agent"]],ap.n,ap.t)+tabs([["details","Details"],["units","Units"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"]],t,"ag-tabs")+strip(A,ap)+
+      '<div class="ag-body">'+(t==="details"?'<div class="ag-dcard"><div class="ag-db">'+b+'</div></div>':b)+'</div>'}
   /* ---------- shell ---------- */
   function box(){var r=document.getElementById("egAg");if(!r){r=document.createElement("div");r.id="egAg";document.body.appendChild(r)}return r}
   function place(){var r=document.getElementById("egAg"),tb=document.querySelector(".tb-main-toolbar");if(!r||!tb)return;var b=tb.getBoundingClientRect();r.style.left=Math.max(0,b.left)+"px";r.style.right=Math.max(0,innerWidth-b.right)+"px"}
@@ -14305,7 +14333,7 @@ html.eg-agon #egAg{display:flex}
     if(t.closest(".ag-right"))return;
     var X=S(),A=X.v==="list"?(X.dw?agBy(X.dw):null):(X.ag?agBy(X.ag):null);
     var n2=t.closest("[data-agnav]");if(n2){var w=n2.getAttribute("data-agnav");if(w==="edges"){X.open=0;save();render();var g=document.querySelector('tb-menu-link>a[data-menu="edges"]');if(g)g.click();return}go(w==="list"?"list":w==="agent"?"agent":"app",w==="list"?{dw:""}:null);return}
-    var tb=t.closest("[data-agtab]");if(tb){var k=tb.getAttribute("data-agtab");if(X.v==="app"){go("agent",{tab:k});return}X.tab=k;save();render();return}
+    var tb=t.closest("[data-agtab]");if(tb){var k=tb.getAttribute("data-agtab");if(k==="groups"){toast("Agent groups — not wired in this prototype");return}if(k==="all")return;if(X.v==="app"){go("agent",{tab:k});return}X.tab=k;save();render();return}
     var dt2=t.closest("[data-agdt]");if(dt2){var k1=dt2.getAttribute("data-agdt");if(X.v==="app")X.atab=k1;else X.dtab=k1;save();render();return}
     if(t.closest("[data-agprof]")){toast("Profile page — not wired in this prototype");return}
     var rw=t.closest("[data-agrow]");if(rw){ev.stopPropagation();var nm=rw.closest("[data-agopen]").getAttribute("data-agopen"),k2=rw.getAttribute("data-agrow"),a2=agBy(nm);
