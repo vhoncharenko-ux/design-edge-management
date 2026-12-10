@@ -14196,6 +14196,11 @@ html.eg-agon #egAg{display:flex}
 #egAg .ep-m{padding:16px 20px 18px}
 #egAg .ep-m .v{margin:4px 0 0}
 #egAg .ep-m .off{margin-top:4px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.38)}
+/* fx232: label at the top, the number at the bottom of the tile */
+#egAg .ep-m{display:flex;flex-direction:column;min-height:120px;box-sizing:border-box}
+#egAg .ep-m .v{margin-top:auto}
+#egAg .ep-offn{display:inline-flex;align-items:center;gap:6px;padding-right:4px;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+#egAg .ep-offn .mat-icon{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.38)}
 #egAg .ag-mdr{position:absolute;top:0;right:0;bottom:0;width:540px;max-width:90%;background:#fff;z-index:6;display:flex;flex-direction:column;box-shadow:0 2px 4px -1px rgba(0,0,0,.2),0 4px 5px 0 rgba(0,0,0,.14),0 1px 10px 0 rgba(0,0,0,.12)}
 #egAg .ag-mdh{display:flex;align-items:center;gap:8px;padding:16px 12px 12px 24px;border-bottom:1px solid rgba(0,0,0,.12)}
 #egAg .ag-mdh .nm{font:500 18px/26px Roboto,sans-serif}
@@ -14387,8 +14392,8 @@ html.eg-agon #egAg{display:flex}
       rows.map(function(r){var v=parseFloat(r[1])||0,f=r[0]==="Memory"?(/GB/.test(r[1])?v*1024:v)/r[3]:v/r[3];return '<div class="ag-mc2"><div class="k"><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>'+mchart(sd+r[0],r[2],r[3],Math.min(.95,f))+'</div>'}).join("")+
       '<p class="ag-mdn">The agent reports these metrics every few seconds. The panel keeps the last 10 minutes.</p></div></div>'}
   function overview(A){var X=S(),m=metrics(A.n),on=A.on&&!A.fresh,tw=X.atw||"24h",rv=X.rev||{};
-    var res='<div class="ep-card"><div class="ep-ch"><span class="t">Resources</span><span class="sp"></span>'+(on?'<span class="ep-tb" role="button" data-agact="charts">'+mi("show_chart")+'Show charts</span>':'')+'</div>'+
-      '<div class="ep-res">'+[["CPU",m.cpu,"memory"],["Memory",m.mem.split(" / ")[0]+(m.mem.indexOf(" / ")>0?'<span class="of"> of '+m.mem.split(" / ")[1]+'</span>':""),"developer_board"],["Disk",m.disk,"storage"],["Volumes",m.vol,"folder"]].map(function(r){return '<div class="ep-m"><div class="k">'+mi(r[2])+r[0]+'</div><div class="v'+(on?'':' z')+'">'+(on?r[1]:"—")+'</div>'+(on?'':'<div class="off">No data while the agent is offline</div>')+'</div>'}).join("")+'</div></div>';
+    var res='<div class="ep-card"><div class="ep-ch"><span class="t">Resources</span><span class="sp"></span>'+(on?'<span class="ep-tb" role="button" data-agact="charts">'+mi("show_chart")+'Show charts</span>':'<span class="ep-offn">'+mi("cloud_off")+'No data while the agent is offline</span>')+'</div>'+
+      '<div class="ep-res">'+[["CPU",m.cpu,"memory"],["Memory",m.mem.split(" / ")[0]+(m.mem.indexOf(" / ")>0?'<span class="of"> of '+m.mem.split(" / ")[1]+'</span>':""),"developer_board"],["Disk",m.disk,"storage"],["Volumes",m.vol,"folder"]].map(function(r){return '<div class="ep-m"><div class="k">'+mi(r[2])+r[0]+'</div><div class="v'+(on?'':' z')+'">'+(on?r[1]:"—")+'</div>'+'</div>'}).join("")+'</div></div>';
     var apps='<div class="ep-card"><div class="ep-ch"><span class="t">Applications</span><span class="ep-n">'+A.apps.length+'</span><span class="sp"></span><span class="ep-tb" role="button" data-agact="addapp">'+mi("add")+'Add application</span></div>'+
       (A.apps.length?'<div class="ep-apps">'+A.apps.map(function(ap){var tc=TCH[ap.t],run=ap.st==="Running";return '<div class="ep-app" data-agapp="'+esc(ap.n)+'"><span class="nm">'+esc(ap.n)+'</span><span><span class="ag-tch '+tc[1]+'">'+tc[0]+'</span></span><span class="ag-st '+(run?'on':'off')+'"><i></i>'+(run?'Running':'Stopped')+'</span><span class="tp">'+(ap.tpl?esc(ap.tpl):'<span class="ag-mut">—</span>')+(ap.next&&ap.t!=="Generic"?'<span class="ep-up" title="Upgrade available">'+mi("arrow_upward")+esc(ap.next)+'</span>':'')+'</span><span>'+(ap.edge?'<span class="ag-lk2" data-agact="openedge2" data-edge="'+esc(ap.edge.id)+'">'+mi("router")+esc(ap.edge.n)+'</span>':'<span class="ag-mut">—</span>')+'</span>'+mi("chevron_right")+'</div>'}).join("")+'</div>'
         :'<div class="ep-empty">'+mi("apps")+'<b>No applications yet</b><span>'+(on?'Add ThingsBoard Edge, IoT Gateway or any Docker Compose app — the agent installs and keeps it running.':'Start the agent on the target machine, then add an application.')+'</span></div>')+'</div>';
