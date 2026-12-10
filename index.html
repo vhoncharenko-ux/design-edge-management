@@ -14194,6 +14194,8 @@ html.eg-agon #egAg{display:flex}
 #egAg .ep-m .v{font:400 28px/36px Roboto,sans-serif;margin:4px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #egAg .ep-m .v.z{color:rgba(0,0,0,.38)}
 #egAg .ep-m .v .of{font-size:14px;color:rgba(0,0,0,.54)}
+#egAg .ep-m .v{height:36px}
+#egAg .ep-m .v .of{line-height:16px}
 /* fx231: Resources are numbers; charts open in a side panel (last 10 minutes, as the platform's Show charts) */
 #egAg .ep-m{padding:16px 20px 18px}
 #egAg .ep-m .v{margin:4px 0 0}
@@ -14502,7 +14504,7 @@ html.eg-agon #egAg{display:flex}
   function metrics(seed,app){var h=hh(seed);return {cpu:(app?2+h%9:6+h%23)+"%",mem:app?((180+h%600)+" MB"):((1+h%5)+"."+(h%10)+" GB / 8 GB"),disk:app?"":(28+h%40)+"%",vol:(app?(0.2+(h%30)/10):(1.4+(h%40)/10)).toFixed(1)+" GB"}}
   function cmd(A){return 'docker run -d \\\n  --name=tb-agent \\\n  --restart=always \\\n  -v /var/run/docker.sock:/var/run/docker.sock:ro \\\n  -v tb-agent-data:/root/.tb-agent \\\n  -e TB_SERVER_ADDR=thingsboard.cloud:7070 \\\n  -e TB_AGENT_ROUTING_KEY='+(A.key||"9e7ef7f9-5e01-222c-9ee0-9e1e7adf101a")+' \\\n  -e TB_AGENT_ROUTING_SECRET='+(A.sec||"w58fknlxhejj5dj382cq")+' \\\n  thingsboard/tb-remote-agent:1.0.4'}
 
-  function tbadge(t){var c=TCH[t]||["",""];return '<span class="ag-tch ag-tb2 '+c[1]+'">'+mi({Edge:"router",Gateway:"device_hub",Generic:"layers"}[t]||"layers")+t+'</span>'}
+  function tbadge(t){var c=TCH[t]||["",""];return '<span class="ag-tch ag-tb2 '+c[1]+'">'+mi({Edge:"router",Gateway:"lan",Generic:"layers"}[t]||"layers")+t+'</span>'}
   function uid(t){var h=hh(t),s="";for(var i=0;i<32;i++)s+="0123456789abcdef"[(h>>>(i%28))+i*7&15];return s.slice(0,8)+"-"+s.slice(8,12)+"-11f1-"+s.slice(16,20)+"-"+s.slice(20,32)}
   /* ---------- pieces ---------- */
   var TCH={Edge:["EDGE",""],Gateway:["GATEWAY","gw"],Generic:["GENERIC","gen"]};
@@ -14512,7 +14514,7 @@ html.eg-agon #egAg{display:flex}
   function head(crumbs,title,sub,dot,cp,bk){var back=crumbs.length>0; /* fx228: the header of the Edges pages — back arrow, crumb, title */
     return '<div class="ag-hd'+(back?' sub':' top')+'">'+(back?'<span class="ag-back" role="button" tabindex="0" title="Back" data-agnav="'+(bk||crumbs[crumbs.length-1][1])+'">'+mi("arrow_back")+'</span>':'')+
       '<div class="ag-col">'+(back?'<span class="ag-crumb">'+crumbs.map(function(c,i){return (i?mi("chevron_right"):"")+'<a data-agnav="'+c[1]+'">'+esc(c[0])+'</a>'}).join("")+'</span>':'')+
-      '<span class="ag-title">'+(typeof title==="object"?'<a class="ag-tpre" data-agnav="'+title[2]+'">'+esc(title[0])+':</a>'+esc(title[1]):esc(title))+(sub?(typeof sub==="object"?'<span class="ag-tbadge ag-tch '+TCH[sub.t][1]+'">'+mi({Edge:"router",Gateway:"device_hub",Generic:"layers"}[sub.t])+sub.t+'</span>':'<span class="c">'+esc(sub)+'</span>'):'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+(cp?'<span class="ag-tcp" role="button" data-agact="'+cp[0]+'" title="'+cp[1]+'">'+mi("content_copy")+'<span>Copy ID</span></span>':'')+'</span></div><div class="ag-right"></div></div>'}
+      '<span class="ag-title">'+(typeof title==="object"?'<a class="ag-tpre" data-agnav="'+title[2]+'">'+esc(title[0])+':</a>'+esc(title[1]):esc(title))+(sub?(typeof sub==="object"?'<span class="ag-tbadge ag-tch '+TCH[sub.t][1]+'">'+mi({Edge:"router",Gateway:"lan",Generic:"layers"}[sub.t])+sub.t+'</span>':'<span class="c">'+esc(sub)+'</span>'):'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+(cp?'<span class="ag-tcp" role="button" data-agact="'+cp[0]+'" title="'+cp[1]+'">'+mi("content_copy")+'<span>Copy ID</span></span>':'')+'</span></div><div class="ag-right"></div></div>'}
   function tabs(L,cur,cls){return '<div class="'+(cls||"ag-tabs")+'">'+L.map(function(t){return '<span class="ag-tab'+(t[0]===cur?' on':'')+'" data-'+(cls?"agdt":"agtab")+'="'+t[0]+'">'+(t[2]?mi(t[2]):"")+'<span>'+t[1]+'</span></span>'}).join("")+'</div>'}
   function strip(A,ap){var m=metrics((A?A.n:"")+(ap?ap.n:""),!!ap),off=A&&!A.on,h='<div class="ag-strip">';
     if(!ap)h+='<span class="ag-mc ag-img"><span class="main">'+mi("inventory_2")+'<span class="k">Image</span><span class="tag">'+(A.fresh?"not reported":"tb-remote-agent:"+A.img)+'</span></span>'+(A.upg?'<span class="seg up" role="button" data-agact="agup" title="Upgrade the agent to '+A.upg+'">'+mi("arrow_upward")+'Upgrade to '+A.upg+'</span>':'<span class="seg ok">'+mi("check_circle_outline")+'Up to date</span>')+'</span>';
