@@ -14192,6 +14192,19 @@ html.eg-agon #egAg{display:flex}
 #egAg .ep-m .v{font:400 28px/36px Roboto,sans-serif;margin:4px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #egAg .ep-m .v.z{color:rgba(0,0,0,.38)}
 #egAg .ep-m .v .of{font-size:14px;color:rgba(0,0,0,.54)}
+/* fx231: Resources are numbers; charts open in a side panel (last 10 minutes, as the platform's Show charts) */
+#egAg .ep-m{padding:16px 20px 18px}
+#egAg .ep-m .v{margin:4px 0 0}
+#egAg .ep-m .off{margin-top:4px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.38)}
+#egAg .ag-mdr{position:absolute;top:0;right:0;bottom:0;width:540px;max-width:90%;background:#fff;z-index:6;display:flex;flex-direction:column;box-shadow:0 2px 4px -1px rgba(0,0,0,.2),0 4px 5px 0 rgba(0,0,0,.14),0 1px 10px 0 rgba(0,0,0,.12)}
+#egAg .ag-mdh{display:flex;align-items:center;gap:8px;padding:16px 12px 12px 24px;border-bottom:1px solid rgba(0,0,0,.12)}
+#egAg .ag-mdh .nm{font:500 18px/26px Roboto,sans-serif}
+#egAg .ag-mdh .sb{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+#egAg .ag-mdh .sp{flex:1}
+#egAg .ag-mdb{flex:1;overflow:auto;padding:16px 24px 24px;display:flex;flex-direction:column;gap:20px}
+#egAg .ag-mc2 .k{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;font:500 14px/20px Roboto,sans-serif}
+#egAg .ag-mc2 .k b{font-weight:500;color:#00695c}
+#egAg .ag-mdn{margin:0;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
 #egAg .ep-r .ag-mono{word-break:break-all}
 #egAg .ep-m svg.sp{display:block;width:100%;height:56px}
 #egAg .ep-m .sp.off{height:56px;display:flex;align-items:center;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.38);border-top:1px dashed rgba(0,0,0,.12)}
@@ -14362,9 +14375,20 @@ html.eg-agon #egAg{display:flex}
   function spark(seed,on,col){var h=hh(seed),p=[],n=48;for(var i=0;i<n;i++){var v=.45+.25*Math.sin((i+h%17)/5)+.12*Math.sin((i*7+h%11)/3)+((h>>(i%20))&3)*.03;p.push(v)}
     var W=300,H=56,pts=p.map(function(v,i){return (i/(n-1)*W).toFixed(1)+","+(H-v*H*.9).toFixed(1)}).join(" ");
     return on?'<svg class="sp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><polygon points="0,'+H+' '+pts+' '+W+','+H+'" fill="'+col+'" fill-opacity=".1"/><polyline points="'+pts+'" fill="none" stroke="'+col+'" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>':'<div class="sp off">No data while the agent is offline</div>'}
+  function mchart(seed,unit,max,f){var h=hh(seed),n=60,p=[],a=Math.max(.03,Math.min(.15,f*.35));for(var i=0;i<n;i++)p.push(Math.max(.01,Math.min(.98,f+a*(.6*Math.sin((i+h%13)/6)+.3*Math.sin((i*5+h%7)/2)+(((h>>(i%24))&3)-1.5)*.1)*(i===n-1?0:1))));
+    var W=468,H=96,L=56,pts=p.map(function(v,i){return (L+i/(n-1)*(W-L)).toFixed(1)+","+(H-v*(H-10)).toFixed(1)}).join(" ");
+    var ax=function(v,y){return '<text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="rgba(0,0,0,.54)">'+v+'</text><line x1="'+L+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#eee"/>'};
+    return '<svg viewBox="0 0 '+W+' '+(H+18)+'" width="100%" height="'+(H+18)+'">'+ax(max+" "+unit,10)+ax(Math.round(max/2*10)/10+" "+unit,(H+10)/2)+ax(0,H-1)+
+      '<polygon points="'+L+','+H+' '+pts+' '+W+','+H+'" fill="#00695c" fill-opacity=".08"/><polyline points="'+pts+'" fill="none" stroke="#00695c" stroke-width="1.5"/>'+
+      '<text x="'+L+'" y="'+(H+14)+'" font-size="11" fill="rgba(0,0,0,.54)">−10 min</text><text x="'+((L+W)/2)+'" y="'+(H+14)+'" text-anchor="middle" font-size="11" fill="rgba(0,0,0,.54)">−5 min</text><text x="'+W+'" y="'+(H+14)+'" text-anchor="end" font-size="11" fill="rgba(0,0,0,.54)">now</text></svg>'}
+  function chartsPanel(){var X=S(),A=agBy(X.ag);if(!A)return "";var ap=X.v==="app"?A.apps.filter(function(x){return x.n===X.app})[0]:null,m=metrics(A.n+(ap?ap.n:""),!!ap),sd=A.n+(ap?ap.n:"");
+    var rows=[["CPU",m.cpu,"%",100],["Memory",m.mem,"MB",ap?1024:8192]].concat(ap?[]:[["Disk",m.disk,"%",100]]).concat([["Volumes",m.vol,"GB",ap?4:8]]);
+    return '<div class="ag-mdr"><div class="ag-mdh"><div><div class="nm">'+(ap?"Application metrics":"Agent metrics")+'</div><div class="sb">'+esc(ap?ap.n:A.n)+' · last 10 minutes, live</div></div><span class="sp"></span><span class="ag-ib dk" role="button" data-agact="closecharts" title="Close">'+mi("close")+'</span></div><div class="ag-mdb">'+
+      rows.map(function(r){var v=parseFloat(r[1])||0,f=r[0]==="Memory"?(/GB/.test(r[1])?v*1024:v)/r[3]:v/r[3];return '<div class="ag-mc2"><div class="k"><span>'+r[0]+'</span><b>'+esc(r[1])+'</b></div>'+mchart(sd+r[0],r[2],r[3],Math.min(.95,f))+'</div>'}).join("")+
+      '<p class="ag-mdn">The agent reports these metrics every few seconds. The panel keeps the last 10 minutes.</p></div></div>'}
   function overview(A){var X=S(),m=metrics(A.n),on=A.on&&!A.fresh,tw=X.atw||"24h",rv=X.rev||{};
-    var res='<div class="ep-card"><div class="ep-ch"><span class="t">Resources</span><span class="sp"></span><div class="tb-toggle-header" data-seg>'+["1h","6h","24h","7d"].map(function(w){return '<span class="tb-toggle'+(w===tw?' checked':'')+'" data-agtw="'+w+'">'+w+'</span>'}).join("")+'</div></div>'+
-      '<div class="ep-res">'+[["CPU",m.cpu,"memory"],["Memory",m.mem.split(" / ")[0]+(m.mem.indexOf(" / ")>0?'<span class="of"> of '+m.mem.split(" / ")[1]+'</span>':""),"developer_board"],["Disk",m.disk,"storage"],["Volumes",m.vol,"folder"]].map(function(r){return '<div class="ep-m"><div class="k">'+mi(r[2])+r[0]+'</div><div class="v'+(on?'':' z')+'">'+(on?r[1]:"—")+'</div>'+spark(A.n+r[0]+tw,on,"#00695c")+'</div>'}).join("")+'</div></div>';
+    var res='<div class="ep-card"><div class="ep-ch"><span class="t">Resources</span><span class="sp"></span>'+(on?'<span class="ep-tb" role="button" data-agact="charts">'+mi("show_chart")+'Show charts</span>':'')+'</div>'+
+      '<div class="ep-res">'+[["CPU",m.cpu,"memory"],["Memory",m.mem.split(" / ")[0]+(m.mem.indexOf(" / ")>0?'<span class="of"> of '+m.mem.split(" / ")[1]+'</span>':""),"developer_board"],["Disk",m.disk,"storage"],["Volumes",m.vol,"folder"]].map(function(r){return '<div class="ep-m"><div class="k">'+mi(r[2])+r[0]+'</div><div class="v'+(on?'':' z')+'">'+(on?r[1]:"—")+'</div>'+(on?'':'<div class="off">No data while the agent is offline</div>')+'</div>'}).join("")+'</div></div>';
     var apps='<div class="ep-card"><div class="ep-ch"><span class="t">Applications</span><span class="ep-n">'+A.apps.length+'</span><span class="sp"></span><span class="ep-tb" role="button" data-agact="addapp">'+mi("add")+'Add application</span></div>'+
       (A.apps.length?'<div class="ep-apps">'+A.apps.map(function(ap){var tc=TCH[ap.t],run=ap.st==="Running";return '<div class="ep-app" data-agapp="'+esc(ap.n)+'"><span class="nm">'+esc(ap.n)+'</span><span><span class="ag-tch '+tc[1]+'">'+tc[0]+'</span></span><span class="ag-st '+(run?'on':'off')+'"><i></i>'+(run?'Running':'Stopped')+'</span><span class="tp">'+(ap.tpl?esc(ap.tpl):'<span class="ag-mut">—</span>')+(ap.next&&ap.t!=="Generic"?'<span class="ep-up" title="Upgrade available">'+mi("arrow_upward")+esc(ap.next)+'</span>':'')+'</span><span>'+(ap.edge?'<span class="ag-lk2" data-agact="openedge2" data-edge="'+esc(ap.edge.id)+'">'+mi("router")+esc(ap.edge.n)+'</span>':'<span class="ag-mut">—</span>')+'</span>'+mi("chevron_right")+'</div>'}).join("")+'</div>'
         :'<div class="ep-empty">'+mi("apps")+'<b>No applications yet</b><span>'+(on?'Add ThingsBoard Edge, IoT Gateway or any Docker Compose app — the agent installs and keeps it running.':'Start the agent on the target machine, then add an application.')+'</span></div>')+'</div>';
@@ -14409,12 +14433,12 @@ html.eg-agon #egAg{display:flex}
   function render(){var X=S(),r=box();if(!X.open){document.documentElement.classList.remove("eg-agon");nav(false);return}
     var foc=document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("ag-qin"),pos=foc?document.activeElement.selectionStart:0;
     var sc=r.querySelector(".ag-db"),sct=sc?sc.scrollTop:0;
-    r.innerHTML=X.v==="app"?vApp():X.v==="agent"?vAgent():vList();document.documentElement.classList.add("eg-agon");place();rightBtns(r);nav(true);
+    if(X.v==="list")X.charts=0;r.innerHTML=(X.v==="app"?vApp():X.v==="agent"?vAgent():vList())+(X.charts?chartsPanel():"");document.documentElement.classList.add("eg-agon");place();rightBtns(r);nav(true);
     var sc2=r.querySelector(".ag-db");if(sc2&&X.__keep)sc2.scrollTop=sct;X.__keep=0;
     if(foc){var i=r.querySelector(".ag-qin");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}}
   function nav(on){var a=document.querySelector('tb-menu-link>a[data-menu="agents"]'),e=document.querySelector('tb-menu-link>a[data-menu="edges"]');if(!a||!e)return;
     if(on){a.classList.add("tb-active");e.classList.remove("tb-active")}else if(a.classList.contains("tb-active")){a.classList.remove("tb-active");e.classList.add("tb-active")}}
-  function go(v,o){var X=S();X.open=1;X.v=v;if(o)for(var k in o)X[k]=o[k];save();render()}
+  function go(v,o){var X=S();X.open=1;X.v=v;X.charts=0;if(o)for(var k in o)X[k]=o[k];save();render()}
   window.egOpenAgents=function(v,ag,app){var o={dw:""};if(ag)o.ag=ag;if(app)o.app=app;if(v==="agent")o.tab="ov";if(v==="app")o.atab="details";go(v||"list",o)};
   window.egCloseAgents=function(){var X=S();X.open=0;save();render()};
   function instr(n){var A=agBy(n);if(!A)return;var o=document.getElementById("egAgInBd");if(o)o.remove();var bd=document.createElement("div");bd.id="egAgInBd";bd.className="eg-dlg-bd";
@@ -14486,7 +14510,8 @@ html.eg-agon #egAg{display:flex}
       else if(k4==="edit")toast("Edit — not wired in this prototype");
       else if(k4==="addapp"){if(A&&!A.on){toast(A.n+" is offline: start it first");return}if(window.egOpenInstall){X.open=0;save();render();window.egOpenInstall(null,null,"agent")}}
       else if(k4==="openedge"){var ap3=A&&A.apps.filter(function(x){return x.n===X.app})[0];if(ap3&&ap3.edge&&window.egOpenEdge){X.open=0;save();render();window.egOpenEdge(ap3.edge.id)}}
-      else if(k4==="charts")toast("Metrics charts — not wired in this prototype");
+      else if(k4==="charts"){X.charts=1;save();render()}
+      else if(k4==="closecharts"){X.charts=0;save();render()}
       else if(k4==="openedge2"&&window.egOpenEdge){X.open=0;save();render();window.egOpenEdge(ac.getAttribute("data-edge"))}
       else if(k4==="copycmd"){try{navigator.clipboard.writeText(cmd(A)).catch(function(){})}catch(e){}toast("Command copied")}
       else if(k4==="agmore"){closeM();var mm=document.createElement("div");mm.id="egAgMenu";mm.className="tb-hmenu eg-rowmenu";mm.innerHTML='<button data-m="owner">'+mi("supervisor_account")+'<span>Manage owner and groups</span></button><button data-m="key">'+mi("content_copy")+'<span>Copy routing key</span></button><button class="danger" data-m="del">'+mi("delete")+'<span>Delete agent</span></button>';
@@ -14497,7 +14522,7 @@ html.eg-agon #egAg{display:flex}
       return}
   },true);
   document.addEventListener("input",function(ev){var i=ev.target;if(i.classList&&i.classList.contains("ag-qin")){S().q=i.value;render()}});
-  addEventListener("keydown",function(ev){if(ev.key==="Escape"){closeM();var X=S();if(X.open&&X.v==="list"&&X.dw&&!document.querySelector(".eg-dlg-bd,#egCfBd")){X.dw="";save();render()}}});
+  addEventListener("keydown",function(ev){if(ev.key==="Escape"){closeM();var X=S();if(X.open&&X.charts){X.charts=0;save();render();return}if(X.open&&X.v==="list"&&X.dw&&!document.querySelector(".eg-dlg-bd,#egCfBd")){X.dw="";save();render()}}});
   addEventListener("resize",place);
   try{new ResizeObserver(place).observe(document.querySelector(".tb-main-toolbar"))}catch(e){}
   if(S().open)setTimeout(render,300);
