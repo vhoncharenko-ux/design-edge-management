@@ -8874,7 +8874,7 @@ function renderList(){
       (e.up?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-upbtn" title="Upgrade to 4.4.0">'+mi("arrow_upward")+'</button>':'<span class="eg-actslot" aria-hidden="true"></span>')+
       /* edge status (monitoring): stroked icon button with a pulse icon, opens the edge page */
       '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-pulsebtn'+((e.ul||0)+(e.dl||0)>0&&S.v.list!=="M"&&S.v.list!=="O"&&((S.v.list!=="P"&&S.v.list!=="Q"&&S.v.list!=="T"&&S.v.list!=="U"&&S.v.list!=="R"&&S.v.list!=="S"&&S.v.list!=="U")||e.st)?' eg-pulse-lag':'')+'" title="Edge overview'+((e.ul||0)+(e.dl||0)>0&&((S.v.list!=="P"&&S.v.list!=="Q"&&S.v.list!=="T"&&S.v.list!=="U"&&S.v.list!=="R"&&S.v.list!=="S"&&S.v.list!=="U")||e.st)?((S.v.list==="P"||(S.v.list==="Q"||(S.v.list==="T"||S.v.list==="U"))||S.v.list==="R"||(S.v.list==="S"||S.v.list==="U"))?' · '+[e.ul?"uplink lag "+fmt(e.ul):"",e.dl?"downlink lag "+fmt(e.dl):""].filter(Boolean).join(", "):': lag '+fmt((e.ul||0)+(e.dl||0))+' msgs'):'')+'">'+mi("query_stats")+'</button>'+
-      ("MOPQRSTU".indexOf(HL)>=0?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-morebtn" title="Manage">'+mi("build")+'</button>':'')+'</div>';
+      ("MOPQRSTU".indexOf(HL)>=0?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-morebtn" title="Manage">'+mi("category")+'</button>':'')+'</div>';
     /* list O: no Edge overview button in rows — the dashboard is the first tab of the side panel */
     if((S.lt&&!S.lt.ovb)||(S.vm==="comb"&&S.om==="full"))acts=acts.replace(/<button class="[^"]*eg-pulsebtn[\s\S]*?<\/button>/,"");
     return '<mat-row class="mat-mdc-row mdc-data-table__row" data-edge="'+e.id+'">'+
@@ -9017,7 +9017,7 @@ function statusParts(id){
   var acts='<div class="eg-actrow">'+obtn("Open details page")+obtn("Sync edge")+(D.logs&&e.st?obtn("Open log viewer"):"")+(D.noUpg?"":obtn("Upgrade to "+D.upg,"arrow_upward"))+'</div><div class="eg-actrow">'+cbtn("Copy edge Id")+'</div>';
   if(S.v.status==="E"){acts=actsPlat;
     if(DV!=="A")acts='<div class="eg-actrow eg-actsplit"><div class="eg-actleft">'+(DG?[]:["Edge overview"]).concat(D.noUpg?[]:["Upgrade"]).map(function(l){return obtn(l,/^Upgrade/.test(l)?"arrow_upward":l==="Edge overview"?"query_stats":"",l==="Edge overview"?' data-openstatus="1"':/^Upgrade/.test(l)?' title="Upgrade to '+D.upg+'"':'')}).join("")+(e.m&&DV!=="D"&&DV!=="F"?obtn("Managed application","apps",' data-ic="1"'):'')+obtn("Install with Agent","install_desktop",' data-ic="1"')+'</div>'+
-      (DV==="D"||DV==="F"?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button eg-asgmenu"'+(e.m?' data-mapp="1"':'')+'>'+mi("build")+'<span class="mdc-button__label">Manage</span>'+mi("arrow_drop_down")+'</button>':'')+'</div>'+
+      (DV==="D"||DV==="F"?'<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button eg-asgmenu"'+(e.m?' data-mapp="1"':'')+'>'+mi("category")+'<span class="mdc-button__label">Manage</span>'+mi("arrow_drop_down")+'</button>':'')+'</div>'+
       (DV==="E"?asgChips:'')}
   if(DW2)acts=acts.replace(' data-openstatus="1"',' data-opendash="1" title="Open the edge dashboard on the full page"').replace('>Edge overview</span>','>Open dashboard</span>');
   var panel=function(icon,title,right,body){return '<div class="tb-form-panel"><div class="tb-form-panel-title eg-ptitle"><span>'+title+'</span>'+(right||'')+'</div>'+body+'</div>'};
