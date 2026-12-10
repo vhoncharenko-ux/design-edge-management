@@ -14270,6 +14270,15 @@ html.eg-agon #egAg{display:flex}
 #egAg .ep-lk:hover{color:#00695c}
 #egAg .ep-r .ag-chip{margin:0}
 #egAg .ep-r .ag-mono{font-size:13px;letter-spacing:.5px}
+
+/* fx233: fields as the platform's outlined form fields (label on the outline), orange status hints under them */
+#egAg .ag-f{border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:14px 16px;margin:8px 0 20px;min-height:56px;justify-content:center}
+#egAg .ag-f>label{position:absolute;top:-9px;left:12px;padding:0 4px;background:#fff;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.38)}
+#egAg .ag-f>.v{font:400 16px/24px Roboto,sans-serif}
+#egAg .ag-f>.cp{top:12px}
+#egAg .ag-row2>.ag-f{margin-bottom:20px}
+#egAg .ag-hint{margin:-14px 0 18px 12px;gap:6px;font:400 13px/18px Roboto,sans-serif;color:#e8710a}
+#egAg .ag-hint .mat-icon{color:#e8710a;font-size:18px;width:18px;height:18px}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14418,7 +14427,7 @@ html.eg-agon #egAg{display:flex}
     if(t==="details"){var nx=ap.next&&ap.t!=="Generic";
       b='<div class="ag-acts"><span class="ag-ob" role="button" data-appact="update">'+mi("sync_alt")+'Update</span><span class="ag-ob" role="button" data-appact="restart">'+mi("restart_alt")+'Restart</span><span class="ag-ob'+(nx?'':' dis')+'" role="button" data-appact="upgrade">'+mi("arrow_upward")+'Upgrade</span><span class="ag-ob red" role="button" data-appact="del">'+mi("delete")+'Delete</span><span class="ag-ob dk" role="button" data-agact="cpappid">'+mi("content_paste")+'Copy Application Id</span></div>'+
         fld("Name*",esc(ap.n))+fld("Application profile",ap.prof?'<span class="ag-lk" data-agprof="1">'+(ap.t==="Edge"?"Edge "+esc(ap.tpl):ap.t==="Gateway"?"Gateway "+esc(ap.tpl):esc(ap.prof))+'</span>':"")+
-        (ap.sync==="no"?'<div class="ag-hint">'+mi("info")+'Profile is on a newer template version. Update won’t apply it — use Upgrade.</div>':'')+
+        (nx?'<div class="ag-hint">'+mi("info")+'Profile is on template version '+esc(ap.next)+'. Update won\'t apply it — use Upgrade.</div>':ap.sync==="no"?'<div class="ag-hint">'+mi("info")+'Out of sync with the application profile. Update applies the profile\'s configuration.</div>':'')+
         '<div class="ag-row2">'+fld("Application type",ap.t,"sel")+(ap.t==="Edge"?fld("Edge",ap.edge?'<span class="ag-lk" data-agact="openedge">'+esc(ap.edge.n)+'</span>':''):'<span></span>')+'</div>'+
         fld("Template",esc(ap.tpl||""))+(nx?'<div class="ag-hint">'+mi("info")+'Upgrade available: '+esc(ap.next)+'</div>':'')+fld("Project name",uid(ap.n).slice(0,12).replace(/-/g,""))+fld("Origin",ap.origin)+
         '<div class="ag-exp"><div class="hd">Custom arguments'+mi("expand_more")+'</div></div><div class="ag-sec">Docker Compose configuration</div>'+compose(ap)}
