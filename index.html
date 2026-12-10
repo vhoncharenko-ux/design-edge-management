@@ -8196,7 +8196,7 @@ html.eg-cvw .eg-screen.on .eg-vcard.eg-vcard,html.eg-cvw #egDrawer .eg-vcard.eg-
 </div></div>
 <!-- ================= prototype controls (outside the product UI) ================= -->
 <div class="pd" id="pd">
-  <div class="pd-vis" id="pdVis"><div class="pd-vg"><button type="button" data-vis="grey" title="Style 1: grey canvas, white cards">1</button><button type="button" data-vis="white" title="Style 2: white canvas">2</button></div><div class="pd-vg"><span class="pd-vk" id="pdLagSeg" title="How the Overview shows traffic and lag">Charts</span><button type="button" class="t" data-lagv="dir" title="One chart per direction: pushed and added, with a small lag chart under it">By direction</button><button type="button" class="t" data-lagv="stat" title="Message statistics: per direction, pending now and its trend next to added vs delivered, pending and retries on one time axis">Statistics</button><button type="button" class="t" data-lagv="sep" title="Lag in its own chart">Separate</button><button type="button" class="t" data-lagv="comb" title="Lag inside the Traffic chart, same axis">In traffic</button></div><div class="pd-vg"><span class="pd-vk" title="How the edge page groups its tabs">Tabs</span><button type="button" class="t" data-tabg="plat" title="The platform's standard entity tabs">Platform</button><button type="button" class="t" data-tabg="task" title="Overview, Manage entities, Alarms, Entity data; Downlinks in Activity">By task</button></div><div class="pd-vg"><span class="pd-vk" title="Action buttons on the edge page (Upgrade, Sync, Connect agent, Copy ID)">Buttons</span><button type="button" class="t" data-btnv="cur" title="As now: 36px, 8px corners in style 2">Current</button><button type="button" class="t" data-btnv="reg" title="36px, 4px corners like the other platform buttons">Regular</button><button type="button" class="t" data-btnv="sm" title="32px high, 4px corners">Small</button></div><div class="pd-vg"><span class="pd-vk" title="Edges list: the Network column">List</span><button type="button" class="t" data-netv="net" title="Network column: Lagging / OK">Network</button><button type="button" class="t" data-netv="lag" title="Lag column: a small lag chart with the count when an edge lags, nothing when it doesn't">Lag</button></div><div class="pd-vg"><span class="pd-vk" title="How the AI assistant opens">AI</span><button type="button" class="t" data-aiv="float" title="Floating window you can drag (from the Entity page prototype)">Window</button><button type="button" class="t" data-aiv="dock" title="The platform's AI panel on the right (ThingsBoard main)">Panel</button></div></div>
+  <div class="pd-vis" id="pdVis"><div class="pd-vg"><button type="button" data-vis="grey" title="Style 1: grey canvas, white cards">1</button><button type="button" data-vis="white" title="Style 2: white canvas">2</button></div><div class="pd-vg"><span class="pd-vk" id="pdLagSeg" title="How the Overview shows traffic and lag">Charts</span><button type="button" class="t" data-lagv="dir" title="One chart per direction: pushed and added, with a small lag chart under it">By direction</button><button type="button" class="t" data-lagv="stat" title="Message statistics: per direction, pending now and its trend next to added vs delivered, pending and retries on one time axis">Statistics</button><button type="button" class="t" data-lagv="sep" title="Lag in its own chart">Separate</button><button type="button" class="t" data-lagv="comb" title="Lag inside the Traffic chart, same axis">In traffic</button></div><div class="pd-vg"><span class="pd-vk" title="How the edge page groups its tabs">Tabs</span><button type="button" class="t" data-tabg="plat" title="The platform's standard entity tabs">Platform</button><button type="button" class="t" data-tabg="task" title="Overview, Entities, Alarms, Entity data; Downlinks in Activity">By task</button></div><div class="pd-vg"><span class="pd-vk" title="Action buttons on the edge page (Upgrade, Sync, Connect agent, Copy ID)">Buttons</span><button type="button" class="t" data-btnv="cur" title="As now: 36px, 8px corners in style 2">Current</button><button type="button" class="t" data-btnv="reg" title="36px, 4px corners like the other platform buttons">Regular</button><button type="button" class="t" data-btnv="sm" title="32px high, 4px corners">Small</button></div><div class="pd-vg"><span class="pd-vk" title="Edges list: the Network column">List</span><button type="button" class="t" data-netv="net" title="Network column: Lagging / OK">Network</button><button type="button" class="t" data-netv="lag" title="Lag column: a small lag chart with the count when an edge lags, nothing when it doesn't">Lag</button></div><div class="pd-vg"><span class="pd-vk" title="How the AI assistant opens">AI</span><button type="button" class="t" data-aiv="float" title="Floating window you can drag (from the Entity page prototype)">Window</button><button type="button" class="t" data-aiv="dock" title="The platform's AI panel on the right (ThingsBoard main)">Panel</button></div></div>
   <div class="pd-left">
 <div class="pd-seg" title="Where a view opens: in the side panel over the list, or as a full-screen page"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M14 4v16"/></svg><span class="k">Open as</span><span class="pd-segs"><button data-pd="om" data-val="panel">Side panel</button><button data-pd="om" data-val="full">Full screen</button></span></div>
 <div class="pd-seg" title="Edge overview and Edge details: two separate views, or one combined view"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1"/><rect x="13" y="5" width="8" height="14" rx="1"/></svg><span class="k">Views</span><span class="pd-segs"><button data-pd="vm" data-val="sep">Separate</button><button data-pd="vm" data-val="comb">Combined</button></span></div>
@@ -8764,7 +8764,7 @@ function egSec(v){return '<span class="eg-fmono eg-secret" data-v="'+v+'">'+"•
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eg-reveal");if(!b)return;ev.preventDefault();ev.stopPropagation();var v=b.parentNode.querySelector(".eg-secret");if(!v)return;var on=!v.classList.contains("on");v.classList.toggle("on",on);v.textContent=on?v.getAttribute("data-v"):"•".repeat(16);b.title=on?"Hide":"Show";var ic=b.querySelector(".mat-icon");if(ic)ic.textContent=on?"visibility_off":"visibility"},true);
 /* 26.11 details cards: text in brackets is secondary — grey (tags and attributes are left alone) */
 function egParen(v){return String(v).split(/(<[^>]*>)/).map(function(p){return p.charAt(0)==="<"?p:p.replace(/\s*\(([^()]*)\)/g,' <span class="eg-fparen">$1</span>') /* 26.11: no brackets, grey with a gap */}).join("")}
-function egMgd(e){return '<span class="eg-mgd">'+(e.m?'<a class="tb-entity-link" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a> <span class="eg-msl">/</span> <a class="tb-entity-link" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a>':'<span class="eg-mgdno">Not managed</span>')+'</span>'}
+function egMgd(e){return '<span class="eg-mgd">'+(e.m?'<span class="eg-mgi"><i class="material-icons">memory</i><a class="tb-entity-link" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a></span> <span class="eg-msl">/</span> <span class="eg-mgi"><i class="material-icons">layers</i><a class="tb-entity-link" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a></span>':'<span class="eg-mgdno">Not managed</span>')+'</span>'}
 window.egS=function(){return S};window.egSave=function(){save()};window.egShow=function(){show()};window.egClosePops=function(){closePops()}; /* 26.11: for the prototype-control scripts outside this scope */
 function egIsLag(e){return !!e.st&&((e.ul||0)+(e.dl||0))>0}
 function egLagCount(){var mg=S.mgmt||"any",et=S.etype||"any";return EDGES.filter(egIsLag).filter(function(e){return (mg==="any"||(mg==="agent"?!!e.m:!e.m))&&(et==="any"||e.t===et)}).length}
@@ -9206,7 +9206,7 @@ function statusParts(id){
       var offBan=!OFB?"":'<div class="eg-offban"><span class="eg-offic">'+mi("cloud_off")+'</span><div class="eg-offtx"><div class="eg-offt">'+(offAgo?"Offline for "+offAgo:"Offline")+'</div><div class="eg-offs">Last seen '+offAt.replace(/^Today/,"today")+'. No data from this edge reaches the cloud, so there is nothing to chart.</div><div class="eg-offh">What to check</div><ul class="eg-offl"><li>The edge service is running on its host (Docker container or system service).</li><li>The host can reach the cloud over the network.</li><li>The cloud URL, edge key and secret in the edge configuration match this edge.</li></ul></div></div>';
       fields='<div class="eg-fbody">'+(DNEW?'<div class="eg-sidelay'+(DG?'':' eg-nodash')+'">'+(DG?'<div class="eg-sidemain">'+(OFB?offBan:ovBlock)+'</div>':'')+'<aside class="eg-sidecol'+(DG?'':' eg-cardsmain')+'"'+(DOV?' style="display:none"':'')+'>':'')+
         
-        (OFB&&DW2?offBan:"")+crd("router",DNEW?"General":"Edge","",rw("Name",e.n)+rw("Edge type",e.t)+(DW2?rw("Network",lagI?'<span class="eg-net warn">Lagging</span>':e.st?'<span class="eg-net ok">OK</span>':'<span class="eg-net off" title="No data while the edge is inactive">—</span>'):rw("Status",'<span>'+stTxt+'</span>'))+rw("Version",e.v+(e.up?' <a class="eg-mlink eg-uplink" title="Upgrade this edge to '+(D.upg||"4.4.0")+'">Upgrade to '+(D.upg||"4.4.0")+'</a>':''))+(DNEW?rw("Agent",egMgd(e)):"") /* 26.11: label "Agent" (was Managed by) */+rw("Edge ID",cpy(hx(7,8)+"-"+hx(8,4)+"-"+hx(9,4)+"-"+hx(10,4)+"-"+hx(11,12)))+rw("Edge key",egSec(keyV))+rw("Edge secret",egSec(secV))+(e.label?rw("Label",e.label):"")+(e.descr?rw("Description",e.descr):""))+ /* no value — no row */
+        (OFB&&DW2?offBan:"")+crd("router",DNEW?"General":"Edge","",rw("Name",e.n)+rw("Edge type",e.t)+(DW2?rw("Network",lagI?'<span class="eg-net warn">Lagging</span>':e.st?'<span class="eg-net ok">OK</span>':'<span class="eg-net off" title="No data while the edge is inactive">—</span>'):rw("Status",'<span>'+stTxt+'</span>'))+rw("Version",e.v+(e.up?' <a class="eg-mlink eg-uplink" title="Upgrade this edge to '+(D.upg||"4.4.0")+'">Upgrade to '+(D.upg||"4.4.0")+'</a>':''))+(DNEW?rw("Managed by",egMgd(e)):"") /* 26.11: label "Agent" (was Managed by) */+rw("Edge ID",cpy(hx(7,8)+"-"+hx(8,4)+"-"+hx(9,4)+"-"+hx(10,4)+"-"+hx(11,12)))+rw("Edge key",egSec(keyV))+rw("Edge secret",egSec(secV))+(e.label?rw("Label",e.label):"")+(e.descr?rw("Description",e.descr):""))+ /* no value — no row */
         /* Connection card: hidden for now (review, 2026-11-23) — these rows are not in the platform's Edge details form */
         (!SHOW_CONN?"":crd("cloud_sync","Connection",DNEW?"":"How this edge talks to the cloud and when it was last seen.",rw("Last connected",gvI("Last connected"))+rw("Last disconnected",ldFmt(gvI("Last disconnected")))+rw("Sync",gvI("Sync"))+rw("Stats reporting","Uplink every 1 min, downlink every 10 min")))+
         
@@ -9301,7 +9301,7 @@ function statusParts(id){
             '<span class="eg-vpill off">'+mi("cloud_off")+(e.st?"No data":"Inactive")+'</span></div><div class="eg-ms-left">'+
             '<div class="eg-ms-now"><div class="eg-ms-big eg-vzero">—</div><div class="eg-ms-u">pending now</div></div>'+
             '<div class="eg-ms-tot"><div class="eg-ms-k">'+TWL2+'</div><div class="eg-ms-row"><span>Delivered</span><b class="zero">0</b></div><div class="eg-ms-row"><span>Retries</span><b class="zero">0</b></div><div class="eg-ms-row"><span>Failed</span><b class="zero">0</b></div></div>'+
-            '</div><div class="eg-ms-right"><div class="eg-ms-empty"><span class="eg-ms-empt">No messages '+(TWL2.charAt(0).toLowerCase()+TWL2.slice(1)).replace(/^last/,"in the last")+'</span>'+(seen?'<span class="eg-ms-emps">The edge is inactive. Last data received '+seen+'.</span>':'')+'</div></div></div>'};
+            '</div><div class="eg-ms-right"><div class="eg-ms-empty"><span class="eg-ms-empt">No messages '+(TWL2.charAt(0).toLowerCase()+TWL2.slice(1)).replace(/^last/,"in the last")+'</span>'+(/^Never/.test(e.sub||"")?'<span class="eg-ms-emps">The edge hasn’t connected yet. Install it to start receiving data.</span>':seen?'<span class="eg-ms-emps">The edge is inactive. Last data received '+seen+'.</span>':'')+'</div></div></div>'};
         var msSec=function(dir){var se=kSer(dir),up=dir==="up",OLD=false,offH=+e.off||0,endM=14*60+32-offH*60; /* 2.12: an inactive edge that reported until it went offline shows the period before that moment */
           /* 2.12: when the whole window is after the edge went offline there is no data at all (the empty state); the "period before going offline" view was dropped: it did not match the longer windows */
           if(!se)return msEmpty(dir);
@@ -9694,6 +9694,9 @@ var ROWMENU=[["query_stats","Edge status","status"],["sync","Sync edge"],["info_
  ["settings_ethernet","Manage rule chains"],["input","Manage integrations"],["schedule","Manage scheduler events"],null,
  ["content_copy","Copy Edge key"],["vpn_key","Copy Edge secret"],["help_outline","Install & Connect Instructions"],null,["delete","Delete","","danger"]];
 function closeRowMenu(){var m=$("#egRowMenu");if(m)m.remove()}
+window.egCurEdge=function(){return EDGES.filter(function(x){return x.id===S.edge})[0]||null};
+window.egNewEdge=function(n,t){var id="new"+Date.now();EDGES.unshift({id:id,n:n,t:t||"Default",st:0,sub:"Never connected",v:"",up:0,ul:0,dl:0,u:"No traffic",d:"No traffic",flat:1,s:0,fresh:1});S.edge=id;egSetView("det");S.tw="24h";go("status");return id};
+window.egDelEdge=function(id){for(var i=EDGES.length-1;i>=0;i--)if(EDGES[i].id===id)EDGES.splice(i,1);S.edge=null;go("list")};
 window.egIcEdge=function(id){var e=EDGES.filter(function(x){return x.id===(id||S.edge||"kyiv")})[0]||EDGES[0];return {n:e.n,v:e.v,ag:e.m?e.m[0]:""}};
 window.egAgents=function(){var o=[],seen={};EDGES.forEach(function(e){if(e.m&&!seen[e.m[0]]){seen[e.m[0]]=1;o.push({n:e.m[0],on:!!e.st})}});return o};
 function openRowMenu(btn,id){window.__egMenuEdge=id;
@@ -10675,7 +10678,7 @@ document.addEventListener("click",function(ev){var t=ev.target,b=t.closest&&t.cl
     if(tt){var lb=document.createElement("label");lb.className="eg-search eg-tsearch eg-entsearch";lb.innerHTML='<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">search</mat-icon><input autocomplete="off">';lb.querySelector("input").setAttribute("placeholder","Search "+cur[1].toLowerCase());tt.parentNode.replaceChild(lb,tt)}
     [].forEach.call(t.querySelectorAll('.eg-asghead button[title="Search"]'),function(b){b.remove()});
     return '<div class="eg-ent">'+nav+'<div class="eg-entmain">'+t.innerHTML+'</div></div>'}
-  var td=window.egTabDemo;window.egTabDemo=function(n){if(n==="Manage entities"&&mode()==="tab")return body();return td?td.apply(this,arguments):""};
+  var td=window.egTabDemo;window.egTabDemo=function(n){if((n==="Manage entities"||n==="Entities")&&mode()==="tab")return body();return td?td.apply(this,arguments):""};
   window.egMngDecor=function(){var on=mode()==="tab",ns=navs();
     document.querySelector(".tb-root").classList.toggle("eg-mngtab",on&&ns.length>0);
     var seg=document.getElementById("pdMngSeg");if(seg){seg.style.display=ns.length?"":"none";[].forEach.call(seg.querySelectorAll("button"),function(b){b.classList.toggle("on",b.getAttribute("data-mng")===mode())})}
@@ -10683,7 +10686,7 @@ document.addEventListener("click",function(ev){var t=ev.target,b=t.closest&&t.cl
       if(!on){if(mine){var was=mine.classList.contains("active");mine.remove();if(was&&nv.firstElementChild)nv.firstElementChild.click()}return}
       if(mine)return;var src=nv.querySelector(":scope>a:not([data-tab]):not(.eg-dbtab):not(.eg-dettab):not(.eg-asgtab)");if(!src)return;
       var tb=src.cloneNode(true);tb.className=tb.className.replace(/\b(active|mdc-tab--active|mat-mdc-tab-label-active)\b/g,"")+" eg-enttab";tb.removeAttribute("style");
-      var lb=tb.querySelector(".mdc-tab__text-label");if(lb)lb.textContent="Manage entities";else tb.textContent="Manage entities";
+      var lb=tb.querySelector(".mdc-tab__text-label");if(lb)lb.textContent="Entities";else tb.textContent="Entities";
       var ind=tb.querySelector(".mdc-tab-indicator");if(ind)ind.classList.remove("mdc-tab-indicator--active");
       var first=nv.querySelector(":scope>a");nv.insertBefore(tb,first?first.nextSibling:null)})};
   document.addEventListener("click",function(ev){var t=ev.target;
@@ -11077,7 +11080,7 @@ html.eg-cvw .eg-dirsec-h.eg-msh{padding:0 12px}
 .eg-mslegend i.ln{width:16px;height:2px;border-radius:1px}
 .eg-mslegend i.ln.dot{height:0;border-top:2px dotted currentColor;opacity:.7}
 .eg-mslegend i.sq{width:12px;height:10px;border-radius:2px}
-.eg-mslegend i.br{width:4px;height:10px;background:#ffc107;border-radius:1px}
+.eg-mslegend i.br{width:4px;height:10px;background:#b77900;border-radius:1px}
 .eg-mslegend i.dt{width:6px;height:6px;border-radius:50%;background:#d12730}
 .eg-mschart svg{display:block;width:100%}
 .eg-mschart text{font-family:Roboto,sans-serif}
@@ -11205,7 +11208,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     var L=56,R=96 /* 1.12: a gutter on the right for all text labels */,n=d.A.length,HL=' stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"',x=function(i){return L+(n>1?i/(n-1):0)*(W-L-R)},ax='font-size="12" fill="rgba(0,0,0,.54)"',GC="#eeeeee",WARN="#e65100";if(!(Math.max.apply(null,d.Lg)>0))WARN="rgba(0,0,0,.38)"; /* no queue in the window: the pending line is neutral */
     if(d.offF>0&&d.offF<1){var cut=Math.min(n-1,Math.max(1,Math.ceil(d.offF*(n-1))));["A","P","Lg","T","F"].forEach(function(k){d[k]=d[k].slice(0,cut+1)});["A","P","Lg"].forEach(function(k){d[k][cut]=d[k][cut-1]});d.T[cut]=0;d.F[cut]=0} /* the lines run right up to the offline moment; the grey zone (opaque) covers the rest */ /* 2.12: no values after the edge went offline */
     var SC=(function(){var mp=w.closest(".eg-metpair");return !NEED&&mp&&mp.clientWidth>=1100?1.2:1})(); /* 2.12: wide screens (directions side by side) — the strips are 20% taller */
-    var EX=Math.max(0,NEED-288),T1=10,H1=Math.round(135*SC)+Math.round(EX*.7), /* 1.12: no gap above the chart — the onset note sits inside the plot */T2=T1+H1+18,H2=Math.round(58*SC)+Math.round(EX*.3),T3=T2+H2+16,H3=Math.round(25*SC), /* 1.12: 10% lower */XA=T3+H3+20,H=XA+6;
+    var EX=Math.max(0,NEED-252),T1=10,H1=Math.round(118*SC)+Math.round(EX), /* fx221: pending strip lower, the rest goes to traffic */ /* 1.12: no gap above the chart — the onset note sits inside the plot */T2=T1+H1+18,H2=Math.round(40*SC),T3=T2+H2+16,H3=Math.round(25*SC), /* 1.12: 10% lower */XA=T3+H3+20,H=XA+6;
     var top1=nice(Math.max.apply(null,(on("msadd")?d.A:[]).concat(on("msdel")?d.P:[]).concat([0.0001]))*1.1) /* the axis fits the lines that are shown */,y1=function(v){return T1+H1-v/top1*H1};
     var top2=nice(Math.max(1,Math.max.apply(null,d.Lg))*1.1),y2=function(v){return T2+H2-v/top2*H2};
     var top3=Math.max(1,Math.max.apply(null,d.T)),pts=function(a,y){return a.map(function(v,i){return x(i).toFixed(1)+","+y(v).toFixed(1)}).join(" ")};
@@ -11228,11 +11231,11 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     /* panel 2: pending (queue size) */
     s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T2+H2)+'" y2="'+(T2+H2)+'" stroke="'+GC+'"/><text x="'+(L-8)+'" y="'+(T2+4)+'" text-anchor="end" '+ax+'>'+kf(top2)+'</text><text x="'+(L-8)+'" y="'+(T2+H2+4)+'" text-anchor="end" '+ax+'>0</text>'+
       (on("pending")?'<polygon data-s="pending" points="'+x(0)+','+(T2+H2)+' '+pts(d.Lg,y2)+' '+x(d.Lg.length-1)+','+(T2+H2)+'" fill="'+WARN+'" fill-opacity=".1"/><polyline data-s="pending" points="'+pts(d.Lg,y2)+'" fill="none" stroke="'+WARN+'" stroke-width="2"/>'+
-      '<text x="'+(W-R+10)+'" y="'+(y2(d.Lg[d.Lg.length-1])+2)+'" font-size="13" font-weight="500" fill="rgba(0,0,0,.87)">'+(d.offF?'':ft(d.Lg[d.Lg.length-1]))+'</text><text x="'+(W-R+10)+'" y="'+(y2(d.Lg[d.Lg.length-1])+17)+'" '+ax+'>pending</text>':'');
+      '<text x="'+(W-R+10)+'" y="'+(Math.min(y2(d.Lg[d.Lg.length-1])+2,T2+H2-13))+'" font-size="13" font-weight="500" fill="rgba(0,0,0,.87)">'+(d.offF?'':ft(d.Lg[d.Lg.length-1]))+'</text><text x="'+(W-R+10)+'" y="'+(Math.min(y2(d.Lg[d.Lg.length-1])+2,T2+H2-13)+15)+'" '+ax+'>pending</text>':'');
     /* panel 3: retries (bars) and dropped messages (dots) */
-    var bw=Math.max(1.5,Math.min(6,(W-L-R)/n*.6)),bars='',dots='';d.T.forEach(function(v,i){if(v>0)bars+='<rect data-s="ret" x="'+(x(i)-bw/2).toFixed(1)+'" y="'+(T3+H3-Math.max(2,v/top3*H3)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(2,v/top3*H3).toFixed(1)+'" fill="#ffc107"/>'});
+    var bw=Math.max(1.5,Math.min(6,(W-L-R)/n*.6)),bars='',dots='';d.T.forEach(function(v,i){if(v>0)bars+='<rect data-s="ret" x="'+(x(i)-bw/2).toFixed(1)+'" y="'+(T3+H3-Math.max(2,v/top3*H3)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.max(2,v/top3*H3).toFixed(1)+'" fill="#b77900"/>'});
     d.F.forEach(function(v,i){if(v>0)dots+='<circle data-s="fail" cx="'+x(i).toFixed(1)+'" cy="'+(T3-4)+'" r="2.5" fill="#d12730"/>'});if(!on("ret"))bars="";if(!on("fail"))dots="";
-    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T3+H3)+'" y2="'+(T3+H3)+'" stroke="'+GC+'"/><text x="'+(L-8)+'" y="'+(T3+H3+4)+'" text-anchor="end" '+ax+'>0</text><text x="'+(W-R+10)+'" y="'+(T3+H3)+'" font-size="12" fill="#e6a000">retries</text>'+(d.F.some(function(v){return v>0})?'<text x="'+(W-R+10)+'" y="'+(T3-1)+'" font-size="12" fill="#d12730">failed</text>':'')+bars+dots; /* 1.12: the labels on the right, 0 on the left */
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T3+H3)+'" y2="'+(T3+H3)+'" stroke="'+GC+'"/><text x="'+(L-8)+'" y="'+(T3+H3+4)+'" text-anchor="end" '+ax+'>0</text><text x="'+(W-R+10)+'" y="'+(T3+H3)+'" font-size="12" fill="#b77900">retries</text>'+(d.F.some(function(v){return v>0})?'<text x="'+(W-R+10)+'" y="'+(T3-1)+'" font-size="12" fill="#d12730">failed</text>':'')+bars+dots; /* 1.12: the labels on the right, 0 on the left */
     /* onset: delivered fell below added */
     if(d.on>=0){var xo=x(d.on),tw=(18+d.onAt.length)*6.4,lf=xo-8-tw>=L;s+='<line x1="'+xo+'" x2="'+xo+'" y1="'+T1+'" y2="'+(T3+H3)+'" stroke="rgba(0,0,0,.38)" stroke-dasharray="2 3"/><text x="'+(lf?xo-8:xo+8)+'" y="'+(T1+10)+'" text-anchor="'+(lf?'end':'start')+'" '+ax+HL+'>Behind started at '+d.onAt+'</text>'}
     /* 2.12: the edge went offline inside the window — the rest of the window is greyed out, a dashed line marks the moment */
@@ -11266,7 +11269,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     var tip=document.createElement("div");tip.className="eg-tip eg-mshv";
     /* 2.12: grouped as on the chart — traffic, lag, failures; Added has a dashed swatch like its line */
     var body=grp("Traffic",(mon("msadd")?row(d.c,"Added",f1(d.A[i]),1):'')+(mon("msdel")?row(d.c,"Delivered",f1(d.P[i])):''))+
-      grp("Lag",mon("pending")?row(pc,"Pending",Math.round(d.Lg[i]).toLocaleString("en-US")):'')+grp("Failures",(mon("ret")?row('#ffc107',"Retries",(d.T[i]||0).toLocaleString("en-US")):'')+(mon("fail")?row('#d12730',"Failed",(d.F[i]||0).toLocaleString("en-US")):''));
+      grp("Lag",mon("pending")?row(pc,"Pending",Math.round(d.Lg[i]).toLocaleString("en-US")):'')+grp("Failures",(mon("ret")?row('#b77900',"Retries",(d.T[i]||0).toLocaleString("en-US")):'')+(mon("fail")?row('#d12730',"Failed",(d.F[i]||0).toLocaleString("en-US")):''));
     if(!body){g.remove();return}
     tip.innerHTML='<div class="tt">'+tlab(d,i,m.n)+'</div>'+body;
     w.appendChild(tip);var left=px+12;if(left+tip.offsetWidth>w.clientWidth)left=px-12-tip.offsetWidth;tip.style.left=left+"px";tip.style.top=Math.max(0,Math.min(w.clientHeight-tip.offsetHeight,vy-tip.offsetHeight/2))+"px"});
@@ -11465,9 +11468,15 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       if(!wrap){wrap=document.createElement("div");wrap.className="eg-sidewrap";sc.parentNode.insertBefore(wrap,sc);wrap.appendChild(sc)}
       var pc=sc.closest(".eg-pagecol"),old=wrap.querySelector(":scope>.eg-genacts");
       var up=pc.querySelector('.eg-hdracts button[title^="Upgrade"]');
-      var h=(up?'<button class="eg-ga pri" data-ga="up" title="'+up.title+'">'+mi("arrow_upward")+'<span>Upgrade</span></button>':'')+ /* 26.11: Upgrade first, the rest neutral */
-        '<button class="eg-ga pri" data-ga="sync" title="Sync edge">'+mi("sync")+'<span>Sync</span></button>'+
-        '<button class="eg-ga" data-ga="install" title="Install ThingsBoard Edge for this edge">'+mi("link")+'<span>Install</span></button>'+
+      /* fx220: a new version is a banner over the actions (no Upgrade button); Install is filled while the edge was never installed */
+      var ub=wrap.querySelector(":scope>.eg-upban"),uv=up?((up.title||"").match(/\d+\.\d+(\.\d+)?/)||["4.4.0"])[0]:"";
+      if(up){var ubh='<mat-icon class="mat-icon notranslate material-icons mat-ligature-font">new_releases</mat-icon><div class="t"><b>New version available</b><span>ThingsBoard Edge '+uv+'</span></div><span role="button" tabindex="0" class="eg-upbtn" data-ga="up" title="Upgrade this edge to '+uv+'">Upgrade</span>';
+        if(!ub){ub=document.createElement("div");ub.className="eg-upban";wrap.insertBefore(ub,wrap.firstChild)}if(ub.getAttribute("data-h")!==ubh){ub.innerHTML=ubh;ub.setAttribute("data-h",ubh)}}
+      else if(ub)ub.remove();
+      var ce=window.egCurEdge&&window.egCurEdge(),nw=!!(ce&&(ce.fresh||/^Never connected/.test(ce.sub||"")));
+      var h=
+        '<button class="eg-ga'+(nw?'':' pri')+'" data-ga="sync" title="Sync edge">'+mi("sync")+'<span>Sync</span></button>'+
+        '<button class="eg-ga'+(nw?' fill':'')+'" data-ga="install" title="Install ThingsBoard Edge for this edge">'+mi(nw?"install_desktop":"link")+'<span>Install</span></button>'+
         '<button class="eg-ga" data-ga="copyid" title="Copy the edge ID">'+mi("content_copy")+'<span>Copy ID</span></button>'+ /* 1.12: Edge ID is a button here, not a row in General */
         '<button class="eg-ga icon" data-ga="more" title="More actions">'+mi("more_vert")+'</button>';
       /* Managed by: an edit button at the row end opens the same window */
@@ -11477,7 +11486,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       if(old){if(old.getAttribute("data-h")!==h){old.innerHTML=h;old.setAttribute("data-h",h)}return}
       var d=document.createElement("div");d.className="eg-genacts";d.innerHTML=h;d.setAttribute("data-h",h);wrap.insertBefore(d,sc)})};
   function closeMore(){var m=document.getElementById("egGaMenu");if(m)m.remove()}
-  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eg-genacts .eg-ga[data-ga],.eg-mgdedit[data-ga]");
+  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eg-genacts .eg-ga[data-ga],.eg-mgdedit[data-ga],.eg-upban [data-ga]");
     if(!b){if(!(ev.target.closest&&ev.target.closest("#egGaMenu")))closeMore();return}
     ev.stopPropagation();ev.preventDefault();var k=b.getAttribute("data-ga"),pc=b.closest(".eg-pagecol"),T=window.egToast||function(){};
     if(k!=="more")closeMore();
@@ -11490,7 +11499,8 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       m.innerHTML='<button class="danger">'+mi("delete")+'<span>Delete edge</span></button>';
       document.body.appendChild(m);var r=b.getBoundingClientRect(),w=m.offsetWidth,hh=m.offsetHeight,t=r.bottom+4;if(t+hh>innerHeight-8)t=Math.max(8,r.top-hh-4);
       m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px";m.style.top=t+"px";
-      m.addEventListener("click",function(e2){if(e2.target.closest("button")){e2.stopPropagation();m.remove();T("“Delete edge” — not wired in this prototype")}})}
+      m.addEventListener("click",function(e2){if(e2.target.closest("button")){e2.stopPropagation();m.remove();var ce2=window.egCurEdge&&window.egCurEdge(),nm2=ce2?ce2.n:"this edge";
+        window.egConfirm({title:"Delete edge “"+nm2+"”?",text:"The edge, its entity assignments and its message history are removed. Installed ThingsBoard Edge stops syncing with the cloud. This can’t be undone.",ok:"Delete",onOk:function(){T("Edge “"+nm2+"” deleted");if(ce2&&window.egDelEdge)window.egDelEdge(ce2.id)}})}})}
   },true);
   addEventListener("keydown",function(ev){if(ev.key==="Escape")closeMore()});
   /* disabled tabs (Edges list: Groups) ignore presses and clicks */
@@ -13177,7 +13187,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     box.appendChild(m)}
   function addG(g){g=(g||"").trim();if(g&&A.groups.indexOf(g)<0)A.groups.push(g);render();var i=document.querySelector("#egAeDlg .eg-aegrp");if(i){i.focus();dd("")}}
   function done(){var n=A.name.trim();var b=document.getElementById("egAeBd");if(b)b.remove();toast("Edge “"+n+"” created");
-    setTimeout(function(){if(window.egOpenInstall)window.egOpenInstall(null,n)},350)}
+    setTimeout(function(){if(window.egNewEdge)window.egNewEdge(n,A.type==="default"?"Default":String(A.type))},250)}
   function openAdd(){var o=document.getElementById("egAeBd");if(o)o.remove();
     A={step:1,name:"",type:"default",label:"",desc:"",owner:OWNERS[0],groups:[],key:uuid(),sec:rnd(20,"abcdefghijklmnopqrstuvwxyz0123456789")};
     var bd=document.createElement("div");bd.id="egAeBd";bd.className="eg-dlg-bd";
@@ -13776,4 +13786,90 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
   document.addEventListener("keydown",function(e){if(e.key==="Escape")close()},true);
   new MutationObserver(function(){wrap()}).observe(document.body,{childList:true,subtree:true});
 })();
-</script></body></html>
+</script><style id="pd-fx220">
+/* fx220 (meeting 10.12) — header: AI is the last button */
+.tb-main-toolbar .mat-toolbar-tools>button[title="AI assistant"],.eg-lcfhead .eg-lcfright>button[title="AI assistant"]{order:99}
+.eg-lcfhead .eg-lcfright .eg-aibtn.eg-aibtn{margin-right:0;margin-left:4px}
+/* new version: banner over the side actions */
+.eg-sidewrap>.eg-upban{display:flex;align-items:center;gap:12px;margin:0 0 8px;padding:10px 8px 10px 16px;background:#eef5f4;border:1px solid rgba(0,105,92,.2);border-radius:12px}
+.eg-upban>.mat-icon{color:rgb(0,105,92);font-size:22px;width:22px;height:22px;line-height:22px;flex:none}
+.eg-upban .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.eg-upban .t b{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-upban .t span{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.eg-upban .eg-upbtn{flex:none;height:32px;padding:0 12px;border-radius:4px;display:inline-flex;align-items:center;font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px;color:rgb(0,105,92);cursor:pointer;user-select:none}
+.eg-upban .eg-upbtn:hover{background:rgba(0,105,92,.08)}
+.eg-sidewrap:has(>.eg-upban) .eg-uplink{display:none!important}
+/* Install on an edge that was never installed: filled primary */
+.eg-genacts .eg-ga.fill.fill.fill{background:rgb(0,105,92)!important;border-color:rgb(0,105,92)!important;color:#fff!important}
+.eg-genacts .eg-ga.fill.fill.fill .mat-icon{color:#fff!important}
+.eg-genacts .eg-ga.fill.fill.fill:hover{background:rgb(0,92,80)!important}
+/* links in the side card: text colour, not blue */
+:is(.eg-sidecol,.eg-sidewrap) a.tb-entity-link.tb-entity-link,:is(.eg-sidecol,.eg-sidewrap) a.eg-mlink.eg-mlink{color:rgba(0,0,0,.87)!important;text-decoration:underline!important;text-decoration-color:rgba(0,0,0,.24)!important;text-underline-offset:3px;cursor:pointer}
+:is(.eg-sidecol,.eg-sidewrap) a.tb-entity-link.tb-entity-link:hover,:is(.eg-sidecol,.eg-sidewrap) a.eg-mlink.eg-mlink:hover{color:rgb(0,105,92)!important;text-decoration-color:rgb(0,105,92)!important}
+/* Managed by: agent and application icons; icon buttons in the rows are grey like the edit pencil */
+.eg-mgd .eg-mgi{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.eg-mgd .eg-mgi>i.material-icons{font-size:18px;width:18px;height:18px;line-height:18px;color:rgba(0,0,0,.54)}
+.eg-frow-v>.eg-mgd:has(.eg-mgi){display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px}
+.eg-mgd:has(.eg-mgi) .eg-msl{display:none}
+:is(.eg-sidecol,.eg-sidewrap) .eg-frow-v .mdc-icon-button .mat-icon{color:rgba(0,0,0,.54)!important}
+/* confirmation dialog */
+#egCfBd{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.32);display:flex;align-items:center;justify-content:center}
+#egCfBd .eg-cf{width:440px;max-width:calc(100vw - 32px);background:#fff;border-radius:4px;box-shadow:0 11px 15px -7px rgba(0,0,0,.2),0 24px 38px 3px rgba(0,0,0,.14),0 9px 46px 8px rgba(0,0,0,.12);padding:24px 24px 16px;box-sizing:border-box}
+#egCfBd .eg-cf h2{margin:0 0 12px;font:500 20px/28px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egCfBd .eg-cf p{margin:0;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+#egCfBd .eg-cfacts{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+#egCfBd .eg-cfb{height:36px;padding:0 16px;border-radius:4px;display:inline-flex;align-items:center;font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px;cursor:pointer;user-select:none;color:rgba(0,0,0,.87)}
+#egCfBd .eg-cfb:hover{background:rgba(0,0,0,.04)}
+#egCfBd .eg-cfb.danger{background:#d12730;color:#fff}
+#egCfBd .eg-cfb.danger:hover{background:#b71c24}
+#egGaMenu button.danger,#egGaMenu button.danger .mat-icon,.eg-rowmenu button.danger,.eg-rowmenu button.danger .mat-icon{color:#d12730!important}
+</style>
+<script id="pd-fx220-js">
+/* fx220 (meeting 10.12): confirmation dialog, Status column last, "Lag" is called "Delayed" */
+(function(){
+  window.egConfirm=function(o){var old=document.getElementById("egCfBd");if(old)old.remove();
+    var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+    var bd=document.createElement("div");bd.id="egCfBd";
+    bd.innerHTML='<div class="eg-cf" role="alertdialog" aria-modal="true"><h2>'+esc(o.title)+'</h2><p>'+esc(o.text||"")+'</p><div class="eg-cfacts"><span role="button" tabindex="0" class="eg-cfb" data-cf="no">Cancel</span><span role="button" tabindex="0" class="eg-cfb danger" data-cf="ok">'+esc(o.ok||"Delete")+'</span></div></div>';
+    document.body.appendChild(bd);
+    function close(){bd.remove();removeEventListener("keydown",key,true)}
+    function key(ev){if(ev.key==="Escape"){ev.stopPropagation();close()}}
+    addEventListener("keydown",key,true);
+    bd.addEventListener("click",function(ev){var b=ev.target.closest("[data-cf]");if(ev.target===bd||(b&&b.getAttribute("data-cf")==="no")){close();return}if(b){close();o.onOk&&o.onOk()}})};
+  /* Edges table: Status moves to the end, before the row actions */
+  function cols(){[].forEach.call(document.querySelectorAll("#egTable mat-row,#egTable mat-header-row"),function(r){var st=r.querySelector(":scope>.mat-column-status");if(!st)return;
+    var end=r.querySelector(":scope>.mat-column-managed")||r.querySelector(":scope>.mat-column-actions");if(!end||st.nextElementSibling===end)return;r.insertBefore(st,end)})}
+  /* Lag → Delayed in the interface (not in the log text, not in the prototype controls) */
+  var RX=[[/\bLagging edges\b/g,"Delayed edges"],[/\bNo lagging edges\b/g,"No delayed edges"],[/\bNo lag\b/g,"No delays"],[/\bLagging\b/g,"Delayed"],[/\blagging\b/g,"delayed"],[/\bLag\b/g,"Delayed"],[/\blag\b/g,"delayed"]];
+  var SKIP="script,style,textarea,#pd,.pd,#pdVar,#pdHint,.eg-lcbody";
+  function fx(t){var o=t;for(var i=0;i<RX.length;i++)t=t.replace(RX[i][0],RX[i][1]);return t===o?null:t}
+  function walk(root){if(!root||root.nodeType!==1&&root.nodeType!==3)return;
+    if(root.nodeType===3){var p=root.parentElement;if(p&&!p.closest(SKIP)){var v=fx(root.nodeValue);if(v!==null)root.nodeValue=v}return}
+    if(root.closest(SKIP))return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return /ag/.test(n.nodeValue)?1:3}}),n;
+    while(n=w.nextNode()){var pe=n.parentElement;if(pe&&pe.closest(SKIP))continue;var v2=fx(n.nodeValue);if(v2!==null)n.nodeValue=v2}
+    [].forEach.call(root.querySelectorAll?root.querySelectorAll("[title*='ag' i]"):[],function(el){if(el.closest(SKIP))return;var t=fx(el.getAttribute("title"));if(t!==null)el.setAttribute("title",t)})}
+  var Q=[],raf=0;
+  function run(){raf=0;var q=Q;Q=[];var full=q.indexOf(document.body)>=0;if(full)walk(document.body);else q.forEach(function(n){if(n.isConnected)walk(n)});cols()}
+  new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==="characterData")Q.push(m.target);else for(var j=0;j<m.addedNodes.length;j++)Q.push(m.addedNodes[j])}if(!raf&&Q.length)raf=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  Q.push(document.body);raf=requestAnimationFrame(run);
+})();
+</script>
+<style id="pd-fx221">
+/* fx221 (meeting 10.12) — Statistics */
+.eg-twttl .t.t{font:500 16px/24px Roboto,sans-serif;letter-spacing:.1px}
+/* no "Last 24 hours" over the totals: the period is in the time range control */
+.eg-ms-tot>.eg-ms-k{display:none!important}
+.eg-ms-tot.eg-ms-tot{padding-top:8px}
+/* one warning colour in the section: pill, trend and the pending line; retries are amber, failures red */
+html .eg-ms-sec,html .eg-ms-sec *{--eg-warn:#e65100;--eg-warn-bg:rgba(230,81,0,.1)}
+.eg-ms-tot .eg-ms-row b.warn{color:#b77900!important}
+/* pending now: a card like the totals — grey at 0, a light warning tint while messages wait */
+.eg-ms-left .eg-ms-now.eg-ms-now{background:#fafafa;border-radius:8px;padding:8px 12px 10px!important;margin:0!important;align-self:stretch}
+.eg-ms-left .eg-ms-now:not(:has(.eg-vzero)):has(.eg-ms-trend){background:rgba(230,81,0,.06)}
+.eg-ms-now .eg-ms-big.eg-ms-big{font-size:28px;line-height:36px;margin-top:0}
+.eg-ms-now .eg-ms-big.eg-vzero{color:rgba(0,0,0,.38)}
+.eg-ms-now .eg-ms-u{color:rgba(0,0,0,.54)}
+.eg-ms-sec .eg-ms-left.eg-ms-left{justify-content:flex-start;gap:8px}
+</style>
+</body></html>
