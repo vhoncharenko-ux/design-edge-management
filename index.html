@@ -14452,12 +14452,16 @@ html.eg-agon #egAg{display:flex}
 }
 
 #egAg .ag-ch:has(>.ag-q){height:56px}
+/* fx254: table toolbars — 12px above the controls, like the sides; 8px below */
+#egAg .ag-ch:has(>.ag-q){height:60px;padding-top:4px;box-sizing:border-box}
+.tb-entity-table-content:has(#egTable)>mat-toolbar.mat-mdc-table-toolbar{height:60px!important;min-height:60px!important;padding-top:4px!important;box-sizing:border-box!important}
+.tb-entity-table-content:has(#egTable)>mat-toolbar.mat-mdc-table-toolbar .mat-toolbar-tools{height:56px!important;min-height:56px!important}
 #egAg .ag-fltbtn.mdc-button{border:1px solid #00695c!important;color:#00695c!important;border-radius:4px;padding:0 15px 0 11px;gap:8px;display:inline-flex;align-items:center;background:transparent}
 #egAg .ag-fltbtn .mat-icon{font-size:18px;width:18px;height:18px;color:#00695c}
 #egAg .ag-fltbtn .mdc-button__label{font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px}
 .tb-entity-table-content.tb-outlined-border:has(#egTable){border-color:rgba(0,0,0,.06)!important}
 #egTable .mat-mdc-cell,#egTable .mat-mdc-header-cell,#egTable mat-cell,#egTable mat-header-cell,#egTable .mat-mdc-row,#egTable .mat-mdc-header-row{border-bottom-color:rgba(0,0,0,.06)!important}
-.tb-entity-table-content:has(#egTable)>mat-toolbar.mat-mdc-table-toolbar,.tb-entity-table-content:has(#egTable)>mat-toolbar.mat-mdc-table-toolbar .mat-toolbar-tools{height:56px!important;min-height:56px!important}
+
 
 
 
