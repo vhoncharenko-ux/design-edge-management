@@ -14266,7 +14266,7 @@ html.eg-agon #egAg{display:flex}
 #egAg .ep-pill{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:14px;font:500 14px/20px Roboto,sans-serif}
 #egAg .ep-pill.on{background:#e6f4ea;color:#198038}
 #egAg .ep-pill.off{background:rgba(0,0,0,.06);color:rgba(0,0,0,.6)}
-#egAg .ep-lk{color:rgba(0,0,0,.87);text-decoration:underline;text-decoration-color:rgba(0,0,0,.24);text-underline-offset:3px;cursor:pointer}
+#egAg .ep-lk{border:0!important;color:rgba(0,0,0,.87);text-decoration:underline;text-decoration-color:rgba(0,0,0,.24);text-underline-offset:3px;cursor:pointer}
 #egAg .ep-lk:hover{color:#00695c}
 #egAg .ep-r .ag-chip{margin:0}
 #egAg .ep-r .ag-mono{font-size:13px;letter-spacing:.5px}
@@ -14336,6 +14336,12 @@ html.eg-agon #egAg{display:flex}
 #egAg .ep-card .ag-t .r:last-child>span{border-bottom:0}
 #egAg .ep-un{gap:8px}
 #egAg .ep-un .mat-icon{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.38)}
+
+/* fx243: application title "agent: application" */
+#egAg .ag-title .ag-tpre{color:rgba(0,0,0,.54);cursor:pointer;text-decoration:none;border:0!important;margin-right:6px}
+#egAg .ag-title .ag-tpre:hover{color:#00695c}
+#egAg .ag-title .ag-tbadge{align-self:center;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px 0 8px;border-radius:12px;font:500 12px/16px Roboto,sans-serif;letter-spacing:.2px;margin-left:4px}
+#egAg .ag-title .ag-tbadge .mat-icon{font-size:16px;width:16px;height:16px;color:inherit}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14386,7 +14392,7 @@ html.eg-agon #egAg{display:flex}
   function head(crumbs,title,sub,dot,cp){var back=crumbs.length>0; /* fx228: the header of the Edges pages — back arrow, crumb, title */
     return '<div class="ag-hd'+(back?' sub':' top')+'">'+(back?'<span class="ag-back" role="button" tabindex="0" title="Back" data-agnav="'+crumbs[crumbs.length-1][1]+'">'+mi("arrow_back")+'</span>':'')+
       '<div class="ag-col">'+(back?'<span class="ag-crumb">'+crumbs.map(function(c,i){return (i?mi("chevron_right"):"")+'<a data-agnav="'+c[1]+'">'+esc(c[0])+'</a>'}).join("")+'</span>':'')+
-      '<span class="ag-title">'+esc(title)+(sub?'<span class="c">'+esc(sub)+'</span>':'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+(cp?'<span class="ag-tcp" role="button" data-agact="'+cp[0]+'" title="'+cp[1]+'">'+mi("content_copy")+'<span>Copy ID</span></span>':'')+'</span></div><div class="ag-right"></div></div>'}
+      '<span class="ag-title">'+(typeof title==="object"?'<a class="ag-tpre" data-agnav="'+title[2]+'">'+esc(title[0])+':</a>'+esc(title[1]):esc(title))+(sub?(typeof sub==="object"?'<span class="ag-tbadge ag-tch '+TCH[sub.t][1]+'">'+mi({Edge:"router",Gateway:"device_hub",Generic:"layers"}[sub.t])+sub.t+'</span>':'<span class="c">'+esc(sub)+'</span>'):'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+(cp?'<span class="ag-tcp" role="button" data-agact="'+cp[0]+'" title="'+cp[1]+'">'+mi("content_copy")+'<span>Copy ID</span></span>':'')+'</span></div><div class="ag-right"></div></div>'}
   function tabs(L,cur,cls){return '<div class="'+(cls||"ag-tabs")+'">'+L.map(function(t){return '<span class="ag-tab'+(t[0]===cur?' on':'')+'" data-'+(cls?"agdt":"agtab")+'="'+t[0]+'">'+(t[2]?mi(t[2]):"")+'<span>'+t[1]+'</span></span>'}).join("")+'</div>'}
   function strip(A,ap){var m=metrics((A?A.n:"")+(ap?ap.n:""),!!ap),off=A&&!A.on,h='<div class="ag-strip">';
     if(!ap)h+='<span class="ag-mc ag-img"><span class="main">'+mi("inventory_2")+'<span class="k">Image</span><span class="tag">'+(A.fresh?"not reported":"tb-remote-agent:"+A.img)+'</span></span>'+(A.upg?'<span class="seg up" role="button" data-agact="agup" title="Upgrade the agent to '+A.upg+'">'+mi("arrow_upward")+'Upgrade to '+A.upg+'</span>':'<span class="seg ok">'+mi("check_circle_outline")+'Up to date</span>')+'</span>';
@@ -14494,7 +14500,7 @@ html.eg-agon #egAg{display:flex}
     else if(t==="events"){var L=evData(A,ap);b='<div class="ag-card"><div class="ag-ch"><span class="t">Events</span><span class="sp"></span>'+ib("filter_list","Filter")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+evGrid(L,false)+foot(L.length)+'</div>'}
     else if(t==="attr")b='<div class="ag-card"><div class="ag-ch"><span class="t">Server attributes</span><span class="sp"></span>'+ib("add","Add")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid([["appType",ap.t,dt(A.h,9)],["composeProject",uid(ap.n).slice(0,12).replace(/-/g,""),dt(A.h+6,9)],["origin",ap.origin,dt(A.h+4,9)],["templateVersion",ap.tpl||"—",dt(A.h+3,9)]],"Attributes")+foot(4)+'</div>';
     else b='<div class="ag-card"><div class="ag-ch"><span class="t">Latest telemetry</span><span class="sp"></span>'+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid(A.on?[["cpuUsage",metrics(A.n+ap.n,1).cpu,dt(A.h,0)],["memoryUsage",metrics(A.n+ap.n,1).mem,dt(A.h,0)],["volumesSize",metrics(A.n+ap.n,1).vol,dt(A.h,0)]]:[],"Telemetry")+foot(A.on?3:0)+'</div>';
-    return head([["Agents","list"],[A.n,"agent"]],ap.n,ap.t,"",["cpappid","Copy application ID"])+tabs([["ov","Overview"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"]],t,"ag-tabs")+
+    return head([["Agents","list"]],[A.n,ap.n,"agent"],{t:ap.t},"",["cpappid","Copy application ID"])+tabs([["ov","Overview"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"]],t,"ag-tabs")+
       '<div class="ag-body">'+(t==="details"?'<div class="ag-dcard"><div class="ag-db">'+b+'</div></div>':b)+'</div>'}
   /* fx235: application Overview in the style of the edge page — resources, units and configuration on the left; status, actions and General on the right */
   function appOverview(A,ap){var X=S(),on=A.on&&ap.st==="Running",m=metrics(A.n+ap.n,1),nx=ap.next&&ap.t!=="Generic",U=A.on?units(A,ap):[],tc=TCH[ap.t];
