@@ -14502,6 +14502,15 @@ html body .eg-genacts .eg-ga.eg-ga.eg-ga.eg-ga{border-radius:8px!important}
 /* fx259: agent → application title separated by a chevron */
 #egAg .ag-tsep{display:inline-flex;align-items:center;margin:0 -6px;color:rgba(0,0,0,.38)}
 #egAg .ag-tsep .mat-icon{font-size:20px;width:20px;height:20px}
+
+/* fx260: links in agent tables are neutral, like elsewhere (not blue) */
+#egAg .ag-lk{color:rgba(0,0,0,.87)!important;text-decoration:underline;text-decoration-color:rgba(0,0,0,.24);text-underline-offset:3px}
+#egAg .ag-lk:hover{color:#00695c!important;text-decoration-color:currentColor}
+
+/* fx260: Upgrade in the "available" banner is the primary CTA */
+html body .eg-upban .eg-upbtn.eg-upbtn,#egAg .ep-upban .eg-upbtn.eg-upbtn{background:#00695c;color:#fff;border-radius:8px}
+html body .eg-upban .eg-upbtn.eg-upbtn:hover,#egAg .ep-upban .eg-upbtn.eg-upbtn:hover{background:#005c50}
+html body .eg-upban .eg-upbtn.eg-upbtn .mat-icon,#egAg .ep-upban .eg-upbtn.eg-upbtn .mat-icon{color:#fff}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14567,7 +14576,7 @@ html body .eg-genacts .eg-ga.eg-ga.eg-ga.eg-ga{border-radius:8px!important}
   function ib(ic,title,attr){return '<span class="ag-ib" role="button" title="'+title+'" '+(attr||"")+'>'+mi(ic)+'</span>'}
   var SRT=mi("arrow_downward"),SRTU=mi("arrow_upward");
   function st(on){return on?'<span class="ag-st on"><i></i>Online</span>':'<span class="ag-st off"><i></i>Offline</span>'}
-  function evRows(L,withApp){return L.map(function(e){var pend=e.ss==="Not started";return '<div class="r'+(pend?' pend':'')+'">'+(withApp?'<span><span class="ag-lk" data-agevapp="'+esc(e.app)+'">'+esc(e.app)+'</span></span>':'')+'<span>'+e.a+'</span><span>'+e.ss+'</span><span>'+(e.ps?(e.ps==="Success"?'<span class="ag-st on">'+mi("check_circle")+'Success</span>':'<span class="ag-st" style="color:#d12730">'+mi("error")+'Error</span>'):'')+'</span><span>'+e.ct+'</span><span>'+e.ut+'</span><span class="acts">'+(pend?ib("cancel","Cancel event"):(e.ps==="Error"?ib("info_outline","Show error"):''))+'</span></div>'})}
+  function evRows(L,withApp){return L.map(function(e){var pend=e.ss==="Not started";return '<div class="r'+(pend?' pend':'')+'">'+(withApp?'<span><span class="ag-lk" data-agevapp="'+esc(e.app)+'">'+esc(e.app)+'</span></span>':'')+'<span>'+e.a+'</span><span>'+e.ss+'</span><span>'+(e.ps?(e.ps==="Success"?'<span class="eg-sttxt ok"><i aria-hidden="true"></i>Success</span>':'<span class="eg-sttxt err"><i aria-hidden="true"></i>Error</span>'):'')+'</span><span>'+e.ct+'</span><span>'+e.ut+'</span><span class="acts">'+(pend?ib("cancel","Cancel event"):(e.ps==="Error"?ib("info_outline","Show error"):''))+'</span></div>'})}
   function evGrid(L,withApp){return grid((withApp?"minmax(150px,1.2fr) ":"")+"minmax(100px,.8fr) minmax(110px,.9fr) minmax(130px,1fr) 170px 170px 64px",(withApp?["Application"]:[]).concat(["Action","Execution","Execution status",["Created "+SRT],"Updated",""]),evRows(L,withApp),"No events found")}
   function evData(A,ap){var L=events(A,ap).map(function(e){return {a:e.a,app:e.app,ss:e.ss==="Started"?"Finished":"Failed",ps:e.ps,ct:e.ct,ut:e.ut}});
     if(A.fresh||!A.on){L=(ap?[ap]:A.apps).slice(0,1).map(function(x){return {a:"Install",app:x.n,ss:"Not started",ps:"",ct:dt(A.h,0),ut:dt(A.h,0)}})}return L}
