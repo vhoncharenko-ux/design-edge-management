@@ -14302,6 +14302,11 @@ html.eg-agon #egAg{display:flex}
 #egAg .ep-fade{position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;background:linear-gradient(rgba(255,255,255,0),#fff 70%)}
 #egAg .ep-hint{display:flex;align-items:flex-start;gap:6px;margin:-4px 16px 6px;font:400 12px/16px Roboto,sans-serif;color:#e8710a}
 #egAg .ep-hint .mat-icon{font-size:16px;width:16px;height:16px;color:#e8710a;flex:none}
+
+/* fx236: Copy ID next to the name */
+#egAg .ag-tcp{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;align-self:center;color:rgba(0,0,0,.54);cursor:pointer;margin-left:-4px}
+#egAg .ag-tcp:hover{background:rgba(0,0,0,.04);color:rgba(0,0,0,.87)}
+#egAg .ag-tcp .mat-icon{font-size:18px;width:18px;height:18px}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14349,10 +14354,10 @@ html.eg-agon #egAg{display:flex}
   var ORI={"Installed":["file_download","#1565c0"],"Discovered":["podcasts","#326c57"],"Auto-provisioned":["settings_suggest","#6a1b9a"]};
   var UST={running:["check_circle","#2e7d32"],exited:["cancel","#c62828"],restarting:["autorenew","#f57c00"]};
   function bc(items){return '<div class="ag-bc">'+items.map(function(it,i){var last=i===items.length-1;return (i?'<span class="dv">&gt;</span>':'')+(last?'<span class="cur">'+esc(it[0])+'</span>':'<a data-agnav="'+it[1]+'">'+esc(it[0])+'</a>')}).join("")+'</div>'}
-  function head(crumbs,title,sub,dot){var back=crumbs.length>0; /* fx228: the header of the Edges pages — back arrow, crumb, title */
+  function head(crumbs,title,sub,dot,cp){var back=crumbs.length>0; /* fx228: the header of the Edges pages — back arrow, crumb, title */
     return '<div class="ag-hd'+(back?' sub':' top')+'">'+(back?'<span class="ag-back" role="button" tabindex="0" title="Back" data-agnav="'+crumbs[crumbs.length-1][1]+'">'+mi("arrow_back")+'</span>':'')+
       '<div class="ag-col">'+(back?'<span class="ag-crumb">'+crumbs.map(function(c,i){return (i?mi("chevron_right"):"")+'<a data-agnav="'+c[1]+'">'+esc(c[0])+'</a>'}).join("")+'</span>':'')+
-      '<span class="ag-title">'+esc(title)+(sub?'<span class="c">'+esc(sub)+'</span>':'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+'</span></div><div class="ag-right"></div></div>'}
+      '<span class="ag-title">'+esc(title)+(sub?'<span class="c">'+esc(sub)+'</span>':'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+(cp?'<span class="ag-tcp" role="button" data-agact="'+cp[0]+'" title="'+cp[1]+'">'+mi("content_copy")+'</span>':'')+'</span></div><div class="ag-right"></div></div>'}
   function tabs(L,cur,cls){return '<div class="'+(cls||"ag-tabs")+'">'+L.map(function(t){return '<span class="ag-tab'+(t[0]===cur?' on':'')+'" data-'+(cls?"agdt":"agtab")+'="'+t[0]+'">'+(t[2]?mi(t[2]):"")+'<span>'+t[1]+'</span></span>'}).join("")+'</div>'}
   function strip(A,ap){var m=metrics((A?A.n:"")+(ap?ap.n:""),!!ap),off=A&&!A.on,h='<div class="ag-strip">';
     if(!ap)h+='<span class="ag-mc ag-img"><span class="main">'+mi("inventory_2")+'<span class="k">Image</span><span class="tag">'+(A.fresh?"not reported":"tb-remote-agent:"+A.img)+'</span></span>'+(A.upg?'<span class="seg up" role="button" data-agact="agup" title="Upgrade the agent to '+A.upg+'">'+mi("arrow_upward")+'Upgrade to '+A.upg+'</span>':'<span class="seg ok">'+mi("check_circle_outline")+'Up to date</span>')+'</span>';
@@ -14407,7 +14412,7 @@ html.eg-agon #egAg{display:flex}
     else if(tab==="attr")b='<div class="ag-body">'+card("Server attributes",ib("add","Add")+ib("refresh","Refresh")+ib("search","Search"),kvGrid(A.fresh?[]:[["active",String(A.on),dt(A.h,0)],["agentVersion",A.img,dt(A.h+5,1)],["dockerVersion","27.3.1",dt(A.h+11,4)],["hostOs","Ubuntu 24.04.1 LTS",dt(A.h+9,4)]],"Attributes"),A.fresh?0:4)+'</div>';
     else if(tab==="tel")b='<div class="ag-body">'+card("Latest telemetry",ib("refresh","Refresh")+ib("search","Search"),kvGrid(A.on?[["cpuUsage",metrics(A.n).cpu,dt(A.h,0)],["diskUsage",metrics(A.n).disk,dt(A.h,0)],["memoryUsage",metrics(A.n).mem,dt(A.h,0)]]:[],"Telemetry"),A.on?3:0)+'</div>';
     else b='<div class="ag-body">'+card({alarms:"Alarms",audit:"Audit logs"}[tab],"",'<div class="ag-tw"><div class="ag-empty">No '+{alarms:"alarms",audit:"audit logs"}[tab]+' found</div></div>',0)+'</div>';
-    return head([["Agents","list"]],A.n,"",A.on&&!A.fresh?"on":"off")+tabs([["ov","Overview"],["apps","Applications"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"],["alarms","Alarms"],["audit","Audit logs"]],tab)+b}
+    return head([["Agents","list"]],A.n,"",A.on&&!A.fresh?"on":"off",["cpid","Copy agent ID"])+tabs([["ov","Overview"],["apps","Applications"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"],["alarms","Alarms"],["audit","Audit logs"]],tab)+b}
   /* fx230: agent Overview in the style of the edge page — resources + applications on the left, actions / General / Connection on the right */
   function spark(seed,on,col){var h=hh(seed),p=[],n=48;for(var i=0;i<n;i++){var v=.45+.25*Math.sin((i+h%17)/5)+.12*Math.sin((i*7+h%11)/3)+((h>>(i%20))&3)*.03;p.push(v)}
     var W=300,H=56,pts=p.map(function(v,i){return (i/(n-1)*W).toFixed(1)+","+(H-v*H*.9).toFixed(1)}).join(" ");
@@ -14432,7 +14437,7 @@ html.eg-agon #egAg{display:flex}
     var key=A.key||uid(A.n+"k"),sec=A.sec||uid(A.n+"s").replace(/-/g,"").slice(0,20);
     function secRow(l,v,k){var open=!!rv[k];return '<div class="ep-r"><span class="l">'+l+'</span><span class="v"><span class="ag-mono">'+(open?esc(v):"••••••••••••••••")+'</span></span><span class="ag-ib sm" role="button" data-agrev="'+k+'" title="'+(open?"Hide":"Show")+'">'+mi(open?"visibility_off":"visibility")+'</span><span class="ag-ib sm" role="button" data-agact="'+(k==="key"?"cpkey":"cpsec")+'" title="Copy">'+mi("content_copy")+'</span></div>'}
     var side='<div class="ep-side">'+(A.upg?'<div class="ep-upban">'+mi("new_releases")+'<div class="t"><b>New version available</b><span>tb-remote-agent:'+esc(A.upg)+'</span></div><span class="eg-upbtn" role="button" data-agact="agup">'+mi("arrow_upward")+'<span>Upgrade</span></span></div>':'')+
-      '<div class="ep-sc"><div class="ep-acts"><span class="ep-ga'+(A.fresh?' fill':' pri')+'" role="button" data-agact="instr">'+mi("terminal")+'<span>Install instructions</span></span><span class="ep-ga" role="button" data-agact="cpid">'+mi("content_copy")+'<span>Copy ID</span></span><span class="ep-ga icon" role="button" data-agact="agmore" title="More actions">'+mi("more_vert")+'</span></div>'+
+      '<div class="ep-sc"><div class="ep-acts"><span class="ep-ga'+(A.fresh?' fill':' pri')+'" role="button" data-agact="instr">'+mi("terminal")+'<span>Install instructions</span></span><span class="ep-ga icon" role="button" data-agact="agmore" title="More actions">'+mi("more_vert")+'</span></div>'+
       '<div class="ep-fc"><div class="ep-ft">General<span class="sp"></span>'+ib("edit","Edit",'data-agact="edit"')+'</div>'+
         '<div class="ep-r"><span class="l">Name</span><span class="v">'+esc(A.n)+'</span></div>'+
         '<div class="ep-r"><span class="l">Status</span><span class="v"><span class="ep-pill '+(on?'on':'off')+'">'+(on?'Online':A.fresh?'Not connected yet':'Offline')+'</span></span></div>'+
@@ -14460,7 +14465,7 @@ html.eg-agon #egAg{display:flex}
     else if(t==="events"){var L=evData(A,ap);b='<div class="ag-card"><div class="ag-ch"><span class="t">Events</span><span class="sp"></span>'+ib("filter_list","Filter")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+evGrid(L,false)+foot(L.length)+'</div>'}
     else if(t==="attr")b='<div class="ag-card"><div class="ag-ch"><span class="t">Server attributes</span><span class="sp"></span>'+ib("add","Add")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid([],"Attributes")+foot(0)+'</div>';
     else b='<div class="ag-card"><div class="ag-ch"><span class="t">Latest telemetry</span><span class="sp"></span>'+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid(A.on?[["cpuUsage",metrics(A.n+ap.n,1).cpu,dt(A.h,0)],["memoryUsage",metrics(A.n+ap.n,1).mem,dt(A.h,0)],["volumesSize",metrics(A.n+ap.n,1).vol,dt(A.h,0)]]:[],"Telemetry")+foot(A.on?3:0)+'</div>';
-    return head([["Agents","list"],[A.n,"agent"]],ap.n,ap.t)+tabs([["ov","Overview"],["units","Units"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"]],t,"ag-tabs")+
+    return head([["Agents","list"],[A.n,"agent"]],ap.n,ap.t,"",["cpappid","Copy application ID"])+tabs([["ov","Overview"],["units","Units"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"]],t,"ag-tabs")+
       '<div class="ag-body">'+(t==="details"?'<div class="ag-dcard"><div class="ag-db">'+b+'</div></div>':b)+'</div>'}
   /* fx235: application Overview in the style of the edge page — resources, units and configuration on the left; status, actions and General on the right */
   function appOverview(A,ap){var X=S(),on=A.on&&ap.st==="Running",m=metrics(A.n+ap.n,1),nx=ap.next&&ap.t!=="Generic",U=A.on?units(A,ap):[],tc=TCH[ap.t];
@@ -14473,7 +14478,7 @@ html.eg-agon #egAg{display:flex}
         :'<div class="ep-empty">'+mi("inventory_2")+'<b>No units reported</b><span>The agent reports containers, volumes and networks once it is online.</span></div>')+'</div>';
     var cfg='<div class="ep-card"><div class="ep-ch"><span class="t">Docker Compose configuration</span><span class="sp"></span><span class="ep-tb" role="button" data-appact="update">'+mi("sync_alt")+'Update</span></div><div class="ep-cfg'+(X.cfgOpen?' open':'')+'">'+compose(ap)+(X.cfgOpen?'':'<div class="ep-fade"><span class="ep-tb" role="button" data-agact="cfgmore">'+mi("expand_more")+'Show all</span></div>')+'</div></div>';
     var side='<div class="ep-side">'+(nx?'<div class="ep-upban">'+mi("new_releases")+'<div class="t"><b>Upgrade available</b><span>'+(ap.t==="Edge"?"ThingsBoard Edge ":"")+esc(ap.next)+'</span></div><span class="eg-upbtn" role="button" data-appact="upgrade">'+mi("arrow_upward")+'<span>Upgrade</span></span></div>':'')+
-      '<div class="ep-sc"><div class="ep-acts"><span class="ep-ga" role="button" data-appact="update">'+mi("sync_alt")+'<span>Update</span></span><span class="ep-ga" role="button" data-appact="restart">'+mi("restart_alt")+'<span>Restart</span></span><span class="ep-ga" role="button" data-agact="cpappid">'+mi("content_copy")+'<span>Copy ID</span></span><span class="ep-ga icon" role="button" data-agact="appmore" title="More actions">'+mi("more_vert")+'</span></div>'+
+      '<div class="ep-sc"><div class="ep-acts"><span class="ep-ga" role="button" data-appact="update">'+mi("sync_alt")+'<span>Update</span></span><span class="ep-ga" role="button" data-appact="restart">'+mi("restart_alt")+'<span>Restart</span></span><span class="ep-ga icon" role="button" data-agact="appmore" title="More actions">'+mi("more_vert")+'</span></div>'+
       '<div class="ep-fc"><div class="ep-ft">General<span class="sp"></span>'+ib("edit","Edit",'data-agact="edit"')+'</div>'+
         '<div class="ep-r"><span class="l">Name</span><span class="v">'+esc(ap.n)+'</span></div>'+
         '<div class="ep-r"><span class="l">Status</span><span class="v"><span class="ep-pill '+(on?'on':'off')+'">'+(on?'Running':A.on?'Stopped':'Agent offline')+'</span></span></div>'+
