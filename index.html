@@ -14498,6 +14498,10 @@ html body .eg-genacts .eg-ga.eg-ga.eg-ga.eg-ga{border-radius:8px!important}
 #egAg .ag-tch.ag-tb2,#egAg .ag-tch.ag-tb2.gw,#egAg .ag-tch.ag-tb2.gen{background:none!important;color:rgba(0,0,0,.87)!important;padding:0!important;height:auto;gap:6px;font:400 14px/20px Roboto,sans-serif;letter-spacing:normal}
 #egAg .ag-t .ag-tch.ag-tb2,#egAg .ep-app .ag-tch.ag-tb2{font-size:inherit}
 #egAg .ag-tch.ag-tb2 .mat-icon{color:rgba(0,0,0,.54)!important;font-size:18px;width:18px;height:18px}
+
+/* fx259: agent → application title separated by a chevron */
+#egAg .ag-tsep{display:inline-flex;align-items:center;margin:0 -6px;color:rgba(0,0,0,.38)}
+#egAg .ag-tsep .mat-icon{font-size:20px;width:20px;height:20px}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14550,7 +14554,7 @@ html body .eg-genacts .eg-ga.eg-ga.eg-ga.eg-ga{border-radius:8px!important}
   function head(crumbs,title,sub,dot,cp,bk){var back=crumbs.length>0; /* fx228: the header of the Edges pages — back arrow, crumb, title */
     return '<div class="ag-hd'+(back?' sub':' top')+'">'+(back?'<span class="ag-back" role="button" tabindex="0" title="Back" data-agnav="'+(bk||crumbs[crumbs.length-1][1])+'">'+mi("arrow_back")+'</span>':'')+
       '<div class="ag-col">'+(back?'<span class="ag-crumb">'+crumbs.map(function(c,i){return (i?mi("chevron_right"):"")+'<a data-agnav="'+c[1]+'">'+esc(c[0])+'</a>'}).join("")+'</span>':'')+
-      '<span class="ag-title">'+(typeof title==="object"?'<a class="ag-tpre" data-agnav="'+title[2]+'">'+esc(title[0])+':</a>'+esc(title[1]):esc(title))+(sub?(typeof sub==="object"?'<span class="ag-tbadge ag-tch '+TCH[sub.t][1]+'">'+mi({Edge:"router",Gateway:"lan",Generic:"layers"}[sub.t])+sub.t+'</span>':'<span class="c">'+esc(sub)+'</span>'):'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+(cp?'<span class="ag-tcp" role="button" data-agact="'+cp[0]+'" title="'+cp[1]+'">'+mi("content_copy")+'<span>Copy ID</span></span>':'')+'</span></div><div class="ag-right"></div></div>'}
+      '<span class="ag-title">'+(typeof title==="object"?'<a class="ag-tpre" data-agnav="'+title[2]+'">'+esc(title[0])+'</a><span class="ag-tsep">'+mi("chevron_right")+'</span>'+esc(title[1]):esc(title))+(sub?(typeof sub==="object"?'<span class="ag-tbadge ag-tch '+TCH[sub.t][1]+'">'+mi({Edge:"router",Gateway:"lan",Generic:"layers"}[sub.t])+sub.t+'</span>':'<span class="c">'+esc(sub)+'</span>'):'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+(cp?'<span class="ag-tcp" role="button" data-agact="'+cp[0]+'" title="'+cp[1]+'">'+mi("content_copy")+'<span>Copy ID</span></span>':'')+'</span></div><div class="ag-right"></div></div>'}
   function tabs(L,cur,cls){return '<div class="'+(cls||"ag-tabs")+'">'+L.map(function(t){return '<span class="ag-tab'+(t[0]===cur?' on':'')+'" data-'+(cls?"agdt":"agtab")+'="'+t[0]+'">'+(t[2]?mi(t[2]):"")+'<span>'+t[1]+'</span></span>'}).join("")+'</div>'}
   function strip(A,ap){var m=metrics((A?A.n:"")+(ap?ap.n:""),!!ap),off=A&&!A.on,h='<div class="ag-strip">';
     if(!ap)h+='<span class="ag-mc ag-img"><span class="main">'+mi("inventory_2")+'<span class="k">Image</span><span class="tag">'+(A.fresh?"not reported":"tb-remote-agent:"+A.img)+'</span></span>'+(A.upg?'<span class="seg up" role="button" data-agact="agup" title="Upgrade the agent to '+A.upg+'">'+mi("arrow_upward")+'Upgrade to '+A.upg+'</span>':'<span class="seg ok">'+mi("check_circle_outline")+'Up to date</span>')+'</span>';
