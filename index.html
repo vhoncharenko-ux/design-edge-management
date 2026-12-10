@@ -14218,7 +14218,7 @@ html.eg-agon #egAg{display:flex}
 #egAg .ep-m svg.sp{display:block;width:100%;height:56px}
 #egAg .ep-m .sp.off{height:56px;display:flex;align-items:center;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.38);border-top:1px dashed rgba(0,0,0,.12)}
 #egAg .ep-apps{display:flex;flex-direction:column}
-#egAg .ep-app.ep-apph{min-height:48px;font:500 14px/22px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egAg .ep-app.ep-apph{min-height:40px;font:500 14px/22px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 /* fx255: application rows open the application page — hover and pointer back */
 #egAg .ep-app[data-agapp]{cursor:pointer}
 #egAg .ep-app[data-agapp]:hover{background:#f5f5f5}
@@ -14476,6 +14476,28 @@ html body .eg-genacts .eg-ga.pri.pri.pri,html body .eg-ga.pri.pri.pri,#egAg .ep-
 html body .eg-genacts .eg-ga.pri.pri.pri .mat-icon,html body .eg-ga.pri.pri.pri .mat-icon,#egAg .ep-ga.pri.pri .mat-icon{color:#fff!important}
 html body .eg-genacts .eg-ga.pri.pri.pri:hover,html body .eg-ga.pri.pri.pri:hover,#egAg .ep-ga.pri.pri:hover{background:rgb(0,92,80)!important}
 html body .eg-genacts .eg-ga.pri.pri.pri{--ga:#fff}
+
+/* fx257: Edges table aligned to Agents — checkbox 17px from the edge, toolbar gaps; action buttons keep 8px corners */
+#egTable mat-row mat-cell.mat-column-select,#egTable mat-header-row mat-header-cell.mat-column-select{padding-left:5px!important;padding-right:7px!important;box-sizing:content-box!important}
+.mat-toolbar-tools .title-container #egFilterBtn.mdc-button{margin-left:12px!important}
+.mat-toolbar-tools .title-container #egLagSw.eg-lagsw{margin-left:6px!important}
+html body .eg-genacts .eg-ga.eg-ga.eg-ga.eg-ga{border-radius:8px!important}
+
+/* fx258: statuses as pills (same as the Edges/Agents lists); type as plain icon + text */
+#egAg .eg-sttxt{font-size:14px;line-height:20px}
+#egAg .eg-sttxt.err{color:#d12730;background:rgba(209,39,48,.08)}
+#egAg .eg-sttxt.err i{background:#d12730}
+#egAg .eg-sttxt.warn{color:#b26500;background:rgba(178,101,0,.08)}
+#egAg .eg-sttxt.warn i{background:#b26500}
+#egAg .ep-pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;font:500 14px/20px Roboto,sans-serif;box-sizing:border-box}
+#egAg .ep-pill::before{content:"";width:7px;height:7px;border-radius:50%;box-sizing:border-box;flex:none}
+#egAg .ep-pill.on{background:rgba(25,128,56,.08);color:#198038}
+#egAg .ep-pill.on::before{background:#198038}
+#egAg .ep-pill.off{background:rgba(0,0,0,.08);color:rgba(0,0,0,.54)}
+#egAg .ep-pill.off::before{border:1.5px solid rgba(0,0,0,.54)}
+#egAg .ag-tch.ag-tb2,#egAg .ag-tch.ag-tb2.gw,#egAg .ag-tch.ag-tb2.gen{background:none!important;color:rgba(0,0,0,.87)!important;padding:0!important;height:auto;gap:6px;font:400 14px/20px Roboto,sans-serif;letter-spacing:normal}
+#egAg .ag-t .ag-tch.ag-tb2,#egAg .ep-app .ag-tch.ag-tb2{font-size:inherit}
+#egAg .ag-tch.ag-tb2 .mat-icon{color:rgba(0,0,0,.54)!important;font-size:18px;width:18px;height:18px}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14517,6 +14539,7 @@ html body .eg-genacts .eg-ga.pri.pri.pri{--ga:#fff}
   function metrics(seed,app){var h=hh(seed);return {cpu:(app?2+h%9:6+h%23)+"%",mem:app?((180+h%600)+" MB"):((1+h%5)+"."+(h%10)+" GB / 8 GB"),disk:app?"":(28+h%40)+"%",vol:(app?(0.2+(h%30)/10):(1.4+(h%40)/10)).toFixed(1)+" GB"}}
   function cmd(A){return 'docker run -d \\\n  --name=tb-agent \\\n  --restart=always \\\n  -v /var/run/docker.sock:/var/run/docker.sock:ro \\\n  -v tb-agent-data:/root/.tb-agent \\\n  -e TB_SERVER_ADDR=thingsboard.cloud:7070 \\\n  -e TB_AGENT_ROUTING_KEY='+(A.key||"9e7ef7f9-5e01-222c-9ee0-9e1e7adf101a")+' \\\n  -e TB_AGENT_ROUTING_SECRET='+(A.sec||"w58fknlxhejj5dj382cq")+' \\\n  thingsboard/tb-remote-agent:1.0.4'}
 
+  function upill(k){var c={running:"ok",exited:"err",restarting:"warn"}[k]||"off";return '<span class="eg-sttxt '+c+'"><i aria-hidden="true"></i>'+cap(k)+'</span>'}
   function tbadge(t){var c=TCH[t]||["",""];return '<span class="ag-tch ag-tb2 '+c[1]+'">'+mi({Edge:"router",Gateway:"lan",Generic:"layers"}[t]||"layers")+t+'</span>'}
   function uid(t){var h=hh(t),s="";for(var i=0;i<32;i++)s+="0123456789abcdef"[(h>>>(i%28))+i*7&15];return s.slice(0,8)+"-"+s.slice(8,12)+"-11f1-"+s.slice(16,20)+"-"+s.slice(20,32)}
   /* ---------- pieces ---------- */
@@ -14602,7 +14625,7 @@ html body .eg-genacts .eg-ga.pri.pri.pri{--ga:#fff}
     var qa='<div class="ep-sc eh-qa"><div class="ep-acts"><span class="ep-ga fill" role="button" data-hact="addedge">'+mi("add")+'<span>Add edge</span></span><span class="ep-ga" role="button" data-agact="addag">'+mi("add")+'<span>Add agent</span></span></div></div>';
     return head([],"Overview")+'<div class="ag-body"><div class="ep-grid"><div class="ep-main">'+kpi+att+'</div><div class="ep-side">'+qa+ver+'</div></div></div>'}
   /* ---------- agent: Applications / Events ---------- */
-  function vAgent(){var X=S(),A=agBy(X.ag);if(!A){X.v="list";return vList()}var tab=X.tab||"ov",b="";
+  function vAgent(){var X=S(),A=agBy(X.ag);if(!A){X.v="list";return vList()}if(X.tab==="apps")X.tab="ov";var tab=X.tab||"ov",b="";
     if(tab==="ov")b='<div class="ag-body">'+overview(A)+'</div>';
     else if(tab==="apps"){var rows=A.apps.map(function(ap){var o=ORI[ap.origin]||["help_outline","#616161"],tc=TCH[ap.t];
         return '<div class="r click" data-agapp="'+esc(ap.n)+'"><span>'+esc(ap.n)+'</span><span>'+tbadge(ap.t)+'</span><span>'+(ap.prof?'<span class="ag-lk" data-agprof="1">'+(ap.t==="Edge"?"Edge "+esc(ap.tpl):ap.t==="Gateway"?"Gateway "+esc(ap.tpl):esc(ap.prof))+'</span>':'')+'</span><span>'+(ap.tpl?esc(ap.tpl):'')+'</span>'+
@@ -14614,7 +14637,7 @@ html body .eg-genacts .eg-ga.pri.pri.pri{--ga:#fff}
     else if(tab==="attr")b='<div class="ag-body">'+card("Server attributes",ib("add","Add")+ib("refresh","Refresh")+ib("search","Search"),kvGrid(A.fresh?[]:[["active",String(A.on),dt(A.h,0)],["agentVersion",A.img,dt(A.h+5,1)],["dockerVersion","27.3.1",dt(A.h+11,4)],["hostOs","Ubuntu 24.04.1 LTS",dt(A.h+9,4)]],"Attributes"),A.fresh?0:4)+'</div>';
     else if(tab==="tel")b='<div class="ag-body">'+card("Latest telemetry",ib("refresh","Refresh")+ib("search","Search"),kvGrid(A.on?[["cpuUsage",metrics(A.n).cpu,dt(A.h,0)],["diskUsage",metrics(A.n).disk,dt(A.h,0)],["memoryUsage",metrics(A.n).mem,dt(A.h,0)]]:[],"Telemetry"),A.on?3:0)+'</div>';
     else b='<div class="ag-body">'+card({alarms:"Alarms",audit:"Audit logs"}[tab],"",'<div class="ag-tw"><div class="ag-empty">No '+{alarms:"alarms",audit:"audit logs"}[tab]+' found</div></div>',0)+'</div>';
-    return head([["Agents","list"]],A.n,"",A.on&&!A.fresh?"on":"off",["cpid","Copy agent ID"])+tabs([["ov","Overview"],["apps","Applications"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"],["alarms","Alarms"],["audit","Audit logs"]],tab)+b}
+    return head([["Agents","list"]],A.n,"",A.on&&!A.fresh?"on":"off",["cpid","Copy agent ID"])+tabs([["ov","Overview"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"],["alarms","Alarms"],["audit","Audit logs"]],tab)+b}
   /* fx230: agent Overview in the style of the edge page — resources + applications on the left, actions / General / Connection on the right */
   function spark(seed,on,col){var h=hh(seed),p=[],n=48;for(var i=0;i<n;i++){var v=.45+.25*Math.sin((i+h%17)/5)+.12*Math.sin((i*7+h%11)/3)+((h>>(i%20))&3)*.03;p.push(v)}
     var W=300,H=56,pts=p.map(function(v,i){return (i/(n-1)*W).toFixed(1)+","+(H-v*H*.9).toFixed(1)}).join(" ");
@@ -14634,7 +14657,7 @@ html body .eg-genacts .eg-ga.pri.pri.pri{--ga:#fff}
     var res='<div class="ep-card"><div class="ep-ch"><span class="t">Resources</span><span class="sp"></span>'+(on?'<span class="ep-tb" role="button" data-agact="charts">'+mi("show_chart")+'Show charts</span>':'<span class="ep-offn">'+mi("cloud_off")+'No data while the agent is offline</span>')+'</div>'+
       '<div class="ep-res">'+[["CPU",m.cpu,"memory"],["Memory",m.mem.split(" / ")[0]+(m.mem.indexOf(" / ")>0?'<span class="of"> of '+m.mem.split(" / ")[1]+'</span>':""),"developer_board"],["Disk",m.disk,"storage"],["Volumes",m.vol,"folder"]].map(function(r){return '<div class="ep-m"><div class="k">'+mi(r[2])+r[0]+'</div><div class="v'+(on?'':' z')+'">'+(on?r[1]:"—")+'</div>'+'</div>'}).join("")+'</div></div>';
     var apps='<div class="ep-card"><div class="ep-ch"><span class="t">Applications</span><span class="ep-n">'+A.apps.length+'</span><span class="sp"></span><span class="ep-tb" role="button" data-agact="addapp">'+mi("add")+'Add application</span></div>'+
-      (A.apps.length?'<div class="ep-apps"><div class="ep-app ep-apph"><span>Name</span><span>Type</span><span>Status</span><span>Template</span><span>Edge</span><span></span></div>'+A.apps.map(function(ap){var tc=TCH[ap.t],run=ap.st==="Running";return '<div class="ep-app" data-agapp="'+esc(ap.n)+'"><span class="nm">'+esc(ap.n)+'</span><span>'+tbadge(ap.t)+'</span><span class="ag-st '+(run?'on':'off')+'"><i></i>'+(run?'Running':'Stopped')+'</span><span class="tp">'+(ap.tpl?esc(ap.tpl):'<span class="ag-mut">—</span>')+(ap.next&&ap.t!=="Generic"?'<span class="ep-up" title="Upgrade available">'+mi("arrow_upward")+esc(ap.next)+'</span>':'')+'</span><span>'+(ap.edge?'<span class="ag-lk2" data-agact="openedge2" data-edge="'+esc(ap.edge.id)+'">'+mi("router")+esc(ap.edge.n)+'</span>':'<span class="ag-mut">—</span>')+'</span>'+mi("chevron_right")+'</div>'}).join("")+'</div>'
+      (A.apps.length?'<div class="ep-apps"><div class="ep-app ep-apph"><span>Name</span><span>Type</span><span>Status</span><span>Template</span><span>Edge</span><span></span></div>'+A.apps.map(function(ap){var tc=TCH[ap.t],run=ap.st==="Running";return '<div class="ep-app" data-agapp="'+esc(ap.n)+'"><span class="nm">'+esc(ap.n)+'</span><span>'+tbadge(ap.t)+'</span><span><span class="eg-sttxt '+(run?'ok':'off')+'"><i aria-hidden="true"></i>'+(run?'Running':'Stopped')+'</span></span><span class="tp">'+(ap.tpl?esc(ap.tpl):'<span class="ag-mut">—</span>')+(ap.next&&ap.t!=="Generic"?'<span class="ep-up" title="Upgrade available">'+mi("arrow_upward")+esc(ap.next)+'</span>':'')+'</span><span>'+(ap.edge?'<span class="ag-lk2" data-agact="openedge2" data-edge="'+esc(ap.edge.id)+'">'+mi("router")+esc(ap.edge.n)+'</span>':'<span class="ag-mut">—</span>')+'</span>'+mi("chevron_right")+'</div>'}).join("")+'</div>'
         :'<div class="ep-empty">'+mi("apps")+'<b>No applications yet</b><span>'+(on?'Add ThingsBoard Edge, IoT Gateway or any Docker Compose app — the agent installs and keeps it running.':'Start the agent on the target machine, then add an application.')+'</span></div>')+'</div>';
     var key=A.key||uid(A.n+"k"),sec=A.sec||uid(A.n+"s").replace(/-/g,"").slice(0,20);
     function secRow(l,v,k){var open=!!rv[k];return '<div class="ep-r"><span class="l">'+l+'</span><span class="v"><span class="ag-mono">'+(open?esc(v):"••••••••••••••••")+'</span></span><span class="ag-ib sm" role="button" data-agrev="'+k+'" title="'+(open?"Hide":"Show")+'">'+mi(open?"visibility_off":"visibility")+'</span><span class="ag-ib sm" role="button" data-agact="'+(k==="key"?"cpkey":"cpsec")+'" title="Copy">'+mi("content_copy")+'</span></div>'}
@@ -14663,7 +14686,7 @@ html body .eg-genacts .eg-ga.pri.pri.pri{--ga:#fff}
         fld("Template",esc(ap.tpl||""))+(nx?'<div class="ag-hint">'+mi("info")+'Upgrade available: '+esc(ap.next)+'</div>':'')+fld("Project name",uid(ap.n).slice(0,12).replace(/-/g,""))+fld("Origin",ap.origin)+
         '<div class="ag-exp"><div class="hd">Custom arguments'+mi("expand_more")+'</div></div><div class="ag-sec">Docker Compose configuration</div>'+compose(ap)}
     else if(t==="units"){var U=A.on?units(A,ap):[];b='<div class="ag-card"><div class="ag-ch"><span class="t">Units</span><span class="sp"></span>'+ib("filter_list","Filter")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+
-        grid("minmax(160px,1fr) 130px minmax(200px,1.4fr) 140px 64px",["Identifier",["Type "+SRTU],"Image","State",""],U.map(function(u){var s=UST[u[3]];return '<div class="r"><span>'+esc(u[0])+'</span><span>'+cap(u[1])+'</span><span>'+(u[2]?'<span class="ag-mono">'+esc(u[2])+'</span>':'')+'</span><span>'+(s?'<span class="ag-st" style="color:'+s[1]+'">'+mi(s[0])+cap(u[3])+'</span>':'')+'</span><span class="acts">'+(u[1]==="container"?'<span class="ag-ib" role="button" data-unitlog="'+esc(u[0])+'" title="View container logs">'+mi("description")+'</span>':'')+'</span></div>'}),"No units found")+foot(U.length)+'</div>'}
+        grid("minmax(160px,1fr) 130px minmax(200px,1.4fr) 140px 64px",["Identifier",["Type "+SRTU],"Image","State",""],U.map(function(u){var s=UST[u[3]];return '<div class="r"><span>'+esc(u[0])+'</span><span>'+cap(u[1])+'</span><span>'+(u[2]?'<span class="ag-mono">'+esc(u[2])+'</span>':'')+'</span><span>'+(s?upill(u[3]):'')+'</span><span class="acts">'+(u[1]==="container"?'<span class="ag-ib" role="button" data-unitlog="'+esc(u[0])+'" title="View container logs">'+mi("description")+'</span>':'')+'</span></div>'}),"No units found")+foot(U.length)+'</div>'}
     else if(t==="events"){var L=evData(A,ap);b='<div class="ag-card"><div class="ag-ch"><span class="t">Events</span><span class="sp"></span>'+ib("filter_list","Filter")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+evGrid(L,false)+foot(L.length)+'</div>'}
     else if(t==="attr")b='<div class="ag-card"><div class="ag-ch"><span class="t">Server attributes</span><span class="sp"></span>'+ib("add","Add")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid([["appType",ap.t,dt(A.h,9)],["composeProject",uid(ap.n).slice(0,12).replace(/-/g,""),dt(A.h+6,9)],["origin",ap.origin,dt(A.h+4,9)],["templateVersion",ap.tpl||"—",dt(A.h+3,9)]],"Attributes")+foot(4)+'</div>';
     else b='<div class="ag-card"><div class="ag-ch"><span class="t">Latest telemetry</span><span class="sp"></span>'+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid(A.on?[["cpuUsage",metrics(A.n+ap.n,1).cpu,dt(A.h,0)],["memoryUsage",metrics(A.n+ap.n,1).mem,dt(A.h,0)],["volumesSize",metrics(A.n+ap.n,1).vol,dt(A.h,0)]]:[],"Telemetry")+foot(A.on?3:0)+'</div>';
@@ -14677,7 +14700,7 @@ html body .eg-genacts .eg-ga.pri.pri.pri{--ga:#fff}
     var un='<div class="ep-card"><div class="ep-ch"><span class="t">Units</span><span class="ep-n">'+U.length+'</span></div>'+
       (U.length?(function(){var VW=U.map(function(u){return u[1]==="volume"?(hh(ap.n+u[0])%5)+1:0}),VS=VW.reduce(function(x,y){return x+y},0)||1,VT=parseFloat(m.vol)||0;return grid("minmax(150px,1fr) 120px minmax(180px,1.4fr) 130px 64px",["Identifier","Type","Image / size","State",""],U.map(function(u,k){var st=UST[u[3]];
           var det=u[1]==="container"?'<span class="ag-mono">'+esc(u[2])+'</span>':u[1]==="volume"?(A.on?(function(v){return v>=1?v.toFixed(1)+" GB":Math.round(v*1024)+" MB"})(VT*VW[k]/VS):'<span class="ag-mut">—</span>'):'<span class="ag-mut">bridge</span>';
-          return '<div class="r"><span class="ep-un">'+mi(u[1]==="container"?"inventory_2":u[1]==="volume"?"folder":"lan")+esc(u[0])+'</span><span>'+cap(u[1])+'</span><span>'+det+'</span><span>'+(st?'<span class="ag-st" style="color:'+st[1]+'">'+mi(st[0])+cap(u[3])+'</span>':'')+'</span><span class="acts">'+(u[1]==="container"?'<span class="ag-ib" role="button" data-unitlog="'+esc(u[0])+'" title="View container logs">'+mi("description")+'</span>':'')+'</span></div>'}),"No units")})()
+          return '<div class="r"><span class="ep-un">'+mi(u[1]==="container"?"inventory_2":u[1]==="volume"?"folder":"lan")+esc(u[0])+'</span><span>'+cap(u[1])+'</span><span>'+det+'</span><span>'+(st?upill(u[3]):'')+'</span><span class="acts">'+(u[1]==="container"?'<span class="ag-ib" role="button" data-unitlog="'+esc(u[0])+'" title="View container logs">'+mi("description")+'</span>':'')+'</span></div>'}),"No units")})()
         :'<div class="ep-empty">'+mi("inventory_2")+'<b>No units reported</b><span>The agent reports containers, volumes and networks once it is online.</span></div>')+'</div>';
     var cfg='<div class="ep-card"><div class="ep-ch"><span class="t">Docker Compose configuration</span><span class="sp"></span><span class="ep-tb" role="button" data-appact="update">'+mi("sync_alt")+'Update</span></div><div class="ep-cfg'+(X.cfgOpen?' open':'')+'">'+compose(ap)+(X.cfgOpen?'':'<div class="ep-fade"><span class="ep-tb" role="button" data-agact="cfgmore">'+mi("expand_more")+'Show all</span></div>')+'</div></div>';
     var side='<div class="ep-side">'+(nx?'<div class="ep-upban">'+mi("new_releases")+'<div class="t"><b>Upgrade available</b><span>'+(ap.t==="Edge"?"ThingsBoard Edge ":"")+esc(ap.next)+'</span></div><span class="eg-upbtn" role="button" data-appact="upgrade">'+mi("arrow_upward")+'<span>Upgrade</span></span></div>':'')+
