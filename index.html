@@ -13872,4 +13872,76 @@ html .eg-ms-sec,html .eg-ms-sec *{--eg-warn:#e65100;--eg-warn-bg:rgba(230,81,0,.
 .eg-ms-now .eg-ms-u{color:rgba(0,0,0,.54)}
 .eg-ms-sec .eg-ms-left.eg-ms-left{justify-content:flex-start;gap:8px}
 </style>
+<style id="pd-fx222">
+/* fx222 (meeting 10.12) — Application logs */
+/* no line numbers, no gutter */
+.eg-logcon .eg-lcl .no.no{display:none!important}
+.eg-logcon .eg-lcbody.eg-lcbody{background:#fff!important}
+.eg-logcon .eg-lcl .tx{padding-left:16px;padding-right:16px}
+/* Open log viewer: a fullscreen icon in the tools row, not a link in the tab row */
+.eg-lnbar .eg-lcopen.eg-lcopen{display:none!important}
+.eg-logcon:not(.eg-lcfull) .eg-lcbar [data-lc="full"]{display:inline-grid!important}
+.eg-logcon.eg-lcfull .eg-lcbar [data-lc="full"]{display:none!important}
+/* Live and Pause are one control */
+.eg-lcbar [data-lc="pause"]{display:none!important}
+.eg-lcbar .eg-lclive.eg-lclive{cursor:pointer;height:32px;padding:0 12px;gap:8px;font-size:13px;background:rgba(25,128,56,.08);color:#198038;user-select:none}
+.eg-lcbar .eg-lclive.eg-lclive:hover{background:rgba(25,128,56,.14)}
+.eg-logcon.eg-lcpaused .eg-lcbar .eg-lclive.eg-lclive{background:rgba(0,0,0,.06);color:rgba(0,0,0,.6)}
+.eg-logcon.eg-lcpaused .eg-lcbar .eg-lclive.eg-lclive:hover{background:rgba(0,0,0,.1)}
+.eg-lcbar .eg-lclive .eg-lcpi{font-family:'Material Icons';font-size:16px;line-height:16px;width:16px;height:16px;font-style:normal;display:none;-webkit-font-feature-settings:'liga'}
+.eg-logcon.eg-lcpaused .eg-lcbar .eg-lclive>i:not(.eg-lcpi){display:none}
+.eg-logcon.eg-lcpaused .eg-lcbar .eg-lclive>.eg-lcpi{display:inline-block}
+/* Follow: a floating button over the lines, bottom right, while the view is not at the newest line */
+.eg-lcbar [data-lc="follow"]{display:none!important}
+.eg-logcon .eg-lcjump.eg-lcjump{left:auto;right:16px;bottom:56px;transform:none;width:40px;height:40px;padding:0;border-radius:50%;justify-content:center;background:#e8f0ef;color:#00695c;box-shadow:0 1px 3px rgba(0,0,0,.2),0 2px 6px rgba(0,0,0,.12)}
+.eg-logcon .eg-lcjump.eg-lcjump>span{display:none}
+.eg-logcon .eg-lcjump.eg-lcjump .mat-icon{font-size:24px!important;width:24px!important;height:24px!important}
+.eg-logcon:not(:has(.eg-lcbar [data-lc="follow"].on)) .eg-lcjump.eg-lcjump{display:inline-flex}
+/* clear in the ⋮ menu */
+.eg-lcbar [data-lc="clear"]{display:none!important}
+.eg-lcbar .eg-lcmore{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;color:rgba(0,0,0,.54);cursor:pointer;flex:none}
+.eg-lcbar .eg-lcmore:hover{background:rgba(0,0,0,.04)}
+#egLcMenu{position:fixed;z-index:1100}
+/* counters move to a footer under the lines */
+.eg-lcfoot{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-top:1px solid rgba(0,0,0,.12);font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);box-sizing:border-box}
+.eg-lcfoot .eg-lccount{font:inherit;color:inherit}
+.eg-lcfoot .eg-lccount b{font-weight:500;color:rgba(0,0,0,.87)}
+.eg-lcfoot .eg-lcdrop.eg-lcdrop{background:transparent;padding:0;color:#b77900;font:400 12px/16px Roboto,sans-serif}
+.eg-lcfoot .eg-lcdrop::before{content:"· ";color:rgba(0,0,0,.38)}
+.eg-lcfoot .eg-lcdi{font-size:16px;width:16px;height:16px;line-height:16px;color:rgba(0,0,0,.38);cursor:help}
+.eg-lcfoot .eg-lcfsp{flex:1}
+.eg-lcfoot .eg-lcbuf{color:rgba(0,0,0,.38)}
+</style>
+<script id="pd-fx222-js">
+/* fx222 (meeting 10.12): Live/Pause in one control, footer with the counters, Clear in ⋮, fullscreen icon opens the log viewer */
+(function(){
+  var DROP="Under high load the agent drops some log lines so the stream keeps up; they are not shown here. Pause only stops the view from moving.";
+  function deco(){[].forEach.call(document.querySelectorAll(".eg-logcon"),function(c){var bar=c.querySelector(":scope>.eg-lcbar"),body=c.querySelector(":scope>.eg-lcbody");if(!bar||!body)return;
+    var lv=bar.querySelector(".eg-lclive");if(lv&&!lv.querySelector(".eg-lcpi")){lv.insertAdjacentHTML("afterbegin",'<i class="eg-lcpi">pause</i>');lv.setAttribute("role","button");lv.setAttribute("tabindex","0")}
+    if(lv){var t=c.classList.contains("eg-lcpaused")?"Paused — click to resume the live stream":"Live — click to pause";if(lv.title!==t)lv.title=t}
+    var fl=bar.querySelector('[data-lc="full"]');if(fl&&!c.classList.contains("eg-lcfull")){var ic=fl.querySelector(".mat-icon");if(ic&&ic.textContent!=="fullscreen")ic.textContent="fullscreen";if(fl.title!=="Open log viewer")fl.title="Open log viewer"}
+    var jm=c.querySelector(":scope>.eg-lcjump .mat-icon");if(jm&&jm.textContent!=="keyboard_double_arrow_down")jm.textContent="keyboard_double_arrow_down";
+    if(!bar.querySelector(".eg-lcmore"))bar.insertAdjacentHTML("beforeend",'<span class="eg-lcmore" role="button" tabindex="0" title="More"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font">more_vert</mat-icon></span>');
+    else if(bar.lastElementChild&&!bar.lastElementChild.classList.contains("eg-lcmore"))bar.appendChild(bar.querySelector(".eg-lcmore"));
+    var ft=c.querySelector(":scope>.eg-lcfoot");if(!ft){ft=document.createElement("div");ft.className="eg-lcfoot";body.insertAdjacentElement("afterend",ft)}else if(body.nextElementSibling!==ft)body.insertAdjacentElement("afterend",ft);
+    var cn=c.querySelector(".eg-lccount"),dr=c.querySelector(".eg-lcdrop");
+    if(cn&&cn.parentNode!==ft)ft.insertBefore(cn,ft.firstChild);
+    if(cn&&cn.firstChild&&cn.firstChild.nodeType===3&&/^\s*·\s*$/.test(cn.firstChild.nodeValue))cn.firstChild.nodeValue="";
+    if(dr&&dr.parentNode!==ft){ft.insertBefore(dr,cn?cn.nextSibling:ft.firstChild)}
+    if(dr&&!ft.querySelector(".eg-lcdi"))dr.insertAdjacentHTML("afterend",'<mat-icon class="mat-icon notranslate material-icons mat-ligature-font eg-lcdi" title="'+DROP+'">info_outline</mat-icon>');
+    if(!ft.querySelector(".eg-lcbuf"))ft.insertAdjacentHTML("beforeend",'<span class="eg-lcfsp"></span><span class="eg-lcbuf">Keeps the last 2,000 lines</span>');
+  })}
+  var raf=0;new MutationObserver(function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;deco()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
+  deco();
+  function closeM(){var m=document.getElementById("egLcMenu");if(m)m.remove()}
+  window.addEventListener("click",function(ev){var t=ev.target;
+    var lv=t.closest&&t.closest(".eg-lcbar .eg-lclive");if(lv){ev.stopPropagation();ev.preventDefault();var p=lv.closest(".eg-lcbar").querySelector('[data-lc="pause"]');if(p)p.click();return}
+    var mo=t.closest&&t.closest(".eg-lcbar .eg-lcmore");if(mo){ev.stopPropagation();ev.preventDefault();if(document.getElementById("egLcMenu")){closeM();return}
+      var m=document.createElement("div");m.id="egLcMenu";m.className="tb-hmenu eg-rowmenu";m.innerHTML='<button data-lcm="clear"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font">delete_sweep</mat-icon><span>Clear log view</span></button>';
+      document.body.appendChild(m);var r=mo.getBoundingClientRect();m.style.top=(r.bottom+4)+"px";m.style.left=Math.max(8,r.right-m.offsetWidth)+"px";m.__c=mo.closest(".eg-logcon");
+      m.addEventListener("click",function(e2){var b=e2.target.closest("[data-lcm]");if(!b)return;e2.stopPropagation();var cl=m.__c&&m.__c.querySelector('.eg-lcbar [data-lc="clear"]');closeM();if(cl)cl.click();(window.egToast||function(){})("Log view cleared")});return}
+    if(!(t.closest&&t.closest("#egLcMenu")))closeM()},true);
+  addEventListener("keydown",function(ev){if(ev.key==="Escape")closeM();var lv=ev.target.closest&&ev.target.closest(".eg-lcbar .eg-lclive");if(lv&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();lv.click()}});
+})();
+</script>
 </body></html>
