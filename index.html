@@ -14279,6 +14279,12 @@ html.eg-agon #egAg{display:flex}
 #egAg .ag-row2>.ag-f{margin-bottom:20px}
 #egAg .ag-hint{margin:-14px 0 18px 12px;gap:6px;font:400 13px/18px Roboto,sans-serif;color:#e8710a}
 #egAg .ag-hint .mat-icon{color:#e8710a;font-size:18px;width:18px;height:18px}
+
+/* fx234: the platform's blinking online / offline dot next to the agent name */
+#egAg .ag-hdot{width:10px;height:10px;border-radius:50%;flex:none;align-self:center;margin-left:2px;animation:egAgBlink 1.4s ease-in-out infinite}
+#egAg .ag-hdot.on{background:#2e7d32}
+#egAg .ag-hdot.off{background:#d32f2f}
+@keyframes egAgBlink{0%,100%{opacity:1}50%{opacity:.25}}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14326,10 +14332,10 @@ html.eg-agon #egAg{display:flex}
   var ORI={"Installed":["file_download","#1565c0"],"Discovered":["podcasts","#326c57"],"Auto-provisioned":["settings_suggest","#6a1b9a"]};
   var UST={running:["check_circle","#2e7d32"],exited:["cancel","#c62828"],restarting:["autorenew","#f57c00"]};
   function bc(items){return '<div class="ag-bc">'+items.map(function(it,i){var last=i===items.length-1;return (i?'<span class="dv">&gt;</span>':'')+(last?'<span class="cur">'+esc(it[0])+'</span>':'<a data-agnav="'+it[1]+'">'+esc(it[0])+'</a>')}).join("")+'</div>'}
-  function head(crumbs,title,sub){var back=crumbs.length>0; /* fx228: the header of the Edges pages — back arrow, crumb, title */
+  function head(crumbs,title,sub,dot){var back=crumbs.length>0; /* fx228: the header of the Edges pages — back arrow, crumb, title */
     return '<div class="ag-hd'+(back?' sub':' top')+'">'+(back?'<span class="ag-back" role="button" tabindex="0" title="Back" data-agnav="'+crumbs[crumbs.length-1][1]+'">'+mi("arrow_back")+'</span>':'')+
       '<div class="ag-col">'+(back?'<span class="ag-crumb">'+crumbs.map(function(c,i){return (i?mi("chevron_right"):"")+'<a data-agnav="'+c[1]+'">'+esc(c[0])+'</a>'}).join("")+'</span>':'')+
-      '<span class="ag-title">'+esc(title)+(sub?'<span class="c">'+esc(sub)+'</span>':'')+'</span></div><div class="ag-right"></div></div>'}
+      '<span class="ag-title">'+esc(title)+(sub?'<span class="c">'+esc(sub)+'</span>':'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+'</span></div><div class="ag-right"></div></div>'}
   function tabs(L,cur,cls){return '<div class="'+(cls||"ag-tabs")+'">'+L.map(function(t){return '<span class="ag-tab'+(t[0]===cur?' on':'')+'" data-'+(cls?"agdt":"agtab")+'="'+t[0]+'">'+(t[2]?mi(t[2]):"")+'<span>'+t[1]+'</span></span>'}).join("")+'</div>'}
   function strip(A,ap){var m=metrics((A?A.n:"")+(ap?ap.n:""),!!ap),off=A&&!A.on,h='<div class="ag-strip">';
     if(!ap)h+='<span class="ag-mc ag-img"><span class="main">'+mi("inventory_2")+'<span class="k">Image</span><span class="tag">'+(A.fresh?"not reported":"tb-remote-agent:"+A.img)+'</span></span>'+(A.upg?'<span class="seg up" role="button" data-agact="agup" title="Upgrade the agent to '+A.upg+'">'+mi("arrow_upward")+'Upgrade to '+A.upg+'</span>':'<span class="seg ok">'+mi("check_circle_outline")+'Up to date</span>')+'</span>';
@@ -14384,7 +14390,7 @@ html.eg-agon #egAg{display:flex}
     else if(tab==="attr")b='<div class="ag-body">'+card("Server attributes",ib("add","Add")+ib("refresh","Refresh")+ib("search","Search"),kvGrid(A.fresh?[]:[["active",String(A.on),dt(A.h,0)],["agentVersion",A.img,dt(A.h+5,1)],["dockerVersion","27.3.1",dt(A.h+11,4)],["hostOs","Ubuntu 24.04.1 LTS",dt(A.h+9,4)]],"Attributes"),A.fresh?0:4)+'</div>';
     else if(tab==="tel")b='<div class="ag-body">'+card("Latest telemetry",ib("refresh","Refresh")+ib("search","Search"),kvGrid(A.on?[["cpuUsage",metrics(A.n).cpu,dt(A.h,0)],["diskUsage",metrics(A.n).disk,dt(A.h,0)],["memoryUsage",metrics(A.n).mem,dt(A.h,0)]]:[],"Telemetry"),A.on?3:0)+'</div>';
     else b='<div class="ag-body">'+card({alarms:"Alarms",audit:"Audit logs"}[tab],"",'<div class="ag-tw"><div class="ag-empty">No '+{alarms:"alarms",audit:"audit logs"}[tab]+' found</div></div>',0)+'</div>';
-    return head([["Agents","list"]],A.n)+tabs([["ov","Overview"],["apps","Applications"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"],["alarms","Alarms"],["audit","Audit logs"]],tab)+b}
+    return head([["Agents","list"]],A.n,"",A.on&&!A.fresh?"on":"off")+tabs([["ov","Overview"],["apps","Applications"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"],["alarms","Alarms"],["audit","Audit logs"]],tab)+b}
   /* fx230: agent Overview in the style of the edge page — resources + applications on the left, actions / General / Connection on the right */
   function spark(seed,on,col){var h=hh(seed),p=[],n=48;for(var i=0;i<n;i++){var v=.45+.25*Math.sin((i+h%17)/5)+.12*Math.sin((i*7+h%11)/3)+((h>>(i%20))&3)*.03;p.push(v)}
     var W=300,H=56,pts=p.map(function(v,i){return (i/(n-1)*W).toFixed(1)+","+(H-v*H*.9).toFixed(1)}).join(" ");
