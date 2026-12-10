@@ -13828,6 +13828,8 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
 #egCfBd .eg-cfb:hover{background:rgba(0,0,0,.04)}
 #egCfBd .eg-cfb.danger{background:#d12730;color:#fff}
 #egCfBd .eg-cfb.danger:hover{background:#b71c24}
+#egCfBd .eg-cfb.pri{background:#00695c;color:#fff}
+#egCfBd .eg-cfb.pri:hover{background:#005c50}
 #egGaMenu button.danger,#egGaMenu button.danger .mat-icon,.eg-rowmenu button.danger,.eg-rowmenu button.danger .mat-icon{color:#d12730!important}
 </style>
 <script id="pd-fx220-js">
@@ -13836,7 +13838,7 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
   window.egConfirm=function(o){var old=document.getElementById("egCfBd");if(old)old.remove();
     var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
     var bd=document.createElement("div");bd.id="egCfBd";
-    bd.innerHTML='<div class="eg-cf" role="alertdialog" aria-modal="true"><h2>'+esc(o.title)+'</h2><p>'+esc(o.text||"")+'</p><div class="eg-cfacts"><span role="button" tabindex="0" class="eg-cfb" data-cf="no">Cancel</span><span role="button" tabindex="0" class="eg-cfb danger" data-cf="ok">'+esc(o.ok||"Delete")+'</span></div></div>';
+    bd.innerHTML='<div class="eg-cf" role="alertdialog" aria-modal="true"><h2>'+esc(o.title)+'</h2><p>'+esc(o.text||"")+'</p><div class="eg-cfacts"><span role="button" tabindex="0" class="eg-cfb" data-cf="no">Cancel</span><span role="button" tabindex="0" class="eg-cfb '+(/^(delete|remove)/i.test(o.ok||"Delete")?'danger':'pri')+'" data-cf="ok">'+esc(o.ok||"Delete")+'</span></div></div>';
     document.body.appendChild(bd);
     function close(){bd.remove();removeEventListener("keydown",key,true)}
     function key(ev){if(ev.key==="Escape"){ev.stopPropagation();close()}}
@@ -14296,9 +14298,9 @@ html.eg-agon #egAg{display:flex}
 #egAg .ep-unit.ep-rest .ag-chip .mat-icon{font-size:14px;width:14px;height:14px;color:rgba(0,0,0,.54)}
 #egAg .ep-tb.sm{height:32px;padding:0 10px 0 6px;font-size:13px}
 #egAg .ep-tb.sm .mat-icon{font-size:18px;width:18px;height:18px}
-#egAg .ep-cfg{position:relative;padding:16px 20px 20px;max-height:220px;overflow:hidden}
+#egAg .ep-cfg{position:relative;padding:0;max-height:220px;overflow:hidden;border-radius:0 0 8px 8px}
 #egAg .ep-cfg.open{max-height:none}
-#egAg .ep-cfg .ag-code{max-height:none;border-radius:8px}
+#egAg .ep-cfg .ag-code{max-height:none;border:0;border-radius:0}
 #egAg .ep-fade{position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;background:linear-gradient(rgba(255,255,255,0),#fff 70%)}
 #egAg .ep-hint{display:flex;align-items:flex-start;gap:6px;margin:-4px 16px 6px;font:400 12px/16px Roboto,sans-serif;color:#e8710a}
 #egAg .ep-hint .mat-icon{font-size:16px;width:16px;height:16px;color:#e8710a;flex:none}
@@ -14342,6 +14344,17 @@ html.eg-agon #egAg{display:flex}
 #egAg .ag-title .ag-tpre:hover{color:#00695c}
 #egAg .ag-title .ag-tbadge{align-self:center;display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px 0 8px;border-radius:12px;font:500 12px/16px Roboto,sans-serif;letter-spacing:.2px;margin-left:4px}
 #egAg .ag-title .ag-tbadge .mat-icon{font-size:16px;width:16px;height:16px;color:inherit}
+
+/* fx244: Overview sections are outlined; the units table has no hover and lighter dividers */
+#egAg .ep-card,#egAg .ep-sc{border:1px solid rgba(0,0,0,.12);box-shadow:none}
+#egAg .ep-card .ag-t .r:hover>span{background:transparent}
+#egAg .ep-card .ag-t .r>span,#egAg .ep-card .ag-t .h>span{border-bottom-color:rgba(0,0,0,.06)}
+#egAg .ep-app:hover{background:transparent}
+#egAg .ep-app{cursor:default}
+#egAg .ep-app .nm{cursor:pointer}
+
+#egAg .ag-tch.ag-tb2{gap:4px;padding:0 10px 0 8px;height:24px;font:500 12px/16px Roboto,sans-serif;letter-spacing:.2px}
+#egAg .ag-tch.ag-tb2 .mat-icon{font-size:16px;width:16px;height:16px;color:inherit}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14383,6 +14396,7 @@ html.eg-agon #egAg{display:flex}
   function metrics(seed,app){var h=hh(seed);return {cpu:(app?2+h%9:6+h%23)+"%",mem:app?((180+h%600)+" MB"):((1+h%5)+"."+(h%10)+" GB / 8 GB"),disk:app?"":(28+h%40)+"%",vol:(app?(0.2+(h%30)/10):(1.4+(h%40)/10)).toFixed(1)+" GB"}}
   function cmd(A){return 'docker run -d \\\n  --name=tb-agent \\\n  --restart=always \\\n  -v /var/run/docker.sock:/var/run/docker.sock:ro \\\n  -v tb-agent-data:/root/.tb-agent \\\n  -e TB_SERVER_ADDR=thingsboard.cloud:7070 \\\n  -e TB_AGENT_ROUTING_KEY='+(A.key||"9e7ef7f9-5e01-222c-9ee0-9e1e7adf101a")+' \\\n  -e TB_AGENT_ROUTING_SECRET='+(A.sec||"w58fknlxhejj5dj382cq")+' \\\n  thingsboard/tb-remote-agent:1.0.4'}
 
+  function tbadge(t){var c=TCH[t]||["",""];return '<span class="ag-tch ag-tb2 '+c[1]+'">'+mi({Edge:"router",Gateway:"device_hub",Generic:"layers"}[t]||"layers")+t+'</span>'}
   function uid(t){var h=hh(t),s="";for(var i=0;i<32;i++)s+="0123456789abcdef"[(h>>>(i%28))+i*7&15];return s.slice(0,8)+"-"+s.slice(8,12)+"-11f1-"+s.slice(16,20)+"-"+s.slice(20,32)}
   /* ---------- pieces ---------- */
   var TCH={Edge:["EDGE",""],Gateway:["GATEWAY","gw"],Generic:["GENERIC","gen"]};
@@ -14438,7 +14452,7 @@ html.eg-agon #egAg{display:flex}
   function vAgent(){var X=S(),A=agBy(X.ag);if(!A){X.v="list";return vList()}var tab=X.tab||"ov",b="";
     if(tab==="ov")b='<div class="ag-body">'+overview(A)+'</div>';
     else if(tab==="apps"){var rows=A.apps.map(function(ap){var o=ORI[ap.origin]||["help_outline","#616161"],tc=TCH[ap.t];
-        return '<div class="r click" data-agapp="'+esc(ap.n)+'"><span>'+esc(ap.n)+'</span><span><span class="ag-tch '+tc[1]+'">'+tc[0]+'</span></span><span>'+(ap.prof?'<span class="ag-lk" data-agprof="1">'+(ap.t==="Edge"?"Edge "+esc(ap.tpl):ap.t==="Gateway"?"Gateway "+esc(ap.tpl):esc(ap.prof))+'</span>':'')+'</span><span>'+(ap.tpl?esc(ap.tpl):'')+'</span>'+
+        return '<div class="r click" data-agapp="'+esc(ap.n)+'"><span>'+esc(ap.n)+'</span><span>'+tbadge(ap.t)+'</span><span>'+(ap.prof?'<span class="ag-lk" data-agprof="1">'+(ap.t==="Edge"?"Edge "+esc(ap.tpl):ap.t==="Gateway"?"Gateway "+esc(ap.tpl):esc(ap.prof))+'</span>':'')+'</span><span>'+(ap.tpl?esc(ap.tpl):'')+'</span>'+
           '<span><span class="ag-st" style="color:'+o[1]+'">'+mi(o[0])+ap.origin+'</span></span><span class="c">'+(ap.sync==="yes"?'<span class="ag-st" style="color:#2e7d32" title="In sync with the application profile">'+mi("sync")+'</span>':ap.sync==="no"?'<span class="ag-st" style="color:#e65100" title="Out of sync with the application profile">'+mi("sync_disabled")+'</span>':'<span class="ag-mut" title="No application profile assigned">—</span>')+'</span>'+
           '<span class="acts">'+(ap.next&&ap.t!=="Generic"?'<span class="ag-ib" role="button" data-appact="upgrade" title="Upgrade to '+ap.next+'">'+mi("arrow_upward")+'</span>':'')+ib("more_vert","More",'data-appact="more"')+'</span></div>'});
       b='<div class="ag-body">'+card("Applications",ib("refresh","Refresh",'data-agact="refresh"')+ib("search","Search")+'<span class="ag-pbtn" role="button" data-agact="addapp">'+mi("add")+'<span>Add application</span></span>',
@@ -14467,7 +14481,7 @@ html.eg-agon #egAg{display:flex}
     var res='<div class="ep-card"><div class="ep-ch"><span class="t">Resources</span><span class="sp"></span>'+(on?'<span class="ep-tb" role="button" data-agact="charts">'+mi("show_chart")+'Show charts</span>':'<span class="ep-offn">'+mi("cloud_off")+'No data while the agent is offline</span>')+'</div>'+
       '<div class="ep-res">'+[["CPU",m.cpu,"memory"],["Memory",m.mem.split(" / ")[0]+(m.mem.indexOf(" / ")>0?'<span class="of"> of '+m.mem.split(" / ")[1]+'</span>':""),"developer_board"],["Disk",m.disk,"storage"],["Volumes",m.vol,"folder"]].map(function(r){return '<div class="ep-m"><div class="k">'+mi(r[2])+r[0]+'</div><div class="v'+(on?'':' z')+'">'+(on?r[1]:"—")+'</div>'+'</div>'}).join("")+'</div></div>';
     var apps='<div class="ep-card"><div class="ep-ch"><span class="t">Applications</span><span class="ep-n">'+A.apps.length+'</span><span class="sp"></span><span class="ep-tb" role="button" data-agact="addapp">'+mi("add")+'Add application</span></div>'+
-      (A.apps.length?'<div class="ep-apps">'+A.apps.map(function(ap){var tc=TCH[ap.t],run=ap.st==="Running";return '<div class="ep-app" data-agapp="'+esc(ap.n)+'"><span class="nm">'+esc(ap.n)+'</span><span><span class="ag-tch '+tc[1]+'">'+tc[0]+'</span></span><span class="ag-st '+(run?'on':'off')+'"><i></i>'+(run?'Running':'Stopped')+'</span><span class="tp">'+(ap.tpl?esc(ap.tpl):'<span class="ag-mut">—</span>')+(ap.next&&ap.t!=="Generic"?'<span class="ep-up" title="Upgrade available">'+mi("arrow_upward")+esc(ap.next)+'</span>':'')+'</span><span>'+(ap.edge?'<span class="ag-lk2" data-agact="openedge2" data-edge="'+esc(ap.edge.id)+'">'+mi("router")+esc(ap.edge.n)+'</span>':'<span class="ag-mut">—</span>')+'</span>'+mi("chevron_right")+'</div>'}).join("")+'</div>'
+      (A.apps.length?'<div class="ep-apps">'+A.apps.map(function(ap){var tc=TCH[ap.t],run=ap.st==="Running";return '<div class="ep-app" data-agapp="'+esc(ap.n)+'"><span class="nm">'+esc(ap.n)+'</span><span>'+tbadge(ap.t)+'</span><span class="ag-st '+(run?'on':'off')+'"><i></i>'+(run?'Running':'Stopped')+'</span><span class="tp">'+(ap.tpl?esc(ap.tpl):'<span class="ag-mut">—</span>')+(ap.next&&ap.t!=="Generic"?'<span class="ep-up" title="Upgrade available">'+mi("arrow_upward")+esc(ap.next)+'</span>':'')+'</span><span>'+(ap.edge?'<span class="ag-lk2" data-agact="openedge2" data-edge="'+esc(ap.edge.id)+'">'+mi("router")+esc(ap.edge.n)+'</span>':'<span class="ag-mut">—</span>')+'</span>'+mi("chevron_right")+'</div>'}).join("")+'</div>'
         :'<div class="ep-empty">'+mi("apps")+'<b>No applications yet</b><span>'+(on?'Add ThingsBoard Edge, IoT Gateway or any Docker Compose app — the agent installs and keeps it running.':'Start the agent on the target machine, then add an application.')+'</span></div>')+'</div>';
     var key=A.key||uid(A.n+"k"),sec=A.sec||uid(A.n+"s").replace(/-/g,"").slice(0,20);
     function secRow(l,v,k){var open=!!rv[k];return '<div class="ep-r"><span class="l">'+l+'</span><span class="v"><span class="ag-mono">'+(open?esc(v):"••••••••••••••••")+'</span></span><span class="ag-ib sm" role="button" data-agrev="'+k+'" title="'+(open?"Hide":"Show")+'">'+mi(open?"visibility_off":"visibility")+'</span><span class="ag-ib sm" role="button" data-agact="'+(k==="key"?"cpkey":"cpsec")+'" title="Copy">'+mi("content_copy")+'</span></div>'}
@@ -14500,7 +14514,7 @@ html.eg-agon #egAg{display:flex}
     else if(t==="events"){var L=evData(A,ap);b='<div class="ag-card"><div class="ag-ch"><span class="t">Events</span><span class="sp"></span>'+ib("filter_list","Filter")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+evGrid(L,false)+foot(L.length)+'</div>'}
     else if(t==="attr")b='<div class="ag-card"><div class="ag-ch"><span class="t">Server attributes</span><span class="sp"></span>'+ib("add","Add")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid([["appType",ap.t,dt(A.h,9)],["composeProject",uid(ap.n).slice(0,12).replace(/-/g,""),dt(A.h+6,9)],["origin",ap.origin,dt(A.h+4,9)],["templateVersion",ap.tpl||"—",dt(A.h+3,9)]],"Attributes")+foot(4)+'</div>';
     else b='<div class="ag-card"><div class="ag-ch"><span class="t">Latest telemetry</span><span class="sp"></span>'+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid(A.on?[["cpuUsage",metrics(A.n+ap.n,1).cpu,dt(A.h,0)],["memoryUsage",metrics(A.n+ap.n,1).mem,dt(A.h,0)],["volumesSize",metrics(A.n+ap.n,1).vol,dt(A.h,0)]]:[],"Telemetry")+foot(A.on?3:0)+'</div>';
-    return head([["Agents","list"]],[A.n,ap.n,"agent"],{t:ap.t},"",["cpappid","Copy application ID"])+tabs([["ov","Overview"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"]],t,"ag-tabs")+
+    return head([["Agents","list"]],[A.n,ap.n,"agent"],"","",["cpappid","Copy application ID"])+tabs([["ov","Overview"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"]],t,"ag-tabs")+
       '<div class="ag-body">'+(t==="details"?'<div class="ag-dcard"><div class="ag-db">'+b+'</div></div>':b)+'</div>'}
   /* fx235: application Overview in the style of the edge page — resources, units and configuration on the left; status, actions and General on the right */
   function appOverview(A,ap){var X=S(),on=A.on&&ap.st==="Running",m=metrics(A.n+ap.n,1),nx=ap.next&&ap.t!=="Generic",U=A.on?units(A,ap):[],tc=TCH[ap.t];
@@ -14518,7 +14532,7 @@ html.eg-agon #egAg{display:flex}
       '<div class="ep-fc"><div class="ep-ft">General<span class="sp"></span>'+ib("edit","Edit",'data-agact="edit"')+'</div>'+
         '<div class="ep-r"><span class="l">Name</span><span class="v">'+esc(ap.n)+'</span></div>'+
         '<div class="ep-r"><span class="l">Status</span><span class="v"><span class="ep-pill '+(on?'on':'off')+'">'+(on?'Running':A.on?'Stopped':'Agent offline')+'</span></span></div>'+
-        '<div class="ep-r"><span class="l">Type</span><span class="v"><span class="ag-tch '+tc[1]+'">'+tc[0]+'</span></span></div>'+
+        '<div class="ep-r"><span class="l">Type</span><span class="v">'+tbadge(ap.t)+'</span></div>'+
         (ap.t==="Edge"?'<div class="ep-r"><span class="l">Edge</span><span class="v">'+(ap.edge?'<span class="ag-lk2" data-agact="openedge">'+mi("router")+esc(ap.edge.n)+'</span>':'<span class="ag-mut">Not linked</span>')+'</span></div>':'')+
         '<div class="ep-r"><span class="l">Agent</span><span class="v"><span class="ag-lk2" data-agnav="agent">'+mi("memory")+esc(A.n)+'</span></span></div>'+
         '<div class="ep-r"><span class="l">Profile</span><span class="v">'+(ap.prof?'<a class="ep-lk" data-agprof="1">'+(ap.t==="Edge"?"Edge "+esc(ap.tpl):ap.t==="Gateway"?"Gateway "+esc(ap.tpl):esc(ap.prof))+'</a>':'<span class="ag-mut">—</span>')+'</span></div>'+
