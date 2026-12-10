@@ -14307,6 +14307,21 @@ html.eg-agon #egAg{display:flex}
 #egAg .ag-tcp{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;align-self:center;color:rgba(0,0,0,.54);cursor:pointer;margin-left:-4px}
 #egAg .ag-tcp:hover{background:rgba(0,0,0,.04);color:rgba(0,0,0,.87)}
 #egAg .ag-tcp .mat-icon{font-size:18px;width:18px;height:18px}
+
+/* fx238: tables of the agent pages in the style of the edge tabs */
+#egAg .ag-ch.eg-like{height:72px;padding:0 12px 0 16px;gap:8px}
+#egAg .ag-ch.eg-like .ag-ib{color:rgba(0,0,0,.87)}
+#egAg .ag-ch.eg-like .ag-pbtn{margin-left:4px}
+#egAg .ag-sel{position:relative;display:inline-flex;align-items:center;gap:8px;height:40px;min-width:180px;padding:0 8px 0 12px;border:1px solid rgba(0,0,0,.38);border-radius:4px;box-sizing:border-box;font:400 14px/20px Roboto,sans-serif;margin-right:8px;cursor:pointer}
+#egAg .ag-sel>label{position:absolute;top:-8px;left:8px;padding:0 4px;background:#fff;font:400 12px/14px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+#egAg .ag-sel>span{flex:1}
+#egAg .ag-sel .mat-icon{color:rgba(0,0,0,.54)}
+#egAg .ag-t .h>span{height:56px;font:500 14px/22px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egAg .ag-t .h>span .mat-icon{color:rgba(0,0,0,.54)}
+#egAg .ag-t .r>span{min-height:52px}
+#egAg .ag-foot{height:48px;border-top:0;padding:0 16px;justify-content:flex-end;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+#egAg .ag-tcp{width:auto;height:32px;border-radius:4px;padding:0 10px;gap:6px;display:inline-flex;align-items:center;border:1px solid rgba(0,0,0,.12);font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);margin-left:8px;box-sizing:border-box}
+#egAg .ag-tcp .mat-icon{color:rgba(0,0,0,.54)}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14357,7 +14372,7 @@ html.eg-agon #egAg{display:flex}
   function head(crumbs,title,sub,dot,cp){var back=crumbs.length>0; /* fx228: the header of the Edges pages — back arrow, crumb, title */
     return '<div class="ag-hd'+(back?' sub':' top')+'">'+(back?'<span class="ag-back" role="button" tabindex="0" title="Back" data-agnav="'+crumbs[crumbs.length-1][1]+'">'+mi("arrow_back")+'</span>':'')+
       '<div class="ag-col">'+(back?'<span class="ag-crumb">'+crumbs.map(function(c,i){return (i?mi("chevron_right"):"")+'<a data-agnav="'+c[1]+'">'+esc(c[0])+'</a>'}).join("")+'</span>':'')+
-      '<span class="ag-title">'+esc(title)+(sub?'<span class="c">'+esc(sub)+'</span>':'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+(cp?'<span class="ag-tcp" role="button" data-agact="'+cp[0]+'" title="'+cp[1]+'">'+mi("content_copy")+'</span>':'')+'</span></div><div class="ag-right"></div></div>'}
+      '<span class="ag-title">'+esc(title)+(sub?'<span class="c">'+esc(sub)+'</span>':'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+(cp?'<span class="ag-tcp" role="button" data-agact="'+cp[0]+'" title="'+cp[1]+'">'+mi("content_copy")+'<span>Copy ID</span></span>':'')+'</span></div><div class="ag-right"></div></div>'}
   function tabs(L,cur,cls){return '<div class="'+(cls||"ag-tabs")+'">'+L.map(function(t){return '<span class="ag-tab'+(t[0]===cur?' on':'')+'" data-'+(cls?"agdt":"agtab")+'="'+t[0]+'">'+(t[2]?mi(t[2]):"")+'<span>'+t[1]+'</span></span>'}).join("")+'</div>'}
   function strip(A,ap){var m=metrics((A?A.n:"")+(ap?ap.n:""),!!ap),off=A&&!A.on,h='<div class="ag-strip">';
     if(!ap)h+='<span class="ag-mc ag-img"><span class="main">'+mi("inventory_2")+'<span class="k">Image</span><span class="tag">'+(A.fresh?"not reported":"tb-remote-agent:"+A.img)+'</span></span>'+(A.upg?'<span class="seg up" role="button" data-agact="agup" title="Upgrade the agent to '+A.upg+'">'+mi("arrow_upward")+'Upgrade to '+A.upg+'</span>':'<span class="seg ok">'+mi("check_circle_outline")+'Up to date</span>')+'</span>';
@@ -14365,7 +14380,7 @@ html.eg-agon #egAg{display:flex}
       (!ap&&!off?'<span class="ag-mc">'+mi("storage")+'<span class="k">Disk</span><span class="v">'+m.disk+'</span></span>':'')+(!off?'<span class="ag-mc">'+mi("folder")+'<span class="k">Volumes</span><span class="v">'+m.vol+'</span></span>':'')+
       '<span class="sp"></span><span class="ag-ib dk" role="button" data-agact="charts" title="Show charts">'+mi("show_chart")+'</span></div>';return h}
   function grid(cols,hd,rows,empty){return '<div class="ag-tw"><div class="ag-t" style="grid-template-columns:'+cols+'"><div class="h">'+hd.map(function(x){return typeof x==="string"?'<span>'+x+'</span>':'<span class="'+(x[1]||"")+'">'+x[0]+'</span>'}).join("")+'</div>'+(rows.length?rows.join(""):'<div class="ag-empty">'+empty+'</div>')+'</div></div>'}
-  function foot(n){var pp=n>10?(n>20?50:20):10;return '<div class="ag-foot"><span>Items per page:</span><span class="pp">'+pp+mi("arrow_drop_down")+'</span><span>'+(n?"1 – "+n+" of "+n:"0 – 0 of 0")+'</span><span><span class="ag-ib">'+mi("first_page")+'</span><span class="ag-ib">'+mi("chevron_left")+'</span><span class="ag-ib">'+mi("chevron_right")+'</span><span class="ag-ib">'+mi("last_page")+'</span></span></div>'}
+  function foot(n){return '<div class="ag-foot"><span>'+(n?"1 – "+n+" of "+n:"0 – 0 of 0")+'</span></div>'}
   function card(title,tools,body,n,back){return '<div class="ag-card"><div class="ag-ch'+(back?' bk':'')+'">'+(back?'<span class="ag-ib dk" role="button" data-agnav="'+back+'" title="Back">'+mi("arrow_back")+'</span>':'')+'<span class="t">'+esc(title)+'</span><span class="sp"></span>'+tools+'</div>'+body+foot(n)+'</div>'}
   function ib(ic,title,attr){return '<span class="ag-ib" role="button" title="'+title+'" '+(attr||"")+'>'+mi(ic)+'</span>'}
   var SRT=mi("arrow_downward"),SRTU=mi("arrow_upward");
@@ -14405,7 +14420,7 @@ html.eg-agon #egAg{display:flex}
     else if(tab==="apps"){var rows=A.apps.map(function(ap){var o=ORI[ap.origin]||["help_outline","#616161"],tc=TCH[ap.t];
         return '<div class="r click" data-agapp="'+esc(ap.n)+'"><span>'+esc(ap.n)+'</span><span><span class="ag-tch '+tc[1]+'">'+tc[0]+'</span></span><span>'+(ap.prof?'<span class="ag-lk" data-agprof="1">'+(ap.t==="Edge"?"Edge "+esc(ap.tpl):ap.t==="Gateway"?"Gateway "+esc(ap.tpl):esc(ap.prof))+'</span>':'')+'</span><span>'+(ap.tpl?esc(ap.tpl):'')+'</span>'+
           '<span><span class="ag-st" style="color:'+o[1]+'">'+mi(o[0])+ap.origin+'</span></span><span class="c">'+(ap.sync==="yes"?'<span class="ag-st" style="color:#2e7d32" title="In sync with the application profile">'+mi("sync")+'</span>':ap.sync==="no"?'<span class="ag-st" style="color:#e65100" title="Out of sync with the application profile">'+mi("sync_disabled")+'</span>':'<span class="ag-mut" title="No application profile assigned">—</span>')+'</span>'+
-          '<span class="acts">'+ib("restart_alt","Restart",'data-appact="restart"')+ib("sync_alt","Update",'data-appact="update"')+'<span class="ag-ib'+(ap.next&&ap.t!=="Generic"?'':' dis')+'" role="button" data-appact="upgrade" title="'+(ap.next?"Upgrade to "+ap.next:"Upgrade")+'">'+mi("arrow_upward")+'</span>'+ib("delete","Delete",'data-appact="del"')+'</span></div>'});
+          '<span class="acts">'+(ap.next&&ap.t!=="Generic"?'<span class="ag-ib" role="button" data-appact="upgrade" title="Upgrade to '+ap.next+'">'+mi("arrow_upward")+'</span>':'')+ib("more_vert","More",'data-appact="more"')+'</span></div>'});
       b='<div class="ag-body">'+card("Applications",ib("refresh","Refresh",'data-agact="refresh"')+ib("search","Search")+'<span class="ag-pbtn" role="button" data-agact="addapp">'+mi("add")+'<span>Add application</span></span>',
         grid("minmax(160px,1.3fr) 130px minmax(150px,1.1fr) minmax(110px,.8fr) 150px 110px 184px",["Name","Application type","Application profile","Template","Origin",["In Sync With App Profile","c"],""],rows,"No applications found"),A.apps.length)+'</div>'}
     else if(tab==="events"){var L=evData(A,null);b='<div class="ag-body">'+card("Events",ib("filter_list","Filter")+ib("refresh","Refresh",'data-agact="refresh"')+ib("search","Search"),evGrid(L,true),L.length)+'</div>'}
@@ -14463,7 +14478,7 @@ html.eg-agon #egAg{display:flex}
     else if(t==="units"){var U=A.on?units(A,ap):[];b='<div class="ag-card"><div class="ag-ch"><span class="t">Units</span><span class="sp"></span>'+ib("filter_list","Filter")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+
         grid("minmax(160px,1fr) 130px minmax(200px,1.4fr) 140px 64px",["Identifier",["Type "+SRTU],"Image","State",""],U.map(function(u){var s=UST[u[3]];return '<div class="r"><span>'+esc(u[0])+'</span><span>'+cap(u[1])+'</span><span>'+(u[2]?'<span class="ag-mono">'+esc(u[2])+'</span>':'')+'</span><span>'+(s?'<span class="ag-st" style="color:'+s[1]+'">'+mi(s[0])+cap(u[3])+'</span>':'')+'</span><span class="acts">'+(u[1]==="container"?'<span class="ag-ib" role="button" data-unitlog="'+esc(u[0])+'" title="View container logs">'+mi("description")+'</span>':'')+'</span></div>'}),"No units found")+foot(U.length)+'</div>'}
     else if(t==="events"){var L=evData(A,ap);b='<div class="ag-card"><div class="ag-ch"><span class="t">Events</span><span class="sp"></span>'+ib("filter_list","Filter")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+evGrid(L,false)+foot(L.length)+'</div>'}
-    else if(t==="attr")b='<div class="ag-card"><div class="ag-ch"><span class="t">Server attributes</span><span class="sp"></span>'+ib("add","Add")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid([],"Attributes")+foot(0)+'</div>';
+    else if(t==="attr")b='<div class="ag-card"><div class="ag-ch"><span class="t">Server attributes</span><span class="sp"></span>'+ib("add","Add")+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid([["appType",ap.t,dt(A.h,9)],["composeProject",uid(ap.n).slice(0,12).replace(/-/g,""),dt(A.h+6,9)],["origin",ap.origin,dt(A.h+4,9)],["templateVersion",ap.tpl||"—",dt(A.h+3,9)]],"Attributes")+foot(4)+'</div>';
     else b='<div class="ag-card"><div class="ag-ch"><span class="t">Latest telemetry</span><span class="sp"></span>'+ib("refresh","Refresh")+ib("search","Search")+'</div>'+kvGrid(A.on?[["cpuUsage",metrics(A.n+ap.n,1).cpu,dt(A.h,0)],["memoryUsage",metrics(A.n+ap.n,1).mem,dt(A.h,0)],["volumesSize",metrics(A.n+ap.n,1).vol,dt(A.h,0)]]:[],"Telemetry")+foot(A.on?3:0)+'</div>';
     return head([["Agents","list"],[A.n,"agent"]],ap.n,ap.t,"",["cpappid","Copy application ID"])+tabs([["ov","Overview"],["units","Units"],["events","Events"],["attr","Attributes"],["tel","Latest telemetry"]],t,"ag-tabs")+
       '<div class="ag-body">'+(t==="details"?'<div class="ag-dcard"><div class="ag-db">'+b+'</div></div>':b)+'</div>'}
@@ -14503,6 +14518,12 @@ html.eg-agon #egAg{display:flex}
     var sc=r.querySelector(".ag-db"),sct=sc?sc.scrollTop:0;
     if(X.v==="list")X.charts=0;r.innerHTML=(X.v==="app"?vApp():X.v==="agent"?vAgent():vList())+(X.charts?chartsPanel():"");document.documentElement.classList.add("eg-agon");place();rightBtns(r);nav(true);
     var sc2=r.querySelector(".ag-db");if(sc2&&X.__keep)sc2.scrollTop=sct;X.__keep=0;
+    /* fx238: table cards in the style of the edge tabs — search field on the left, tools on the right, no title */
+    [].forEach.call(r.querySelectorAll(".ag-card>.ag-ch"),function(ch){var tt=ch.querySelector(":scope>.t");if(!tt||ch.querySelector(".ag-q"))return;var nm=tt.textContent.trim();if(!nm)return;
+      var key=/attribute/i.test(nm)?"attributes":/telemetry/i.test(nm)?"telemetry":nm.toLowerCase();
+      tt.outerHTML='<label class="ag-q">'+mi("search")+'<input placeholder="Search '+key+'"></label>';var se=ch.querySelector('[title="Search"]');if(se)se.remove();
+      if(/attribute/i.test(nm)){var sp=ch.querySelector(":scope>.sp");if(sp)sp.insertAdjacentHTML("afterend",'<span class="ag-sel"><label>Attributes scope</label><span>Server attributes</span>'+mi("arrow_drop_down")+'</span>')}
+      ch.classList.add("eg-like")});
     if(foc){var i=r.querySelector(".ag-qin");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}}
   function nav(on){var a=document.querySelector('tb-menu-link>a[data-menu="agents"]'),e=document.querySelector('tb-menu-link>a[data-menu="edges"]');if(!a||!e)return;
     if(on){a.classList.add("tb-active");e.classList.remove("tb-active")}else if(a.classList.contains("tb-active")){a.classList.remove("tb-active");e.classList.add("tb-active")}}
@@ -14558,7 +14579,12 @@ html.eg-agon #egAg{display:flex}
       else if(k2==="up"){if(a2.upg)cfm({title:"Upgrade “"+nm+"” to "+a2.upg+"?",text:"The agent pulls the new image and restarts itself. Applications keep running during the upgrade.",ok:"Upgrade",onOk:function(){toast("Upgrading "+nm+" to "+a2.upg+"…")}})}
       else cfm({title:"Are you sure you want to delete the agent '"+nm+"'?",text:"Be careful, after the confirmation the agent and all related data will become unrecoverable.",ok:"Delete",onOk:function(){var Y=S();Y.delAg=Y.delAg||{};Y.delAg[nm]=1;if(Y.dw===nm)Y.dw="";save();render();toast("Agent “"+nm+"” deleted")}});return}
     var ro=t.closest("[data-agopen]");if(ro){go("agent",{ag:ro.getAttribute("data-agopen"),tab:"ov",dw:"",rev:{}});return}
-    var aa=t.closest("[data-appact]");if(aa&&A){ev.stopPropagation();var rr=aa.closest("[data-agapp]");appAct(A,rr?rr.getAttribute("data-agapp"):X.app,aa.getAttribute("data-appact"));return}
+    var aa=t.closest("[data-appact]");if(aa&&A){ev.stopPropagation();var rr=aa.closest("[data-agapp]"),an2=rr?rr.getAttribute("data-agapp"):X.app;
+      if(aa.getAttribute("data-appact")==="more"){closeM();var ap6=A.apps.filter(function(x){return x.n===an2})[0],mm3=document.createElement("div");mm3.id="egAgMenu";mm3.className="tb-hmenu eg-rowmenu";
+        mm3.innerHTML='<button data-m="restart">'+mi("restart_alt")+'<span>Restart</span></button><button data-m="update">'+mi("sync_alt")+'<span>Update</span></button><button data-m="upgrade"'+(ap6&&ap6.next&&ap6.t!=="Generic"?'':' disabled')+'>'+mi("arrow_upward")+'<span>Upgrade</span></button><button class="danger" data-m="del">'+mi("delete")+'<span>Delete</span></button>';
+        document.body.appendChild(mm3);var r6=aa.getBoundingClientRect(),h6=mm3.offsetHeight,t6=r6.bottom+4;if(t6+h6>innerHeight-8)t6=r6.top-h6-4;mm3.style.top=t6+"px";mm3.style.left=Math.max(8,r6.right-mm3.offsetWidth)+"px";
+        mm3.addEventListener("click",function(e5){var b5=e5.target.closest("[data-m]");if(!b5)return;e5.stopPropagation();closeM();appAct(A,an2,b5.getAttribute("data-m"))});return}
+      appAct(A,an2,aa.getAttribute("data-appact"));return}
     var oe=t.closest('[data-agact="openedge2"]');if(oe&&window.egOpenEdge){X.open=0;save();render();window.egOpenEdge(oe.getAttribute("data-edge"));return}
     var ra=t.closest("[data-agapp]");if(ra){go("app",{app:ra.getAttribute("data-agapp"),atab:"ov",cfgOpen:0});return}
     var ea=t.closest("[data-agevapp]");if(ea){go("app",{app:ea.getAttribute("data-agevapp"),atab:"ov",cfgOpen:0});return}
