@@ -13007,7 +13007,8 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       '<div class="eg-irow"><span class="lb">Edge key / secret</span><span class="vv">Filled in automatically</span></div></div>';
     var L=["Save application","Pull image","Create container","Start edge"];
     return '<h3 class="eg-ihead">The agent saves the application and installs it on the target machine</h3><div class="eg-iprog">'+L.map(function(l,i){var c=i<D.inst?"done":(D.go&&i===D.inst)?"run":"";
-      return '<div class="eg-ipr '+c+'">'+(c==="done"?mi("check_circle"):c==="run"?'<span class="eg-ispin"></span>':mi("radio_button_unchecked"))+'<span>'+l+'</span></div>'}).join("")+'</div>'}
+      return '<div class="eg-ipr '+c+'">'+(c==="done"?mi("check_circle"):c==="run"?'<span class="eg-ispin"></span>':mi("radio_button_unchecked"))+'<span>'+l+'</span></div>'}).join("")+'</div>'+
+      (D.inst>=4?'<div class="eg-iwait ok eg-iappok">'+mi("check_circle")+'<span><b>Application tb-edge-'+slug(D.e.n)+' added to '+esc(D.ag)+'.</b> The agent keeps it running and restarts it after reboots or failures.</span></div>':'')}
   function foot(){var s=D.step,r,st="",back=btn("eg-iback","Back",0,0,"chevron_left");
     if(s===0)return btn("eg-icancel","Cancel")+'<span class="r">'+btn("eg-inext","Next",1,0,"chevron_right",1)+'</span>';
     if(D.m!=="agent"){r=btn("eg-idone",D.conn?"Done":"Close",!!D.conn);st='<span class="eg-ifst'+(D.conn?' ok':'')+'">'+(D.conn?mi("check_circle")+'<b>'+D.e.n+' is connected</b> · first sync done':'<span class="eg-ispin"></span>Waiting for <b>'+D.e.n+'</b> to connect…')+'</span>'}
@@ -13047,7 +13048,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
         D.step++;D.sub="";render();return}
       if(t.closest(".eg-iback")){if(D.m==="agent"&&D.step===1&&D.sub){D.sub="";clearTimeout(D.at);D.at=0;render();return}
         D.step=D.m!=="agent"?0:D.step-1;if(D.step===0)D.pick=D.m;if(D.step<4){clearTimeout(D.ct);D.ct=0;D.conn=0}render();return}
-      if(t.closest(".eg-iinst")&&!t.closest("[disabled]")){D.inst=0;D.go=1;render();D.t=setInterval(function(){D.inst++;render();if(D.inst>=4){clearInterval(D.t);D.go=0;render()}},800);return}
+      if(t.closest(".eg-iinst")&&!t.closest("[disabled]")){D.inst=0;D.go=1;render();D.t=setInterval(function(){D.inst++;render();if(D.inst>=4){clearInterval(D.t);D.go=0;render();if(window.egToast)window.egToast("Application added to "+D.ag)}},800);return}
     });
     document.addEventListener("keydown",function k(ev){if(ev.key==="Escape"){close();document.removeEventListener("keydown",k)}})};
 })();
@@ -13623,11 +13624,11 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
       if(t.closest(".eg-agnext")&&!t.closest("[disabled]")){D.step=2;dlgRender();return}
       if(t.closest(".eg-agback")){D.step=1;dlgRender();return}
       var st=t.closest("[data-agstep]");if(st){var k=+st.getAttribute("data-agstep");if(k===1||(D.n||"").trim()){D.step=k;dlgRender()}return}
-      if(t.closest(".eg-agadd")&&!t.closest("[disabled]")){var ng={id:"g"+Date.now(),n:D.n.trim(),d:(D.d||"").trim(),pub:0,ct:now(),types:[]};G().push(ng);save();bd.remove();renderGroups();toast("Edge group “"+ng.n+"” added"+(D.sh?" and shared with "+D.cu:""));return}
+      if(t.closest(".eg-agadd")&&!t.closest("[disabled]")){var ng={id:"g"+Date.now(),n:D.n.trim(),d:(D.d||"").trim(),pub:0,ct:now(),types:[]};G().push(ng);save();bd.remove();renderGroups();toast("Edge group “"+ng.n+"” added"+(D.sh?" and shared with "+D.cu:""));setMode("g:"+ng.id);return}
       if(t.closest(".eg-agsave")&&!t.closest("[disabled]")){var gg=byId(D.id);if(gg){if(!gg.all)gg.n=D.n.trim();gg.d=(D.d||"").trim();save()}bd.remove();renderGroups();toast("Edge group saved");return}})}
   function confirmDel(ids){var L=ids.map(byId).filter(Boolean);if(!L.length)return;var one=L.length===1;
     var bd=document.createElement("div");bd.className="eg-dlg-bd";
-    bd.innerHTML='<div class="eg-dlg eg-xconf" role="alertdialog"><div class="eg-dlg-head"><h2>'+(one?"Are you sure you want to delete the edge group ‘"+esc(L[0].n)+"’?":"Are you sure you want to delete "+L.length+" edge groups?")+'</h2></div><div class="eg-ibody">Be careful, after the confirmation '+(one?"the edge group and all related data":"all selected edge groups and all related data")+' will become unrecoverable. The edges themselves stay in All.</div><div class="eg-dlg-foot" style="display:flex;justify-content:flex-end;gap:8px;padding:8px 16px 16px;border-top:0">'+btn("eg-cno","No")+btn("eg-cyes","Yes","p")+'</div></div>';
+    bd.innerHTML='<div class="eg-dlg eg-xconf" role="alertdialog"><div class="eg-dlg-head"><h2>'+(one?"Are you sure you want to delete the edge group ‘"+esc(L[0].n)+"’?":"Are you sure you want to delete "+L.length+" edge groups?")+'</h2></div><div class="eg-ibody">Be careful, after the confirmation '+(one?"the edge group and all related data":"all selected edge groups and all related data")+' will become unrecoverable. The edges themselves stay in All.</div><div class="eg-dlg-foot" style="display:flex;justify-content:flex-end;gap:8px;padding:8px 16px 16px;border-top:0">'+btn("eg-cno","Cancel")+btn("eg-cyes","Delete","p")+'</div></div>';
     document.body.appendChild(bd);
     bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-cno")){bd.remove();return}
       if(t.closest(".eg-cyes")){var s=S();s.grps=G().filter(function(g){return ids.indexOf(g.id)<0||g.all});ids.forEach(function(i){delete UI.sel[i]});save();bd.remove();renderGroups();toast(one?"Edge group deleted":L.length+" edge groups deleted")}})}
@@ -13728,12 +13729,13 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
   function apps(a){var n=(a.n||"").replace(/^agent-/,"");var h=0;for(var i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))>>>0;
     var base=[{n:"tb-edge-"+n,t:"Edge",st:a.on?"Running":"Stopped",ln:h%4===0?"Factory-118":""}];if(h%3===2)base.push({n:"tb-gateway-"+n,t:"IoT Gateway",st:a.on?"Running":"Stopped",ln:""});if(h%5===1)base.push({n:"tb-edge-"+n+"-b",t:"Edge",st:"Running",ln:""});return base}
   var D={};
-  function stepper(){var d=D.step>1;return '<div class="eg-istepper"><div class="eg-istep '+(d?"done":"on")+'"><span class="eg-isicon">'+(d?mi("check"):"1")+'</span><span class="eg-islabel">Agent</span></div><div class="eg-isline"></div><div class="eg-istep '+(d?"on":"")+'"><span class="eg-isicon">2</span><span class="eg-islabel">Application</span></div></div>'}
+  function stepper(){var d=D.step>1; /* fx223: the path as in Managed by — agent / application */
+    return '<div class="eg-lkpath">'+(d?'<span class="eg-mgi lk" data-lkpath="1" title="Change the agent"><i class="material-icons">memory</i>'+esc(D.ag)+'</span><span class="eg-msl">/</span><span class="eg-mgi cur"><i class="material-icons">layers</i>'+(D.app?esc(D.app):'Application')+'</span>':'<span class="eg-mgi cur"><i class="material-icons">memory</i>'+(D.ag?esc(D.ag):'Agent')+'</span><span class="eg-msl">/</span><span class="eg-mgi todo"><i class="material-icons">layers</i>Application</span>')+'</div>'}
   function body(){var A=(window.egAgents?window.egAgents():[]).slice().sort(function(x,y){return (y.on?1:0)-(x.on?1:0)});
-    if(D.step===1)return '<h3 class="eg-ihead">Select the agent that runs '+esc(D.e)+'</h3><div class="eg-itbl"><div class="eg-itr eg-ith"><span></span><span>Agent</span><span>Status</span></div>'+
+    if(D.step===1)return '<h3 class="eg-ihead">Select the agent that runs '+esc(D.e)+'</h3><div class="eg-itbl">'+
       A.map(function(a){var on=D.ag===a.n;return '<label class="eg-itr eg-iradio'+(a.on?'':' offl')+(on?' on':'')+'" data-lkag="'+esc(a.n)+'"><span class="rd"></span><span class="nm">'+esc(a.n)+'</span><span class="eg-iost"><i class="eg-idot'+(a.on?' on':'')+'"></i>'+(a.on?'Online':'Offline')+'</span></label>'}).join("")+'</div>';
     var a=A.filter(function(x){return x.n===D.ag})[0],L=a?apps(a):[];
-    return '<h3 class="eg-ihead">Select the Edge application on '+esc(D.ag)+'</h3><div class="eg-itbl eg-lktbl"><div class="eg-itr eg-ith"><span></span><span>Application</span><span>Type</span><span>Status</span></div>'+
+    return '<h3 class="eg-ihead">Select the Edge application on '+esc(D.ag)+'</h3><div class="eg-itbl eg-lktbl">'+
       L.map(function(x){var dis=x.t!=="Edge"||!!x.ln,on=D.app===x.n;return '<label class="eg-itr eg-iradio'+(dis?' off':'')+(on?' on':'')+'" data-lkapp="'+esc(x.n)+'"'+(dis?' data-dis="1"':'')+'><span class="rd"></span><span class="nm">'+esc(x.n)+(x.ln?'<span class="eg-lkln">linked to '+esc(x.ln)+'</span>':'')+'</span><span>'+x.t+'</span><span class="eg-iost"><i class="eg-idot'+(x.st==="Running"?' on':'')+'"></i>'+x.st+'</span></label>'}).join("")+'</div>'+
       (L.some(function(x){return x.t==="Edge"&&!x.ln})?'':'<p class="eg-iexpl" style="margin:16px 0 0">No free Edge application on this agent. Go back and pick another agent, or install a new one with <b>Install with Agent</b>.</p>')}
   function foot(){return (D.step===1?btn("eg-lkcancel","Cancel"):btn("eg-lkback","Back",0,0,"chevron_left"))+'<span class="r">'+(D.step===1?btn("eg-lknext","Next",1,!D.ag,"chevron_right",1):btn("eg-lkgo","Link",1,!D.app))+'</span>'}
@@ -13747,8 +13749,8 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
       var ra=t.closest("[data-lkag]");if(ra){ev.preventDefault();var n=ra.getAttribute("data-lkag");if(D.ag!==n){D.ag=n;D.app=""}render();return}
       var rp=t.closest("[data-lkapp]");if(rp){ev.preventDefault();if(!rp.hasAttribute("data-dis")){D.app=rp.getAttribute("data-lkapp");render()}return}
       if(t.closest(".eg-lknext")&&!t.closest("[disabled]")){D.step=2;render();return}
-      if(t.closest(".eg-lkback")){D.step=1;render();return}
-      if(t.closest(".eg-lkgo")&&!t.closest("[disabled]")){bd.remove();if(window.egToast)window.egToast(D.e+" linked to "+D.app+" on "+D.ag)}})}
+      if(t.closest(".eg-lkback")||t.closest('[data-lkpath="1"]')){D.step=1;render();return}
+      if(t.closest(".eg-lkgo")&&!t.closest("[disabled]")){bd.remove();if(window.egToast)window.egToast("Application “"+D.app+"” linked to "+D.e)}})}
   window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button,a");if(!b)return;
     var lab=(b.querySelector(".mdc-button__label")||b).textContent.replace(/\s+/g," ").trim();if(lab!=="Link to an existing agent app")return;
     e.preventDefault();e.stopImmediatePropagation();open()},true);
@@ -13942,6 +13944,60 @@ html .eg-ms-sec,html .eg-ms-sec *{--eg-warn:#e65100;--eg-warn-bg:rgba(230,81,0,.
       m.addEventListener("click",function(e2){var b=e2.target.closest("[data-lcm]");if(!b)return;e2.stopPropagation();var cl=m.__c&&m.__c.querySelector('.eg-lcbar [data-lc="clear"]');closeM();if(cl)cl.click();(window.egToast||function(){})("Log view cleared")});return}
     if(!(t.closest&&t.closest("#egLcMenu")))closeM()},true);
   addEventListener("keydown",function(ev){if(ev.key==="Escape")closeM();var lv=ev.target.closest&&ev.target.closest(".eg-lcbar .eg-lclive");if(lv&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();lv.click()}});
+})();
+</script>
+<style id="pd-fx223">
+/* fx223 (meeting 10.12) — dialogs */
+/* Link agent application: path header instead of the stepper */
+#egLkDlg .eg-lkpath{display:flex;align-items:center;gap:8px;min-height:40px;padding:0;border:0;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egLkDlg .eg-lkpath .eg-mgi{display:inline-flex;align-items:center;gap:6px}
+#egLkDlg .eg-lkpath .eg-mgi i.material-icons{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.54)}
+#egLkDlg .eg-lkpath .eg-mgi.cur{font-weight:500}
+#egLkDlg .eg-lkpath .eg-mgi.cur i.material-icons{color:rgb(0,105,92)}
+#egLkDlg .eg-lkpath .eg-mgi.todo{color:rgba(0,0,0,.38)}
+#egLkDlg .eg-lkpath .eg-mgi.todo i.material-icons{color:rgba(0,0,0,.24)}
+#egLkDlg .eg-lkpath .eg-mgi.lk{cursor:pointer;border-radius:4px;padding:2px 6px;margin:-2px -6px}
+#egLkDlg .eg-lkpath .eg-mgi.lk:hover{background:rgba(0,0,0,.04)}
+#egLkDlg .eg-lkpath .eg-mgi.lk:hover{color:rgb(0,105,92)}
+#egLkDlg .eg-lkpath .eg-msl{color:rgba(0,0,0,.38)}
+#egLkDlg .eg-itbl>.eg-iradio:first-child{border-top:0}
+/* agent search next to the heading */
+.eg-iq{display:inline-flex;align-items:center;gap:6px;height:36px;width:220px;padding:0 10px;border:1px solid rgba(0,0,0,.24);border-radius:4px;box-sizing:border-box;margin-left:auto;flex:none;background:#fff}
+.eg-iq:focus-within{border-color:rgb(0,105,92);box-shadow:inset 0 0 0 1px rgb(0,105,92)}
+.eg-iq .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.54)}
+.eg-iq input{border:0;outline:0;flex:1;min-width:0;font:400 14px/20px Roboto,sans-serif;background:transparent}
+.eg-iheadrow:has(.eg-iq) .eg-inewbtn{margin-left:8px}
+#egLkDlg .eg-ihdq{display:flex;align-items:center;gap:16px}
+#egLkDlg .eg-ihdq>.eg-ihead{flex:1;min-width:0}
+.eg-itbl .eg-iradio.eg-qhide{display:none!important}
+.eg-itbl .eg-qnone{padding:24px;text-align:center;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+/* required fields: the asterisk is marked, empty required fields say so */
+.eg-irow>.lb .eg-req{color:#d12730;margin-left:2px}
+.eg-irow.eg-ierr .eg-iin{border-color:#d12730!important;box-shadow:inset 0 0 0 1px #d12730!important}
+.eg-irow .eg-ierrt{flex-basis:100%;font:400 12px/16px Roboto,sans-serif;color:#d12730;margin-top:-4px}
+.eg-irow.eg-ierr{flex-wrap:wrap}
+/* delete is red */
+.eg-xconf .eg-cyes.eg-cyes{background:#d12730!important;color:#fff!important}
+.eg-xconf .eg-cyes.eg-cyes:hover{background:#b71c24!important}
+.eg-iappok{margin-top:16px}
+</style>
+<script id="pd-fx223-js">
+/* fx223: search in the agent tables, required-field marks and messages */
+(function(){
+  function filt(dlg){var q=(dlg.__q||"").toLowerCase(),tb=dlg.querySelector(".eg-itbl");if(!tb)return;var n=0;
+    [].forEach.call(tb.querySelectorAll(".eg-iradio"),function(r){var nm=(r.querySelector(".nm")||r).textContent.toLowerCase(),hide=!!q&&nm.indexOf(q)<0;r.classList.toggle("eg-qhide",hide);if(!hide)n++});
+    var no=tb.querySelector(".eg-qnone");if(!n&&q){if(!no)tb.insertAdjacentHTML("beforeend",'<div class="eg-qnone">No agents match “'+q.replace(/[<>&"]/g,"")+'”</div>')}else if(no)no.remove()}
+  function q(dlg,host,where){var lb=host.querySelector(".eg-iq");if(!lb){host.insertAdjacentHTML(where,'<label class="eg-iq"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font">search</mat-icon><input placeholder="Search agents"></label>');lb=host.querySelector(".eg-iq")}
+    var i=lb.querySelector("input");if(document.activeElement!==i&&i.value!==(dlg.__q||""))i.value=dlg.__q||"";filt(dlg)}
+  function deco(){
+    var ic=document.getElementById("egIcDlg");if(ic){var hr=ic.querySelector(".eg-iheadrow");if(hr&&ic.querySelector("[data-agr]")){var nb=hr.querySelector(".eg-inewbtn");if(!hr.querySelector(".eg-iq")){if(nb)nb.insertAdjacentHTML("beforebegin",'<label class="eg-iq"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font">search</mat-icon><input placeholder="Search agents"></label>');else hr.insertAdjacentHTML("beforeend",'<label class="eg-iq"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font">search</mat-icon><input placeholder="Search agents"></label>')}q(ic,hr,"beforeend")}}
+    var lk=document.getElementById("egLkDlg");if(lk&&lk.querySelector("[data-lkag]")){var h3=lk.querySelector(".eg-ibody>.eg-ihead");if(h3&&!h3.parentNode.classList.contains("eg-ihdq")){var w=document.createElement("div");w.className="eg-ihdq";h3.parentNode.insertBefore(w,h3);w.appendChild(h3)}var w2=lk.querySelector(".eg-ihdq");if(w2)q(lk,w2,"beforeend")}
+    [].forEach.call(document.querySelectorAll(".eg-irow>.lb"),function(l){if(l.querySelector(".eg-req"))return;var t=l.lastChild;if(t&&t.nodeType===3&&/\*\s*$/.test(t.nodeValue)){t.nodeValue=t.nodeValue.replace(/\s*\*\s*$/,"");l.insertAdjacentHTML("beforeend",'<span class="eg-req">*</span>')}})}
+  var raf=0;new MutationObserver(function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;deco()})}).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener("input",function(ev){var i=ev.target;if(i.closest&&i.closest(".eg-iq")){var d=i.closest("#egIcDlg,#egLkDlg");if(d){d.__q=i.value;filt(d)}return}
+    var r=i.closest&&i.closest(".eg-irow.eg-ierr");if(r&&i.value.trim()){r.classList.remove("eg-ierr");var m=r.querySelector(".eg-ierrt");if(m)m.remove()}});
+  document.addEventListener("focusout",function(ev){var i=ev.target;if(!(i.matches&&i.matches(".eg-irow input.eg-iin")))return;var r=i.closest(".eg-irow"),l=r.querySelector(".lb");if(!l||!l.querySelector(".eg-req"))return;
+    if(!i.value.trim()&&!r.classList.contains("eg-ierr")){r.classList.add("eg-ierr");i.insertAdjacentHTML("afterend",'<span class="eg-ierrt" style="margin-left:'+Math.round(i.getBoundingClientRect().left-r.getBoundingClientRect().left-parseFloat(getComputedStyle(r).paddingLeft||0))+'px">'+l.firstChild.nodeValue.trim()+' is required</span>')}});
 })();
 </script>
 </body></html>
