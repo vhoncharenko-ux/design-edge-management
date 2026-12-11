@@ -14427,31 +14427,31 @@ html.eg-agon #egAg{display:flex}
 #egAg .ag-elist .ag-t .r>span{overflow:hidden}
 #egAg .ag-elist .ag-t .r>span.nm{text-overflow:ellipsis;display:block;line-height:52px}
 @container agl (max-width:1050px){
-  #egAg .ag-elist .ag-t{grid-template-columns:52px minmax(160px,1.3fr) minmax(110px,1fr) minmax(140px,1.2fr) 170px 140px 104px!important}
-  #egAg .ag-elist .ag-t>.h>span:nth-child(5),#egAg .ag-elist .ag-t>.r>span:nth-child(5){display:none}
+  #egAg .ag-elist.ag-alst .ag-t{grid-template-columns:52px minmax(160px,1.3fr) minmax(110px,1fr) minmax(140px,1.2fr) 170px 140px 104px!important}
+  #egAg .ag-elist.ag-alst .ag-t>.h>span:nth-child(5),#egAg .ag-elist.ag-alst .ag-t>.r>span:nth-child(5){display:none}
 }
 @container agl (max-width:900px){
-  #egAg .ag-elist .ag-t{grid-template-columns:52px minmax(150px,1.3fr) minmax(110px,1fr) minmax(130px,1.2fr) 130px 104px!important}
-  #egAg .ag-elist .ag-t>.h>span:nth-child(6),#egAg .ag-elist .ag-t>.r>span:nth-child(6){display:none}
+  #egAg .ag-elist.ag-alst .ag-t{grid-template-columns:52px minmax(150px,1.3fr) minmax(110px,1fr) minmax(130px,1.2fr) 130px 104px!important}
+  #egAg .ag-elist.ag-alst .ag-t>.h>span:nth-child(6),#egAg .ag-elist.ag-alst .ag-t>.r>span:nth-child(6){display:none}
   #egAg .ag-offsw .lg{display:none}#egAg .ag-offsw .sh{display:inline}
 }
 @container agl (max-width:720px){
-  #egAg .ag-elist .ag-t{grid-template-columns:52px minmax(140px,1.3fr) minmax(100px,1fr) 130px 104px!important}
-  #egAg .ag-elist .ag-t>.h>span:nth-child(4),#egAg .ag-elist .ag-t>.r>span:nth-child(4){display:none}
+  #egAg .ag-elist.ag-alst .ag-t{grid-template-columns:52px minmax(140px,1.3fr) minmax(100px,1fr) 130px 104px!important}
+  #egAg .ag-elist.ag-alst .ag-t>.h>span:nth-child(4),#egAg .ag-elist.ag-alst .ag-t>.r>span:nth-child(4){display:none}
   #egAg .ag-fltbtn{padding:0!important;width:36px;min-width:36px;justify-content:center}
   #egAg .ag-fltbtn .mdc-button__label{display:none}
   #egAg .ag-fltbtn,#egAg .ag-offsw{margin-left:8px}
 }
 @container agl (max-width:560px){
-  #egAg .ag-elist .ag-t{grid-template-columns:44px minmax(120px,1fr) 124px 96px!important;min-width:0!important}
-  #egAg .ag-elist .ag-t>.h>span:nth-child(3),#egAg .ag-elist .ag-t>.r>span:nth-child(3){display:none}
+  #egAg .ag-elist.ag-alst .ag-t{grid-template-columns:44px minmax(120px,1fr) 124px 96px!important;min-width:0!important}
+  #egAg .ag-elist.ag-alst .ag-t>.h>span:nth-child(3),#egAg .ag-elist.ag-alst .ag-t>.r>span:nth-child(3){display:none}
   #egAg .ag-card:has(.ag-elist) .ag-pbtn{padding:0;width:36px;justify-content:center}
   #egAg .ag-card:has(.ag-elist) .ag-pbtn>span{display:none}
   #egAg .ag-offsw .mdc-label{display:none}
 }
 @container agl (max-width:420px){
-  #egAg .ag-elist .ag-t{grid-template-columns:40px minmax(100px,1fr) 116px!important}
-  #egAg .ag-elist .ag-t>.h>span:nth-child(8),#egAg .ag-elist .ag-t>.r>span:nth-child(8){display:none}
+  #egAg .ag-elist.ag-alst .ag-t{grid-template-columns:40px minmax(100px,1fr) 116px!important}
+  #egAg .ag-elist.ag-alst .ag-t>.h>span:nth-child(8),#egAg .ag-elist.ag-alst .ag-t>.r>span:nth-child(8){display:none}
   #egAg .ag-card:has(.ag-elist) .ag-ch>.ag-ib{display:none}
   #egAg .ag-offsw,#egAg .ag-fltbtn{margin-left:4px}
 }
@@ -14890,6 +14890,20 @@ html body .eg-empty .acts .mdc-button--outlined .mdc-button__label{color:rgba(0,
 /* fx308b: stronger selector — the left-column card frames on the edge page */
 html body :is(#egDrawer,.shell) .eg-sidemain .tb-form-panel.tb-form-panel:is(*,.x.y.z.w){border-left-color:rgba(0,0,0,.12)!important;border-right-color:rgba(0,0,0,.12)!important;border-bottom-color:rgba(0,0,0,.12)!important}
 html body :is(#egDrawer,.shell) .eg-sidemain :is(.eg-twrow,.eg-lnbar):is(*,.x.y.z.w){border-top-color:rgba(0,0,0,.12)!important;border-left-color:rgba(0,0,0,.12)!important;border-right-color:rgba(0,0,0,.12)!important}
+
+/* fx309: profile tables responsive too (the Agents-list column rules no longer leak into them) */
+@container agl (max-width:1000px){#egAg .ag-pflst .ag-t{grid-template-columns:52px minmax(140px,1fr) minmax(170px,1fr) minmax(180px,1.4fr) 80px 104px!important}#egAg .ag-pflst .ag-t>.h>span:nth-child(6),#egAg .ag-pflst .ag-t>.r>span:nth-child(6){display:none}}
+@container agl (max-width:800px){#egAg .ag-pflst .ag-t{grid-template-columns:52px minmax(140px,1fr) minmax(160px,1fr) 80px 104px!important}#egAg .ag-pflst .ag-t>.h>span:nth-child(4),#egAg .ag-pflst .ag-t>.r>span:nth-child(4),#egAg .ag-pflst .ag-t>.h>span:nth-child(6),#egAg .ag-pflst .ag-t>.r>span:nth-child(6){display:none}}
+@container agl (max-width:600px){#egAg .ag-pflst .ag-t{grid-template-columns:44px minmax(120px,1fr) 72px 96px!important}#egAg .ag-pflst .ag-t>.h>span:nth-child(3),#egAg .ag-pflst .ag-t>.r>span:nth-child(3),#egAg .ag-pflst .ag-t>.h>span:nth-child(4),#egAg .ag-pflst .ag-t>.r>span:nth-child(4),#egAg .ag-pflst .ag-t>.h>span:nth-child(6),#egAg .ag-pflst .ag-t>.r>span:nth-child(6){display:none}}
+@container agl (max-width:1100px){#egAg .ag-pplst .ag-t{grid-template-columns:52px minmax(150px,1.1fr) 110px minmax(140px,1fr) 140px 110px 104px!important}#egAg .ag-pplst .ag-t>.h>span:nth-child(7),#egAg .ag-pplst .ag-t>.r>span:nth-child(7){display:none}}
+@container agl (max-width:900px){#egAg .ag-pplst .ag-t{grid-template-columns:52px minmax(150px,1.1fr) 110px minmax(140px,1fr) 140px 104px!important}#egAg .ag-pplst .ag-t>.h>span:nth-child(6),#egAg .ag-pplst .ag-t>.r>span:nth-child(6),#egAg .ag-pplst .ag-t>.h>span:nth-child(7),#egAg .ag-pplst .ag-t>.r>span:nth-child(7){display:none}}
+@container agl (max-width:720px){#egAg .ag-pplst .ag-t{grid-template-columns:52px minmax(140px,1fr) 100px 130px 104px!important}#egAg .ag-pplst .ag-t>.h>span:nth-child(4),#egAg .ag-pplst .ag-t>.r>span:nth-child(4),#egAg .ag-pplst .ag-t>.h>span:nth-child(6),#egAg .ag-pplst .ag-t>.r>span:nth-child(6),#egAg .ag-pplst .ag-t>.h>span:nth-child(7),#egAg .ag-pplst .ag-t>.r>span:nth-child(7){display:none}}
+@container agl (max-width:560px){#egAg .ag-pplst .ag-t{grid-template-columns:44px minmax(120px,1fr) 96px 96px!important}#egAg .ag-pplst .ag-t>.h>span:nth-child(4),#egAg .ag-pplst .ag-t>.r>span:nth-child(4),#egAg .ag-pplst .ag-t>.h>span:nth-child(5),#egAg .ag-pplst .ag-t>.r>span:nth-child(5),#egAg .ag-pplst .ag-t>.h>span:nth-child(6),#egAg .ag-pplst .ag-t>.r>span:nth-child(6),#egAg .ag-pplst .ag-t>.h>span:nth-child(7),#egAg .ag-pplst .ag-t>.r>span:nth-child(7){display:none}}
+#egAg :is(.ag-pflst,.ag-pplst) .ag-t .r>span{overflow:hidden}
+/* fx309: with the Mint background the card outlines take a light teal tint (inner dividers stay neutral) */
+html.eg-bg-mint body #egAg :is(.ag-card,.ep-card,.ag-dcard):is(*,.x.y.z.w),html.eg-bg-mint body .tb-entity-table-content.tb-outlined-border:is(*,.x.y.z.w){border-color:#d3e2de!important}
+html.eg-bg-mint body :is(#egDrawer,.shell) .eg-sidemain :is(.eg-twrow,.eg-lnbar):is(*,.x.y.z.w),html.eg-bg-mint body :is(#egDrawer,.shell) .eg-genacts:is(*,.x.y.z.w){border-top-color:#d3e2de!important;border-left-color:#d3e2de!important;border-right-color:#d3e2de!important}
+html.eg-bg-mint body :is(#egDrawer,.shell) .eg-sidemain .tb-form-panel.tb-form-panel:is(*,.x.y.z.w),html.eg-bg-mint body :is(#egDrawer,.shell) aside.eg-sidecol:is(*,.x.y.z.w){border-left-color:#d3e2de!important;border-right-color:#d3e2de!important;border-bottom-color:#d3e2de!important}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15007,7 +15021,7 @@ html body :is(#egDrawer,.shell) .eg-sidemain :is(.eg-twrow,.eg-lnbar):is(*,.x.y.
     var flt='<button class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button ag-fltbtn" data-agact="filter">'+mi("filter_list")+'<span class="mdc-button__label">Filter</span></button>';
     return head([],"Agents")+tabs([["all","All","settings_applications"],["groups","Groups","workspaces"]],"all")+'<div class="ag-body">'+
       card("",'<label class="ag-q">'+mi("search")+'<input class="ag-qin" placeholder="Search agents" value="'+esc(X.q||"")+'"></label>'+flt+sw+'<span class="sp"></span>'+ib("refresh","Refresh",'data-agact="refresh"')+'<span class="ag-pbtn" role="button" data-agact="addag">'+mi("add")+'<span>Add agent</span></span>',
-        '<div class="ag-elist">'+grid("52px minmax(160px,1.3fr) minmax(110px,1fr) minmax(140px,1.2fr) minmax(90px,.7fr) 170px 140px 104px",[["<i class=\"cb\"></i>","ck"],"Name","Agent profile","Groups","Customer",["Created time "+SRT],"Status",""],rows,X.offOnly?"No offline agents":"No agents found")+'</div>',L.length)+
+        '<div class="ag-elist ag-alst">'+grid("52px minmax(160px,1.3fr) minmax(110px,1fr) minmax(140px,1.2fr) minmax(90px,.7fr) 170px 140px 104px",[["<i class=\"cb\"></i>","ck"],"Name","Agent profile","Groups","Customer",["Created time "+SRT],"Status",""],rows,X.offOnly?"No offline agents":"No agents found")+'</div>',L.length)+
       (D?drawer(D):"")+'</div>'}
   /* ---------- fx268: Edge management → Profiles (Agent profiles / Application profiles), from eu.thingsboard.cloud ---------- */
   var PST={type:["One application per type","When a new agent provisions with this profile, the server creates applications from the assigned application profiles. Edge and Gateway are installed only if the agent has no application of that type yet (at most one per type); Generic applications match by profile."],
@@ -15044,7 +15058,7 @@ html body :is(#egDrawer,.shell) .eg-sidemain :is(.eg-twrow,.eg-lnbar):is(*,.x.y.
     var rows=L.map(function(p){var n=pfAgents(p.n).length;return '<div class="r click" data-pfopen="'+esc(p.n)+'"><span class="ck"><i class="cb"></i></span><span class="nm">'+esc(p.n)+(p.def?'<span class="pf-def" title="Default profile — used for new agents with no profile">Default</span>':'')+'</span><span>'+PST[p.st][0]+'</span><span>'+(p.apps.length?p.apps.map(function(a){var q=ppBy(a);return '<span class="pf-chip">'+mi({Edge:"router",Gateway:"lan",Generic:"layers"}[q?q.t:"Generic"])+esc(a)+'</span>'}).join(""):'<span class="ag-mut">—</span>')+'</span><span>'+(n?n:'<span class="ag-mut">0</span>')+'</span><span>'+p.ct+'</span><span class="acts">'+
       (p.def?'<span class="ag-ib ph"></span>':'<span class="ag-ib" role="button" data-pfrow="def" title="Make default">'+mi("flag")+'</span>')+ib("edit","Agent profile details",'data-pfrow="edit"')+'</span></div>'});
     return head([],"Agent profiles")+'<div class="ag-body">'+card("",qbar("Search agent profiles","",'<span class="ag-pbtn" role="button" data-pfact="addpf">'+mi("add")+'<span>Add agent profile</span></span>'),
-      '<div class="ag-elist">'+grid("52px minmax(150px,1fr) minmax(190px,1.1fr) minmax(220px,1.5fr) 90px 170px 104px",[["<i class=\"cb\"></i>","ck"],"Name","Provisioning strategy","Application profiles","Agents",["Created time "+SRT],""],rows,"No agent profiles found")+'</div>',L.length)+'</div>'}
+      '<div class="ag-elist ag-pflst">'+grid("52px minmax(150px,1fr) minmax(190px,1.1fr) minmax(220px,1.5fr) 90px 170px 104px",[["<i class=\"cb\"></i>","ck"],"Name","Provisioning strategy","Application profiles","Agents",["Created time "+SRT],""],rows,"No agent profiles found")+'</div>',L.length)+'</div>'}
   function qstart(){var X=S(),f=X.qsf||"all",L=QS.filter(function(q){return f==="all"||q[0]===f}),have=appProfs().map(function(p){return p.t+" "+p.tpl});
     return '<div class="ep-card pf-qs"><div class="ep-ch"><span class="t">'+mi("bolt")+'Quick start</span><span class="pf-qsd">Ready-made Edge and Gateway profiles — no configuration needed</span><span class="sp"></span>'+
       ["all","Edge","Gateway"].map(function(k){return '<span class="eh-chip'+(k===f?' on':'')+'" role="button" data-qsf="'+k+'">'+(k==="all"?"All":k)+'</span>'}).join("")+'<span class="ag-ib" role="button" data-pfact="qshide" title="Hide quick start">'+mi("expand_less")+'</span></div>'+
@@ -15053,7 +15067,7 @@ html body :is(#egDrawer,.shell) .eg-sidemain :is(.eg-twrow,.eg-lnbar):is(*,.x.y.
     var rows=L.map(function(p){var u=ppUse(p.n).length,pp=ppProfs(p.n).length;return '<div class="r click" data-ppopen="'+esc(p.n)+'"><span class="ck"><i class="cb"></i></span><span class="nm">'+esc(p.n)+'</span><span>'+tbadge(p.t)+'</span><span class="pf-tpl">'+(p.tpl?esc(p.tpl):'<span class="ag-mut">—</span>')+(p.next?'<span class="ep-up" title="Template '+p.next+' is available">'+mi("arrow_upward")+esc(p.next)+'</span>':'')+'</span><span>'+(pp||'<span class="ag-mut">0</span>')+'</span><span>'+(u||'<span class="ag-mut">0</span>')+'</span><span>'+p.ct+'</span><span class="acts">'+
       (p.next?'<span class="ag-ib" role="button" data-pprow="up" title="Upgrade to '+p.next+'">'+mi("arrow_upward")+'</span>':'<span class="ag-ib ph"></span>')+ib("edit","Application profile details",'data-pprow="edit"')+'</span></div>'});
     return head([],"Application profiles")+'<div class="ag-body pf-body">'+(X.qsHide?'':qstart())+card("",qbar("Search application profiles",X.qsHide?'<span class="ep-tb pf-qsshow" role="button" data-pfact="qsshow">'+mi("bolt")+'Quick start</span>':'','<span class="ag-pbtn" role="button" data-pfact="addpp">'+mi("add")+'<span>Add application profile</span></span>'),
-      '<div class="ag-elist">'+grid("52px minmax(150px,1.1fr) 120px minmax(150px,1fr) 150px 120px 170px 104px",[["<i class=\"cb\"></i>","ck"],"Name","Type","Template","Agent profiles","Applications",["Created time "+SRT],""],rows,"No application profiles found")+'</div>',L.length)+'</div>'}
+      '<div class="ag-elist ag-pplst">'+grid("52px minmax(150px,1.1fr) 120px minmax(150px,1fr) 150px 120px 170px 104px",[["<i class=\"cb\"></i>","ck"],"Name","Type","Template","Agent profiles","Applications",["Created time "+SRT],""],rows,"No application profiles found")+'</div>',L.length)+'</div>'}
   function provKey(n){return uid(n+"pk").replace(/-/g,"").slice(0,20)}
   function provSec(n){return uid(n+"ps").replace(/-/g,"").slice(0,20)}
   function provCmd(p){return 'docker run -d \\\n  --name=tb-agent \\\n  --restart=always \\\n  -v /var/run/docker.sock:/var/run/docker.sock:ro \\\n  -v tb-agent-data:/root/.tb-agent \\\n  -v /:/host:ro \\\n  -e TB_SERVER_ADDR=thingsboard.cloud:7070 \\\n  -e TB_RPC_SSL_ENABLED=true \\\n  -e AUTO_PROVISION=true \\\n  -e TB_PROVISION_KEY=${TB_PROVISION_KEY} \\\n  -e TB_PROVISION_SECRET=${TB_PROVISION_SECRET} \\\n  thingsboard/tb-remote-agent:1.0.5'}
@@ -15251,7 +15265,7 @@ html body :is(#egDrawer,.shell) .eg-sidemain :is(.eg-twrow,.eg-lnbar):is(*,.x.y.
     var W=240,H=44,pts=p.map(function(v,i){return (i/(n-1)*W).toFixed(1)+","+(H-1-v*(H-4)).toFixed(1)}).join(" ");
     /* fx306: solid horizontal grid as on the Edges charts + a vertical line every minute */
     var g=[1,H/2].map(function(y){return '<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#e8e8e8" vector-effect="non-scaling-stroke"/>'}).join("");
-    for(var vm=1;vm<10;vm++){var vx=(vm*W/10).toFixed(1);g+='<line x1="'+vx+'" x2="'+vx+'" y1="1" y2="'+H+'" stroke="#f0f0f0" vector-effect="non-scaling-stroke"/>'}
+    for(var vm=2;vm<10;vm+=2){var vx=(vm*W/10).toFixed(1);g+='<line x1="'+vx+'" x2="'+vx+'" y1="1" y2="'+H+'" stroke="#e4e4e4" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>'}
     return '<div class="ep-tspw" data-p="'+p.map(function(v){return v.toFixed(3)}).join(",")+'" data-max="'+mx+'" data-u="'+u+'"><div class="ep-tmax">'+fm(mx)+'</div><div class="ep-tgrid"><div class="ep-tplot"><svg class="ep-tsp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+g+'<polygon points="0,'+H+' '+pts+' '+W+','+H+'" fill="#00695c" fill-opacity=".08"/><polyline points="'+pts+'" fill="none" stroke="#00695c" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><i class="ep-tcur"></i><b class="ep-tdot"></b><div class="ep-ttip"></div></div></div></div>'}
   function tfrac(name,val,ap){var v=parseFloat(val)||0;if(name==="Memory"){var mb=/GB/.test(val)?v*1024:v;return Math.min(.95,mb/(ap?1024:8192))}if(name==="Volumes")return Math.min(.95,v/(ap?4:8));return Math.min(.95,v/100)}
   function chartsPanel(){var X=S(),A=agBy(X.ag);if(!A)return "";var ap=X.v==="app"?A.apps.filter(function(x){return x.n===X.app})[0]:null,m=metrics(A.n+(ap?ap.n:""),!!ap),sd=A.n+(ap?ap.n:"");
