@@ -13839,7 +13839,7 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
   window.egConfirm=function(o){var old=document.getElementById("egCfBd");if(old)old.remove();
     var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
     var bd=document.createElement("div");bd.id="egCfBd";
-    bd.innerHTML='<div class="eg-cf" role="alertdialog" aria-modal="true"><h2>'+esc(o.title)+'</h2><p>'+esc(o.text||"")+'</p><div class="eg-cfacts"><span role="button" tabindex="0" class="eg-cfb" data-cf="no">Cancel</span><span role="button" tabindex="0" class="eg-cfb '+(/^(delete|remove)/i.test(o.ok||"Delete")?'danger':'pri')+'" data-cf="ok">'+esc(o.ok||"Delete")+'</span></div></div>';
+    bd.innerHTML='<div class="eg-cf" role="alertdialog" aria-modal="true"><h2>'+esc(o.title)+'</h2><p>'+esc(o.text||"")+'</p><div class="eg-cfacts"><span role="button" tabindex="0" class="eg-cfb" data-cf="no">'+esc(o.no||"Cancel")+'</span><span role="button" tabindex="0" class="eg-cfb '+(/^(delete|remove)/i.test(o.ok||"Delete")?'danger':'pri')+'" data-cf="ok">'+esc(o.ok||"Delete")+'</span></div></div>';
     document.body.appendChild(bd);
     function close(){bd.remove();removeEventListener("keydown",key,true)}
     function key(ev){if(ev.key==="Escape"){ev.stopPropagation();close()}}
@@ -14758,6 +14758,10 @@ html body :is(.eg-screen,#egDrawer,.eg-pagecard,.shell) nav.tb-page-tabs.tb-page
 
 /* fx291: chevron in the agent › application title — 4px on both sides */
 #egAg .ag-title .ag-tsep.ag-tsep{margin:0 -8px 0 -14px}
+
+/* fx293: table cards match the Overview cards — 1px rgba(0,0,0,.12) outline, 12px corners (dividers inside stay light) */
+html body #egAg .ag-card.ag-card,html body #egAg .ag-dcard.ag-dcard,html body #egAg .ag-db.tbl>.ag-card.ag-card{border:1px solid rgba(0,0,0,.12)!important;border-radius:12px!important;overflow:hidden}
+html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#egTable){border:1px solid rgba(0,0,0,.12)!important;border-radius:12px!important;overflow:hidden}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14823,7 +14827,7 @@ html body :is(.eg-screen,#egDrawer,.eg-pagecard,.shell) nav.tb-page-tabs.tb-page
   function ib(ic,title,attr){return '<span class="ag-ib" role="button" title="'+title+'" '+(attr||"")+'>'+mi(ic)+'</span>'}
   var SRT=mi("arrow_downward"),SRTU=mi("arrow_upward");
   function st(on){return on?'<span class="ag-st on"><i></i>Online</span>':'<span class="ag-st off"><i></i>Offline</span>'}
-  function evRows(L,withApp){return L.map(function(e){var pend=e.ss==="Not started";return '<div class="r'+(pend?' pend':'')+'">'+(withApp?'<span><span class="ag-lk" data-agevapp="'+esc(e.app)+'">'+mi("layers")+esc(e.app)+'</span></span>':'')+'<span>'+e.a+'</span><span>'+e.ss+'</span><span>'+(e.ps?(e.ps==="Success"?'<span class="eg-sttxt ok"><i aria-hidden="true"></i>Success</span>':'<span class="eg-sttxt err"><i aria-hidden="true"></i>Error</span>'):'')+'</span><span>'+e.ct+'</span><span>'+e.ut+'</span><span class="acts">'+(pend?ib("cancel","Cancel event"):(e.ps==="Error"?ib("info_outline","Show error"):''))+'</span></div>'})}
+  function evRows(L,withApp){var CX=S().evCancel||{};return L.map(function(e){var ek=e.app+"|"+e.a+"|"+e.ct;if(e.ss==="Not started"&&CX[ek]){e={a:e.a,app:e.app,ss:"Cancelled",ps:"",ct:e.ct,ut:e.ut,cx:1}}var pend=e.ss==="Not started";return '<div class="r">'+(withApp?'<span><span class="ag-lk" data-agevapp="'+esc(e.app)+'">'+mi("layers")+esc(e.app)+'</span></span>':'')+'<span>'+e.a+'</span><span>'+e.ss+'</span><span>'+(e.ps?(e.ps==="Success"?'<span class="eg-sttxt ok"><i aria-hidden="true"></i>Success</span>':'<span class="eg-sttxt err"><i aria-hidden="true"></i>Error</span>'):'')+'</span><span>'+e.ct+'</span><span>'+e.ut+'</span><span class="acts">'+(pend?ib("cancel","Cancel event",'data-agev="cancel" data-evk="'+esc(ek)+'"'):(e.ps==="Error"?ib("info_outline","Show error"):''))+'</span></div>'})}
   function evGrid(L,withApp){return grid((withApp?"minmax(150px,1.2fr) ":"")+"minmax(100px,.8fr) minmax(110px,.9fr) minmax(130px,1fr) 170px 170px 64px",(withApp?["Application"]:[]).concat(["Action","Execution","Execution status",["Created "+SRT],"Updated",""]),evRows(L,withApp),"No events found")}
   function evData(A,ap){var L=events(A,ap).map(function(e){return {a:e.a,app:e.app,ss:e.ss==="Started"?"Finished":"Failed",ps:e.ps,ct:e.ct,ut:e.ut}});
     if(A.fresh||!A.on){L=(ap?[ap]:A.apps).slice(0,1).map(function(x){return {a:"Install",app:x.n,ss:"Not started",ps:"",ct:dt(A.h,0),ut:dt(A.h,0)}})}return L}
@@ -15232,6 +15236,7 @@ html body :is(.eg-screen,#egDrawer,.eg-pagecard,.shell) nav.tb-page-tabs.tb-page
       else if(k2==="up"){if(a2.upg)cfm({title:"Upgrade “"+nm+"” to "+a2.upg+"?",text:"The agent pulls the new image and restarts itself. Applications keep running during the upgrade.",ok:"Upgrade",onOk:function(){toast("Upgrading "+nm+" to "+a2.upg+"…")}})}
       else cfm({title:"Are you sure you want to delete the agent '"+nm+"'?",text:"Be careful, after the confirmation the agent and all related data will become unrecoverable.",ok:"Delete",onOk:function(){var Y=S();Y.delAg=Y.delAg||{};Y.delAg[nm]=1;if(Y.dw===nm)Y.dw="";save();render();toast("Agent “"+nm+"” deleted")}});return}
     var ro=t.closest("[data-agopen]");if(ro){go("agent",{ag:ro.getAttribute("data-agopen"),tab:"ov",dw:"",rev:{}});return}
+    var ce=t.closest('[data-agev="cancel"]');if(ce){var evk=ce.getAttribute("data-evk");cfm({title:"Cancel event?",text:"The in-progress event will be cancelled on the agent.",ok:"Yes",no:"No",onOk:function(){var Y=S();Y.evCancel=Y.evCancel||{};Y.evCancel[evk]=1;save();render();toast("Event cancelled")}});return}
     var aa=t.closest("[data-appact]");if(aa&&A){ev.stopPropagation();var rr=aa.closest("[data-agapp]"),an2=rr?rr.getAttribute("data-agapp"):X.app;
       if(aa.getAttribute("data-appact")==="more"){closeM();var ap6=A.apps.filter(function(x){return x.n===an2})[0],mm3=document.createElement("div");mm3.id="egAgMenu";mm3.className="tb-hmenu eg-rowmenu";
         mm3.innerHTML='<button data-m="restart">'+mi("restart_alt")+'<span>Restart</span></button><button data-m="update">'+mi("sync_alt")+'<span>Update</span></button><button data-m="upgrade"'+(ap6&&ap6.next&&ap6.t!=="Generic"?'':' disabled')+'>'+mi("arrow_upward")+'<span>Upgrade</span></button><button class="danger" data-m="del">'+mi("delete")+'<span>Delete</span></button>';
