@@ -14988,6 +14988,38 @@ html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcbody{grid-row:2}
 
 /* fx327: pending trend under the number ("+1,380/h since 13:22") in medium weight */
 html body .eg-ms-now .eg-ms-trend.eg-ms-trend{font-weight:500!important}
+
+/* fx328: Upgrade application wizard */
+#egUpWiz .pf-f{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
+#egUpWiz .pf-f>span{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+#egUpWiz .uw-sec{margin:0 -24px;padding:16px 24px;border-top:1px solid rgba(0,0,0,.06)}
+#egUpWiz .uw-sec:last-child{border-bottom:0}
+#egUpWiz .uw-st{display:flex;align-items:center;gap:8px;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egUpWiz .uw-sd{font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6);margin:4px 0 8px}
+#egUpWiz .uw-cb{display:flex;align-items:center;gap:10px;height:36px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);cursor:pointer}
+#egUpWiz .uw-cb input{width:18px;height:18px;margin:0;accent-color:#00695c;cursor:pointer}
+#egUpWiz .uw-seg{display:inline-flex;background:rgba(0,0,0,.06);border-radius:99px;padding:2px;gap:2px}
+#egUpWiz .uw-o{border:0;background:transparent;height:32px;padding:0 16px;border-radius:99px;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6);cursor:pointer}
+#egUpWiz .uw-o.on{background:#fff;color:#00695c;box-shadow:inset 0 0 0 1px #00695c}
+#egUpWiz .uw-warn{background:#fff4e5;color:#8a4b00}#egUpWiz .uw-warn .mat-icon{color:#e65100}
+#egUpWiz .uw-cmp{margin:12px -24px 0;border-top:1px solid rgba(0,0,0,.06);border-bottom:1px solid rgba(0,0,0,.06)}
+#egUpWiz .uw-ph{display:grid;grid-template-columns:1fr 1fr 40px;align-items:center;height:40px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);border-bottom:1px solid rgba(0,0,0,.06)}
+#egUpWiz .uw-ph>span{padding:0 24px}#egUpWiz .uw-ph>span+span{border-left:1px solid rgba(0,0,0,.06);height:100%;display:flex;align-items:center}
+#egUpWiz .uw-ph b{font-weight:500;color:rgba(0,0,0,.87);margin-right:4px}
+#egUpWiz .uw-sync{width:32px;height:32px;padding:4px;color:rgba(0,0,0,.38)}#egUpWiz .uw-sync.on{color:#00695c}#egUpWiz .uw-sync .mat-icon{font-size:20px;width:20px;height:20px}
+#egUpWiz .uw-panes{display:grid;grid-template-columns:1fr 1fr;height:360px}
+#egUpWiz .uw-p{position:relative;overflow:auto;font:400 12px/20px "Roboto Mono",ui-monospace,monospace;background:#fafafa}
+#egUpWiz .uw-right{overflow:hidden;border-left:1px solid rgba(0,0,0,.06);background:#fff}
+#egUpWiz .uw-l{display:flex;white-space:pre;min-height:20px;padding-right:12px}
+#egUpWiz .uw-l i{flex:none;width:40px;text-align:right;padding-right:12px;color:rgba(0,0,0,.3);font-style:normal;user-select:none}
+#egUpWiz .uw-l.add{background:rgba(0,105,92,.1)}#egUpWiz .uw-l.add i{color:#00695c}
+#egUpWiz .uw-l.chg{background:#fff4e5}
+#egUpWiz .uw-bk{position:absolute;left:0;right:0;top:0;padding:8px 0;pointer-events:none}
+#egUpWiz .uw-left{padding:8px 0}
+#egUpWiz .uw-ta{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;margin:0;border:0;outline:none;resize:none;background:transparent;color:transparent;caret-color:rgba(0,0,0,.87);font:400 12px/20px "Roboto Mono",ui-monospace,monospace;padding:8px 12px 8px 40px;white-space:pre;overflow:auto;tab-size:2}
+#egUpWiz .uw-bk .uw-l span{color:rgba(0,0,0,.87)}
+#egUpWiz .uw-hint{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);margin:8px 0 0}
+#egUpWiz .ag-lk2{display:inline-flex;align-items:center;gap:4px}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15469,8 +15501,62 @@ html body .eg-ms-now .eg-ms-trend.eg-ms-trend{font-weight:500!important}
 
   function closeM(){var m=document.getElementById("egAgMenu");if(m)m.remove()}
   function cfm(o){if(window.egConfirm)window.egConfirm(o);else o.onOk()}
+  /* fx328: Upgrade application — a wizard as on the platform, in our style.
+     1 Upgrade profile (only when the application's profile still points to the old template): the new template next to the profile compose with the new image merged in, the right side editable.
+     2 Review & customize: related edge, the template's steps with their options (Back up volumes, Process Compose configuration).
+     3 Upgrade: summary and rollback note. */
+  function upCmp(o){var a=document.createElement("div");a.innerHTML=compose(o);var t=a.querySelector(".tx");return t?t.textContent.split("\n"):[]}
+  function upWiz(A,ap){var p=ap.prof?ppBy(ap.prof):null,needP=!!(p&&p.tpl&&p.tpl!==ap.next&&ap.t!=="Generic");
+    var vols=units(A,ap).filter(function(u){return u[1]==="volume"}).map(function(u){return u[0]});
+    var st={s:needP?1:2,first:needP?1:2,pull:"Always",vol:{},sync:true,edge:ap.edge?ap.edge.n:"",right:null,pdone:false};vols.forEach(function(v){st.vol[v]=true});
+    var newL=upCmp({t:ap.t,tpl:ap.next});
+    /* the new template adds one setting, so the review has something to compare */
+    var ix=newL.findIndex(function(l){return /CLOUD_RPC_PORT|accessToken/.test(l)});if(ix>=0)newL.splice(ix+1,0,ap.t==="Edge"?'      CLOUD_RPC_TIMEOUT: "10000"':"      logLevel: INFO");
+    var curL=upCmp({t:ap.t,tpl:ap.next});
+    if(st.right==null)st.right=curL.join("\n");
+    var STEPS=(needP?["Upgrade profile"]:[]).concat(["Review & customize","Upgrade"]);
+    function stepsBar(){var k=st.s-st.first;return '<div class="pf-steps">'+STEPS.map(function(l,i){return (i?'<i></i>':'')+'<span class="'+(k>=i?'on':'')+(k>i?' done':'')+'"><b>'+(k>i?mi("check"):(i+1))+'</b>'+l+'</span>'}).join("")+'</div>'}
+    function row(l,v){return '<div class="ep-r"><span class="l">'+l+'</span><span class="v">'+v+'</span></div>'}
+    function lines(L,other,cls){var set={};other.forEach(function(x){set[x]=1});return L.map(function(l,i){return '<div class="uw-l'+(set[l]?'':' '+cls)+'"><i>'+(i+1)+'</i><span>'+(esc(l)||"&nbsp;")+'</span></div>'}).join("")}
+    function cmp(){var R=st.right.split("\n");
+      return '<div class="uw-cmp"><div class="uw-ph"><span><b>Template '+esc(ap.next)+'</b> · new, read-only</span><span><b>Profile compose</b> · current, with the new image merged in</span>'+
+        '<button type="button" class="mdc-icon-button uw-sync'+(st.sync?' on':'')+'" title="'+(st.sync?'Scrolling together — click to scroll separately':'Scroll both panes together')+'">'+mi(st.sync?"link":"link_off")+'</button></div>'+
+        '<div class="uw-panes"><div class="uw-p uw-left">'+lines(newL,R,"add")+'</div><div class="uw-p uw-right"><div class="uw-bk">'+lines(R,newL,"chg")+'</div><textarea class="uw-ta" spellcheck="false">'+esc(st.right)+'</textarea></div></div></div>'+
+        '<div class="uw-hint">Highlighted on the left: what the new template adds. The right side is what the profile will keep — edit it if needed; only the right side is saved.</div>'}
+    function body(){var h=stepsBar();
+      if(st.s===1)return h+'<div class="pf-sum">'+row("Profile",'<span class="ag-lk2">'+mi("description")+esc(p.n)+'</span>')+row("Upgrade",esc(p.tpl)+' → '+esc(ap.next))+'</div>'+
+        '<div class="pf-note">'+mi("info_outline")+'<span>“'+esc(ap.n)+'” uses the profile <b>'+esc(p.n)+'</b>, which still points to template '+esc(p.tpl)+'. Upgrade the profile first so the application can take the new configuration.</span></div>'+cmp();
+      if(st.s===2){var E=(window.egEdgesAll?egEdgesAll():[]).map(function(e){return e.n});
+        return h+(ap.t==="Edge"?'<label class="pf-f"><span>Related edge*</span><select class="pf-in uw-edge">'+(st.edge&&E.indexOf(st.edge)<0?'<option selected>'+esc(st.edge)+'</option>':'')+E.map(function(n){return '<option'+(n===st.edge?' selected':'')+'>'+esc(n)+'</option>'}).join("")+'</select></label>':'')+
+          '<div class="uw-sec"><div class="uw-st">Back up volumes<span class="ev-ty">BACKUP_VOLUME</span></div><div class="uw-sd">Select the volumes to back up before upgrading. Backups let the agent roll back if the upgrade fails.</div>'+
+          vols.map(function(v){return '<label class="uw-cb"><input type="checkbox" data-uwv="'+esc(v)+'"'+(st.vol[v]?' checked':'')+'><span>'+esc(v)+'</span></label>'}).join("")+'</div>'+
+          '<div class="uw-sec"><div class="uw-st">Process Compose configuration<span class="ev-ty">COMPOSE</span></div><div class="uw-sd">Pull images before starting</div>'+
+          '<div class="tb-toggle-header uw-seg">'+["If not present","Always"].map(function(o){return '<button type="button" class="uw-o'+(st.pull===o?' on':'')+'" data-uwp="'+o+'">'+o+'</button>'}).join("")+'</div></div>'}
+      var nv=vols.filter(function(v){return st.vol[v]}).length;
+      return h+'<div class="pf-sum">'+row("Application",esc(ap.n))+row("Upgrade",esc(ap.tpl)+' → '+esc(ap.next))+(ap.t==="Edge"?row("Related edge",'<span class="ag-lk2">'+mi("router")+esc(st.edge||"—")+'</span>'):'')+
+        (needP?row("Profile",esc(p.n)+' <span class="ag-mut">· upgraded to '+esc(ap.next)+'</span>'):'')+row("Volumes to back up",nv?(nv===vols.length?'All '+nv:nv+' of '+vols.length):'<span style="color:#d12730">None</span>')+row("Pull images",esc(st.pull))+'</div>'+
+        (nv?'<div class="pf-note">'+mi("info_outline")+'<span>If any step fails, the agent rolls back to '+esc(ap.tpl)+' automatically, using the backed-up volumes. Follow the progress in Events.</span></div>'
+          :'<div class="pf-note uw-warn">'+mi("warning_amber")+'<span>No volumes are backed up — if the upgrade fails, the agent can’t roll back. Go back to select at least the data volume.</span></div>')}
+    function foot(){var back=st.s>st.first?fbtn("","Back"):'<span></span>';
+      return back+'<span class="r">'+fbtn("","Cancel")+(st.s===1?'<button type="button" class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button eg-iprim mat-primary uw-upp">'+mi("arrow_upward")+'<span class="mdc-button__label">Upgrade profile</span></button>':st.s===2?fbtn("pri","Next"):'<button type="button" class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button eg-iprim mat-primary uw-go">'+mi("arrow_upward")+'<span class="mdc-button__label">Upgrade</span></button>')+'</span>'}
+    var bd=pfDlg("egUpWiz","Upgrade “"+esc(ap.n)+"” · "+esc(ap.tpl)+" → "+esc(ap.next),needP?960:680,body(),foot());
+    function wid(){var d=bd.querySelector(".pf-dlg");if(d)d.style.width="min("+(st.s===1?960:680)+"px,calc(100vw - 48px))"}
+    function wire(){var ta=bd.querySelector(".uw-ta"),bk=bd.querySelector(".uw-bk"),lf=bd.querySelector(".uw-left");if(!ta)return;
+      ta.addEventListener("scroll",function(){bk.style.transform="translateY(-"+ta.scrollTop+"px)";if(st.sync&&lf)lf.scrollTop=ta.scrollTop});
+      lf.addEventListener("scroll",function(){if(st.sync&&Math.abs(ta.scrollTop-lf.scrollTop)>1)ta.scrollTop=lf.scrollTop})}
+    function re(){bd.querySelector(".pf-db").innerHTML=body();bd.querySelector(".pf-df").innerHTML=foot();wid();wire()}
+    wid();wire();
+    bd.addEventListener("input",function(ev){var t=ev.target;if(t.classList.contains("uw-ta")){st.right=t.value;var bk=bd.querySelector(".uw-bk");if(bk){var R=st.right.split("\n");bk.innerHTML=lines(R,newL,"chg");bk.style.transform="translateY(-"+t.scrollTop+"px)";bd.querySelector(".uw-left").innerHTML=lines(newL,R,"add")}}});
+    bd.addEventListener("change",function(ev){var t=ev.target;if(t.hasAttribute("data-uwv")){st.vol[t.getAttribute("data-uwv")]=t.checked}if(t.classList.contains("uw-edge"))st.edge=t.value});
+    bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-dlg-x")||t.closest(".pf-cancel")){bd.remove();return}
+      if(t.closest(".uw-sync")){st.sync=!st.sync;var b=t.closest(".uw-sync");b.classList.toggle("on",st.sync);b.innerHTML=mi(st.sync?"link":"link_off");b.title=st.sync?'Scrolling together — click to scroll separately':'Scroll both panes together';return}
+      var po=t.closest("[data-uwp]");if(po){st.pull=po.getAttribute("data-uwp");[].forEach.call(bd.querySelectorAll("[data-uwp]"),function(x){x.classList.toggle("on",x===po)});return}
+      if(t.closest(".uw-upp")){var P=pfx();P.ppTpl=P.ppTpl||{};P.ppTpl[p.n]=ap.next;save();toast("Profile “"+p.n+"” upgraded to "+ap.next);st.s=2;re();return}
+      if(t.closest(".pf-back")){st.s--;re();return}
+      if(t.closest(".pf-next")){st.s++;re();return}
+      if(t.closest(".uw-go")){bd.remove();toast("Upgrading “"+ap.n+"” to "+ap.next+" — follow it in Events")}})}
   function appAct(A,an,k){var ap=A.apps.filter(function(x){return x.n===an})[0];if(!ap)return;
-    if(k==="upgrade"){if(!(ap.next&&ap.t!=="Generic"))return;cfm({title:"Upgrade “"+an+"” to "+ap.next+"?",text:ap.t==="Edge"?"The agent backs up the volumes, runs the database upgrade scripts and rolls back automatically if something fails.":"The agent pulls the new template version and recreates the containers.",ok:"Upgrade",onOk:function(){toast("Upgrading "+an+"…")}})}
+    if(k==="upgrade"){if(!(ap.next&&ap.t!=="Generic"))return;upWiz(A,ap)}
     else if(k==="restart")cfm({title:"Restart "+an+"?",text:"The agent will re-run the application's start steps. Existing data and configuration are preserved.",ok:"Restart",onOk:function(){toast("Restarting "+an+"…")}});
     else if(k==="update")toast("Update “"+an+"”: edit the Docker Compose configuration — not wired in this prototype");
     else cfm({title:"Delete application “"+an+"”?",text:"The agent removes its containers and networks. Volumes are kept unless you choose to remove them.",ok:"Delete",onOk:function(){var Y=S();Y.rmApps=Y.rmApps||{};Y.rmApps[A.n+"/"+an]=1;if(Y.v==="app")Y.v="agent";save();render();toast("Application “"+an+"” deleted")}})}
