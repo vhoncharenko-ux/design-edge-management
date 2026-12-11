@@ -14927,6 +14927,14 @@ html body .mat-drawer-side.mat-drawer-side{border-right-color:rgba(0,0,0,.12)!im
 
 /* fx314: upgrade banners — soft horizontal gradient, teal on the icon side fading to white behind the button */
 html body #egAg .ep-upban.ep-upban,html body .eg-upban.eg-upban.eg-upban{background:linear-gradient(90deg,#d9ece9 0%,#eef6f4 45%,#ffffff 100%)!important}
+
+/* fx315: Event progress — the current Processing step's icon spins; a wide divider (8px band in the page background) separates the summary from the steps */
+@keyframes egEvSpin{to{transform:rotate(360deg)}}
+#egEvProg .ev-st.cur:not(.done) .ic .mat-icon{transform-origin:50% 50%}
+#egEvProg .ev-st.cur .ic .mat-icon.ev-spin{animation:egEvSpin 1.2s linear infinite}
+#egEvProg .ev-steps{border-top:8px solid var(--eg-bg,#f7f7f8)!important}
+#egEvProg .pf-sum{border-bottom:1px solid rgba(0,0,0,.06)!important}
+#egEvProg .ev-steps>.ev-st:first-child{border-top:1px solid rgba(0,0,0,.06)}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15223,7 +15231,7 @@ html body #egAg .ep-upban.ep-upban,html body .eg-upban.eg-upban.eg-upban{backgro
     var steps=act==="Upgrade"?[D,["Back up volumes","BACKUP_VOLUME"],["Prepare Compose configuration","COMPOSE_TEMPLATE"],["Pull new images and recreate containers","COMPOSE"],R]:act==="Restart"?[D,["Restart containers","COMPOSE_RESTART"],R]:act==="Delete"?[D,["Stop and remove containers","COMPOSE_DOWN"],["Remove volume backups","BACKUP_VOLUME_REMOVE"],R]:[D,["Prepare Compose configuration","COMPOSE_TEMPLATE"],["Pull images and create containers","COMPOSE"],["Start containers","COMPOSE_START"],R];
     var cur=stt==="Processing"?Math.min(2,steps.length-2):0;
     var body='<div class="pf-sum">'+[["Application",esc(app)],["Action",esc(act)],["Status",(function(){var x=stt||"Pending",c=x==="Processing"?"prc":x==="Queued"?"qd":"pd";return '<span class="eg-sttxt warn '+c+'"><i aria-hidden="true"></i>'+esc(x)+'</span>'})()],["Current step",off?'Waiting for the agent to connect':stt==="Queued"?'Waiting for the previous event to finish':stt==="Pending"?'Waiting to be delivered to the agent':null]].filter(function(r){return r[1]!==null}).map(function(r){return '<div class="ep-r"><span class="l">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")+'</div>'+
-      '<div class="ev-steps">'+steps.map(function(x,i){var done=i<cur,on=i===cur,prc=on&&stt==="Processing";return '<div class="ev-st'+(on?' cur':'')+(done?' done':'')+'"><span class="ic">'+mi(done?"check_circle":prc?"autorenew":on?"schedule":"radio_button_unchecked")+'</span><span class="t">'+x[0]+(x[1]?'<span class="ev-ty">'+x[1]+'</span>':'')+'</span><span class="s">'+(done?"Completed":prc?"Processing":"Waiting")+'</span></div>'}).join("")+'</div>'+
+      '<div class="ev-steps">'+steps.map(function(x,i){var done=i<cur,on=i===cur,prc=on&&stt==="Processing";return '<div class="ev-st'+(on?' cur':'')+(done?' done':'')+'"><span class="ic">'+(prc?mi("autorenew").replace('class="mat-icon','class="mat-icon ev-spin'):mi(done?"check_circle":on?"schedule":"radio_button_unchecked"))+'</span><span class="t">'+x[0]+(x[1]?'<span class="ev-ty">'+x[1]+'</span>':'')+'</span><span class="s">'+(done?"Completed":prc?"Processing":"Waiting")+'</span></div>'}).join("")+'</div>'+
       (off?'<div class="pf-note">'+mi("info_outline")+'<span>The agent is offline. The event starts when it connects.</span></div>':'');
     var bd=pfDlg("egEvProg","Event progress",520,body,'<button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button ev-cx"><span class="mdc-button__label">Cancel event</span></button><span class="r">'+fbtn("","Close")+'</span>');
     bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-dlg-x")||t.closest(".pf-close")){bd.remove();return}if(t.closest(".ev-cx"))evCancel(evk,function(){bd.remove()})})}
