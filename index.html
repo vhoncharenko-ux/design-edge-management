@@ -13040,22 +13040,22 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     return '<div class="uw-cmp"><div class="uw-ph"><span><b>Template '+esc(tplOf())+'</b> · read-only</span><span><b>Your compose</b> · editable, saved with the application</span>'+
       '<button type="button" class="mdc-icon-button uw-sync'+(sy?' on':'')+'" title="'+(sy?'Scrolling together — click to scroll separately':'Scroll both panes together')+'">'+mi(sy?"link":"link_off")+'</button></div>'+
       '<div class="uw-panes"><div class="uw-p uw-left">'+lns(Lf,Lf,"")+'</div><div class="uw-p uw-right"><div class="uw-bk">'+lns(R,Lf,"chg")+'</div><textarea class="uw-ta" spellcheck="false">'+esc(rightTxt())+'</textarea></div></div></div>'}
-  function pullSec(){var pu=D.pull||"Always";return '<div class="uw-sec eg-ipsec"><div class="uw-st">Process compose configuration<span class="ev-ty">COMPOSE</span></div><div class="uw-sd">Pull images before starting</div>'+
-      '<div class="tb-toggle-header uw-seg">'+["If not present","Always"].map(function(o){return '<button type="button" class="uw-o'+(pu===o?' on':'')+'" data-ipull="'+o+'">'+o+'</button>'}).join("")+'</div><div class="uw-sd eg-ipnote">Applied when the agent processes the compose configuration.</div></div>'}
+  function sect(t,tag,right,hint){return '<div class="eg-isect"><div class="hd"><span class="t">'+t+(tag?'<span class="ev-ty">'+tag+'</span>':'')+'</span>'+(right||'')+'</div>'+(hint?'<div class="hn">'+hint+'</div>':'')+'</div>'}
+  function seg(attr,cur,opts){return '<div class="tb-toggle-header uw-seg">'+opts.map(function(o){return '<button type="button" class="uw-o'+(cur===o[0]?' on':'')+'" '+attr+'="'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div>'}
+  function pullSec(){var pu=D.pull||"Always";return sect("Process compose configuration","COMPOSE",seg("data-ipull",pu,[["If not present","If not present"],["Always","Always"]]),"Pull images before starting — applied when the agent processes the compose configuration.")}
   function reviewBody(){var adv=!!D.adv,pf=curProf();
-    var h='<div class="eg-imode"><div class="tb-toggle-header uw-seg">'+[["def","Default"],["adv","Advanced"]].map(function(o){return '<button type="button" class="uw-o'+((o[0]==="adv")===adv?' on':'')+'" data-iadv="'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div>'+
-      '<span class="eg-imhint">'+(adv?'Write the compose yourself, starting from a template.':'Take the compose from an application profile.')+'</span></div>'+
-      '<div class="eg-irows eg-xform">'+
+    var h='<div class="eg-irows eg-xform">'+
       '<div class="eg-irow"><span class="lb">Application name*</span><input class="eg-iin eg-ianame" value="'+esc(appName())+'"></div>'+
-      '<div class="eg-irow"><span class="lb">Related edge</span><span class="vv eg-irel">'+mi("router")+esc(D.e.n)+'</span></div>'+
+      '<div class="eg-irow"><span class="lb">Related edge</span><span class="vv eg-irel">'+mi("router")+esc(D.e.n)+'</span></div></div>'+
+      sect("Docker Compose",null,seg("data-iadv",adv?"adv":"def",[["def","Default"],["adv","Advanced"]]),adv?'Write the compose yourself, starting from a template. The edge key and secret come from the related edge and are written in on save.':'Take the compose from an application profile.')+
+      '<div class="eg-irows eg-xform">'+
       (adv?'<div class="eg-irow"><span class="lb">Compose template*</span><span class="eg-isel"><select class="eg-iin eg-itpl">'+TPLS.map(function(t,i){return '<option value="'+t+'"'+(t===tplOf()?' selected':'')+'>Edge '+t+(i?'':' (latest)')+'</option>'}).join("")+'</select></span></div>'
         :'<div class="eg-irow"><span class="lb">Application profile*</span><span class="eg-isel"><select class="eg-iin eg-iprof">'+profs().map(function(p){return '<option value="'+esc(p.n)+'"'+(p.n===pf.n?' selected':'')+'>'+esc(p.n)+' · Edge '+esc(p.tpl)+'</option>'}).join("")+'</select></span><button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button mat-primary eg-inewprof"><span class="mdc-button__label">Create new</span></button></div>')+
-      '</div>'+pullSec();
-    if(adv)h+='<div class="eg-ihint2">'+mi("info_outline")+'<span>The edge key and secret in the compose come from the related edge and are written in on save. To change them, relate another edge.</span></div>'+composer();
-    else h+='<details class="eg-iopt eg-icmpv"><summary>'+mi("chevron_right")+'<span>Docker Compose configuration</span><span class="eg-icmps">from profile '+esc(pf.n)+'</span></summary><div class="b">'+
-      '<div class="eg-icode eg-icode-ro"><pre>'+esc(tplLines(pf.tpl,0).join("\n"))+'</pre></div>'+
-      '<button type="button" class="mdc-button mat-mdc-button-base mdc-button--outlined mat-mdc-outlined-button eg-xstroke eg-iupdprof">'+mi("edit")+'<span class="mdc-button__label">Update profile</span></button></div></details>';
-    return h}
+      '</div>';
+    if(adv)h+=composer();
+    else h+='<details class="eg-icmpv"><summary>'+mi("chevron_right")+'<span>Compose from the profile</span><span class="eg-icmps">'+esc(pf.n)+' · read-only</span><span class="sp"></span><button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button mat-primary eg-iupdprof">'+mi("edit")+'<span class="mdc-button__label">Update profile</span></button></summary>'+
+      '<div class="eg-icode eg-icode-ro"><pre>'+esc(tplLines(pf.tpl,0).join("\n"))+'</pre></div></details>';
+    return h+pullSec()}
   function srow(l,v){return '<div class="ep-r"><span class="l">'+l+'</span><span class="v">'+v+'</span></div>'}
   function saveBody(){var adv=!!D.adv;
     return '<div class="eg-isum2">'+srow("Name",esc(appName()))+srow("Application type",'<span class="eg-itype">Edge</span>')+srow("Related edge",esc(D.e.n))+
@@ -15402,6 +15402,26 @@ html body #egAg .eh-kc .ep-m .v.v{margin-top:10px!important}
 #egGaMenu .eg-gmsync .t2 b{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 #egGaMenu .eg-gmsync .t2 small{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:normal;max-width:240px}
 #egGaMenu .eg-gmsync.off{opacity:.5;cursor:default}
+
+/* fx355: Review & customize -- no wrappers; sections split by wide dividers, the switch at the end of the section title */
+#egIcDlg .eg-isect{margin:0 -24px;padding:20px 24px 8px;border-top:6px solid #eeeeee}
+#egIcDlg .eg-irows+.eg-isect,#egIcDlg .eg-icmpv+.eg-isect,#egIcDlg .uw-cmp+.eg-isect{margin-top:0}
+#egIcDlg .eg-isect .hd{display:flex;align-items:center;gap:16px;min-height:32px}
+#egIcDlg .eg-isect .t{flex:1;display:flex;align-items:center;gap:8px;font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egIcDlg .eg-isect .hn{margin-top:4px;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6);max-width:640px}
+#egIcDlg .eg-isect .uw-seg{flex:none}
+#egIcDlg .eg-isect:last-child{padding-bottom:16px}
+#egIcDlg .eg-icmpv{margin:0 -24px;border:0!important;border-top:1px solid rgba(0,0,0,.06)!important;border-radius:0!important}
+#egIcDlg .eg-icmpv>summary{display:flex;align-items:center;gap:8px;min-height:56px;padding:0 24px!important;cursor:pointer;list-style:none;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egIcDlg .eg-icmpv>summary::-webkit-details-marker{display:none}
+#egIcDlg .eg-icmpv>summary>.mat-icon{color:rgba(0,0,0,.54);transition:transform .15s}
+#egIcDlg .eg-icmpv[open]>summary>.mat-icon:first-child{transform:rotate(90deg)}
+#egIcDlg .eg-icmpv .sp{flex:1}
+#egIcDlg .eg-icmpv .eg-icmps{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+#egIcDlg .eg-icmpv .eg-iupdprof .mat-icon{transform:none!important;font-size:18px!important;width:18px!important;height:18px!important}
+#egIcDlg .eg-icmpv .eg-icode-ro{margin:0 24px 16px}
+#egIcDlg .eg-icmpv .eg-icode-ro pre{max-height:280px;overflow:auto}
+#egIcDlg .eg-isect+.eg-irows.eg-xform .eg-irow:first-child{border-top:0}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
