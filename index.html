@@ -14901,14 +14901,20 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
       return '<div class="r'+(fly?' evi" data-evp="'+esc(ek)+'" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'" data-evs="'+esc(e.ps||"")+'" title="Show event progress':er?' eve':'')+'">'+(withApp?'<span><span class="ag-lk" data-agevapp="'+esc(e.app)+'">'+mi("layers")+esc(e.app)+'</span></span>':'')+'<span>'+e.a+'</span><span'+(e.ss==="Delivery failed"?' class="ev-df"':'')+'>'+e.ss+'</span><span>'+(pl?'<span class="eg-sttxt '+pl[0]+(pl[1]?' '+pl[1]:'')+'"><i aria-hidden="true"></i>'+e.ps+'</span>':'<span class="ag-mut">—</span>')+'</span><span>'+e.ct+'</span><span>'+e.ut+'</span><span class="acts">'+(fly?ib("cancel","Cancel event",'data-agev="cancel" data-evk="'+esc(ek)+'"'):(er?ib("info_outline","Show error",'data-agev="err" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'" data-evs="'+esc(e.ps)+'"'):''))+'</span></div>'})}
   function evGrid(L,withApp){return grid((withApp?"minmax(150px,1.2fr) ":"")+"minmax(100px,.8fr) minmax(110px,.9fr) minmax(130px,1fr) 170px 170px 64px",(withApp?["Application"]:[]).concat(["Action","Execution","Execution status",["Created "+SRT],"Updated",""]),evRows(L,withApp),"No events found")}
   function evData(A,ap){var L=events(A,ap).map(function(e){return {a:e.a,app:e.app,ss:"Started",ps:e.ps==="Success"?"Finished":"Error",ct:e.ct,ut:e.ut}});
-    if(A.fresh||!A.on){L=(ap?[ap]:A.apps).slice(0,1).map(function(x){return {a:"Install",app:x.n,ss:"Not started",ps:"",ct:dt(A.h,0),ut:dt(A.h,0)}});return L}
+    if(A.fresh){L=(ap?[ap]:A.apps).slice(0,1).map(function(x){return {a:"Install",app:x.n,ss:"Not started",ps:"Pending",ct:dt(A.h,0),ut:dt(A.h,0)}});return L}
     /* fx300: online agents show every case — in flight on top (Processing, Queued behind it, Pending just created), older Start failed, Delivery failed and a cancelled event */
     var a0=A.apps[0],a1=A.apps[1]||A.apps[0];if(!a0)return L;var h0=hh(A.n),X=[];
+    /* fx301: offline agent keeps its history; new events wait as Pending until it reconnects */
+    if(!A.on){X.push({a:"Update",app:a0.n,ss:"Not started",ps:"Pending",ct:dt(h0+5,0),ut:dt(h0+5,0)});if(a1!==a0)X.push({a:"Restart",app:a1.n,ss:"Not started",ps:"Pending",ct:dt(h0+7,0),ut:dt(h0+7,0)})}else{
     X.push({a:"Update",app:a1.n,ss:"Not started",ps:"Pending",ct:dt(h0+5,0),ut:dt(h0+5,0)});
     X.push({a:"Restart",app:a0.n,ss:"Started",ps:"Queued",ct:dt(h0+4,0),ut:dt(h0+4,0)});
-    X.push({a:h0%2?"Upgrade":"Update",app:a0.n,ss:"Started",ps:"Processing",ct:dt(h0+3,0),ut:dt(h0+1,0)});
+    X.push({a:h0%2?"Upgrade":"Update",app:a0.n,ss:"Started",ps:"Processing",ct:dt(h0+3,0),ut:dt(h0+1,0)});}
     var old=[{a:"Restart",app:a1.n,ss:"Started",ps:"Start failed",ct:dt(h0+61,2),ut:dt(h0+57,2)},{a:"Upgrade",app:a0.n,ss:"Delivery failed",ps:"",ct:dt(h0+83,3),ut:dt(h0+80,3)},{a:"Update",app:a1.n,ss:"Not started",ps:"Cancelled",ct:dt(h0+97,4),ut:dt(h0+95,4)},{a:"Restart",app:a0.n,ss:"Started",ps:"Error",ct:dt(h0+41,1),ut:dt(h0+38,1)}];
-    L=X.concat(L.concat(old).sort(function(x,y){return x.ct<y.ct?1:-1}));
+    L=L.concat(old).sort(function(x,y){return x.ct<y.ct?1:-1});
+    /* fx301: in-flight events are the newest — stamp them after the latest finished one so Created stays sorted */
+    var top=L.length?L[0].ut:dt(h0,0),tz=function(m){var d=new Date(top.replace(" ","T"));d.setMinutes(d.getMinutes()+m);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())};
+    X.forEach(function(e,i){var m=(X.length-i)*3+2;e.ct=tz(m);e.ut=e.ps==="Processing"?tz(m+1):e.ct});
+    L=X.concat(L);
     if(ap)L=L.filter(function(e){return e.app===ap.n});
     return L}
   function kvGrid(rows,title){return grid("52px 180px minmax(160px,1fr) minmax(200px,1.6fr)",[["<i class=\"cb\"></i>","ck"],"Last update time",["Key "+SRTU],"Value"],rows.map(function(r){return '<div class="r"><span class="ck"><i class="cb"></i></span><span>'+r[2]+'</span><span>'+r[0]+'</span><span class="ag-mono">'+esc(r[1])+'</span></div>'}),"No "+title.toLowerCase()+" found")}
