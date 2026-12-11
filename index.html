@@ -11495,8 +11495,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
         
         '<button class="eg-ga'+(nw||(ce&&!ce.m)?' fill':'')+'" data-ga="install" title="'+(nw?'Install ThingsBoard Edge for this edge':'Set up how this edge runs: install with an agent, or link an agent app')+'">'+mi("build")+'<span>'+(nw?'Install':'Set up')+'</span></button>'+
         /* fx356: Copy ID moved to the page header, next to the name; fx362: secondary actions next to Set up */
-        '<button class="eg-ga" data-ga="ents" title="Devices, assets, dashboards and rule chains assigned to this edge">'+mi("account_tree")+'<span>Entities</span></button>'+
-        '<button class="eg-ga" data-ga="cust" title="Assign this edge to a customer">'+mi("assignment_ind")+'<span>Assign</span></button>'+
+        '<button class="eg-ga" data-ga="copyid" title="Copy the edge ID">'+mi("content_copy")+'<span>Copy ID</span></button>'+ /* fx363: Copy ID back next to Set up (not in the header) */
         '<button class="eg-ga icon" data-ga="more" title="More actions">'+mi("more_vert")+'</button>';
       /* Managed by: an edit button at the row end opens the same window */
       [].forEach.call(sc.querySelectorAll(".eg-frow"),function(r){var l=r.querySelector(".eg-frow-l");if(l&&l.textContent.trim()==="Edge ID")r.classList.add("eg-idrow")}); /* 1.12: the ID row is hidden — Copy ID in the action row */
@@ -11510,7 +11509,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     ev.stopPropagation();ev.preventDefault();var k=b.getAttribute("data-ga"),pc=b.closest(".eg-pagecol"),T=window.egToast||function(){};
     if(k!=="more")closeMore();
     if(k==="sync")T("Sync started");
-    else if(k==="copyid"){var idr=[].filter.call((pc||document).querySelectorAll(".eg-frow"),function(r){var l=r.querySelector(".eg-frow-l");return l&&l.textContent.trim()==="Edge ID"})[0],idv=idr?idr.querySelector(".eg-frow-v").textContent.replace("content_copy","").trim():"";try{navigator.clipboard.writeText(idv)}catch(e){}T("Edge ID copied")}
+    else if(k==="copyid"){var ceC=window.egCurEdge&&window.egCurEdge();try{navigator.clipboard.writeText(ceC?ceC.id:"").catch(function(){})}catch(e){}(window.egSnack||T)("Edge ID has been copied to clipboard")}
     else if(k==="up"){var u=pc&&pc.querySelector('.eg-hdracts button[title^="Upgrade"]');if(u)u.click()}
     else if(k==="install"){if(window.egOpenInstall)window.egOpenInstall(null)}
     else if(k==="ents"){var et=document.querySelector(".eg-screen.on a.eg-enttab,#egDrawer.open a.eg-enttab");if(et)et.click();else T("Entities tab — not available in this layout")}
@@ -16227,7 +16226,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+n+'</mat-icon>'}
 function deco(){var ce=window.egCurEdge&&window.egCurEdge();
   var h2=document.querySelector('#egHdr2 h2.tb-page-h2[data-f="name"]');
-  if(h2&&ce&&!(h2.nextElementSibling&&h2.nextElementSibling.classList.contains("eg-idcopy")))h2.insertAdjacentHTML("afterend",'<button type="button" class="eg-idcopy" title="Copy edge ID">'+mi("content_copy")+'<span>Copy ID</span></button>');
+  if(false&&h2&&ce&&!(h2.nextElementSibling&&h2.nextElementSibling.classList.contains("eg-idcopy")))h2.insertAdjacentHTML("afterend",'<button type="button" class="eg-idcopy" title="Copy edge ID">'+mi("content_copy")+'<span>Copy ID</span></button>');
   var fresh=!!(ce&&(ce.fresh||/^Never connected/.test(ce.sub||"")));
   [].forEach.call(document.querySelectorAll('.eg-ga[data-ga="sync"]'),function(b){if(fresh&&!b.classList.contains("eg-gaoff")){b.classList.add("eg-gaoff");b.title="Nothing to sync yet: the edge gets everything assigned to it when it connects for the first time"}else if(!fresh&&b.classList.contains("eg-gaoff")){b.classList.remove("eg-gaoff");b.title="Sync edge"}});
   [].forEach.call(document.querySelectorAll("button,a.mdc-button"),function(b){if(b.__ici)return;var l=b.querySelector(".mdc-button__label");if(!l||!/^Install with Agent$/.test(l.textContent.trim()))return;b.__ici=1;if(!b.querySelector(".mat-icon"))b.insertBefore(document.createRange().createContextualFragment(mi("build")),l)});
