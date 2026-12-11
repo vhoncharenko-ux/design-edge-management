@@ -15023,6 +15023,14 @@ html body .eg-ms-now .eg-ms-trend.eg-ms-trend{font-weight:500!important}
 #egUpWiz .uw-bk .uw-l span{color:rgba(0,0,0,.87)}
 #egUpWiz .uw-hint{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);margin:8px 0 0}
 #egUpWiz .ag-lk2{display:inline-flex;align-items:center;gap:4px}
+
+/* fx330: install command = code block (flush in the card, like Docker Compose configuration) */
+#egAg .pf-cmdw .ag-code.pf-shc{max-height:none;border:0;border-radius:0;margin:0 -16px}
+#egAg .pf-shc .tx .vr{color:#b35900}
+
+/* fx331: "Edge management" group header opens the Overview page; active state while it is open */
+tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact{background:rgba(0,105,92,.08)!important;color:#00695c!important}
+tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mdc-button__label,tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mat-icon{color:#00695c!important}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15114,6 +15122,8 @@ html body .eg-ms-now .eg-ms-trend.eg-ms-trend{font-weight:500!important}
     if(ap)L=L.filter(function(e){return e.app===ap.n});
     return L}
   function kvGrid(rows,title){return grid("52px 180px minmax(160px,1fr) minmax(200px,1.6fr)",[["<i class=\"cb\"></i>","ck"],"Last update time",["Key "+SRTU],"Value"],rows.map(function(r){return '<div class="r"><span class="ck"><i class="cb"></i></span><span>'+r[2]+'</span><span>'+r[0]+'</span><span class="ag-mono">'+esc(r[1])+'</span></div>'}),"No "+title.toLowerCase()+" found")}
+  /* fx330: a shell command as the same code block as the Docker Compose one — line numbers, flags in accent */
+  function shCode(t){var L=String(t).split("\n");return '<div class="ag-code pf-shc"><div class="ln">'+L.map(function(_,i){return i+1}).join("\n")+'</div><div class="tx">'+L.map(function(l){return esc(l).replace(/(^|\s)(--?[\w-]+)/g,'$1<span class="k">$2</span>').replace(/(\$\{[A-Z_]+\})/g,'<span class="vr">$1</span>')}).join("\n")+'</div></div>'}
   function compose(ap){var L=ap.t==="Edge"?["services:","  mytbedge:","    restart: always","    image: thingsboard/tb-edge-pe:"+(ap.tpl||"4.4.0PE"),"    ports:","      - 8080:8080","      - 1883:1883","      - 5683-5688:5683-5688/udp","    environment:","      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tb-edge","      CLOUD_ROUTING_KEY: ${EDGE_ROUTING_KEY}","      CLOUD_ROUTING_SECRET: ${EDGE_ROUTING_SECRET}","      CLOUD_RPC_HOST: thingsboard.cloud",'      CLOUD_RPC_SSL_ENABLED: "true"','      CLOUD_RPC_PORT: "7070"',"    volumes:","      - tb-edge-data:/data","      - tb-edge-logs:/var/log/tb-edge","  postgres:","    restart: always","    image: postgres:16","    environment:","      POSTGRES_DB: tb-edge","      POSTGRES_PASSWORD: postgres","    volumes:","      - postgres-data:/var/lib/postgresql/data","volumes:","  tb-edge-data:","  tb-edge-logs:","  postgres-data:"]
       :ap.t==="Gateway"?["services:","  tb-gateway:","    restart: always","    image: thingsboard/tb-gateway:"+ap.tpl,"    environment:","      host: thingsboard.cloud","      port: 1883","      accessToken: ${GATEWAY_ACCESS_TOKEN}","    volumes:","      - tb-gw-config:/thingsboard_gateway/config","      - tb-gw-logs:/thingsboard_gateway/logs","volumes:","  tb-gw-config:","  tb-gw-logs:"]
       :["services:","  mosquitto:","    restart: always","    image: eclipse-mosquitto:2","    ports:","      - 1883:1883","    volumes:","      - mosquitto-data:/mosquitto/data","volumes:","  mosquitto-data:"];
@@ -15198,7 +15208,7 @@ html body .eg-ms-now .eg-ms-trend.eg-ms-trend{font-weight:500!important}
           :'<div class="ep-empty">'+mi("description")+'<b>No application profiles assigned</b><span>Assign Edge, Gateway or Generic profiles — new agents with this profile get them installed.</span></div>')+'</div>';
       var agc='<div class="ep-card"><div class="ep-ch"><span class="t">Agents</span><span class="ep-n">'+AG.length+'</span></div>'+(AG.length?'<div class="ep-apps pf-ags"><div class="ep-app ep-apph"><span>Name</span><span>Status</span><span>Applications</span><span>Created time</span><span></span></div>'+AG.slice(0,X.pfAll?99:6).map(function(a){var o=a.on&&!a.fresh;return '<div class="ep-app" data-pfag="'+esc(a.n)+'"><span class="nm">'+esc(a.n)+'</span><span><span class="eg-sttxt '+(o?'ok':'off')+'"><i aria-hidden="true"></i>'+(o?'Online':'Offline')+'</span></span><span>'+a.apps.length+'</span><span>'+a.created+'</span><span class="ep-acts2">'+mi("chevron_right")+'</span></div>'}).join("")+'</div>'+(AG.length>6?'<div class="eh-more"><span class="ep-tb" role="button" data-pfact="pfall">'+mi(X.pfAll?"expand_less":"expand_more")+(X.pfAll?"Show less":"Show all "+AG.length)+'</span></div>':'')
         :'<div class="ep-empty">'+mi("settings_applications")+'<b>No agents use this profile yet</b><span>Run the install command below on a machine — the agent registers with this profile.</span></div>')+'</div>';
-      var cmdc='<div class="ep-card"><div class="ep-ch"><span class="t">Install command</span><span class="sp"></span><span class="ep-tb" role="button" data-pfact="cpcmd">'+mi("content_copy")+'Copy</span></div><div class="pf-cmdw">'+(p.st==="disabled"?'<div class="pf-note off">'+mi("info_outline")+'<span>Provisioning is disabled — choose a provisioning strategy to let agents self-register with this command.</span></div>':'')+'<pre class="pf-cmd">'+esc(provCmd(p))+'</pre><div class="pf-cmdn">Run on each machine where an agent should run. The agent registers itself, gets its own routing key and secret, and installs the applications above.</div></div></div>';
+      var cmdc='<div class="ep-card"><div class="ep-ch"><span class="t">Install command</span><span class="sp"></span><span class="ep-tb" role="button" data-pfact="cpcmd">'+mi("content_copy")+'Copy</span></div><div class="pf-cmdw">'+(p.st==="disabled"?'<div class="pf-note off">'+mi("info_outline")+'<span>Provisioning is disabled — choose a provisioning strategy to let agents self-register with this command.</span></div>':'')+shCode(provCmd(p))+'<div class="pf-cmdn">Run on each machine where an agent should run. The agent registers itself, gets its own routing key and secret, and installs the applications above.</div></div></div>';
       function secRow(l,v,k){var open=!!rv[k];return '<div class="ep-r"><span class="l">'+l+'</span><span class="v"><span class="ag-mono">'+(open?esc(v):"••••••••••••••••")+'</span></span><span class="ag-ib sm" role="button" data-agrev="'+k+'" title="'+(open?"Hide":"Show")+'">'+mi(open?"visibility_off":"visibility")+'</span><span class="ag-ib sm" role="button" data-pfact="cpk" title="Copy">'+mi("content_copy")+'</span></div>'}
       var side='<div class="ep-side"><div class="ep-sc"><div class="ep-acts">'+(p.def?'':'<span class="ep-ga" role="button" data-pfact="mkdef" title="Use this profile for new agents with no profile">'+mi("flag")+'<span>Make default</span></span>')+'<span class="ep-ga" role="button" data-pfact="cpid" title="Copy profile ID">'+mi("content_copy")+'<span>Copy ID</span></span><span class="ep-ga icon" role="button" data-pfact="pfmore" title="More actions">'+mi("more_vert")+'</span></div>'+
         '<div class="ep-fc"><div class="ep-ft">General<span class="sp"></span>'+ib("edit","Edit",'data-pfact="edit"')+'</div>'+
@@ -15476,7 +15486,10 @@ html body .eg-ms-now .eg-ms-trend.eg-ms-trend{font-weight:500!important}
       ch.classList.add("eg-like")});
     if(foc){var i=r.querySelector(".ag-qin");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}}
   function nav(on){var a=document.querySelector('tb-menu-link>a[data-menu="agents"]'),e=document.querySelector('tb-menu-link>a[data-menu="edges"]'),o=document.querySelector('tb-menu-link>a[data-menu="edge_overview"]');if(!a||!e)return;
-    var pf=document.querySelector('tb-menu-link>a[data-menu="edge_profiles"]'),pp=document.querySelector('tb-menu-link>a[data-menu="edge_app_profiles"]'),vv=S().v,cur=vv==="home"&&o?o:/^(aprof|apd)$/.test(vv)&&pf?pf:/^(approf|ppd)$/.test(vv)&&pp?pp:a,L=[a,o,pf,pp];
+    var pf=document.querySelector('tb-menu-link>a[data-menu="edge_profiles"]'),pp=document.querySelector('tb-menu-link>a[data-menu="edge_app_profiles"]'),vv=S().v,cur=vv==="home"?(o||null):/^(aprof|apd)$/.test(vv)&&pf?pf:/^(approf|ppd)$/.test(vv)&&pp?pp:a,L=[a,o,pf,pp];
+    /* fx331: Overview opens from the "Edge management" group header — the header is the active item there */
+    var hd=document.querySelector('tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"]');if(hd)hd.classList.toggle("eg-hdact",!!(on&&vv==="home"));
+    if(on&&!cur){L.forEach(function(x){if(x)x.classList.remove("tb-active")});e.classList.remove("tb-active");return}
     L.forEach(function(x){if(x&&x!==cur)x.classList.remove("tb-active")});
     if(on){cur.classList.add("tb-active");e.classList.remove("tb-active")}else if(L.some(function(x){return x&&x.classList.contains("tb-active")})){L.forEach(function(x){if(x)x.classList.remove("tb-active")});e.classList.add("tb-active")}}
   function go(v,o){var X=S();X.open=1;X.v=v;X.charts=0;if(o)for(var k in o)X[k]=o[k];save();render()}
@@ -15701,4 +15714,15 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   setTimeout(deco,300)})();
 </script>
 <script id="pd-fx319-js">document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#egTable .eg-appbtn-off");if(b){e.preventDefault();e.stopPropagation()}},true);</script>
+<script id="pd-fx331-js">
+/* fx331: a click on the "Edge management" group header opens the Overview page; an open group stays open, a closed one opens */
+(function(){var was=null;
+  function hdOf(t){return t.closest&&t.closest('tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"]')}
+  window.addEventListener("pointerdown",function(ev){var tg=hdOf(ev.target);was=tg?tg.parentNode.classList.contains("eg-open"):null},true);
+  window.addEventListener("click",function(ev){var tg=hdOf(ev.target);if(!tg)return;var sn=tg.closest("mat-sidenav");if(sn&&sn.classList.contains("tb-collapsed"))return;
+    var w=was===null?true:was;was=null;
+    setTimeout(function(){var mt=tg.parentNode,ul=mt.querySelector(":scope>ul.tb-menu-toggle-list");
+      if(w&&!mt.classList.contains("eg-open")){mt.classList.add("eg-open");tg.classList.add("tb-toggled");var ic=tg.querySelector(".tb-toggle-icon");if(ic)ic.classList.add("tb-toggled");if(ul){ul.classList.add("tb-toggled");ul.style.height=(ul.children.length*40)+"px"}}
+      if(window.egOpenAgents)egOpenAgents("home")},0)},true)})();
+</script>
 </body></html>
