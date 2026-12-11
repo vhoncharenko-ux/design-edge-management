@@ -14846,6 +14846,10 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
 
 /* fx305: smaller triangle */
 #egAg .eg-sttxt.err i,.pf-dlg .eg-sttxt.err i{-webkit-mask-size:8px 8px!important;mask-size:8px 8px!important}
+
+/* fx306: step type tag in Event progress */
+.ev-st .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ev-ty{font:500 11px/16px "Roboto Mono",ui-monospace,monospace;letter-spacing:.2px;color:rgba(0,0,0,.6);background:rgba(0,0,0,.06);border-radius:4px;padding:1px 6px}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15137,15 +15141,15 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
   /* fx294: platform event dialogs — Event progress (in-flight rows) and Event error */
   function evCancel(evk,after){cfm({title:"Cancel event?",text:"The in-progress event will be cancelled on the agent.",ok:"Yes",no:"No",onOk:function(){var Y=S();Y.evCancel=Y.evCancel||{};Y.evCancel[evk]=1;save();if(after)after();render();toast("Event cancelled")}})}
   function evProg(evk,app,act,A,stt){var off=A&&!(A.on&&!A.fresh);
-    /* fx299: as on the platform — title with the application, Name / Action / Execution status in one row, the template steps (numbered, with the step type), View in events + Close */
-    var steps=act==="Upgrade"?[["Back up volumes","SCRIPT"],["Process Compose Configuration","COMPOSE"],["Run upgrade scripts","SCRIPT"]]:act==="Restart"?[["Restart containers","COMPOSE"]]:[["Process Compose Configuration","COMPOSE"]];
-    var cur=stt==="Processing"?Math.min(1,steps.length-1):0;if(stt==="Processing"&&steps.length===1)cur=0;
-    var st=stt==="Processing"||stt==="Queued"||stt==="Pending"?'<span class="eg-sttxt warn'+(stt==="Processing"?' prc':stt==="Queued"?' qd':' pd')+'"><i aria-hidden="true"></i>'+stt+'</span>':'<span class="ag-mut">—</span>';
-    var body='<div class="ev-head">'+[["Name",esc(app)],["Action",esc(act)],["Status",st]].map(function(r){return '<div><span class="l">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")+'</div>'+
-      '<div class="ev-steps2">'+steps.map(function(x,i){var done=stt==="Processing"&&i<cur,on=stt==="Processing"&&i===cur;return '<div class="ev-s2'+(done?' done':on?' on':'')+'"><span class="n">'+(done?mi("check"):(i+1))+'</span><div class="b"><div class="t">'+x[0]+'<span class="ty">'+x[1]+'</span></div><div class="s">'+(done?"Completed":on?"Processing":"Waiting")+'</div></div></div>'}).join("")+'</div>'+
-      (off?'<div class="pf-note">'+mi("info_outline")+'<span>The agent is offline. The event starts when it connects.</span></div>':stt==="Queued"?'<div class="pf-note">'+mi("info_outline")+'<span>Queued behind another event of this application.</span></div>':stt==="Pending"?'<div class="pf-note">'+mi("info_outline")+'<span>Created, waiting to be delivered to the agent.</span></div>':'');
-    var bd=pfDlg("egEvProg","Event progress: "+app,560,body,'<span></span><span class="r"><button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button ev-vie"><span class="mdc-button__label">View in events</span></button>'+fbtn("","Close")+'</span>');
-    bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-dlg-x")||t.closest(".pf-close")||t.closest(".ev-vie")){bd.remove();return}})}
+    /* fx306: back to the earlier dialog; each template step carries its step type as on the platform (COMPOSE, BACKUP_VOLUME, ...). Delivery and status reporting are system steps without a type */
+    var D=["Deliver to the agent",""],R=["Report status",""];
+    var steps=act==="Upgrade"?[D,["Back up volumes","BACKUP_VOLUME"],["Prepare Compose configuration","COMPOSE_TEMPLATE"],["Pull new images and recreate containers","COMPOSE"],R]:act==="Restart"?[D,["Restart containers","COMPOSE_RESTART"],R]:act==="Delete"?[D,["Stop and remove containers","COMPOSE_DOWN"],["Remove volume backups","BACKUP_VOLUME_REMOVE"],R]:[D,["Prepare Compose configuration","COMPOSE_TEMPLATE"],["Pull images and create containers","COMPOSE"],["Start containers","COMPOSE_START"],R];
+    var cur=stt==="Processing"?Math.min(2,steps.length-2):0;
+    var body='<div class="pf-sum">'+[["Application",esc(app)],["Action",esc(act)],["Status",esc(stt||"Pending")],["Current step",off?'Waiting for the agent to connect':stt==="Queued"?'Waiting for the previous event to finish':stt==="Pending"?'Waiting to be delivered to the agent':null]].filter(function(r){return r[1]!==null}).map(function(r){return '<div class="ep-r"><span class="l">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")+'</div>'+
+      '<div class="ev-steps">'+steps.map(function(x,i){var done=i<cur,on=i===cur,prc=on&&stt==="Processing";return '<div class="ev-st'+(on?' cur':'')+(done?' done':'')+'"><span class="ic">'+mi(done?"check_circle":prc?"autorenew":on?"schedule":"radio_button_unchecked")+'</span><span class="t">'+x[0]+(x[1]?'<span class="ev-ty">'+x[1]+'</span>':'')+'</span><span class="s">'+(done?"Completed":prc?"Processing":"Waiting")+'</span></div>'}).join("")+'</div>'+
+      (off?'<div class="pf-note">'+mi("info_outline")+'<span>The agent is offline. The event starts when it connects.</span></div>':'');
+    var bd=pfDlg("egEvProg","Event progress",520,body,'<button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button ev-cx"><span class="mdc-button__label">Cancel event</span></button><span class="r">'+fbtn("","Close")+'</span>');
+    bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-dlg-x")||t.closest(".pf-close")){bd.remove();return}if(t.closest(".ev-cx"))evCancel(evk,function(){bd.remove()})})}
   function evErr(app,act,stt){var msg=stt==="Start failed"?"The agent could not start the event: another event of this application is still running":act==="Install"?"Failed to pull image: manifest for thingsboard/tb-edge-pe not found":act==="Upgrade"?"Database upgrade failed; volumes were restored from the backup":act==="Update"?"Container tb-edge exited with code 1 after the update":"Container did not become healthy within 120 s";
     var bd=pfDlg("egEvErr","Event error",520,'<div class="pf-sum">'+[["Application",esc(app)],["Action",esc(act)]].map(function(r){return '<div class="ep-r"><span class="l">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")+'</div><pre class="ev-err">'+esc(msg)+'</pre>','<span></span><span class="r">'+fbtn("","Close")+'</span>');
     bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-dlg-x")||t.closest(".pf-close"))bd.remove()})}
@@ -15205,7 +15209,9 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
   function tspark(seed,f,name,ap){var h=hh(seed),n=60,p=[],a=Math.max(.03,Math.min(.15,f*.35));for(var i=0;i<n;i++)p.push(Math.max(.01,Math.min(.98,f+a*(.6*Math.sin((i+h%13)/6)+.3*Math.sin((i*5+h%7)/2)+(((h>>(i%24))&3)-1.5)*.1)*(i===n-1?0:1))));
     var sc=name==="Memory"?(ap?[1024,"MB"]:[8,"GB"]):name==="Volumes"?(ap?[4,"GB"]:[8,"GB"]):[100,"%"],mx=sc[0],u=sc[1],fm=function(v){return u==="%"?Math.round(v)+"%":v+" "+u};
     var W=240,H=44,pts=p.map(function(v,i){return (i/(n-1)*W).toFixed(1)+","+(H-1-v*(H-4)).toFixed(1)}).join(" ");
-    var g=[1,H/2].map(function(y){return '<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="rgba(0,0,0,'+(y===H-1?'.16':'.07')+')" stroke-dasharray="'+(y===H-1?'':'3 3')+'" vector-effect="non-scaling-stroke"/>'}).join("");
+    /* fx306: solid horizontal grid as on the Edges charts + a vertical line every minute */
+    var g=[1,H/2].map(function(y){return '<line x1="0" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#e8e8e8" vector-effect="non-scaling-stroke"/>'}).join("");
+    for(var vm=1;vm<10;vm++){var vx=(vm*W/10).toFixed(1);g+='<line x1="'+vx+'" x2="'+vx+'" y1="1" y2="'+H+'" stroke="#f0f0f0" vector-effect="non-scaling-stroke"/>'}
     return '<div class="ep-tspw" data-p="'+p.map(function(v){return v.toFixed(3)}).join(",")+'" data-max="'+mx+'" data-u="'+u+'"><div class="ep-tmax">'+fm(mx)+'</div><div class="ep-tgrid"><div class="ep-tplot"><svg class="ep-tsp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+g+'<polygon points="0,'+H+' '+pts+' '+W+','+H+'" fill="#00695c" fill-opacity=".08"/><polyline points="'+pts+'" fill="none" stroke="#00695c" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><i class="ep-tcur"></i><b class="ep-tdot"></b><div class="ep-ttip"></div></div></div></div>'}
   function tfrac(name,val,ap){var v=parseFloat(val)||0;if(name==="Memory"){var mb=/GB/.test(val)?v*1024:v;return Math.min(.95,mb/(ap?1024:8192))}if(name==="Volumes")return Math.min(.95,v/(ap?4:8));return Math.min(.95,v/100)}
   function chartsPanel(){var X=S(),A=agBy(X.ag);if(!A)return "";var ap=X.v==="app"?A.apps.filter(function(x){return x.n===X.app})[0]:null,m=metrics(A.n+(ap?ap.n:""),!!ap),sd=A.n+(ap?ap.n:"");
