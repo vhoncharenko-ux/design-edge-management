@@ -8874,7 +8874,7 @@ function renderList(){
       (e.up?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-upbtn" title="Upgrade to 4.4.0">'+mi("arrow_upward")+'</button>':'<span class="eg-actslot" aria-hidden="true"></span>')+
       /* edge status (monitoring): stroked icon button with a pulse icon, opens the edge page */
       '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-pulsebtn'+((e.ul||0)+(e.dl||0)>0&&S.v.list!=="M"&&S.v.list!=="O"&&((S.v.list!=="P"&&S.v.list!=="Q"&&S.v.list!=="T"&&S.v.list!=="U"&&S.v.list!=="R"&&S.v.list!=="S"&&S.v.list!=="U")||e.st)?' eg-pulse-lag':'')+'" title="Edge overview'+((e.ul||0)+(e.dl||0)>0&&((S.v.list!=="P"&&S.v.list!=="Q"&&S.v.list!=="T"&&S.v.list!=="U"&&S.v.list!=="R"&&S.v.list!=="S"&&S.v.list!=="U")||e.st)?((S.v.list==="P"||(S.v.list==="Q"||(S.v.list==="T"||S.v.list==="U"))||S.v.list==="R"||(S.v.list==="S"||S.v.list==="U"))?' · '+[e.ul?"uplink lag "+fmt(e.ul):"",e.dl?"downlink lag "+fmt(e.dl):""].filter(Boolean).join(", "):': lag '+fmt((e.ul||0)+(e.dl||0))+' msgs'):'')+'">'+mi("query_stats")+'</button>'+
-      ("MOPQRSTU".indexOf(HL)>=0?(e.m?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-morebtn eg-appbtn" data-ag="'+e.m[0]+'" data-app="'+e.m[1]+'" title="Manage application '+e.m[1]+' on '+e.m[0]+'">'+mi("layers")+'</button>':'<span class="eg-appbtn-ph" aria-hidden="true"></span>'):'')+'</div>';
+      ("MOPQRSTU".indexOf(HL)>=0?(e.m?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-morebtn eg-appbtn" data-ag="'+e.m[0]+'" data-app="'+e.m[1]+'" title="Manage application '+e.m[1]+' on '+e.m[0]+'">'+mi("layers")+'</button>':'<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-morebtn eg-appbtn-off" aria-disabled="true" title="Not managed by an agent — no application to manage">'+mi("layers")+'</button>'):'')+'</div>';
     /* list O: no Edge overview button in rows — the dashboard is the first tab of the side panel */
     if((S.lt&&!S.lt.ovb)||(S.vm==="comb"&&S.om==="full"))acts=acts.replace(/<button class="[^"]*eg-pulsebtn[\s\S]*?<\/button>/,"");
     return '<mat-row class="mat-mdc-row mdc-data-table__row" data-edge="'+e.id+'">'+
@@ -14969,6 +14969,12 @@ html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcbody{grid-row:2}
 /* fx318: Edges list on narrower tables — the traffic number stays next to the sparkline, shortened to thousands (63K, 6.7K, 1.2M) */
 #egTable .eg-traffic .eg-abbr{display:none;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:8px}
 @container egt (max-width:1049px){#egTable#egTable :is(.mat-column-up,.mat-column-down) .eg-traffic:not(:has(.eg-zero[title="Edge is inactive"])) .eg-abbr{display:inline-block}}
+
+/* fx319: Edges row — edges without an agent show the Manage application button disabled instead of an empty slot */
+#egTable .eg-appbtn-off{cursor:default!important}
+#egTable .eg-appbtn-off .mat-icon{color:rgba(0,0,0,.26)!important}
+#egTable .eg-appbtn-off:hover{background:transparent!important}
+#egTable .eg-appbtn-off .mat-mdc-button-persistent-ripple,#egTable .eg-appbtn-off::before{display:none!important}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15592,4 +15598,5 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   var r=0;new MutationObserver(function(ms){if(ms.every(function(m){return m.target.classList&&m.target.classList.contains("eg-abbr")}))return;if(!r)r=requestAnimationFrame(function(){r=0;deco()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
   setTimeout(deco,300)})();
 </script>
+<script id="pd-fx319-js">document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#egTable .eg-appbtn-off");if(b){e.preventDefault();e.stopPropagation()}},true);</script>
 </body></html>
