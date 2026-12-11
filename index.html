@@ -8311,7 +8311,7 @@ function useScenario(k){EDGES=(SCN[k]||SCN.base).data}
 var DETAIL={
  kyiv:{chips:[["neutral","Factory"],["ok","Active · connected 4 h 45 m"],["warn","Uplink lag growing"]],
   general:[["Status","Connected (since 4 h 45 m)"],["Version",'<span class="eg-mono">4.3.0</span> <span style="color:rgba(0,0,0,.54)">4.4.0 available</span>'],["Last connected","Today, 09:47"],["Last disconnected","Today, 09:46 · offline 1 min"],
-   ["Managed by",'<a class="tb-entity-link" title="Agent page: agent-kyiv">agent-kyiv</a> / <a class="tb-entity-link" title="Application page: tb-edge-kyiv-02 on agent-kyiv">tb-edge-kyiv-02</a>'],["Sync","Idle (last full sync 3 d ago)"],["Stats reporting","Uplink 1 min, downlink 10 min"]],
+   ["Managed by",'<a class="tb-entity-link" title="Agent page: agent-kyiv">agent-kyiv</a> / <a class="tb-entity-link" title="Application page: tb-edge-kyiv-02 on agent-kyiv">tb-edge-kyiv-02</a>'],["Sync","Idle (last full sync 3 d ago)"]],
   kpi:[["Uplink lag (edge → cloud)","1,240","msgs","Growing for the last 30 min",1],["Downlink lag (cloud → edge)","0","msgs","No lag"],["Uplink pushed · last 24 h","133k","","12 temporary · 0 permanent failures"],["Downlink pushed · last 24 h","31k","","No failures"]],
   up:{legend:[["Added","135k"],["Pushed","133k"],["Lag","1,240"],["Temporarily failed","12"],["Permanently failed","0"]],seed:5,spike:1},
   down:{legend:[["Added","31k"],["Pushed","31k"],["Lag","0"],["Temporarily failed","0"],["Permanently failed","0"]],seed:19},
@@ -8319,7 +8319,7 @@ var DETAIL={
   notes:[["Today 14:31","warn","Communication failure","Failed to deliver uplink batch after 2 attempts: DEADLINE_EXCEEDED"],["Today 14:02","warn","Communication failure","Uplink message exceeds max inbound message size (4 MB); message dropped"],["Today 09:47","ok","Connected","Edge Plant-Kyiv-02 connected"],["Today 09:46","err","Disconnected","Edge Plant-Kyiv-02 disconnected"],["Yesterday 22:15","warn","Communication failure","Downlink batch retry: attempt 2 of 10"],["Yesterday 17:03","ok","Connected","Edge Plant-Kyiv-02 connected"],["Yesterday 17:01","err","Disconnected","Edge Plant-Kyiv-02 disconnected"],["Yesterday 11:48","warn","Communication failure","Uplink batch not acknowledged within 10s; retried 3 times"],["Nov 16, 23:05","warn","Communication failure","Downlink message for device Press-Line-4 dropped: device not found on edge"],["Nov 16, 18:30","ok","Connected","Edge Plant-Kyiv-02 connected"],["Nov 16, 18:22","err","Disconnected","Edge Plant-Kyiv-02 disconnected"],["Nov 16, 06:14","warn","Communication failure","Stream error: UNAVAILABLE (connection reset by peer)"],["Nov 15, 21:40","ok","Connected","Edge Plant-Kyiv-02 connected"],["Nov 15, 21:37","err","Disconnected","Edge Plant-Kyiv-02 disconnected"]]},
  cold:{chips:[["neutral","Fleet"],["err","Inactive · last seen 3 d ago"]],
   general:[["Status","Disconnected · last seen 3 d ago"],["Version",'<span class="eg-mono">3.9.1</span> <span style="color:rgba(0,0,0,.54)">4.4.0 available</span>'],["Last connected","Nov 10, 08:12"],["Last disconnected","Nov 10, 11:40 · offline 3 d"],
-   ["Managed by",'<span style="color:rgba(0,0,0,.54)">Not managed by an agent</span> <a class="tb-entity-link">Link to app</a>'],["Sync","Idle (last full sync 5 d ago)"],["Stats reporting","Uplink 1 min, downlink 10 min"]],
+   ["Managed by",'<span style="color:rgba(0,0,0,.54)">Not managed by an agent</span> <a class="tb-entity-link">Link to app</a>'],["Sync","Idle (last full sync 5 d ago)"]],
   kpi:[["Uplink lag (edge → cloud)","0","msgs","Last known value"],["Downlink lag (cloud → edge)","0","msgs","No pending messages"],["Uplink pushed · last 24 h","0","","No traffic"],["Downlink pushed · last 24 h","0","","No traffic"]],
   up:{legend:[["Added","0"],["Pushed","0"],["Lag","0"],["Temporarily failed","0"],["Permanently failed","0"]],flat:1},
   down:{legend:[["Added","0"],["Pushed","0"],["Lag","0"],["Temporarily failed","0"],["Permanently failed","0"]],flat:1},
@@ -8441,7 +8441,7 @@ function genTimes(e){
   var m=/(\d+)\s*(min|h|d)/.exec(e.sub||""),n=m?+m[1]:0,u=m?m[2]:"",now=14*60+32;
   var at=function(ago,unit){if(unit==="d"){var d=16-ago;return d>0?"Nov "+d+", 09:"+("0"+(10+e.s%50)).slice(-2):"Oct "+(31+d%30)+", 09:12"}var t=now-(unit==="h"?ago*60:ago);if(t<0)return "Yesterday, "+("0"+Math.floor((t+1440)/60)).slice(-2)+":"+("0"+((t+1440)%60)).slice(-2);return "Today, "+("0"+Math.floor(t/60)).slice(-2)+":"+("0"+t%60).slice(-2)};
   var never=/Never/.test(e.sub||"");
-  var lc=never?"Never":e.st?at(n,u):at(n+(u==="d"?1:2),u),ld=never?"—":e.st?at(n,u).replace(/(\d\d):(\d\d)$/,function(x,h,mm){var t=+h*60+ +mm-1;return ("0"+Math.floor(t/60)).slice(-2)+":"+("0"+t%60).slice(-2)})+" · offline 1 min":at(n,u)+" · offline "+n+" "+u;
+  var lc=never?"Never":e.st?at(n,u):at(n+(u==="d"?1:2),u),ld=never?"Never":e.st?at(n,u).replace(/(\d\d):(\d\d)$/,function(x,h,mm){var t=+h*60+ +mm-1;return ("0"+Math.floor(t/60)).slice(-2)+":"+("0"+t%60).slice(-2)})+" · offline 1 min":at(n,u)+" · offline "+n+" "+u;
   var sy=never?"Never synced":/sync in progress/.test(e.sub||"")?"In progress (started 4 min ago)":"Idle (last full sync "+(2+e.s%5)+" d ago)";
   return [["Last connected",lc],["Last disconnected",ld],["Sync",sy]]}
 /* "Nov 9, 09:55 · offline 1 min" is shown as "Nov 9, 09:55 (offline 1 min)" */
@@ -8964,7 +8964,7 @@ function genDetail(e){
   if(lagUp)chips.push(["warn","Uplink lag "+fmt(e.ul)]);if(lagDn)chips.push(["warn","Downlink lag "+fmt(e.dl)]);
   return {chips:chips,
    general:[["Status",e.st?"Connected · "+e.sub.toLowerCase():"Disconnected · "+e.sub.toLowerCase()],["Version",'<span class="eg-mono">'+e.v+'</span>'+(e.up?' <span style="color:rgba(0,0,0,.54)">4.4.0 available</span>':' <span style="color:rgba(0,0,0,.54)">latest</span>')],
-     ["Managed by",e.m?'<a class="tb-entity-link" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a> / <a class="tb-entity-link" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a>':'<span style="color:rgba(0,0,0,.54)">Not managed by an agent</span> <a class="tb-entity-link">Link to app</a>'],["Stats reporting","Uplink 1 min, downlink 10 min"]].concat(genTimes(e)),
+     ["Managed by",e.m?'<a class="tb-entity-link" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a> / <a class="tb-entity-link" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a>':'<span style="color:rgba(0,0,0,.54)">Not managed by an agent</span> <a class="tb-entity-link">Link to app</a>']].concat(genTimes(e)),
    kpi:[["Uplink lag (edge → cloud)",fmt(e.ul),"msgs",lagUp?(e.ulk?"Last known value":"Messages waiting to be pushed"):"No lag",lagUp?1:0],["Downlink lag (cloud → edge)",fmt(e.dl),"msgs",lagDn?"Messages waiting for the edge":"No lag",lagDn?1:0],["Uplink pushed · last 24 h",e.u.replace(" pushed",""),"",e.u2||"No failures"],["Downlink pushed · last 24 h",e.d.replace(" pushed",""),"",e.d2||"No failures"]],
    up:{legend:[["Added",addTot(e.u,e.ulk?0:e.ul,e.uf)],["Pushed",e.u.replace(" pushed","")],["Lag",fmt(e.ul)],["Temporarily failed",e.u2?e.u2.split(" ")[0]:"0"],["Permanently failed",String(e.uf||0)]],seed:e.s,spike:lagUp&&!e.ulk,flat:e.flat},
    down:{legend:[["Added",addTot(e.d,e.dl,e.df)],["Pushed",e.d.replace(" pushed","")],["Lag",fmt(e.dl)],["Temporarily failed",e.d2?e.d2.split(" ")[0]:"0"],["Permanently failed",String(e.df||0)]],seed:e.s+3,flat:e.flat},
@@ -9203,14 +9203,14 @@ function statusParts(id){
       var muted=function(t){return '<span class="eg-fmute">'+t+'</span>'};
       var cpy=function(v){return '<span class="eg-fmono">'+v+'</span>'+ibtn("content_copy","Copy","eg-fcopy")};
       var keyV=hx(1,8)+"-"+hx(2,4)+"-"+hx(3,4)+"-"+hx(4,4)+"-"+hx(5,12),secV=al(6,20);
-      var stTxt=/* 1.12: General shows the connection status only — Active / Inactive; lag lives in the charts and value cards */e.st?'<span class="eg-stxt ok">Active</span>':'<span class="eg-stxt off">Inactive</span>'+muted(" ("+e.sub.toLowerCase()+")");
+      var stTxt=/* 1.12: General shows the connection status only — Active / Inactive; lag lives in the charts and value cards */e.st?'<span class="eg-stxt ok">Active</span>':'<span class="eg-stxt off">Inactive</span>';
       var offAgo=(gvI("Last disconnected").split(" · offline ")[1]||"").trim(),offAt=gvI("Last disconnected").split(" · ")[0];
       var offBan=!OFB?"":'<div class="eg-offban"><span class="eg-offic">'+mi("cloud_off")+'</span><div class="eg-offtx"><div class="eg-offt">'+(offAgo?"Offline for "+offAgo:"Offline")+'</div><div class="eg-offs">Last seen '+offAt.replace(/^Today/,"today")+'. No data from this edge reaches the cloud, so there is nothing to chart.</div><div class="eg-offh">What to check</div><ul class="eg-offl"><li>The edge service is running on its host (Docker container or system service).</li><li>The host can reach the cloud over the network.</li><li>The cloud URL, edge key and secret in the edge configuration match this edge.</li></ul></div></div>';
       fields='<div class="eg-fbody">'+(DNEW?'<div class="eg-sidelay'+(DG?'':' eg-nodash')+'">'+(DG?'<div class="eg-sidemain">'+(OFB?offBan:ovBlock)+'</div>':'')+'<aside class="eg-sidecol'+(DG?'':' eg-cardsmain')+'"'+(DOV?' style="display:none"':'')+'>':'')+
         
-        (OFB&&DW2?offBan:"")+crd("router",DNEW?"General":"Edge","",rw("Name",e.n)+rw("Edge type",e.t)+(DW2?rw("Network",lagI?'<span class="eg-net warn">Lagging</span>':e.st?'<span class="eg-net ok">OK</span>':'<span class="eg-net off" title="No data while the edge is inactive">—</span>'):rw("Status",'<span>'+stTxt+'</span>'))+rw("Version",e.v+(e.up?' <a class="eg-mlink eg-uplink" title="Upgrade this edge to '+(D.upg||"4.4.0")+'">Upgrade to '+(D.upg||"4.4.0")+'</a>':''))+(DNEW?rw("Managed by",egMgd(e)):"") /* 26.11: label "Agent" (was Managed by) */+rw("Edge ID",cpy(hx(7,8)+"-"+hx(8,4)+"-"+hx(9,4)+"-"+hx(10,4)+"-"+hx(11,12)))+rw("Edge key",egSec(keyV))+rw("Edge secret",egSec(secV))+(e.label?rw("Label",e.label):"")+(e.descr?rw("Description",e.descr):""))+ /* no value — no row */
+        (OFB&&DW2?offBan:"")+crd("router",DNEW?"General":"Edge","",rw("Name",e.n)+rw("Edge type",e.t)+(DW2?rw("Network",lagI?'<span class="eg-net warn">Lagging</span>':e.st?'<span class="eg-net ok">OK</span>':'<span class="eg-net off" title="No data while the edge is inactive">—</span>'):rw("Status",'<span>'+stTxt+'</span>'))+rw("Version",(e.v||'<span style="color:rgba(0,0,0,.54)">Unknown until it connects</span>')+(e.up?' <a class="eg-mlink eg-uplink" title="Upgrade this edge to '+(D.upg||"4.4.0")+'">Upgrade to '+(D.upg||"4.4.0")+'</a>':''))+(DNEW?rw("Managed by",egMgd(e)):"") /* 26.11: label "Agent" (was Managed by) */+rw("Edge ID",cpy(hx(7,8)+"-"+hx(8,4)+"-"+hx(9,4)+"-"+hx(10,4)+"-"+hx(11,12)))+rw("Edge key",egSec(keyV))+rw("Edge secret",egSec(secV))+(e.label?rw("Label",e.label):"")+(e.descr?rw("Description",e.descr):""))+ /* no value — no row */
         /* Connection card: hidden for now (review, 2026-11-23) — these rows are not in the platform's Edge details form */
-        (!SHOW_CONN?"":crd("cloud_sync","Connection",DNEW?"":"How this edge talks to the cloud and when it was last seen.",rw("Last connected",gvI("Last connected"))+rw("Last disconnected",ldFmt(gvI("Last disconnected")))+rw("Sync",gvI("Sync"))+rw("Stats reporting","Uplink every 1 min, downlink every 10 min")))+
+        (!SHOW_CONN?"":crd("cloud_sync","Connection",DNEW?"":"How this edge talks to the cloud and when it was last seen.",rw("Last connected",gvI("Last connected"))+rw("Last disconnected",ldFmt(gvI("Last disconnected")))+rw("Sync",gvI("Sync"))))+
         
         (DNEW?"":crd("settings_applications",DNEW?"Managed by":"Agent",DNEW?"":"The ThingsBoard Agent installs, upgrades and monitors this edge on the target machine.",
           e.m?rw("Agent",'<a class="tb-entity-link">'+e.m[0]+'</a>'+ibtn("arrow_forward","Open agent","eg-fcopy eg-fgo"))+rw("Application",'<a class="tb-entity-link">'+e.m[1]+'</a>'+ibtn("arrow_forward","Open application","eg-fcopy eg-fgo")):rw("Agent",muted("Not managed")+' <a class="tb-entity-link eg-flink">Install with Agent</a>')+rw("Application",muted("—"))))+(DNEW?'</aside></div>':ovBlock)+
@@ -9373,7 +9373,7 @@ function statusParts(id){
       var hdrActs='<div class="eg-sideacts eg-hdracts">'+obtn("Edge details","info_outline",' data-opendetails="1"')+(D.noUpg?"":obtn("Upgrade to "+D.upg,"arrow_upward"))+obtn("Sync edge")+'</div>';
       side='<aside class="eg-sidecol">'+
         scard("info_outline","Details",srow("Edge type",e.t)+srow("Status",'<span class="eg-stxt '+(lg2?'warn':e.st?'ok':'off')+'"'+(lg2?' style="color:var(--eg-warn)"':'')+'>'+(lg2?'Lagging':e.st?'Active':'Inactive')+'</span>')+
-          srow("Version",e.v+(e.up?' <a class="eg-mlink">(4.4.0 available)</a>':''))+srow("Managed by",egMgd(e))+srow("Last connected",gv2("Last connected"))+srow("Last disconnected",ldFmt(gv2("Last disconnected")))+srow("Sync",gv2("Sync"))+srow("Stats reporting",gv2("Stats reporting")))+
+          srow("Version",e.v+(e.up?' <a class="eg-mlink">(4.4.0 available)</a>':''))+srow("Managed by",egMgd(e))+srow("Last connected",gv2("Last connected"))+srow("Last disconnected",ldFmt(gv2("Last disconnected")))+srow("Sync",gv2("Sync")))+
         '</aside>'}
     if(GRID&&!SIDE){var gv=function(k){var r=D.general.filter(function(x){return x[0]===k})[0];return r?plain2(r[1]):""};
       var it=function(ic,l,v){if(v===""||v==null)return "";return '<span class="eg-mi">'+mi(ic)+(l?'<span class="l">'+l+':</span> ':'')+v+'</span>'};
@@ -9384,8 +9384,7 @@ function statusParts(id){
         it("schedule","Last connected",gv("Last connected")),
         it("history","Last disconnected",ldFmt(gv("Last disconnected"))),
         it("hub","Managed by",e.m?'<a class="tb-entity-link">'+e.m[0]+'</a> / <a class="tb-entity-link">'+e.m[1]+'</a>':'Not managed'),
-        it("sync","Sync",gv("Sync")),
-        it("query_stats","Stats",gv("Stats reporting"))].filter(Boolean).join('<span class="eg-msep">|</span>').replace(/<span class="eg-msep">\|<\/span><span class="eg-mi">/g,'<span class="eg-mi"><span class="eg-msep">|</span>')+'</div>'}
+        it("sync","Sync",gv("Sync"))].filter(Boolean).join('<span class="eg-msep">|</span>').replace(/<span class="eg-msep">\|<\/span><span class="eg-mi">/g,'<span class="eg-mi"><span class="eg-msep">|</span>')+'</div>'}
     if(SIDE&&S.gi==="hdr"){var lg3=e.st&&((e.ul||0)+(e.dl||0))>0;side=""; /* variant: General info in the page header */
       meta='<div class="eg-meta eg-gimeta">'+[["Status",'<span class="eg-stxt '+(lg3?'warn':e.st?'ok':'off')+'">'+(lg3?'Lagging':e.st?'Active':'Inactive')+'</span>'],["Version",e.v+(e.up?' <a class="eg-mlink">(4.4.0 available)</a>':'')],["Last connected",gv2("Last connected")],["Sync",gv2("Sync")],["Agent",e.m?'<a class="tb-entity-link">'+e.m[0]+'</a>':'<span class="eg-fmute">Not managed</span>']].map(function(x){return '<span class="eg-gim"><span class="k">'+x[0]+'</span><span class="v">'+x[1]+'</span></span>'}).join("")+'</div>'}
     /* M: the time window is a page-level control — it sits in the header, the "Traffic" caption and its note are gone */
@@ -13009,8 +13008,8 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       '<div class="eg-ihint2">'+mi("info_outline")+'<span>If the container still exists, <code>docker start tb-agent</code> is enough. Check <code>docker logs tb-agent</code> if it does not come online.</span></div>'}
   function agentNew(){var n=D.agName||"";return (window.egXBan?window.egXBan("agent"):'<h3 class="eg-ihead">Add agent</h3>')+'<div class="eg-irows eg-xform">'+
       '<div class="eg-irow"><span class="lb">Name*</span><input class="eg-iin eg-iagname" placeholder="e.g. agent-plant-kyiv" value="'+esc(n)+'"></div>'+
-      '<div class="eg-irow"><span class="lb">Routing key</span><span class="eg-iro">'+key("agent:"+(n||"new"))+'</span><button class="eg-icp" title="Copy">'+mi("content_copy")+'</button></div>'+
-      '<div class="eg-irow"><span class="lb">Secret</span><span class="eg-iro">'+sec("agent:"+(n||"new"))+'</span><button class="eg-icp" title="Copy">'+mi("content_copy")+'</button></div>'+
+      '<div class="eg-irow"><span class="lb">Routing key</span><span class="eg-xsec2 eg-iro" data-v="'+key("agent:"+(n||"new"))+'">'+"•".repeat(16)+'</span><button type="button" class="eg-xeye" title="Show">'+mi("visibility")+'</button><button type="button" class="eg-icp" title="Copy">'+mi("content_copy")+'</button></div>'+
+      '<div class="eg-irow"><span class="lb">Secret</span><span class="eg-xsec2 eg-iro" data-v="'+sec("agent:"+(n||"new"))+'">'+"•".repeat(16)+'</span><button type="button" class="eg-xeye" title="Show">'+mi("visibility")+'</button><button type="button" class="eg-icp" title="Copy">'+mi("content_copy")+'</button></div>'+
       '<div class="eg-irow"><span class="lb">Agent profile*</span><span class="eg-isel"><select class="eg-iin"><option selected>default</option></select></span></div>'+
       '<div class="eg-irow"><span class="lb">Description</span><input class="eg-iin" placeholder="Optional"></div></div>'}
   function body(){var e=D.e,s=D.step;
@@ -13020,7 +13019,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     if(s===1){if(D.sub==="new")return agentNew();if(D.sub==="start")return agentStart();
       var A=window.egAgents().slice().sort(function(x,y){return (y.on?1:0)-(x.on?1:0)});
       return '<div class="eg-iheadrow"><h3 class="eg-ihead">Select the agent running on the target machine</h3><button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button mat-primary eg-inewbtn">'+mi("add")+'<span class="mdc-button__label">Create new agent</span></button></div><div class="eg-itbl"><div class="eg-itr eg-ith"><span></span><span>Agent</span><span>Status</span></div>'+A.map(function(a){var on=D.ag===a.n;return '<label class="eg-itr eg-iradio'+(a.on?'':' offl')+(on?' on':'')+'" data-agr="'+a.n+'" data-on="'+(a.on?1:0)+'"><span class="rd"></span><span class="nm">'+a.n+'</span><span class="eg-iost"><i class="eg-idot'+(a.on?' on':'')+'"></i>'+(a.on?'Online':'Offline')+'</span></label>'}).join("")+'</div>'+(D.ag&&!D.agOn?'<div class="eg-ihint2 warn">'+mi("error_outline")+'<span><b>'+esc(D.ag)+'</b> is offline. On the next step you get the command to start it again.</span></div>':'')}
-    if(s===2)return '<h3 class="eg-ihead">Review the application the agent will run on '+esc(D.ag)+'</h3><div class="eg-irows">'+
+    if(s===2)return '<h3 class="eg-ihead">Review the application the agent will run on '+esc(D.ag)+'</h3><div class="eg-irows eg-xform">'+
       '<div class="eg-irow"><span class="lb">Application name</span><input class="eg-iin" value="tb-edge-'+slug(e.n)+'"></div>'+
       '<div class="eg-irow"><span class="lb">Edge version</span><span class="eg-isel"><select class="eg-iin"><option selected>'+VER+'EDGEPE (latest)</option><option>4.3.0.5EDGEPE</option></select></span></div>'+
       '<div class="eg-irow"><span class="lb">Cloud host</span><input class="eg-iin" value="'+HOST+'"></div>'+
@@ -13032,7 +13031,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       (D.inst>=4?'<div class="eg-iwait ok eg-iappok">'+mi("check_circle")+'<span><b>Application tb-edge-'+slug(D.e.n)+' added to '+esc(D.ag)+'.</b> The agent keeps it running and restarts it after reboots or failures.</span></div>':'')}
   function foot(){var s=D.step,r,st="",back=btn("eg-iback","Back",0,0,"chevron_left");
     if(s===0)return btn("eg-icancel","Cancel")+'<span class="r">'+btn("eg-inext","Next",1,0,"chevron_right",1)+'</span>';
-    if(D.m!=="agent"){r=btn("eg-idone",D.conn?"Done":"Close",!!D.conn);st='<span class="eg-ifst'+(D.conn?' ok':'')+'">'+(D.conn?mi("check_circle")+'<b>'+D.e.n+' is connected</b> · first sync done':'<span class="eg-ispin"></span>Waiting for <b>'+D.e.n+'</b> to connect…')+'</span>'}
+    if(D.m!=="agent"){r=btn("eg-idone","Done",1)} /* fx348: manual install is instructions only -- the dialog does not watch the connection */
     else if(s===1&&D.sub==="new")r=btn("eg-iadd","Add",1,!(D.agName||"").trim());
     else if(s===1&&D.sub==="start"){r=btn("eg-inext","Next",1,!D.agUp,"chevron_right",1);st='<span class="eg-ifst'+(D.agUp?' ok':'')+'">'+(D.agUp?mi("check_circle")+'<b>'+esc(D.ag)+' is online</b>':'<span class="eg-ispin"></span>Waiting for <b>'+esc(D.ag)+'</b> to come online…')+'</span>'}
     else if(s===1)r=btn("eg-inext","Next",1,!D.ag,"chevron_right",1);
@@ -13044,16 +13043,17 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
     var it=d.querySelector(".eg-itabs"),noSt=D.step===0||D.m!=="agent";it.style.display=noSt?"none":"";it.innerHTML=noSt?"":stepper();
     var bd=d.querySelector(".eg-ibody"),st=bd.scrollTop,same=bd.__k===D.m+D.step+D.sub;bd.innerHTML=body();bd.__k=D.m+D.step+D.sub;if(same)bd.scrollTop=st;
     var ft=d.querySelector(".eg-dlg-foot");ft.style.display="";ft.innerHTML=foot();
-    if((D.step===4||(D.step>=1&&D.m!=="agent"))&&!D.conn&&!D.ct)D.ct=setTimeout(function(){D.conn=1;render()},3500);
+    if(D.step===4&&D.m==="agent"&&!D.conn&&!D.ct)D.ct=setTimeout(function(){D.conn=1;render()},3500);
     if(D.m==="agent"&&D.step===1&&D.sub==="start"&&!D.agUp&&!D.at)D.at=setTimeout(function(){D.agUp=1;render()},7000)}
   function close(){var b=document.getElementById("egIcBd");if(b)b.remove();clearInterval(D.t);clearTimeout(D.ct);clearTimeout(D.at)}
   window.egOpenInstall=function(id,nm,meth){close();D={m:"",step:0,ag:"",sub:"",inst:0,e:window.egIcEdge(id)};if(nm)D.e={n:nm,v:D.e.v,ag:""};if(meth){D.m=meth;D.pick=meth;D.step=1} /* fx205: open straight on a method */
+    if(!meth&&!nm&&D.e.ag){var AG=window.egAgents().filter(function(a){return a.n===D.e.ag})[0];if(AG&&!AG.on){D.m="agent";D.pick="agent";D.step=1;D.ag=AG.n;D.agOn=false;D.agNew=0;D.sub="start"}} /* fx348 */
     var bd=document.createElement("div");bd.id="egIcBd";bd.className="eg-dlg-bd";
     bd.innerHTML='<div class="eg-dlg" id="egIcDlg" role="dialog" aria-label="Install ThingsBoard Edge"><div class="eg-dlg-head"><h2>Install ThingsBoard Edge</h2><button type="button" class="eg-ichelp mdc-icon-button" title="Help">'+mi("help")+'</button><button class="eg-dlg-x" title="Close">'+mi("close")+'</button></div>'+
       '<div class="eg-itabs"></div><div class="eg-ibody"></div><div class="eg-dlg-foot"></div></div>';
     document.body.appendChild(bd);render();
     bd.addEventListener("input",function(ev){if(ev.target.classList.contains("eg-iagname")){D.agName=ev.target.value;var a=bd.querySelector(".eg-iadd");if(a)a.disabled=!D.agName.trim();
-      var ro=bd.querySelectorAll(".eg-iro");if(ro.length===2){ro[0].textContent=key("agent:"+(D.agName||"new"));ro[1].textContent=sec("agent:"+(D.agName||"new"))}}});
+      var ro=bd.querySelectorAll(".eg-iro");if(ro.length===2){[key("agent:"+(D.agName||"new")),sec("agent:"+(D.agName||"new"))].forEach(function(v,k){ro[k].setAttribute("data-v",v);if(ro[k].classList.contains("shown"))ro[k].textContent=v})}}});
     bd.addEventListener("click",function(ev){var t=ev.target;
       if(t===bd||t.closest(".eg-dlg-x")||t.closest(".eg-idone")){close();return}
       if(t.closest("summary"))return;
@@ -13314,7 +13314,7 @@ html.eg-gm-one .tb-entity-table-content:has(#egGEmpty.on) #egTable{flex:0 0 auto
 .eg-xconf .eg-dlg-head h2{font:500 18px/26px Roboto,sans-serif!important;white-space:normal;padding-top:16px}
 
 /* fx176: Install edge, method screen: themed banner on top */
-#egIcDlg .eg-ibody:has(.eg-xban){padding-top:6px!important}
+#egIcDlg .eg-ibody:has(.eg-xban){padding-top:0!important}
 #egIcDlg .eg-xslot .eg-xban+*{margin-top:0}
 #egIcDlg .eg-xslot+.eg-ihead{margin-top:16px!important}
 .eg-xshow-install{display:none}
@@ -13944,8 +13944,7 @@ html .eg-ms-sec,html .eg-ms-sec *{--eg-warn:#e65100;--eg-warn-bg:rgba(230,81,0,.
 (function(){
   var DROP="Under high load the agent drops some log lines so the stream keeps up; they are not shown here. Pause only stops the view from moving.";
   function deco(){[].forEach.call(document.querySelectorAll(".eg-logcon"),function(c){var bar=c.querySelector(":scope>.eg-lcbar"),body=c.querySelector(":scope>.eg-lcbody");if(!bar||!body)return;
-    var lv=bar.querySelector(".eg-lclive");if(lv&&!lv.querySelector(".eg-lcpi")){lv.insertAdjacentHTML("afterbegin",'<i class="eg-lcpi">pause</i>');lv.setAttribute("role","button");lv.setAttribute("tabindex","0")}
-    if(lv){var t=c.classList.contains("eg-lcpaused")?"Paused — click to resume the live stream":"Live — click to pause";if(lv.title!==t)lv.title=t}
+    var lv=bar.querySelector(".eg-lclive");if(lv){lv.removeAttribute("role");lv.removeAttribute("tabindex");var t=c.classList.contains("eg-lcpaused")?"The view is paused":"New lines appear as they come";if(lv.title!==t)lv.title=t}
     var fl=bar.querySelector('[data-lc="full"]');if(fl&&!c.classList.contains("eg-lcfull")){var ic=fl.querySelector(".mat-icon");if(ic&&ic.textContent!=="fullscreen")ic.textContent="fullscreen";if(fl.title!=="Open log viewer")fl.title="Open log viewer"}
     var jm=c.querySelector(":scope>.eg-lcjump .mat-icon");if(jm&&jm.textContent!=="keyboard_double_arrow_down")jm.textContent="keyboard_double_arrow_down";
     if(!bar.querySelector(".eg-lcmore"))bar.insertAdjacentHTML("beforeend",'<span class="eg-lcmore" role="button" tabindex="0" title="More"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font">more_vert</mat-icon></span>');
@@ -13961,12 +13960,20 @@ html .eg-ms-sec,html .eg-ms-sec *{--eg-warn:#e65100;--eg-warn-bg:rgba(230,81,0,.
   var raf=0;new MutationObserver(function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;deco()})}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
   deco();
   function closeM(){var m=document.getElementById("egLcMenu");if(m)m.remove()}
+  /* fx348: clearing asks first */
+  function lcConfirm(ok){var o=document.getElementById("egLcCf");if(o)o.remove();var bd=document.createElement("div");bd.id="egLcCf";bd.className="eg-dlg-bd";
+    bd.innerHTML='<div class="eg-dlg eg-cfmdlg" role="alertdialog" aria-label="Clear log view"><div class="eg-cfmb"><h2>Clear log view?</h2><p>The lines shown here are removed from this view. The application keeps writing its logs — new lines still appear. Download the lines first if you need them.</p></div><div class="eg-cfmf"><button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button mat-primary" data-cf="no"><span class="mdc-button__label">Cancel</span></button><button type="button" class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button eg-cfdanger" data-cf="yes"><span class="mdc-button__label">Clear</span></button></div></div>';
+    document.body.appendChild(bd);bd.addEventListener("click",function(ev){var b=ev.target.closest("[data-cf]");if(ev.target!==bd&&!b)return;ev.stopPropagation();bd.remove();if(b&&b.getAttribute("data-cf")==="yes")ok()});
+    var y=bd.querySelector('[data-cf="no"]');if(y)y.focus()}
   window.addEventListener("click",function(ev){var t=ev.target;
-    var lv=t.closest&&t.closest(".eg-lcbar .eg-lclive");if(lv){ev.stopPropagation();ev.preventDefault();var p=lv.closest(".eg-lcbar").querySelector('[data-lc="pause"]');if(p)p.click();return}
+    var lv=t.closest&&t.closest(".eg-lcbar .eg-lclive");if(lv){ev.stopPropagation();ev.preventDefault();return}
     var mo=t.closest&&t.closest(".eg-lcbar .eg-lcmore");if(mo){ev.stopPropagation();ev.preventDefault();if(document.getElementById("egLcMenu")){closeM();return}
-      var m=document.createElement("div");m.id="egLcMenu";m.className="tb-hmenu eg-rowmenu";m.innerHTML='<button data-lcm="clear"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font">delete_sweep</mat-icon><span>Clear log view</span></button>';
+      var m=document.createElement("div");m.id="egLcMenu";m.className="tb-hmenu eg-rowmenu";m.innerHTML='<button data-lcm="copy"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font">content_copy</mat-icon><span>Copy all lines</span></button><button data-lcm="dl"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font">download</mat-icon><span>Download</span></button><div class="tb-hmenu-sep"></div><button data-lcm="clear" class="eg-mdanger"><mat-icon class="mat-icon notranslate material-icons mat-ligature-font">delete_sweep</mat-icon><span>Clear log view</span></button>';
       document.body.appendChild(m);var r=mo.getBoundingClientRect();m.style.top=(r.bottom+4)+"px";m.style.left=Math.max(8,r.right-m.offsetWidth)+"px";m.__c=mo.closest(".eg-logcon");
-      m.addEventListener("click",function(e2){var b=e2.target.closest("[data-lcm]");if(!b)return;e2.stopPropagation();var cl=m.__c&&m.__c.querySelector('.eg-lcbar [data-lc="clear"]');closeM();if(cl)cl.click();(window.egToast||function(){})("Log view cleared")});return}
+      m.addEventListener("click",function(e2){var b=e2.target.closest("[data-lcm]");if(!b)return;e2.stopPropagation();var k=b.getAttribute("data-lcm"),con=m.__c;closeM();
+        if(k==="copy"){var lines=con?[].map.call(con.querySelectorAll(".eg-lcbody>*"),function(x){return x.textContent}).join("\n"):"";try{navigator.clipboard&&navigator.clipboard.writeText(lines)}catch(_){}(window.egSnack||window.egToast||function(){})("Log lines have been copied to clipboard");return}
+        if(k==="dl"){var d=con&&con.querySelector('.eg-lcbar [data-lc="dl"]');if(d)d.click();return}
+        lcConfirm(function(){var cl=con&&con.querySelector('.eg-lcbar [data-lc="clear"]');if(cl)cl.click();(window.egSnack||window.egToast||function(){})("Log view cleared")})});return}
     if(!(t.closest&&t.closest("#egLcMenu")))closeM()},true);
   addEventListener("keydown",function(ev){if(ev.key==="Escape")closeM();var lv=ev.target.closest&&ev.target.closest(".eg-lcbar .eg-lclive");if(lv&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();lv.click()}});
 })();
@@ -15166,9 +15173,7 @@ html body :is(#egDrawer,.shell) aside.eg-sidecol.eg-sidecol>.eg-fcard:last-child
 #egAeDlg .eg-aes2h{display:flex;align-items:baseline;gap:8px;padding:14px 0 6px}
 #egAeDlg .eg-aes2h .t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 #egAeDlg .eg-aes2h .o{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
-#egIcDlg .eg-irows:not(.eg-xform){gap:0!important}
-#egIcDlg .eg-irows:not(.eg-xform)>.eg-irow{padding:8px 0!important;margin:0!important}
-#egIcDlg .eg-irows>.eg-irow+.eg-irow{border-top:1px solid rgba(0,0,0,.12)}
+
 
 /* fx347: offline agent on Install -- platform-like status card */
 .eg-ioff2{display:flex;align-items:center;gap:16px;padding:20px;border:1px solid rgba(0,0,0,.12);border-radius:8px;margin-bottom:24px}
@@ -15188,6 +15193,49 @@ h3.eg-ioffh{margin-top:0}
 .eg-ihint2 .mat-icon{flex:none;font-size:20px!important;width:20px!important;height:20px!important;color:rgba(0,0,0,.54)}
 .eg-ihint2 code{font:12px/18px "Roboto Mono",monospace;background:rgba(0,0,0,.06);border-radius:3px;padding:0 4px}
 .eg-ihint2.warn{background:rgba(209,39,48,.05)}.eg-ihint2.warn .mat-icon{color:#d12730}
+
+/* fx348 */
+/* dialog explainer banners: flush with the dialog edges everywhere */
+#egAeDlg .eg-ibody>.eg-xslot{margin:0}
+.eg-dlg .eg-ibody:has(>.eg-xslot:first-child>.eg-xban){padding-top:0!important}
+html body .eg-dlg .eg-ibody>.eg-xslot:has(>.eg-xban){margin:0 -24px 8px!important}
+html body .eg-dlg .eg-ibody>.eg-xslot>.eg-xban{border-radius:0!important;border-left:0!important;border-right:0!important;border-top:0!important;margin:0!important;padding-left:24px!important;padding-right:16px!important}
+/* Install stepper: no divider and padding above it, a divider under it */
+#egIcDlg:has(>.eg-itabs:not([style*="none"])) .eg-dlg-head{border-bottom:0!important}
+html body #egIcDlg>.eg-itabs:not([style*="none"]){height:auto!important;min-height:0!important;padding:0 24px 20px!important;border-bottom:1px solid rgba(0,0,0,.12)!important}
+html body #egIcDlg>.eg-itabs:not([style*="none"])+.eg-ibody{padding-top:16px}
+/* Install agent search = the page header search */
+html body #egIcDlg .eg-iq,html body #egLkDlg .eg-iq{height:40px!important;flex:0 1 280px!important;width:280px;max-width:280px;padding:0 12px!important;gap:8px!important;border:1px solid rgba(0,0,0,.24)!important;border-radius:4px!important;box-shadow:none!important;color:rgba(0,0,0,.54)}
+html body #egIcDlg .eg-iq:focus-within,html body #egLkDlg .eg-iq:focus-within{border-color:rgba(0,0,0,.87)!important;box-shadow:none!important}
+html body #egIcDlg .eg-iq .mat-icon{font-size:24px!important;width:24px!important;height:24px!important;line-height:24px!important}
+/* logs: Live is a status only; Pause is its own button; copy and download live in the ⋮ menu */
+html body .eg-lcbar .eg-lclive{cursor:default!important}
+html body .eg-lcbar .eg-lclive>.eg-lcpi{display:none!important}
+html body .eg-logcon:not(.eg-lcpaused) .eg-lcbar .eg-lclive>i:not(.eg-lcpi){display:inline-block!important}
+html body .eg-lcbar .eg-lcbtn[data-lc="pause"]{display:inline-grid!important}
+html body .eg-lcbar .eg-lcbtn[data-lc="copy"],html body .eg-lcbar .eg-lcbtn[data-lc="dl"]{display:none!important}
+#egLcMenu .eg-mdanger,#egLcMenu .eg-mdanger .mat-icon{color:#d12730!important}
+.eg-cfmdlg{width:440px!important;height:auto!important;max-width:calc(100vw - 32px)}
+.eg-cfmdlg .eg-cfmb{padding:20px 24px 8px}
+.eg-cfmdlg h2{margin:0 0 12px;font:500 20px/28px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-cfmdlg p{margin:0;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.eg-cfmdlg .eg-cfmf{display:flex;justify-content:flex-end;gap:8px;padding:16px 16px 16px}
+html body .eg-cfmdlg .eg-cfdanger{background:#d12730!important;color:#fff!important}
+/* edge header: copy ID next to the name */
+.eg-idcopy{width:32px;height:32px;border:0;background:none;border-radius:50%;display:inline-grid;place-items:center;cursor:pointer;color:rgba(0,0,0,.54);margin-left:4px;flex:none;vertical-align:middle}
+.eg-idcopy:hover{background:rgba(0,0,0,.04);color:rgba(0,0,0,.87)}
+.eg-idcopy .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;line-height:18px!important}
+/* never-connected edge: a notice on top of the page */
+.eg-nwban{display:flex;align-items:center;gap:16px;padding:16px 20px;margin:0 0 16px;border:1px solid rgba(0,0,0,.12);border-radius:8px;background:#fff}
+.eg-nwban .ic{flex:none;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.06);display:grid;place-items:center}
+.eg-nwban .ic .mat-icon{color:rgba(0,0,0,.6)}
+.eg-nwban .tx{flex:1;min-width:0}
+.eg-nwban .tx b{display:block;font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.eg-nwban .tx span{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.eg-ga[disabled],.eg-ga.eg-gaoff{opacity:.38;pointer-events:none}
+
+html body .eg-dlg .eg-ibody.eg-ibody:has(>.eg-xslot:first-child>.eg-xban){padding-top:0!important}
+html body #egIcDlg .eg-xsec2.eg-iro{background:transparent!important;border:0!important;padding:0!important;height:auto!important;min-height:0!important;flex:1 1 auto;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15902,4 +15950,26 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
  var txt=(row.textContent||"");var name=/Edge secret/i.test(txt)?"Edge secret":/Edge key/i.test(txt)?"Edge key":/Edge ID|Edge Id/i.test(txt)?"Edge ID":"Value";
  var sv=row.querySelector("[data-v]");var v=sv?sv.getAttribute("data-v"):"";
  try{navigator.clipboard&&navigator.clipboard.writeText(v)}catch(e){}
- ev.stopPropagation();ev.preventDefault();(window.egSnack||window.toast)(name+" has been copied to clipboard")},true)})();</script></body></html>
+ ev.stopPropagation();ev.preventDefault();(window.egSnack||window.toast)(name+" has been copied to clipboard")},true)})();</script><script id="pd-fx348-js">(function(){
+function mi(n){return '<mat-icon class="mat-icon notranslate material-icons mat-ligature-font mat-icon-no-color">'+n+'</mat-icon>'}
+function deco(){var ce=window.egCurEdge&&window.egCurEdge();
+  var h2=document.querySelector('#egHdr2 h2.tb-page-h2[data-f="name"]');
+  if(h2&&ce&&!(h2.nextElementSibling&&h2.nextElementSibling.classList.contains("eg-idcopy")))h2.insertAdjacentHTML("afterend",'<button type="button" class="eg-idcopy" title="Copy edge ID">'+mi("content_copy")+'</button>');
+  var fresh=!!(ce&&(ce.fresh||/^Never connected/.test(ce.sub||"")));
+  [].forEach.call(document.querySelectorAll('.eg-ga[data-ga="sync"]'),function(b){if(fresh&&!b.classList.contains("eg-gaoff")){b.classList.add("eg-gaoff");b.title="Nothing to sync yet: the edge gets everything assigned to it when it connects for the first time"}else if(!fresh&&b.classList.contains("eg-gaoff")){b.classList.remove("eg-gaoff");b.title="Sync edge"}});
+  var main=document.querySelector(".eg-sidemain");
+  if(main){var ob=main.querySelector(":scope>.eg-nwban");
+    if(fresh&&!ob)main.insertAdjacentHTML("afterbegin",'<div class="eg-nwban"><span class="ic">'+mi("link_off")+'</span><div class="tx"><b>Not connected yet</b><span>This edge exists only in the cloud. Install ThingsBoard Edge at the site — it connects with this edge’s key and secret, and data starts to flow.</span></div><button type="button" class="mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button mat-primary eg-nwinst"><span class="mdc-button__label">Install edge</span></button></div>');
+    else if(!fresh&&ob)ob.remove()}}
+var raf=0;new MutationObserver(function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;deco()})}).observe(document.body,{childList:true,subtree:true});deco();
+document.addEventListener("click",function(ev){var c=ev.target.closest&&ev.target.closest(".eg-idcopy");
+  if(c){ev.stopPropagation();ev.preventDefault();var ce=window.egCurEdge&&window.egCurEdge();try{navigator.clipboard&&navigator.clipboard.writeText(ce?ce.id:"")}catch(_){}(window.egSnack||window.toast)("Edge ID has been copied to clipboard");return}
+  var ey=ev.target.closest&&ev.target.closest("#egIcDlg .eg-xeye,#egAgDlg .eg-xeye,#egLkDlg .eg-xeye");
+  if(ey){ev.stopPropagation();var sv=ey.previousElementSibling,sh=ey.classList.toggle("on");sv.textContent=sh?sv.getAttribute("data-v"):"•".repeat(16);sv.classList.toggle("shown",sh);ey.title=sh?"Hide":"Show";var ic=ey.querySelector(".mat-icon");if(ic)ic.textContent=sh?"visibility_off":"visibility";return}
+  var cpb=ev.target.closest&&ev.target.closest("#egIcDlg .eg-icp,#egIcDlg .eg-icopy,#egAgDlg .eg-icp,#egAgDlg .eg-icopy,#egLkDlg .eg-icp");
+  if(cpb){var row=cpb.closest(".eg-irow"),lb=row&&row.querySelector(".lb"),nm=lb?lb.textContent.replace(/\*/g,"").trim():"Command",sv2=row&&row.querySelector("[data-v]"),pre=cpb.parentNode.querySelector("pre");
+    try{navigator.clipboard&&navigator.clipboard.writeText(sv2?sv2.getAttribute("data-v"):pre?pre.textContent:"")}catch(_){}
+    setTimeout(function(){(window.egSnack||window.toast)(nm+" has been copied to clipboard")},0)}
+  var ins=ev.target.closest&&ev.target.closest(".eg-nwinst");
+  if(ins){ev.stopPropagation();ev.preventDefault();var ce2=window.egCurEdge&&window.egCurEdge();if(window.egOpenInstall)window.egOpenInstall(ce2?ce2.id:null)}},true);
+})();</script></body></html>
