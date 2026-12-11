@@ -14833,6 +14833,16 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
 #egAg .ag-t .r.evi:hover>span{background:#fff7dc!important}
 #egAg .ag-t .r.eve>span{background:#fef7f6!important}
 #egAg .ag-t .r.eve:hover>span{background:#fdeeec!important}
+
+/* fx304: distinct status marks — Pending & Queued dashed ring, Processing solid ring, Error & Start failed triangle; Finished dot, Cancelled cross */
+#egAg .eg-sttxt.pd i,#egAg .eg-sttxt.qd i,.pf-dlg .eg-sttxt.pd i,.pf-dlg .eg-sttxt.qd i,#egAg .eg-sttxt.err i,.pf-dlg .eg-sttxt.err i{width:10px!important;height:10px!important;border:0!important;border-radius:0!important;background:currentColor!important;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='4.1' fill='none' stroke='%23000' stroke-width='1.6' stroke-dasharray='2.6 1.69'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ccircle cx='5' cy='5' r='4.1' fill='none' stroke='%23000' stroke-width='1.6' stroke-dasharray='2.6 1.69'/%3E%3C/svg%3E") center/contain no-repeat}
+#egAg .eg-sttxt.err i,.pf-dlg .eg-sttxt.err i{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1.2L9.2 8.6H.8Z' fill='%23000' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1.2L9.2 8.6H.8Z' fill='%23000' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E")}
+#egAg .eg-sttxt.prc i,.pf-dlg .eg-sttxt.prc i{width:9px!important;height:9px!important;border:1.5px solid currentColor!important;border-right-color:currentColor!important;background:transparent!important;border-radius:50%!important;-webkit-mask:none;mask:none}
+
+/* fx304: no row tints for in-flight / failed events — the status pill carries the meaning; in-flight rows keep a neutral hover (clickable) */
+#egAg .ag-t .r.evi>span,#egAg .ag-t .r.eve>span{background:transparent!important}
+#egAg .ag-t .r.evi:hover>span{background:rgba(0,0,0,.04)!important}
+#egAg .ag-t .r.eve:hover>span{background:transparent!important}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14900,7 +14910,7 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
   function st(on){return on?'<span class="ag-st on"><i></i>Online</span>':'<span class="ag-st off"><i></i>Offline</span>'}
   function evRows(L,withApp){var CX=S().evCancel||{};
     /* fx300: every platform status — Pending, Queued, Processing (in flight, amber, can be cancelled), Finished, Error, Start failed (red with Show error), Delivery failed (execution), Cancelled */
-    var PILL={Pending:["warn",""],Queued:["warn","qd"],Processing:["warn","prc"],Finished:["ok",""],Error:["err",""],"Start failed":["err","sf"],Cancelled:["off","cx"]};
+    var PILL={Pending:["warn","pd"],Queued:["warn","qd"],Processing:["warn","prc"],Finished:["ok",""],Error:["err",""],"Start failed":["err","sf"],Cancelled:["off","cx"]};
     return L.map(function(e){var ek=e.app+"|"+e.a+"|"+e.ct,fly=e.ps==="Pending"||e.ps==="Queued"||e.ps==="Processing"||(e.ss==="Not started"&&!e.ps);
       if(CX[ek]&&fly){e={a:e.a,app:e.app,ss:e.ss,ps:"Cancelled",ct:e.ct,ut:e.ut};fly=false}
       var er=e.ps==="Error"||e.ps==="Start failed",pl=PILL[e.ps];
@@ -15127,7 +15137,7 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
     /* fx299: as on the platform — title with the application, Name / Action / Execution status in one row, the template steps (numbered, with the step type), View in events + Close */
     var steps=act==="Upgrade"?[["Back up volumes","SCRIPT"],["Process Compose Configuration","COMPOSE"],["Run upgrade scripts","SCRIPT"]]:act==="Restart"?[["Restart containers","COMPOSE"]]:[["Process Compose Configuration","COMPOSE"]];
     var cur=stt==="Processing"?Math.min(1,steps.length-1):0;if(stt==="Processing"&&steps.length===1)cur=0;
-    var st=stt==="Processing"||stt==="Queued"||stt==="Pending"?'<span class="eg-sttxt warn'+(stt==="Processing"?' prc':stt==="Queued"?' qd':'')+'"><i aria-hidden="true"></i>'+stt+'</span>':'<span class="ag-mut">—</span>';
+    var st=stt==="Processing"||stt==="Queued"||stt==="Pending"?'<span class="eg-sttxt warn'+(stt==="Processing"?' prc':stt==="Queued"?' qd':' pd')+'"><i aria-hidden="true"></i>'+stt+'</span>':'<span class="ag-mut">—</span>';
     var body='<div class="ev-head">'+[["Name",esc(app)],["Action",esc(act)],["Status",st]].map(function(r){return '<div><span class="l">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")+'</div>'+
       '<div class="ev-steps2">'+steps.map(function(x,i){var done=stt==="Processing"&&i<cur,on=stt==="Processing"&&i===cur;return '<div class="ev-s2'+(done?' done':on?' on':'')+'"><span class="n">'+(done?mi("check"):(i+1))+'</span><div class="b"><div class="t">'+x[0]+'<span class="ty">'+x[1]+'</span></div><div class="s">'+(done?"Completed":on?"Processing":"Waiting")+'</div></div></div>'}).join("")+'</div>'+
       (off?'<div class="pf-note">'+mi("info_outline")+'<span>The agent is offline. The event starts when it connects.</span></div>':stt==="Queued"?'<div class="pf-note">'+mi("info_outline")+'<span>Queued behind another event of this application.</span></div>':stt==="Pending"?'<div class="pf-note">'+mi("info_outline")+'<span>Created, waiting to be delivered to the agent.</span></div>':'');
