@@ -7534,12 +7534,12 @@ html.eg-wS,html.eg-wS *{--tb-caution:var(--tb-accent-500,#ff5722);--tb-caution-t
 /* chart titles in the same style as the side card titles (General, Connection…): 16/24, 500 */
 .eg-chframe .eg-chsec-h .t{font-size:16px!important;line-height:24px!important;font-weight:500!important;letter-spacing:normal!important;color:rgba(0,0,0,.87)!important}
 /* ===== page background: light grey under the header, the header (title + tabs) stays white; every card has an opaque fill ===== */
-.tb-workarea:has(.eg-screen.on .eg-pagecard.eg-sidev){background:#f7f7f8!important}
+.tb-workarea:has(.eg-screen.on .eg-pagecard.eg-sidev){background:var(--eg-bg,#f7f7f8)!important}
 .eg-pagecard.eg-pagecard.eg-sidev .tb-page-head{background:#fff!important;margin:-16px -16px 0!important;padding:16px 16px 8px!important}
 .eg-pagecard.eg-pagecard.eg-sidev .tb-page-tabs{background:#fff!important}
 .eg-pagecard.eg-sidev .tb-page-body{padding-top:16px!important}
 /* side panel: the same, under the drawer header and tabs */
-#egDrawer.eg-sidev .tb-details-body{background:#f7f7f8!important}
+#egDrawer.eg-sidev .tb-details-body{background:var(--eg-bg,#f7f7f8)!important}
 #egDrawer.eg-sidev .eg-tabsbar{background:#fff!important}
 /* cards: opaque white */
 .eg-pagecard.eg-sidev .eg-chframe,#egDrawer.eg-sidev .eg-chframe,
@@ -7627,7 +7627,7 @@ html.eg-r8 .eg-pagecard.eg-pagecard.eg-sidev .eg-sidemain .eg-grid4.eg-lntabbed>
 /* Activity tables (logs, notifications): no row hover */
 .eg-gridcell .eg-subtable mat-row:not(.eg-newrow):hover,.eg-gridcell .eg-subtable mat-row:not(.eg-newrow):hover mat-cell{background:transparent!important}
 /* ===== sub-pages (Log viewer, Notification center) in the new look: white header like the edge page, grey body, the table in a white frame ===== */
-.eg-pagecard.eg-sidev .eg-subpage{top:-16px!important;left:-16px!important;right:-16px!important;bottom:-16px!important;width:auto!important;height:auto!important;background:#f7f7f8!important;display:flex!important;flex-direction:column}
+.eg-pagecard.eg-sidev .eg-subpage{top:-16px!important;left:-16px!important;right:-16px!important;bottom:-16px!important;width:auto!important;height:auto!important;background:var(--eg-bg,#f7f7f8)!important;display:flex!important;flex-direction:column}
 .eg-pagecard.eg-sidev .eg-subpage>.eg-subhead{background:#fff!important;padding:16px 16px 12px!important;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)!important;align-items:center!important;flex:none}
 .eg-pagecard.eg-sidev .eg-subpage>.eg-subhead .eg-subtl .t{font-size:24px!important;line-height:32px!important;font-weight:500!important;align-items:center;gap:8px}
 .eg-pagecard.eg-sidev .eg-subpage>.eg-subhead .eg-subtl .t>.eg-backbtn{margin:0 0 0 -8px!important}
@@ -7780,7 +7780,7 @@ html.eg-r8 .eg-pagecard.eg-sidev .eg-subpage>.eg-asghead+.eg-subtable{border-rad
 .eg-pagecard.eg-pagecard.eg-pagecard.eg-sidev .tb-page-head{padding-top:8px!important}
 .eg-pagecard.eg-pagecard.eg-pagecard.eg-sidev:not(.eg-dtlpg)>.eg-pagecol>header.tb-page-head{padding-bottom:8px!important}
 /* side panel: example tabs (Attributes, Alarms, …) on the same grey as Overview, 8px left/right */
-#egDrawer#egDrawer>.eg-tabph{background:#f7f7f8!important;padding-left:8px!important;padding-right:8px!important}
+#egDrawer#egDrawer>.eg-tabph{background:var(--eg-bg,#f7f7f8)!important;padding-left:8px!important;padding-right:8px!important}
 /* variant: General info in the page header */
 .eg-pagecard.eg-gihdr aside.eg-sidecol{display:none!important}
 .eg-pagecard.eg-gihdr .eg-sidemain{flex:1 1 auto!important;max-width:none!important;width:100%!important}
@@ -8196,7 +8196,7 @@ html.eg-cvw .eg-screen.on .eg-vcard.eg-vcard,html.eg-cvw #egDrawer .eg-vcard.eg-
 </div></div>
 <!-- ================= prototype controls (outside the product UI) ================= -->
 <div class="pd" id="pd">
-  <div class="pd-vis" id="pdVis"><div class="pd-vg"><button type="button" data-vis="grey" title="Style 1: grey canvas, white cards">1</button><button type="button" data-vis="white" title="Style 2: white canvas">2</button></div><div class="pd-vg"><span class="pd-vk" id="pdLagSeg" title="How the Overview shows traffic and lag">Charts</span><button type="button" class="t" data-lagv="dir" title="One chart per direction: pushed and added, with a small lag chart under it">By direction</button><button type="button" class="t" data-lagv="stat" title="Message statistics: per direction, pending now and its trend next to added vs delivered, pending and retries on one time axis">Statistics</button><button type="button" class="t" data-lagv="sep" title="Lag in its own chart">Separate</button><button type="button" class="t" data-lagv="comb" title="Lag inside the Traffic chart, same axis">In traffic</button></div><div class="pd-vg"><span class="pd-vk" title="How the edge page groups its tabs">Tabs</span><button type="button" class="t" data-tabg="plat" title="The platform's standard entity tabs">Platform</button><button type="button" class="t" data-tabg="task" title="Overview, Entities, Alarms, Entity data; Downlinks in Activity">By task</button></div><div class="pd-vg"><span class="pd-vk" title="Action buttons on the edge page (Upgrade, Sync, Connect agent, Copy ID)">Buttons</span><button type="button" class="t" data-btnv="cur" title="As now: 36px, 8px corners in style 2">Current</button><button type="button" class="t" data-btnv="reg" title="36px, 4px corners like the other platform buttons">Regular</button><button type="button" class="t" data-btnv="sm" title="32px high, 4px corners">Small</button></div><div class="pd-vg"><span class="pd-vk" title="Links to other entities (agent, edge, application, profile)">Links</span><button type="button" class="t" data-lkv="text" title="Underlined text with an icon">Text</button><button type="button" class="t" data-lkv="chip" title="Outlined button with the entity icon and a hover">Button</button></div><div class="pd-vg"><span class="pd-vk" title="Edges list: the Network column">List</span><button type="button" class="t" data-netv="net" title="Network column: Lagging / OK">Network</button><button type="button" class="t" data-netv="lag" title="Lag column: a small lag chart with the count when an edge lags, nothing when it doesn't">Lag</button></div><div class="pd-vg"><span class="pd-vk" title="How the AI assistant opens">AI</span><button type="button" class="t" data-aiv="float" title="Floating window you can drag (from the Entity page prototype)">Window</button><button type="button" class="t" data-aiv="dock" title="The platform's AI panel on the right (ThingsBoard main)">Panel</button></div></div>
+  <div class="pd-vis" id="pdVis"><div class="pd-vg"><button type="button" data-vis="grey" title="Style 1: grey canvas, white cards">1</button><button type="button" data-vis="white" title="Style 2: white canvas">2</button></div><div class="pd-vg"><span class="pd-vk" id="pdLagSeg" title="How the Overview shows traffic and lag">Charts</span><button type="button" class="t" data-lagv="dir" title="One chart per direction: pushed and added, with a small lag chart under it">By direction</button><button type="button" class="t" data-lagv="stat" title="Message statistics: per direction, pending now and its trend next to added vs delivered, pending and retries on one time axis">Statistics</button><button type="button" class="t" data-lagv="sep" title="Lag in its own chart">Separate</button><button type="button" class="t" data-lagv="comb" title="Lag inside the Traffic chart, same axis">In traffic</button></div><div class="pd-vg"><span class="pd-vk" title="How the edge page groups its tabs">Tabs</span><button type="button" class="t" data-tabg="plat" title="The platform's standard entity tabs">Platform</button><button type="button" class="t" data-tabg="task" title="Overview, Entities, Alarms, Entity data; Downlinks in Activity">By task</button></div><div class="pd-vg"><span class="pd-vk" title="Action buttons on the edge page (Upgrade, Sync, Connect agent, Copy ID)">Buttons</span><button type="button" class="t" data-btnv="cur" title="As now: 36px, 8px corners in style 2">Current</button><button type="button" class="t" data-btnv="reg" title="36px, 4px corners like the other platform buttons">Regular</button><button type="button" class="t" data-btnv="sm" title="32px high, 4px corners">Small</button></div><div class="pd-vg"><span class="pd-vk" title="Links to other entities (agent, edge, application, profile)">Links</span><button type="button" class="t" data-lkv="text" title="Underlined text with an icon">Text</button><button type="button" class="t" data-lkv="chip" title="Outlined button with the entity icon and a hover">Button</button></div><div class="pd-vg"><span class="pd-vk" title="Page background">Background</span><button type="button" class="t" data-bgv="grey" title="Neutral grey #f7f7f8">Grey</button><button type="button" class="t" data-bgv="warm" title="Warm off-white #f8f7f4">Warm</button><button type="button" class="t" data-bgv="mint" title="A hint of the brand teal #f3f7f6">Mint</button><button type="button" class="t" data-bgv="white" title="White page, cards by outline only">White</button></div><div class="pd-vg"><span class="pd-vk" title="Edges list: the Network column">List</span><button type="button" class="t" data-netv="net" title="Network column: Lagging / OK">Network</button><button type="button" class="t" data-netv="lag" title="Lag column: a small lag chart with the count when an edge lags, nothing when it doesn't">Lag</button></div><div class="pd-vg"><span class="pd-vk" title="How the AI assistant opens">AI</span><button type="button" class="t" data-aiv="float" title="Floating window you can drag (from the Entity page prototype)">Window</button><button type="button" class="t" data-aiv="dock" title="The platform's AI panel on the right (ThingsBoard main)">Panel</button></div></div>
   <div class="pd-left">
 <div class="pd-seg" title="Where a view opens: in the side panel over the list, or as a full-screen page"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M14 4v16"/></svg><span class="k">Open as</span><span class="pd-segs"><button data-pd="om" data-val="panel">Side panel</button><button data-pd="om" data-val="full">Full screen</button></span></div>
 <div class="pd-seg" title="Edge overview and Edge details: two separate views, or one combined view"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1"/><rect x="13" y="5" width="8" height="14" rx="1"/></svg><span class="k">Views</span><span class="pd-segs"><button data-pd="vm" data-val="sep">Separate</button><button data-pd="vm" data-val="comb">Combined</button></span></div>
@@ -11001,7 +11001,7 @@ html.eg-cvw:not(.eg-r8) :is(#egDrawer,.eg-pagecard.eg-pagecard.eg-pagecard) .eg-
 /* style 2: one stroke color for the cards and the chart dividers, a bit darker than before (.18) */
 html.eg-cvw .eg-screen.on :is(aside.eg-sidecol.eg-sidecol.eg-sidecol,.eg-vcard.eg-vcard.eg-vcard,.eg-gridcell.eg-gridlogs.eg-gridlogs.eg-gridlogs,.eg-ent.eg-ent){border-color:rgba(0,0,0,.18)!important}
 html.eg-cvw .eg-screen.on .tb-form-panel.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe.eg-chframe{border:0!important;border-top:1px solid rgba(0,0,0,.18)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
-html.eg-cvw .tb-workarea:has(.eg-screen.on .eg-tabph:not([style*="none"])){background:rgb(247,247,248)!important}
+html.eg-cvw .tb-workarea:has(.eg-screen.on .eg-tabph:not([style*="none"])){background:var(--eg-bg,#f7f7f8)!important}
 html.eg-cvw .eg-screen.on .eg-pagecard:has(.eg-tabph:not([style*="none"])),html.eg-cvw .eg-screen.on .eg-pagecard:has(.eg-tabph:not([style*="none"])) :is(.eg-pagecol,.tb-page-body,.tb-entity-table-content){background:transparent!important}
 /* gap between the dashboard column and the side column: 24 → 16px */
 .eg-pagecard .eg-sidelay.eg-sidelay{column-gap:16px!important}
@@ -12451,7 +12451,7 @@ html:not(.eg-cvw) body .tb-root mat-toolbar.tb-main-toolbar .mat-toolbar-tools>d
 /* 2.12 style 1: the Statistics frame has 12px inside on both sides */
 html:not(.eg-cvw) body :is(#egDrawer,.eg-pagecard) .eg-chsec>.tb-form-panel.eg-chframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe.eg-msframe{padding-left:12px!important;padding-right:12px!important}
 /* 2.12 style 1, Edges list: the same background as the edge page and the table card 12px from the edges */
-html:not(.eg-cvw) body .tb-workarea:has(>.eg-screen.on[data-eg="list"]){background:rgb(247,247,248)!important}
+html:not(.eg-cvw) body .tb-workarea:has(>.eg-screen.on[data-eg="list"]){background:var(--eg-bg,#f7f7f8)!important}
 html:not(.eg-cvw) body .eg-screen[data-eg="list"]>.eg-fill.eg-fill.eg-fill{left:12px!important;right:12px!important;top:12px!important;bottom:12px!important}
 #egTable .eg-tbl:has(.eg-lagcell,.eg-lagnone) mat-header-cell.mat-column-net,#egTable .eg-tbl:has(.eg-lagcell,.eg-lagnone) mat-cell.mat-column-net{width:120px!important;min-width:120px!important;max-width:120px!important;flex:0 0 120px!important}
 </style>
@@ -12500,6 +12500,7 @@ html:not(.eg-cvw) body .eg-genacts .eg-ga.eg-ga.eg-ga:not(.pri):hover{border-col
     ["List","Edges list: the Network / Lag column","data-netv",[["net","Network"],["lag","Lag"]]],
     ["Buttons","Action buttons on the edge page","data-btnv",[["cur","Current"],["reg","Regular"],["sm","Small"]]],
     ["Links","Links to other entities (agent, edge, application, profile)","data-lkv",[["text","Text"],["chip","Button"]]],
+    ["Background","Page background behind the cards","data-bgv",[["grey","Grey"],["warm","Warm"],["mint","Mint"],["white","White"]]],
     ["AI","How the AI assistant opens","data-aiv",[["float","Window"],["dock","Panel"]]]];
   function build(){var win=document.querySelector(".pd-left");if(!win||win.querySelector(".eg-abrow"))return;
     var after=win.querySelector("#pdHdrSeg")||win.querySelector("#pdScnBtn");
@@ -14010,7 +14011,7 @@ html .eg-ms-sec,html .eg-ms-sec *{--eg-warn:#e65100;--eg-warn-bg:rgba(230,81,0,.
 <style id="pd-fx227">
 /* fx227 — Agents pages as in the platform (eu.thingsboard.cloud, Edge management → Agents): breadcrumbs in the toolbar,
    Agents table + details drawer, agent page with Applications / Events tabs and the image / metrics strip, application details page */
-#egAg{position:fixed;top:0;bottom:0;z-index:60;background:#f7f7f8;display:none;flex-direction:column;font-family:Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egAg{position:fixed;top:0;bottom:0;z-index:60;background:var(--eg-bg,#f7f7f8);display:none;flex-direction:column;font-family:Roboto,sans-serif;color:rgba(0,0,0,.87)}
 html.eg-agon #egAg{display:flex}
 #egAg .ag-hd{flex:none;height:64px;background:#fff;display:flex;align-items:center;padding:0 8px 0 24px;gap:8px;box-sizing:border-box}
 #egAg .ag-bc{display:flex;align-items:center;gap:8px;min-width:0;font:400 16px/24px Roboto,sans-serif;white-space:nowrap;overflow:hidden}
@@ -14850,6 +14851,15 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
 /* fx306: step type tag in Event progress */
 .ev-st .t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ev-ty{font:500 11px/16px "Roboto Mono",ui-monospace,monospace;letter-spacing:.2px;color:rgba(0,0,0,.6);background:rgba(0,0,0,.06);border-radius:4px;padding:1px 6px}
+
+/* fx307: edge page left cards — the same 1px .12 outline as the other pages (the divider under the card header stays light) */
+html body .eg-govw .eg-twrow.eg-twrow{border-top-color:rgba(0,0,0,.12)!important;border-left-color:rgba(0,0,0,.12)!important;border-right-color:rgba(0,0,0,.12)!important}
+html body .eg-govw .eg-twrow.eg-twrow:not(.eg-twjoined){border-bottom-color:rgba(0,0,0,.12)!important}
+html body .eg-govw .tb-form-panel.tb-form-panel{border-left-color:rgba(0,0,0,.12)!important;border-right-color:rgba(0,0,0,.12)!important;border-bottom-color:rgba(0,0,0,.12)!important}
+/* fx307: page background variants (A/B → Background) */
+html.eg-bg-warm{--eg-bg:#f8f7f4}
+html.eg-bg-mint{--eg-bg:#f3f7f6}
+html.eg-bg-white{--eg-bg:#ffffff}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15449,5 +15459,11 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   /* the time caption starts where the plot starts */
   new MutationObserver(function(){[].forEach.call(document.querySelectorAll("#egAg .ep-tspw"),function(w){var y=w.querySelector(".ep-tyax");if(y)w.style.setProperty("--tyw",(y.offsetWidth+6)+"px")})}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+</script>
+<script id="pd-fx307-js">
+(function(){var L=["grey","warm","mint","white"];function v(){var x="grey";try{x=(window.egS&&egS().bgv)||"grey"}catch(e){}return L.indexOf(x)<0?"grey":x}
+  function sync(){var x=v(),h=document.documentElement;L.forEach(function(k){h.classList.toggle("eg-bg-"+k,k===x&&k!=="grey")});[].forEach.call(document.querySelectorAll("#pdVis [data-bgv]"),function(b){var on=b.getAttribute("data-bgv")===x;if(b.classList.contains("on")!==on)b.classList.toggle("on",on)})}
+  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#pdVis [data-bgv]");if(b){ev.preventDefault();ev.stopPropagation();try{egS().bgv=b.getAttribute("data-bgv");egSave()}catch(e){}sync()}},true);
+  sync();setTimeout(sync,300);setTimeout(sync,1500)})();
 </script>
 </body></html>
