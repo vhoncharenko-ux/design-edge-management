@@ -8442,7 +8442,7 @@ function genTimes(e){
   var at=function(ago,unit){if(unit==="d"){var d=16-ago;return d>0?"Nov "+d+", 09:"+("0"+(10+e.s%50)).slice(-2):"Oct "+(31+d%30)+", 09:12"}var t=now-(unit==="h"?ago*60:ago);if(t<0)return "Yesterday, "+("0"+Math.floor((t+1440)/60)).slice(-2)+":"+("0"+((t+1440)%60)).slice(-2);return "Today, "+("0"+Math.floor(t/60)).slice(-2)+":"+("0"+t%60).slice(-2)};
   var never=/Never/.test(e.sub||"");
   var lc=never?"Never":e.st?at(n,u):at(n+(u==="d"?1:2),u),ld=never?"—":e.st?at(n,u).replace(/(\d\d):(\d\d)$/,function(x,h,mm){var t=+h*60+ +mm-1;return ("0"+Math.floor(t/60)).slice(-2)+":"+("0"+t%60).slice(-2)})+" · offline 1 min":at(n,u)+" · offline "+n+" "+u;
-  var sy=/sync in progress/.test(e.sub||"")?"In progress (started 4 min ago)":"Idle (last full sync "+(2+e.s%5)+" d ago)";
+  var sy=never?"Never synced":/sync in progress/.test(e.sub||"")?"In progress (started 4 min ago)":"Idle (last full sync "+(2+e.s%5)+" d ago)";
   return [["Last connected",lc],["Last disconnected",ld],["Sync",sy]]}
 /* "Nov 9, 09:55 · offline 1 min" is shown as "Nov 9, 09:55 (offline 1 min)" */
 function ldFmt(v){v=String(v||"");var m=v.match(/(?: · |, )offline /);return m?v.replace(m[0]," (offline ")+")":v}
@@ -9095,9 +9095,11 @@ function statusParts(id){
     logs=panel("terminal","Application logs","",'<div class="eg-empty">'+mi("terminal")+'<h3>No logs for this edge yet</h3><p>Logs come from the ThingsBoard Agent that runs the edge container. This edge was installed without an agent, so its logs can’t be streamed here.</p><div class="acts">'+fbtn("Install with Agent")+obtn("Link to an existing agent app")+'</div><div class="host"><label>Already running the edge another way? Check its logs on the host:</label><div class="eg-console"><span class="t"># Docker</span>\n<span class="k">docker</span> <span class="k2">compose logs</span> <span class="f">-f</span> <span class="a">mytbedge</span>\n<span class="t"># Ubuntu / CentOS service</span>\n<span class="k">tail</span> <span class="f">-f</span> <span class="a">/var/log/tb-edge/tb-edge.log</span></div></div></div>');
   }
   NA='<span class="eg-panel-acts"><button class="mdc-button mat-mdc-button-base mat-mdc-button mat-primary eg-notecenter">'+'<span class="mdc-button__label">Notification center</span>'+mi("arrow_forward").replace("<mat-icon",'<mat-icon iconpositionend') /* as Open log viewer: opens in this tab */+'</button></span>';
+  /* fx344: an edge that never connected has no connection history — no notifications */
+  if(e&&(e.fresh||/Never/.test(e.sub||""))){var D2={};for(var dk in D)D2[dk]=D[dk];D2.notes=[];D=D2}
   var notes=panel("notifications_none","Notifications",LNT0?"":NA,
     (LNT0?'':'<div class="tb-form-hint" style="margin-top:-4px">Connection and communication failures for this edge<br>Last 24 h</div>')+'<div class="eg-subtable tb-tabpane"><div class="table-container"><mat-header-row class="mat-mdc-header-row mdc-data-table__header-row"><mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell" style="padding-left:16px">Time</mat-header-cell><mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell" style="padding-right:24px">Type</mat-header-cell><mat-header-cell class="mat-mdc-header-cell mdc-data-table__header-cell" style="width:100%">Message</mat-header-cell></mat-header-row>'+
-    D.notes.map(function(n){return '<mat-row class="mat-mdc-row mdc-data-table__row"><mat-cell class="mat-mdc-cell mdc-data-table__cell" style="padding-left:16px">'+n[0]+'</mat-cell><mat-cell class="mat-mdc-cell mdc-data-table__cell" style="padding-right:24px">'+'<span class="eg-loglv '+n[1]+'">'+n[2]+'</span></mat-cell><mat-cell class="mat-mdc-cell mdc-data-table__cell">'+n[3]+'</mat-cell></mat-row>'}).join("")+'</div></div>');
+    (D.notes.length?'':'<div class="eg-ntempty">'+mi("notifications_none")+'<b>No notifications yet</b><span>Connections, disconnections and communication failures appear here once the edge connects for the first time.</span></div>')+D.notes.map(function(n){return '<mat-row class="mat-mdc-row mdc-data-table__row"><mat-cell class="mat-mdc-cell mdc-data-table__cell" style="padding-left:16px">'+n[0]+'</mat-cell><mat-cell class="mat-mdc-cell mdc-data-table__cell" style="padding-right:24px">'+'<span class="eg-loglv '+n[1]+'">'+n[2]+'</span></mat-cell><mat-cell class="mat-mdc-cell mdc-data-table__cell">'+n[3]+'</mat-cell></mat-row>'}).join("")+'</div></div>');
   /* status variant D: dashboard-style widgets stacked at full width */
   var PLAT=S.v.status==="E",VC=S.v.status==="F"||S.v.status==="G"||S.v.status==="H"||S.v.status==="I"||S.v.status==="J"||(S.v.status==="K"||(S.v.status==="L"||(S.v.status==="M"||S.v.status==="N"))),GRID=S.v.status==="H"||S.v.status==="I"||S.v.status==="J"||(S.v.status==="K"||(S.v.status==="L"||(S.v.status==="M"||S.v.status==="N"))),TF=S.v.status==="J",TL=(S.v.status==="K"||(S.v.status==="L"||(S.v.status==="M"||S.v.status==="N"))),STK=S.v.status==="D"||PLAT||VC;
   /* one frame per direction holding both charts: traffic and (when there were failures) failures */
@@ -9656,7 +9658,7 @@ document.addEventListener("click",function(ev){
   var efb=t.closest&&t.closest("#egFilterBtn");
   if(efb){openFilterPop(efb);return}
   var anyBtn=t.closest&&t.closest(".tb-root button,.tb-root a");
-  if(anyBtn&&!t.closest(".mdc-checkbox")&&!t.closest(".eg-lntabs,.eg-logviewer,.eg-notecenter")){var lab=anyBtn.querySelector(".mdc-button__label");var lbl=(anyBtn.getAttribute("title")||(lab?lab.textContent:anyBtn.textContent)||"").replace(/\s+/g," ").trim();
+  if(anyBtn&&!t.closest(".mdc-checkbox")&&!t.closest(".eg-lntabs,.eg-logviewer,.eg-notecenter,.eg-fcopy,[data-agact^=\"cp\"]")){var lab=anyBtn.querySelector(".mdc-button__label");var lbl=(anyBtn.getAttribute("title")||(lab?lab.textContent:anyBtn.textContent)||"").replace(/\s+/g," ").trim();
     if(lbl&&!/^(Edge status|Status page|Investigate)/.test(lbl))toast((/^(Agent|Application) page/.test(lbl)?"→ "+lbl:"“"+lbl.slice(0,40)+"”")+" — not wired in this prototype")}
   var cb=t.closest&&t.closest(".mdc-checkbox");
   if(cb){cb.classList.toggle("checked");return}
@@ -9664,8 +9666,15 @@ document.addEventListener("click",function(ev){
 
 var toastEl=null,toastT=0;
 window.egToast=function(m){toast(m)};
-function toast(msg){if(!toastEl){toastEl=document.createElement("div");toastEl.className="pd-toast";document.body.appendChild(toastEl)}
+function toast(msg){msg=String(msg==null?"":msg);
+  /* fx345: confirmations (copied, created, added, saved, deleted…) use the platform's success snackbar — green, bottom right, with Close */
+  var cp=msg.match(/^(.+?) copied$/i);if(cp)msg=cp[1].charAt(0).toUpperCase()+cp[1].slice(1)+" has been copied to clipboard";else if(/^copied$/i.test(msg))msg="Copied to clipboard";
+  if(!/not wired|not part of this prototype|^→ /i.test(msg)&&/(has been copied|copied to clipboard|created|added|saved|deleted|linked|upgraded|unassigned|assigned|default profile|cancelled|updated|downloaded|is public now|is private now)/i.test(msg)){egSnack(msg);return}
+  if(!toastEl){toastEl=document.createElement("div");toastEl.className="pd-toast";document.body.appendChild(toastEl)}
   toastEl.textContent=msg;toastEl.classList.add("open");clearTimeout(toastT);toastT=setTimeout(function(){toastEl.classList.remove("open")},1800)}
+var egSnT=0;function egSnack(msg){var el=document.getElementById("egSnack");if(!el){el=document.createElement("div");el.id="egSnack";el.setAttribute("role","status");el.innerHTML='<span class="m"></span><button type="button" class="c">Close</button>';document.body.appendChild(el);el.querySelector(".c").addEventListener("click",function(){el.classList.remove("open")})}
+  el.querySelector(".m").textContent=msg;el.classList.remove("open");void el.offsetWidth;el.classList.add("open");clearTimeout(egSnT);egSnT=setTimeout(function(){el.classList.remove("open")},3000)}
+window.egSnack=egSnack;
 /* Edge filter: management (option D — the "Managed by" column moved out of the table) */
 function openFilterPop(btn){
   /* the platform's entity filter panel: one bordered row per filter (label + outlined select), Reset below */
@@ -13175,21 +13184,21 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
   function step1(){return window.egXBan("edge")+'<div class="eg-irows eg-xform">'+
       row("Name*",'<input class="eg-iin eg-aename" placeholder="e.g. Plant Kyiv" value="'+esc(A.name)+'">')+
       row("Edge type*",'<span class="eg-isel"><select class="eg-iin eg-aetype">'+TYPES.map(function(t){return '<option'+(t===A.type?" selected":"")+'>'+t+'</option>'}).join("")+'</select></span>')+
-      row("Edge key",'<span class="eg-xsec2" data-v="'+A.key+'">'+"•".repeat(16)+'</span><button type="button" class="eg-xeye" title="Show">'+mi("visibility")+'</button><button type="button" class="eg-icp" title="Copy">'+mi("content_copy")+'</button>')+
-      row("Edge secret",'<span class="eg-xsec2" data-v="'+A.sec+'">'+"•".repeat(16)+'</span><button type="button" class="eg-xeye" title="Show">'+mi("visibility")+'</button><button type="button" class="eg-icp" title="Copy">'+mi("content_copy")+'</button>')+
-      '<div class="eg-xmore"><span class="lb"></span><span role="button" tabindex="0" class="eg-xmorebtn'+(A.more?' on':'')+'">Label, description, owner &amp; groups'+mi(A.more?"expand_less":"expand_more")+'</span></div>'+
+      '<div class="eg-xmore"><span class="lb"></span><span role="button" tabindex="0" class="eg-xmorebtn'+(A.more?' on':'')+'">Label, description, key &amp; secret'+mi(A.more?"expand_less":"expand_more")+'</span></div>'+
       (A.more?row("Label",'<input class="eg-iin eg-aelabel" placeholder="Optional" value="'+esc(A.label)+'">')+
-      row("Description",'<input class="eg-iin eg-aedesc" placeholder="Optional" value="'+esc(A.desc)+'">')+ownerRows():'')+'</div>'}
+      row("Description",'<input class="eg-iin eg-aedesc" placeholder="Optional" value="'+esc(A.desc)+'">')+
+      row("Edge key",'<span class="eg-xsec2" data-v="'+A.key+'">'+"•".repeat(16)+'</span><button type="button" class="eg-xeye" title="Show">'+mi("visibility")+'</button><button type="button" class="eg-icp" title="Copy">'+mi("content_copy")+'</button>')+
+      row("Edge secret",'<span class="eg-xsec2" data-v="'+A.sec+'">'+"•".repeat(16)+'</span><button type="button" class="eg-xeye" title="Show">'+mi("visibility")+'</button><button type="button" class="eg-icp" title="Copy">'+mi("content_copy")+'</button>'):'')+'</div>'}
   function chips(){return A.groups.map(function(g,i){return '<span class="eg-xchip">'+esc(g)+'<button type="button" data-rmg="'+i+'" title="Remove">'+mi("close")+'</button></span>'}).join("")}
   function ownerRows(){return '<div class="eg-xsec"><span class="t">Owner and groups</span><span class="o">Optional</span></div>'+step2().replace('<div class="eg-irows eg-xform">','').replace(/<\/div>$/,'')}
   function step2(){return '<div class="eg-irows eg-xform">'+
       row("Owner*",'<span class="eg-xclr"><input class="eg-iin eg-aeowner" list="egAeOwners" value="'+esc(A.owner)+'"><datalist id="egAeOwners">'+OWNERS.map(function(o){return '<option value="'+esc(o)+'">'}).join("")+'</datalist><button type="button" class="eg-aeclr" title="Clear">'+mi("close")+'</button></span>')+
       row("Groups",'<div class="eg-xchips">'+chips()+'<input class="eg-aegrp" placeholder="Entity group list"></div>')+'</div>'}
   function stepper(){var d=A.step>1;return '<div class="eg-istepper"><div class="eg-istep '+(d?"done":"on")+'" data-aestep="1"><span class="eg-isicon">'+(d?mi("check"):"1")+'</span><span class="eg-islabel">Edge details</span></div><div class="eg-isline"></div><div class="eg-istep '+(d?"on":"")+'" data-aestep="2"><span class="eg-isicon">2</span><span class="eg-islabel">Owner and groups<small>Optional</small></span></div></div>'}
-  function foot(){var ok=!!A.name.trim()&&!!A.owner.trim();return btn("eg-aecancel","Cancel")+'<span class="r">'+btn("eg-aeadd","Add","p",!ok)+'</span>';
-    return (A.step===1?btn("eg-aecancel","Cancel"):btn("eg-aeback","Back",0,0,"chevron_left"))+'<span class="r">'+(A.step===1?btn("eg-aenext","Next: Owner and groups","s",!A.name.trim()):"")+btn("eg-aeadd","Add","p",!ok)+'</span>'}
+  function foot(){var ok=!!A.name.trim()&&!!A.owner.trim();
+    return (A.step===1?btn("eg-aecancel","Cancel"):btn("eg-aeback","Back",0,0,"chevron_left"))+'<span class="r">'+(A.step===1?btn("eg-aenext","Owner and groups","s",!A.name.trim(),"chevron_right"):"")+btn("eg-aeadd","Add","p",!ok)+'</span>'}
   function render(){var d=document.getElementById("egAeDlg");if(!d)return;
-    var tb=d.querySelector(".eg-itabs");tb.innerHTML="";tb.style.display="none";d.querySelector(".eg-ibody").innerHTML=A.step===1?step1():step2();d.querySelector(".eg-dlg-foot").innerHTML=foot()}
+    var tb=d.querySelector(".eg-itabs");tb.innerHTML="";tb.style.display="none";d.querySelector(".eg-ibody").innerHTML=A.step===1?step1():'<div class="eg-aes2h"><span class="t">Owner and groups</span><span class="o">Optional · defaults to the tenant</span></div>'+step2();d.querySelector(".eg-dlg-foot").innerHTML=foot()}
   function syncFoot(){var d=document.getElementById("egAeDlg");if(d)d.querySelector(".eg-dlg-foot").innerHTML=foot()}
   function dd(q){var box=document.querySelector("#egAeDlg .eg-xchips");if(!box)return;var o=box.querySelector(".eg-xdd");if(o)o.remove();if(q===null)return;
     var L=(window.egGroupNames?window.egGroupNames():GROUPS).filter(function(g){return A.groups.indexOf(g)<0&&g.toLowerCase().indexOf(q.toLowerCase())>=0});
@@ -15121,6 +15130,43 @@ html:not(.eg-lkchip) #egTable .mat-column-managed .eg-mgi>i{display:none}
 #egAg .eh-d .eg-lagv{font-weight:500;color:#e65100;font-variant-numeric:tabular-nums}
 #egAg .eh-d .eh-lagt{color:rgba(0,0,0,.6)}
 @container ehpage (max-width:1000px){#egAg .ep-main>.ep-card.eh-att:not(.all){flex:0 0 auto!important}#egAg .eh-att:not(.all) .eh-clip{flex:none!important;max-height:470px}}
+
+/* fx344: Notifications empty state (never-connected edge); more room under the Connection card */
+.eg-ntempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:48px 24px;color:rgba(0,0,0,.6);font:400 14px/20px Roboto,sans-serif}
+.eg-ntempty .mat-icon{font-size:40px;width:40px;height:40px;color:rgba(0,0,0,.26)}
+.eg-ntempty b{font-weight:500;color:rgba(0,0,0,.87)}
+.eg-ntempty span{max-width:420px}
+html body :is(#egDrawer,.shell) aside.eg-sidecol.eg-sidecol>.eg-fcard:last-child:is(*,.x.y.z){padding-bottom:16px!important}
+
+.table-container:has(>.eg-ntempty)>mat-header-row{display:none!important}
+.table-container:has(>.eg-ntempty){display:block!important}
+.eg-ntempty{width:100%;box-sizing:border-box}
+
+/* fx344: install dialog step 1 — the heading on its own line, search + "Create new agent" on the row below; table header as our other tables */
+#egIcDlg .eg-iheadrow{flex-wrap:wrap!important;row-gap:12px}
+#egIcDlg .eg-iheadrow>.eg-ihead{flex:0 0 100%!important;margin:0!important}
+#egIcDlg .eg-iheadrow>.eg-iq{flex:1 1 auto!important;max-width:360px;margin-left:0!important}
+#egIcDlg .eg-iheadrow>.mdc-button{margin-left:auto!important}
+#egIcDlg .eg-itr.eg-ith,#egIcDlg .eg-itr.eg-ith>span{font:500 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.87)!important}
+
+/* fx345: success snackbar as on the platform (green, bottom right, Close) */
+#egSnack{position:fixed;right:16px;bottom:16px;z-index:10000;display:flex;align-items:center;gap:24px;min-width:288px;max-width:560px;box-sizing:border-box;padding:6px 8px 6px 20px;border-radius:4px;background:#35801f;color:#fff;font:400 14px/20px Roboto,sans-serif;letter-spacing:.25px;box-shadow:0 3px 5px -1px rgba(0,0,0,.2),0 6px 10px 0 rgba(0,0,0,.14),0 1px 18px 0 rgba(0,0,0,.12);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .18s,transform .18s}
+#egSnack.open{opacity:1;transform:none;pointer-events:auto}
+#egSnack .m{flex:1;padding:8px 0}
+#egSnack .c{border:0;background:transparent;color:#fff;font:500 14px/20px Roboto,sans-serif;letter-spacing:.25px;height:36px;padding:0 12px;border-radius:4px;cursor:pointer}
+#egSnack .c:hover{background:rgba(255,255,255,.12)}
+
+/* fx346: Add edge dialog -- flush info box, optional Owner & groups step, keys in the expander; Install Configure dividers */
+#egAeDlg .eg-ibody>.eg-xslot{margin:-6px -24px 8px}
+#egAeDlg .eg-ibody>.eg-xslot .eg-xban{border-radius:0!important;border-left:0!important;border-right:0!important;margin:0!important}
+#egAeDlg .eg-aenext{flex-direction:row-reverse}
+#egAeDlg .eg-aenext .mat-icon{margin:0 -4px 0 4px!important;font-size:18px!important;width:18px!important;height:18px!important}
+#egAeDlg .eg-aes2h{display:flex;align-items:baseline;gap:8px;padding:14px 0 6px}
+#egAeDlg .eg-aes2h .t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egAeDlg .eg-aes2h .o{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+#egIcDlg .eg-irows:not(.eg-xform){gap:0!important}
+#egIcDlg .eg-irows:not(.eg-xform)>.eg-irow{padding:8px 0!important;margin:0!important}
+#egIcDlg .eg-irows>.eg-irow+.eg-irow{border-top:1px solid rgba(0,0,0,.12)}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15829,4 +15875,10 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   new MutationObserver(function(){if(busy)return;var c=document.querySelector("#egAg .eh-att .eh-clip");if(ro&&c&&c!==seen){seen=c;ro.observe(c)}sch()}).observe(document.body,{childList:true,subtree:true});
   window.egFitAtt=fit;addEventListener("resize",sch);setTimeout(fit,400)})();
 </script>
-</body></html>
+<script id="pd-fx346-js">(function(){
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eg-fcopy:not(.eg-reveal)");if(!b)return;
+ var row=b.closest(".eg-frow");if(!row)return;var lb=row.querySelector(".eg-flbl,.eg-fl,label,span");
+ var txt=(row.textContent||"");var name=/Edge secret/i.test(txt)?"Edge secret":/Edge key/i.test(txt)?"Edge key":/Edge ID|Edge Id/i.test(txt)?"Edge ID":"Value";
+ var sv=row.querySelector("[data-v]");var v=sv?sv.getAttribute("data-v"):"";
+ try{navigator.clipboard&&navigator.clipboard.writeText(v)}catch(e){}
+ ev.stopPropagation();ev.preventDefault();(window.egSnack||window.toast)(name+" has been copied to clipboard")},true)})();</script></body></html>
