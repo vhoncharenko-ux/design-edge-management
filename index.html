@@ -8910,7 +8910,7 @@ function renderList(){
           ?(function(){var m=M(e),dash='<span class="eg-zero" title="Edge is inactive">—</span>',sp=function(seed,v,dir){var se=(e.st||e.off)&&!e.flat&&dir?listSer(e,dir):null,bad=!e.st?"grey":HL==="N"&&!!se&&((dir==="up"?e.ul:e.dl)>0||se.tT+se.tP>0);if((HL==="P"||(HL==="Q"||(HL==="T"||HL==="U"))||HL==="R"||(HL==="S"||HL==="U"))&&!!se&&(dir==="up"?e.ul:e.dl)>0)bad="warn"; /* P / Q: the sparkline of a direction with lag right now takes the warn colour */if(!e.st)bad="grey";return '<span class="eg-traffic eg-trB eg-trL">'+(se?sparkSer(se.P,bad,se.cf):spark(seed,e.flat||!e.st))+'<span class="n">'+v+'</span></span>'};
             /* inactive edge: no live data — flat line and a dash, details in the side panel */
             return e.st?cell("up",sp(e.s,sum(m.u,"num"),"up"))+cell("down",sp(e.s+3,sum(m.d,"num"),"down")):cell("up",sp(e.s,dash,"up"))+cell("down",sp(e.s+3,dash,"down"))})()
-          :cell("up",traffic(e.s,e.u,e.u2),vB?"eg-r":"")+cell("down",traffic(e.s+3,e.d,e.d2),vB?"eg-r":""))+(LV==="B"&&!(HL==="M"||HL==="O"||HL==="P"||(HL==="Q"||(HL==="T"||HL==="U"))||HL==="R"||(HL==="S"||HL==="U"))?cell("agent",e.m?'<a class="eg-chip" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a>':'<span style="color:var(--tb-ink-2)">Not managed</span>')+cell("app",e.m?'<a class="eg-chip" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a>':'<span class="eg-zero">—</span>'):cell("managed",e.m?'<a class="tb-entity-link" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a> <span class="eg-msl">/</span> <a class="tb-entity-link" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a>':'<span style="color:var(--tb-ink-2)">Not managed</span>')))+
+          :cell("up",traffic(e.s,e.u,e.u2),vB?"eg-r":"")+cell("down",traffic(e.s+3,e.d,e.d2),vB?"eg-r":""))+(LV==="B"&&!(HL==="M"||HL==="O"||HL==="P"||(HL==="Q"||(HL==="T"||HL==="U"))||HL==="R"||(HL==="S"||HL==="U"))?cell("agent",e.m?'<a class="eg-chip" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a>':'<span style="color:var(--tb-ink-2)">Not managed</span>')+cell("app",e.m?'<a class="eg-chip" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a>':'<span class="eg-zero">—</span>'):cell("managed",e.m?egMgd(e):'<span style="color:var(--tb-ink-2)">Not managed</span>')))+
       cell("actions",acts)+'</mat-row>';
   }).join("");
   if(!list.length)rows='</div><div class="eg-tbl-empty">'+(EDGES.length?(S.onlyLag&&!egLagCount()?'<b>No lagging edges</b><span>All active edges deliver messages without a queue.</span>':'No edges match this filter'):'<b>No edges yet</b><span>Add an edge to connect a remote site to this tenant.</span>')+'</div><div>';
@@ -15071,6 +15071,25 @@ tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mdc-but
 
 /* fx337: the "fill to the page bottom" stretch is only for list-like cards — a Docker Compose card keeps its own height (no empty space under a collapsed config) */
 #egAg .ep-main>.ep-card:last-child:has(.ep-cfg){flex:0 0 auto!important}
+
+/* fx338: Fleet status as three separate, taller cards with gaps (no card header) */
+#egAg .eh-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#egAg .eh-kc .ep-m.eh-m{border-right:0!important;min-height:168px!important;padding:20px 20px 20px!important}
+#egAg .eh-kc .ep-m .v{font-size:40px!important;line-height:48px!important;margin:16px 0 16px!important}
+#egAg .eh-kc .ep-m .eh-sub,#egAg .eh-kc .ep-m>div:last-child{margin-top:auto}
+@container (max-width:640px){#egAg .eh-kpis{grid-template-columns:1fr}}
+
+/* fx339: Needs attention fills the page; rows that don't fit are hidden behind "Show all" */
+#egAg .ep-main>.ep-card.eh-att:not(.all){flex:1 1 0!important;min-height:320px;display:flex;flex-direction:column}
+#egAg .eh-att:not(.all) .eh-clip{flex:1 1 0;min-height:0;overflow:hidden}
+#egAg .eh-att .eh-clip .r.eh-cut{display:none!important}
+#egAg .eh-att .eh-more{flex:none}
+#egAg .eh-att .eh-more.eh-nomore{display:none}
+
+/* fx340: app title separator is a slash (as Managed by); Edges list Managed by uses the same entity chips */
+#egAg .ag-title .ag-tsep.eg-msl{margin:0 8px!important;color:rgba(0,0,0,.38);font-weight:400}
+#egTable .mat-column-managed .eg-mgd{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:4px;white-space:nowrap}
+html:not(.eg-lkchip) #egTable .mat-column-managed .eg-mgi>i{display:none}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15123,7 +15142,7 @@ tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mdc-but
   function head(crumbs,title,sub,dot,cp,bk){var back=crumbs.length>0; /* fx228: the header of the Edges pages — back arrow, crumb, title */
     return '<div class="ag-hd'+(back?' sub':' top')+'">'+(back?'<span class="ag-back" role="button" tabindex="0" title="Back" data-agnav="'+(bk||crumbs[crumbs.length-1][1])+'">'+mi("arrow_back")+'</span>':'')+
       '<div class="ag-col">'+(back?'<span class="ag-crumb">'+crumbs.map(function(c,i){return (i?mi("chevron_right"):"")+'<a data-agnav="'+c[1]+'">'+esc(c[0])+'</a>'}).join("")+'</span>':'')+
-      '<span class="ag-title">'+(typeof title==="object"?'<a class="ag-tpre" data-agnav="'+title[2]+'">'+esc(title[0])+'</a><span class="ag-tsep">'+mi("chevron_right")+'</span>'+esc(title[1]):esc(title))+(sub?(typeof sub==="object"?'<span class="ag-tbadge ag-tch '+TCH[sub.t][1]+'">'+mi({Edge:"router",Gateway:"lan",Generic:"layers"}[sub.t])+sub.t+'</span>':'<span class="c">'+esc(sub)+'</span>'):'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+(cp?'<span class="ag-tcp" role="button" data-agact="'+cp[0]+'" title="'+cp[1]+'">'+mi("content_copy")+'<span>Copy ID</span></span>':'')+'</span></div><div class="ag-right"></div></div>'}
+      '<span class="ag-title">'+(typeof title==="object"?'<a class="ag-tpre" data-agnav="'+title[2]+'">'+esc(title[0])+'</a><span class="ag-tsep eg-msl">/</span>'+esc(title[1]):esc(title))+(sub?(typeof sub==="object"?'<span class="ag-tbadge ag-tch '+TCH[sub.t][1]+'">'+mi({Edge:"router",Gateway:"lan",Generic:"layers"}[sub.t])+sub.t+'</span>':'<span class="c">'+esc(sub)+'</span>'):'')+(dot?'<span class="ag-hdot '+dot+'" title="'+(dot==="on"?"Online":"Offline")+'"></span>':'')+(cp?'<span class="ag-tcp" role="button" data-agact="'+cp[0]+'" title="'+cp[1]+'">'+mi("content_copy")+'<span>Copy ID</span></span>':'')+'</span></div><div class="ag-right"></div></div>'}
   function tabs(L,cur,cls){return '<div class="'+(cls||"ag-tabs")+'">'+L.map(function(t){return '<span class="ag-tab'+(t[0]===cur?' on':'')+'" data-'+(cls?"agdt":"agtab")+'="'+t[0]+'">'+(t[2]?mi(t[2]):"")+'<span>'+t[1]+'</span></span>'}).join("")+'</div>'}
   function strip(A,ap){var m=metrics((A?A.n:"")+(ap?ap.n:""),!!ap),off=A&&!A.on,h='<div class="ag-strip">';
     if(!ap)h+='<span class="ag-mc ag-img"><span class="main">'+mi("inventory_2")+'<span class="k">Image</span><span class="tag">'+(A.fresh?"not reported":"tb-remote-agent:"+A.img)+'</span></span>'+(A.upg?'<span class="seg up" role="button" data-agact="agup" title="Upgrade the agent to '+A.upg+'">'+mi("arrow_upward")+'Upgrade to '+A.upg+'</span>':'<span class="seg ok">'+mi("check_circle_outline")+'Up to date</span>')+'</span>';
@@ -15386,7 +15405,7 @@ tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mdc-but
     var kp=[["Edges","router",E.length,'<div><div class="eh-bar"><i class="a" style="width:'+pc(act.length)+'"></i><i class="d" style="width:'+pc(del.length)+'"></i><i class="o" style="width:'+pc(ina.length)+'"></i></div><div class="eh-lg"><span><i class="a"></i>'+act.length+' active</span><span><i class="d"></i>'+del.length+' delayed</span><span><i class="o"></i>'+ina.length+' inactive</span></div></div>',"edges"],
       ["Agents","settings_applications",Ag.length,'<div><div class="eh-bar"><i class="a" style="width:'+(Ag.length?agOn.length/Ag.length*100:0)+'%"></i><i class="o" style="width:'+(Ag.length?agOff.length/Ag.length*100:0)+'%"></i></div><div class="eh-lg"><span><i class="a"></i>'+agOn.length+' online</span><span><i class="o"></i>'+agOff.length+' offline</span></div></div>',"agents"],
       ["Upgrades available","new_releases",upE.length+upA.length,'<div class="eh-sub">'+upE.length+' edges · '+upA.length+' agents</div>',"up"]]; /* fx332: no Messages waiting tile */
-    var kpi='<div class="ep-card"><div class="ep-ch"><span class="t">Fleet status</span></div><div class="ep-res eh-kpi">'+kp.map(function(k){return '<div class="ep-m eh-m" data-hk="'+k[4]+'"><div class="k">'+mi(k[1])+k[0]+(k[4]==="edges"||k[4]==="agents"?'<span class="eh-all" role="button" data-hact="'+k[4]+'">All '+k[4]+mi("chevron_right")+'</span>':'')+'</div><div class="v">'+k[2]+'</div>'+k[3]+'</div>'}).join("")+'</div></div>';
+    var kpi='<div class="eh-kpis">'+kp.map(function(k){return '<div class="ep-card eh-kc"><div class="ep-m eh-m" data-hk="'+k[4]+'"><div class="k">'+mi(k[1])+k[0]+(k[4]==="edges"||k[4]==="agents"?'<span class="eh-all" role="button" data-hact="'+k[4]+'">All '+k[4]+mi("chevron_right")+'</span>':'')+'</div><div class="v">'+k[2]+'</div>'+k[3]+'</div></div>'}).join("")+'</div>'; /* fx338: three separate cards, no Fleet status header */
     var I=[];
     ina.forEach(function(e){I.push({f:"inactive",ic:"router",n:e.n,ty:"Edge",o:"edge:"+e.id,p:["off",e.fresh?"Never connected":"Inactive"],d:e.fresh?"Install the edge to connect it":e.sub})});
     del.forEach(function(e){var w=[];if(e.ul)w.push("Uplink "+nf(e.ul));if(e.dl)w.push("Downlink "+nf(e.dl));I.push({f:"delayed",ic:"router",n:e.n,ty:"Edge",o:"edge:"+e.id,p:["warn","Delayed"],d:w.join(" · ")+" messages waiting"})});
@@ -15395,10 +15414,10 @@ tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mdc-but
     upA.forEach(function(a){I.push({f:"up",ic:"settings_applications",n:a.n,ty:"Agent",o:"agent:"+a.n,p:["up","Upgrade available"],d:"tb-remote-agent "+a.img+" → "+a.upg})});
     var F=[["all","All"],["inactive","Inactive"],["delayed","Delayed"],["up","Upgrades"],["agents","Agents offline"]],hf=X.hf||"all";if(hf==="edges")hf="all";
     var L=I.filter(function(x){return hf==="all"||x.f===hf});
-    var more=L.length>8&&!X.hall,L2=more?L.slice(0,8):L;var rows=L2.map(function(x){return '<div class="r click" data-hopen="'+esc(x.o)+'"><span class="eh-nm">'+mi(x.ic)+esc(x.n)+'</span><span>'+x.ty+'</span><span><span class="eh-pill '+x.p[0]+'">'+x.p[1]+'</span></span><span class="eh-d">'+esc(x.d)+'</span><span class="acts">'+mi("chevron_right")+'</span></div>'});
-    var att='<div class="ep-card"><div class="ep-ch"><span class="t">Needs attention</span><span class="ep-n">'+I.length+'</span></div>'+
+    var more=!X.hall,L2=L; /* fx339: every row is rendered; without "Show all" the card fills the page and the rows that don't fit are hidden */var rows=L2.map(function(x){return '<div class="r click" data-hopen="'+esc(x.o)+'"><span class="eh-nm">'+mi(x.ic)+esc(x.n)+'</span><span>'+x.ty+'</span><span><span class="eh-pill '+x.p[0]+'">'+x.p[1]+'</span></span><span class="eh-d">'+esc(x.d)+'</span><span class="acts">'+mi("chevron_right")+'</span></div>'});
+    var att='<div class="ep-card eh-att'+(X.hall?' all':'')+'"><div class="ep-ch"><span class="t">Needs attention</span><span class="ep-n">'+I.length+'</span></div>'+
       '<div class="ag-tabs eh-tabs">'+F.map(function(f){var n=f[0]==="all"?I.length:I.filter(function(x){return x.f===f[0]}).length;return '<span class="ag-tab'+(f[0]===hf?' on':'')+'" role="tab" data-hf="'+f[0]+'"><span>'+f[1]+'</span><b class="eh-tn">'+n+'</b></span>'}).join("")+'</div>'+
-      (rows.length?grid("minmax(180px,1.2fr) 90px 170px minmax(200px,1.6fr) 48px",["Name","Type","Issue","Details",""],rows,"")+(L.length>8?'<div class="eh-more"><span class="ep-tb" role="button" data-hact="hall">'+mi(more?"expand_more":"expand_less")+(more?"Show all "+L.length:"Show less")+'</span></div>':''):'<div class="ep-empty">'+mi("check_circle")+'<b>Nothing needs attention</b><span>All edges and agents in this group are working as expected.</span></div>')+'</div>';
+      (rows.length?'<div class="eh-clip">'+grid("minmax(180px,1.2fr) 90px 170px minmax(200px,1.6fr) 48px",["Name","Type","Issue","Details",""],rows,"")+'</div><div class="eh-more" data-n="'+L.length+'"><span class="ep-tb" role="button" data-hact="hall">'+mi(more?"expand_more":"expand_less")+(more?"Show all "+L.length:"Show less")+'</span></div>':'<div class="ep-empty">'+mi("check_circle")+'<b>Nothing needs attention</b><span>All edges and agents in this group are working as expected.</span></div>')+'</div>';
     var vs={};E.forEach(function(e){if(e.v)vs[e.v]=(vs[e.v]||0)+1});var VL=Object.keys(vs).sort().reverse(),vmax=Math.max.apply(null,VL.map(function(v){return vs[v]}).concat([1]));
     var ver='<div class="ep-card"><div class="ep-ch"><span class="t">Edge versions</span></div><div class="eh-vers">'+VL.map(function(v){return '<div class="eh-v"><span class="l">'+v+(v===LT?'<span class="eh-lt">Latest</span>':'')+'</span><span class="b"><i class="'+(v===LT?'':'old')+'" style="width:'+(vs[v]/vmax*100)+'%"></i></span><span class="n">'+vs[v]+'</span></div>'}).join("")+'</div>'+(function(){var old=E.filter(function(e){return e.v&&e.v!==LT}).length;return old?'<div class="eh-vwarn">'+mi("warning_amber")+'<span><b>'+old+' edge'+(old===1?'':'s')+' on older versions.</b> Newer features — message delivery statistics, live logs, upgrades through the agent — may not work or show partial data on them. Upgrade to '+LT+'. <span class="eh-vlk" role="button" data-hf="up">Show edges</span></span></div>':''})()+'</div>';
     var qa='<div class="ep-sc eh-qa"><div class="ep-ch eh-qah"><span class="t">Quick actions</span></div><div class="ep-acts"><span class="ep-ga fill" role="button" data-hact="addedge">'+mi("add")+'<span>Add edge</span></span><span class="ep-ga" role="button" data-agact="addag">'+mi("add")+'<span>Add agent</span></span></div></div>';
@@ -15763,5 +15782,16 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
     setTimeout(function(){var mt=tg.parentNode,ul=mt.querySelector(":scope>ul.tb-menu-toggle-list");
       if(w&&!mt.classList.contains("eg-open")){mt.classList.add("eg-open");tg.classList.add("tb-toggled");var ic=tg.querySelector(".tb-toggle-icon");if(ic)ic.classList.add("tb-toggled");if(ul){ul.classList.add("tb-toggled");ul.style.height=(ul.children.length*40)+"px"}}
       if(window.egOpenAgents)egOpenAgents("home")},0)},true)})();
+</script>
+<script id="pd-fx339-js">
+/* fx339: hide the Needs attention rows that don't fit the card; "Show all" stays only when something is hidden */
+(function(){var busy=0;
+  function fit(){var c=document.querySelector("#egAg .eh-att:not(.all) .eh-clip");if(!c)return;busy=1;
+    var R=[].slice.call(c.querySelectorAll(".ag-t>.r"));R.forEach(function(r){r.classList.remove("eh-cut")});
+    var cb=c.getBoundingClientRect().bottom,hid=0,cut=false;R.forEach(function(r){var f=r.firstElementChild||r,b=f.getBoundingClientRect().bottom;if(cut||b>cb+0.5){cut=true;r.classList.add("eh-cut");hid++}});
+    var m=c.parentNode.querySelector(".eh-more");if(m)m.classList.toggle("eh-nomore",hid===0);busy=0}
+  var t=0,ro=window.ResizeObserver?new ResizeObserver(function(){sch()}):null,seen=null;function sch(){clearTimeout(t);t=setTimeout(fit,30)}
+  new MutationObserver(function(){if(busy)return;var c=document.querySelector("#egAg .eh-att .eh-clip");if(ro&&c&&c!==seen){seen=c;ro.observe(c)}sch()}).observe(document.body,{childList:true,subtree:true});
+  window.egFitAtt=fit;addEventListener("resize",sch);setTimeout(fit,400)})();
 </script>
 </body></html>
