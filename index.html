@@ -14822,7 +14822,7 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
   function cmd(A){return 'docker run -d \\\n  --name=tb-agent \\\n  --restart=always \\\n  -v /var/run/docker.sock:/var/run/docker.sock:ro \\\n  -v tb-agent-data:/root/.tb-agent \\\n  -e TB_SERVER_ADDR=thingsboard.cloud:7070 \\\n  -e TB_AGENT_ROUTING_KEY='+(A.key||"9e7ef7f9-5e01-222c-9ee0-9e1e7adf101a")+' \\\n  -e TB_AGENT_ROUTING_SECRET='+(A.sec||"w58fknlxhejj5dj382cq")+' \\\n  thingsboard/tb-remote-agent:1.0.4'}
 
   function upill(k){var c={running:"ok",exited:"err",restarting:"warn"}[k]||"off";return '<span class="eg-sttxt '+c+'"><i aria-hidden="true"></i>'+cap(k)+'</span>'}
-  function tbadge(t){var c=TCH[t]||["",""];return '<span class="ag-tch ag-tb2 '+c[1]+'">'+mi({Edge:"router",Gateway:"lan",Generic:"layers"}[t]||"layers")+t+'</span>'}
+  function tbadge(t){var c=TCH[t]||["",""];return '<span class="ag-tch ag-tb2 '+c[1]+'">'+t+'</span>'} /* fx296: type is plain text, no icon */
   function uid(t){var h=hh(t),s="";for(var i=0;i<32;i++)s+="0123456789abcdef"[(h>>>(i%28))+i*7&15];return s.slice(0,8)+"-"+s.slice(8,12)+"-11f1-"+s.slice(16,20)+"-"+s.slice(20,32)}
   /* ---------- pieces ---------- */
   var TCH={Edge:["EDGE",""],Gateway:["GATEWAY","gw"],Generic:["GENERIC","gen"]};
