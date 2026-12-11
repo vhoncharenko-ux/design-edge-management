@@ -15504,6 +15504,21 @@ html:not(.eg-lkchip) body i.eg-sdot:is(*,.x1.x2.x3.x4.x5){display:none!important
 #egIcDlg .eg-ilkr .d{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);margin-top:2px}
 #egIcDlg .eg-ilkr .chev{flex:none;color:rgba(0,0,0,.38);display:grid;place-items:center}
 #egIcDlg .eg-ilkr:hover .chev{color:#00695c}
+
+/* fx364: Managed by -- Text mode = plain "agent / application" on one line (no icons), black links in the table;
+   Button mode: pills shrink with an ellipsis inside, no stray "…" in the table cell */
+html:not(.eg-lkchip) body .eg-mgd:is(*,.x1.x2.x3.x4.x5.x6){display:inline!important;white-space:normal}
+html:not(.eg-lkchip) body .eg-frow-v>.eg-mgd:is(*,.x1.x2.x3.x4.x5.x6){display:inline!important;flex-direction:row!important}
+html:not(.eg-lkchip) body .eg-mgd .eg-mgi:is(*,.x1.x2.x3.x4.x5.x6){display:inline!important;gap:0!important}
+html:not(.eg-lkchip) body .eg-mgd .eg-mgi>i.material-icons:is(*,.x1.x2.x3.x4.x5.x6){display:none!important}
+html:not(.eg-lkchip) body .eg-mgd .eg-msl:is(*,.x1.x2.x3.x4.x5.x6){display:inline!important;color:rgba(0,0,0,.38);margin:0 6px!important}
+html:not(.eg-lkchip) body #egTable .mat-column-managed a.tb-entity-link:is(*,.x1.x2.x3.x4.x5.x6),html:not(.eg-lkchip) body #egTable .mat-column-agent a:is(*,.x1.x2.x3.x4.x5.x6),html:not(.eg-lkchip) body #egTable .mat-column-app a:is(*,.x1.x2.x3.x4.x5.x6){color:rgba(0,0,0,.87)!important;text-decoration:none!important;border-bottom:1px solid rgba(0,0,0,.2)!important}
+html:not(.eg-lkchip) body #egTable .mat-column-managed a.tb-entity-link:hover:is(*,.x1.x2.x3.x4.x5.x6){color:#00695c!important;border-bottom-color:#00695c!important}
+html.eg-lkchip body #egTable mat-cell.mat-column-managed:is(*,.x1.x2.x3.x4.x5.x6){text-overflow:clip!important}
+html.eg-lkchip body #egTable mat-cell.mat-column-managed .eg-mgd:is(*,.x1.x2.x3.x4.x5.x6){display:flex!important;align-items:center;min-width:0;max-width:100%;overflow:hidden}
+html.eg-lkchip body #egTable mat-cell.mat-column-managed .eg-mgi:is(*,.x1.x2.x3.x4.x5.x6){min-width:0;flex:0 1 auto;overflow:hidden}
+html.eg-lkchip body #egTable mat-cell.mat-column-managed .eg-mgi a:is(*,.x1.x2.x3.x4.x5.x6){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.eg-lkchip body #egTable mat-cell.mat-column-managed .eg-msl+.eg-mgi:is(*,.x1.x2.x3.x4.x5.x6){overflow:visible}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
