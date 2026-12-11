@@ -11247,7 +11247,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       if(k===NT&&!d.old)lab="now";else if(d.span>=10080)lab=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][Math.floor((mins+10080*2)/1440)%7];else{var mm=((Math.round(mins)%1440)+1440)%1440;lab=("0"+Math.floor(mm/60)).slice(-2)+":"+("0"+mm%60).slice(-2)}
       s+='<text x="'+xx+'" y="'+XA+'" text-anchor="'+(k===0?'start':k===NT?'end':'middle')+'" '+ax+'>'+lab+'</text>'}
     var old=w.querySelector("svg");if(old)old.remove();w.insertAdjacentHTML("afterbegin",'<svg class="eg-chart" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'">'+s+'</svg>');
-    w.__ms={d:d,L:L,R:R,W:W,n:n,x:x,y1:y1,y2:y2,yt:T1,yb:T3+H3,S:[[T1,T1+H1],[T2,T2+H2],[T3-8,T3+H3]]}}
+    w.__ms={d:d,L:L,R:R,W:W,n:n,x:x,y1:y1,y2:y2,yt:T1,yb:T3+H3+FL,S:[[T1,T1+H1],[T2,T2+H2],[T3-8,T3+H3+FL]]}}
   /* hover: a cursor line across the three strips and a tooltip with every value at that moment (as the other charts) */
   var DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   function tlab(d,i,n){var m=(d.end!=null?d.end:14*60+32)-d.span+d.span*(i+1)/n,dd=new Date(2026,10,24,0,0);dd.setMinutes(Math.round(m));var hm=("0"+dd.getHours()).slice(-2)+":"+("0"+dd.getMinutes()).slice(-2);return d.span>=10080?DN[dd.getDay()]+" "+hm:hm}
