@@ -14762,6 +14762,21 @@ html body :is(.eg-screen,#egDrawer,.eg-pagecard,.shell) nav.tb-page-tabs.tb-page
 /* fx293: table cards match the Overview cards — 1px rgba(0,0,0,.12) outline, 12px corners (dividers inside stay light) */
 html body #egAg .ag-card.ag-card,html body #egAg .ag-dcard.ag-dcard,html body #egAg .ag-db.tbl>.ag-card.ag-card{border:1px solid rgba(0,0,0,.12)!important;border-radius:12px!important;overflow:hidden}
 html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#egTable){border:1px solid rgba(0,0,0,.12)!important;border-radius:12px!important;overflow:hidden}
+
+/* fx294: events like the platform — in-flight rows amber and clickable (Event progress), failed rows light red */
+#egAg .ag-t .r.evi>span{background:#fff8e1!important;cursor:pointer}
+#egAg .ag-t .r.evi:hover>span{background:#fff3cd!important}
+#egAg .ag-t .r.eve>span{background:#fdecea!important}
+.pf-dlg .ev-steps{display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.08);border-radius:8px;overflow:hidden}
+.pf-dlg .ev-st{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-bottom:1px solid rgba(0,0,0,.06);font:400 14px/20px Roboto,sans-serif}
+.pf-dlg .ev-st:last-child{border-bottom:0}
+.pf-dlg .ev-st .ic .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.26)}
+.pf-dlg .ev-st.cur{background:#fff8e1}
+.pf-dlg .ev-st.cur .ic .mat-icon{color:#b26500}
+.pf-dlg .ev-st .s{font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.pf-dlg .ev-st.cur .s{color:#b26500}
+.pf-dlg .ev-cx .mdc-button__label{color:#d12730}
+.pf-dlg .ev-err{margin:0;padding:12px 14px;border-radius:8px;background:#fdecea;color:#8c1d18;font:400 13px/20px "Roboto Mono",monospace;white-space:pre-wrap}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14827,7 +14842,7 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
   function ib(ic,title,attr){return '<span class="ag-ib" role="button" title="'+title+'" '+(attr||"")+'>'+mi(ic)+'</span>'}
   var SRT=mi("arrow_downward"),SRTU=mi("arrow_upward");
   function st(on){return on?'<span class="ag-st on"><i></i>Online</span>':'<span class="ag-st off"><i></i>Offline</span>'}
-  function evRows(L,withApp){var CX=S().evCancel||{};return L.map(function(e){var ek=e.app+"|"+e.a+"|"+e.ct;if(e.ss==="Not started"&&CX[ek]){e={a:e.a,app:e.app,ss:"Cancelled",ps:"",ct:e.ct,ut:e.ut,cx:1}}var pend=e.ss==="Not started";return '<div class="r">'+(withApp?'<span><span class="ag-lk" data-agevapp="'+esc(e.app)+'">'+mi("layers")+esc(e.app)+'</span></span>':'')+'<span>'+e.a+'</span><span>'+e.ss+'</span><span>'+(e.ps?(e.ps==="Success"?'<span class="eg-sttxt ok"><i aria-hidden="true"></i>Success</span>':'<span class="eg-sttxt err"><i aria-hidden="true"></i>Error</span>'):'')+'</span><span>'+e.ct+'</span><span>'+e.ut+'</span><span class="acts">'+(pend?ib("cancel","Cancel event",'data-agev="cancel" data-evk="'+esc(ek)+'"'):(e.ps==="Error"?ib("info_outline","Show error"):''))+'</span></div>'})}
+  function evRows(L,withApp){var CX=S().evCancel||{};return L.map(function(e){var ek=e.app+"|"+e.a+"|"+e.ct;if(e.ss==="Not started"&&CX[ek]){e={a:e.a,app:e.app,ss:"Cancelled",ps:"",ct:e.ct,ut:e.ut,cx:1}}var pend=e.ss==="Not started",er=e.ps==="Error";return '<div class="r'+(pend?' evi" data-evp="'+esc(ek)+'" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'" title="Show event progress':er?' eve':'')+'">'+(withApp?'<span><span class="ag-lk" data-agevapp="'+esc(e.app)+'">'+mi("layers")+esc(e.app)+'</span></span>':'')+'<span>'+e.a+'</span><span>'+e.ss+'</span><span>'+(e.ps?(e.ps==="Success"?'<span class="eg-sttxt ok"><i aria-hidden="true"></i>Success</span>':'<span class="eg-sttxt err"><i aria-hidden="true"></i>Error</span>'):pend?'<span class="eg-sttxt warn"><i aria-hidden="true"></i>Pending</span>':'')+'</span><span>'+e.ct+'</span><span>'+e.ut+'</span><span class="acts">'+(pend?ib("cancel","Cancel event",'data-agev="cancel" data-evk="'+esc(ek)+'"'):(e.ps==="Error"?ib("info_outline","Show error",'data-agev="err" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'"'):''))+'</span></div>'})}
   function evGrid(L,withApp){return grid((withApp?"minmax(150px,1.2fr) ":"")+"minmax(100px,.8fr) minmax(110px,.9fr) minmax(130px,1fr) 170px 170px 64px",(withApp?["Application"]:[]).concat(["Action","Execution","Execution status",["Created "+SRT],"Updated",""]),evRows(L,withApp),"No events found")}
   function evData(A,ap){var L=events(A,ap).map(function(e){return {a:e.a,app:e.app,ss:e.ss==="Started"?"Finished":"Failed",ps:e.ps,ct:e.ct,ut:e.ut}});
     if(A.fresh||!A.on){L=(ap?[ap]:A.apps).slice(0,1).map(function(x){return {a:"Install",app:x.n,ss:"Not started",ps:"",ct:dt(A.h,0),ut:dt(A.h,0)}})}return L}
@@ -15029,6 +15044,17 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
       else{var nu=ppUse(p.n).length;cfm({title:"Delete application profile “"+p.n+"”?",text:(nu?nu+" application"+(nu===1?" was":"s were")+" created from it — they keep running. ":"")+"Agent profiles that assign it lose it.",ok:"Delete",onOk:function(){var P=pfx();P.ppDel=P.ppDel||{};P.ppDel[p.n]=1;save();go("approf",{q:""});toast("Application profile “"+p.n+"” deleted")}})}});
     return true}
   function upPp(p){cfm({title:"Upgrade “"+p.n+"” to "+p.next+"?",text:"The profile's template changes to "+p.next+". Applications created from it keep their version until you upgrade them on the agent.",ok:"Upgrade",onOk:function(){var P=pfx();P.ppTpl=P.ppTpl||{};P.ppTpl[p.n]=p.next;save();render();toast("“"+p.n+"” upgraded to "+p.next)}})}
+  /* fx294: platform event dialogs — Event progress (in-flight rows) and Event error */
+  function evCancel(evk,after){cfm({title:"Cancel event?",text:"The in-progress event will be cancelled on the agent.",ok:"Yes",no:"No",onOk:function(){var Y=S();Y.evCancel=Y.evCancel||{};Y.evCancel[evk]=1;save();if(after)after();render();toast("Event cancelled")}})}
+  function evProg(evk,app,act,A){var off=A&&!(A.on&&!A.fresh),steps=act==="Install"?["Deliver to the agent","Pull images","Create containers","Start containers","Report status"]:act==="Upgrade"?["Deliver to the agent","Back up volumes","Pull new images","Recreate containers","Report status"]:["Deliver to the agent","Apply "+act.toLowerCase(),"Report status"];
+    var body='<div class="pf-sum">'+[["Application",esc(app)],["Action",esc(act)],["Current step",off?'Waiting for the agent to connect':'Deliver to the agent']].map(function(r){return '<div class="ep-r"><span class="l">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")+'</div>'+
+      '<div class="ev-steps">'+steps.map(function(t,i){var cur=i===0;return '<div class="ev-st'+(cur?' cur':'')+'"><span class="ic">'+mi(cur?"schedule":"radio_button_unchecked")+'</span><span class="t">'+t+'</span><span class="s">'+(cur&&!off?"Processing":"Waiting")+'</span></div>'}).join("")+'</div>'+
+      (off?'<div class="pf-note">'+mi("info_outline")+'<span>The agent is offline. The event starts when it connects.</span></div>':'');
+    var bd=pfDlg("egEvProg","Event progress",520,body,'<button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button ev-cx"><span class="mdc-button__label">Cancel event</span></button><span class="r">'+fbtn("","Close")+'</span>');
+    bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-dlg-x")||t.closest(".pf-close")){bd.remove();return}if(t.closest(".ev-cx"))evCancel(evk,function(){bd.remove()})})}
+  function evErr(app,act){var msg=act==="Install"?"Failed to pull image: manifest for thingsboard/tb-edge-pe not found":act==="Upgrade"?"Database upgrade failed; volumes were restored from the backup":act==="Update"?"Container tb-edge exited with code 1 after the update":"Container did not become healthy within 120 s";
+    var bd=pfDlg("egEvErr","Event error",520,'<div class="pf-sum">'+[["Application",esc(app)],["Action",esc(act)]].map(function(r){return '<div class="ep-r"><span class="l">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")+'</div><pre class="ev-err">'+esc(msg)+'</pre>','<span></span><span class="r">'+fbtn("","Close")+'</span>');
+    bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-dlg-x")||t.closest(".pf-close"))bd.remove()})}
   /* ---------- fx246: Edge management → Overview ---------- */
   function vHome(){var X=S(),E=[];try{E=window.egEdgesAll()}catch(e){}var LT="4.4.0";
     function nf(n){return n>=10000?(Math.round(n/100)/10)+"k":String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
@@ -15140,7 +15166,7 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
     var un='<div class="ep-card"><div class="ep-ch"><span class="t">Units</span><span class="ep-n">'+U.length+'</span></div>'+
       (U.length?(function(){var VW=U.map(function(u){return u[1]==="volume"?(hh(ap.n+u[0])%5)+1:0}),VS=VW.reduce(function(x,y){return x+y},0)||1,VT=parseFloat(m.vol)||0;return grid("minmax(150px,1fr) 120px minmax(180px,1.4fr) 130px 64px",["Identifier","Type","Image / size","State",""],U.map(function(u,k){var st=UST[u[3]];
           var det=u[1]==="container"?'<span class="ag-mono">'+esc(u[2])+'</span>':u[1]==="volume"?(A.on?(function(v){return v>=1?v.toFixed(1)+" GB":Math.round(v*1024)+" MB"})(VT*VW[k]/VS):'<span class="ag-mut">—</span>'):'<span class="ag-mut">bridge</span>';
-          return '<div class="r"><span class="ep-un">'+mi(u[1]==="container"?"inventory_2":u[1]==="volume"?"folder":"lan")+esc(u[0])+'</span><span>'+cap(u[1])+'</span><span>'+det+'</span><span>'+(st?upill(u[3]):'')+'</span><span class="acts">'+(u[1]==="container"?'<span class="ag-ib" role="button" data-unitlog="'+esc(u[0])+'" title="View container logs">'+mi("description")+'</span>':'')+'</span></div>'}),"No units")})()
+          return '<div class="r"><span class="ep-un">'+esc(u[0])+'</span><span>'+cap(u[1])+'</span><span>'+det+'</span><span>'+(st?upill(u[3]):'')+'</span><span class="acts">'+(u[1]==="container"?'<span class="ag-ib" role="button" data-unitlog="'+esc(u[0])+'" title="View container logs">'+mi("description")+'</span>':'')+'</span></div>'}),"No units")})()
         :'<div class="ep-empty">'+mi("inventory_2")+'<b>No units reported</b><span>The agent reports containers, volumes and networks once it is online.</span></div>')+'</div>';
     var cfg='<div class="ep-card"><div class="ep-ch"><span class="t">Docker Compose configuration</span><span class="sp"></span><span class="ep-tb" role="button" data-appact="update">'+mi("sync_alt")+'Update</span></div><div class="ep-cfg'+(X.cfgOpen?' open':'')+'">'+compose(ap)+(X.cfgOpen?'':'<div class="ep-fade"><span class="ep-tb" role="button" data-agact="cfgmore">'+mi("expand_more")+'Show all</span></div>')+'</div></div>';
     var side='<div class="ep-side">'+(nx?'<div class="ep-upban">'+mi("new_releases")+'<div class="t"><b>Upgrade available</b><span>'+(ap.t==="Edge"?"ThingsBoard Edge ":"")+esc(ap.next)+'</span></div><span class="eg-upbtn" role="button" data-appact="upgrade">'+mi("arrow_upward")+'<span>Upgrade</span></span></div>':'')+
@@ -15236,7 +15262,9 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
       else if(k2==="up"){if(a2.upg)cfm({title:"Upgrade “"+nm+"” to "+a2.upg+"?",text:"The agent pulls the new image and restarts itself. Applications keep running during the upgrade.",ok:"Upgrade",onOk:function(){toast("Upgrading "+nm+" to "+a2.upg+"…")}})}
       else cfm({title:"Are you sure you want to delete the agent '"+nm+"'?",text:"Be careful, after the confirmation the agent and all related data will become unrecoverable.",ok:"Delete",onOk:function(){var Y=S();Y.delAg=Y.delAg||{};Y.delAg[nm]=1;if(Y.dw===nm)Y.dw="";save();render();toast("Agent “"+nm+"” deleted")}});return}
     var ro=t.closest("[data-agopen]");if(ro){go("agent",{ag:ro.getAttribute("data-agopen"),tab:"ov",dw:"",rev:{}});return}
-    var ce=t.closest('[data-agev="cancel"]');if(ce){var evk=ce.getAttribute("data-evk");cfm({title:"Cancel event?",text:"The in-progress event will be cancelled on the agent.",ok:"Yes",no:"No",onOk:function(){var Y=S();Y.evCancel=Y.evCancel||{};Y.evCancel[evk]=1;save();render();toast("Event cancelled")}});return}
+    var se=t.closest('[data-agev="err"]');if(se){evErr(se.getAttribute("data-evapp"),se.getAttribute("data-eva"));return}
+    var ce=t.closest('[data-agev="cancel"]');if(ce){evCancel(ce.getAttribute("data-evk"));return}
+    var ep=t.closest("[data-evp]");if(ep){evProg(ep.getAttribute("data-evp"),ep.getAttribute("data-evapp"),ep.getAttribute("data-eva"),A);return}
     var aa=t.closest("[data-appact]");if(aa&&A){ev.stopPropagation();var rr=aa.closest("[data-agapp]"),an2=rr?rr.getAttribute("data-agapp"):X.app;
       if(aa.getAttribute("data-appact")==="more"){closeM();var ap6=A.apps.filter(function(x){return x.n===an2})[0],mm3=document.createElement("div");mm3.id="egAgMenu";mm3.className="tb-hmenu eg-rowmenu";
         mm3.innerHTML='<button data-m="restart">'+mi("restart_alt")+'<span>Restart</span></button><button data-m="update">'+mi("sync_alt")+'<span>Update</span></button><button data-m="upgrade"'+(ap6&&ap6.next&&ap6.t!=="Generic"?'':' disabled')+'>'+mi("arrow_upward")+'<span>Upgrade</span></button><button class="danger" data-m="del">'+mi("delete")+'<span>Delete</span></button>';
