@@ -15431,6 +15431,10 @@ html body #egAg .eh-kc .ep-m .v.v{margin-top:10px!important}
 .eg-frow:has(.eg-setup) .eg-mgdedit{display:none!important}
 html body .eg-idcopy.eg-idcopy{width:auto!important;height:32px!important;border-radius:8px!important;border:1px solid rgba(0,0,0,.12)!important;padding:0 12px 0 10px!important;gap:6px;display:inline-flex!important;align-items:center;margin-left:12px;font:500 14px/20px Roboto,sans-serif;letter-spacing:.1px;color:rgba(0,0,0,.87)!important;background:#fff}
 html body .eg-idcopy.eg-idcopy:hover{background:rgba(0,0,0,.04)}
+
+/* fx357: A/B "Corners" -- Classic = platform 4px corners on buttons */
+html.eg-crn-classic body .mdc-button:not(.mdc-icon-button):is(*,.x1.x2.x3.x4.x5.x6),html.eg-crn-classic body .eg-ga:is(*,.x1.x2.x3.x4.x5.x6),html.eg-crn-classic body .eg-idcopy:is(*,.x1.x2.x3.x4.x5.x6),html.eg-crn-classic body .ag-pbtn:is(*,.x1.x2.x3.x4.x5.x6),html.eg-crn-classic body .ep-tb:is(*,.x1.x2.x3.x4.x5.x6),html.eg-crn-classic body .ag-ob:is(*,.x1.x2.x3.x4.x5.x6),html.eg-crn-classic body .eg-upbtn:is(*,.x1.x2.x3.x4.x5.x6),html.eg-crn-classic body .eg-xstroke:is(*,.x1.x2.x3.x4.x5.x6),html.eg-crn-classic body .eg-iprim:is(*,.x1.x2.x3.x4.x5.x6),html.eg-crn-classic body .eg-cfb:is(*,.x1.x2.x3.x4.x5.x6),html.eg-crn-classic body .uw-o:is(*,.x1.x2.x3.x4.x5.x6),html.eg-crn-classic body .tb-toggle:is(*,.x1.x2.x3.x4.x5.x6){border-radius:4px!important}
+html.eg-crn-classic body :is(.uw-seg,.tb-toggle-header):is(*,.x1.x2.x3.x4.x5.x6){border-radius:6px!important}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -16183,4 +16187,11 @@ window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)retur
   var e=null,row=b.closest("mat-row[data-edge]");
   if(row)e=edgeById(row.getAttribute("data-edge"));else if(b.closest("#egRowMenu")){e=edgeById(window.__egMenuEdge);var m=document.getElementById("egRowMenu");if(m)m.remove()}else e=window.egCurEdge&&window.egCurEdge();
   if(go(e)){ev.stopPropagation();ev.preventDefault();ev.stopImmediatePropagation()}},true);
+})();</script><script id="pd-fx357-js">(function(){
+var K="egCrn";function get(){try{return localStorage.getItem(K)||"round"}catch(e){return "round"}}
+function apply(v){document.documentElement.classList.toggle("eg-crn-classic",v==="classic");[].forEach.call(document.querySelectorAll(".pd-left [data-crn]"),function(b){b.classList.toggle("on",b.getAttribute("data-crn")===v)})}
+function build(){var win=document.querySelector(".pd-left");if(!win||win.querySelector(".eg-crnrow"))return;var rows=win.querySelectorAll(".eg-abrow");if(!rows.length)return;
+  rows[rows.length-1].insertAdjacentHTML("afterend",'<div class="pd-seg eg-abrow eg-crnrow" title="Button corners: rounded (current) or the platform 4px"><span class="k">Corners</span><span class="pd-segs"><button type="button" data-crn="round">Rounded</button><button type="button" data-crn="classic">Classic</button></span></div>');apply(get())}
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".pd-left [data-crn]");if(!b)return;ev.preventDefault();ev.stopPropagation();var v=b.getAttribute("data-crn");try{localStorage.setItem(K,v)}catch(e){}apply(v)},true);
+apply(get());var T=0;new MutationObserver(function(){clearTimeout(T);T=setTimeout(build,80)}).observe(document.body,{childList:true,subtree:true});setTimeout(build,600);
 })();</script></body></html>
