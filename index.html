@@ -15005,7 +15005,7 @@ html.eg-lkchip body #egAg :is(.ag-lk2,.ep-lk,.ag-lk):hover,html.eg-lkchip body .
       '<div class="ep-fc"><div class="ep-ft">General<span class="sp"></span>'+ib("edit","Edit",'data-agact="edit"')+'</div>'+
         '<div class="ep-r"><span class="l">Name</span><span class="v">'+esc(A.n)+'</span></div>'+
         '<div class="ep-r"><span class="l">Status</span><span class="v"><span class="ep-pill '+(on?'on':'off')+'">'+(on?'Online':A.fresh?'Not connected yet':'Offline')+'</span></span></div>'+
-        '<div class="ep-r"><span class="l">Agent profile</span><span class="v"><a class="ep-lk" data-agprof="1">'+mi("group_work")+esc(A.prof)+'</a></span></div>'+
+        '<div class="ep-r"><span class="l">Agent profile</span><span class="v"><a class="ep-lk" data-agprof="'+esc(A.prof)+'">'+mi("group_work")+esc(A.prof)+'</a></span></div>'+
         '<div class="ep-r"><span class="l">Image</span><span class="v">'+(A.fresh?'<span class="ag-mut">not reported</span>':'tb-remote-agent:'+esc(A.img))+'</span></div>'+
         '<div class="ep-r"><span class="l">Groups</span><span class="v">'+(A.groups.length?A.groups.map(function(g){return '<span class="ag-chip">'+esc(g)+'</span>'}).join(""):'<span class="ag-mut">—</span>')+'</span></div>'+
         secRow("Routing key",key,"key")+secRow("Secret",sec,"sec")+'</div>'+
@@ -15128,7 +15128,7 @@ html.eg-lkchip body #egAg :is(.ag-lk2,.ep-lk,.ag-lk):hover,html.eg-lkchip body .
     var rv2=t.closest("[data-agrev]");if(rv2){X.rev=X.rev||{};var kk=rv2.getAttribute("data-agrev");X.rev[kk]=!X.rev[kk];save();render();return}
     var tb=t.closest("[data-agtab]");if(tb){var k=tb.getAttribute("data-agtab");if(k==="groups"){toast("Agent groups — not wired in this prototype");return}if(k==="all")return;if(X.v==="app"){go("agent",{tab:k});return}X.tab=k;save();render();return}
     var dt2=t.closest("[data-agdt]");if(dt2){var k1=dt2.getAttribute("data-agdt");if(X.v==="app")X.atab=k1;else X.dtab=k1;save();render();return}
-    var apf=t.closest("[data-agprof]");if(apf){var ap0=X.v==="app"&&A?A.apps.filter(function(x){return x.n===X.app})[0]:null;if(ap0&&ap0.prof&&ppBy(ap0.prof)){go("ppd",{ppn:ap0.prof,ptab:"ov",cfgOpen:0,pfAll:0});return}var pn=apf.textContent.trim();if(pfBy(pn)){go("apd",{pfn:pn,ptab:"ov",rev:{},pfAll:0});return}toast("Profile page — not wired in this prototype");return}
+    var apf=t.closest("[data-agprof]");if(apf){var ap0=X.v==="app"&&A?A.apps.filter(function(x){return x.n===X.app})[0]:null;if(ap0&&ap0.prof&&ppBy(ap0.prof)){go("ppd",{ppn:ap0.prof,ptab:"ov",cfgOpen:0,pfAll:0});return}var pn=apf.getAttribute("data-agprof");if(!pn||pn==="1"){var cl=apf.cloneNode(true);[].forEach.call(cl.querySelectorAll(".mat-icon"),function(x){x.remove()});pn=cl.textContent.trim()}if(pfBy(pn)){go("apd",{pfn:pn,ptab:"ov",rev:{},pfAll:0});return}toast("Profile page — not wired in this prototype");return}
     if(/^(aprof|approf|apd|ppd)$/.test(X.v)&&pfClick(t,X,ev))return;
     var rw=t.closest("[data-agrow]");if(rw){ev.stopPropagation();var nm=rw.closest("[data-agopen]").getAttribute("data-agopen"),k2=rw.getAttribute("data-agrow"),a2=agBy(nm);
       if(k2==="edit")go("agent",{ag:nm,tab:"ov",dw:"",rev:{}});
