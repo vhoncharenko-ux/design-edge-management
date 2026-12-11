@@ -11494,7 +11494,9 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       var h=
         
         '<button class="eg-ga'+(nw||(ce&&!ce.m)?' fill':'')+'" data-ga="install" title="'+(nw?'Install ThingsBoard Edge for this edge':'Set up how this edge runs: install with an agent, or link an agent app')+'">'+mi("build")+'<span>'+(nw?'Install':'Set up')+'</span></button>'+
-        /* fx356: Copy ID moved to the page header, next to the name */
+        /* fx356: Copy ID moved to the page header, next to the name; fx362: secondary actions next to Set up */
+        '<button class="eg-ga" data-ga="ents" title="Devices, assets, dashboards and rule chains assigned to this edge">'+mi("account_tree")+'<span>Entities</span></button>'+
+        '<button class="eg-ga" data-ga="cust" title="Assign this edge to a customer">'+mi("assignment_ind")+'<span>Assign</span></button>'+
         '<button class="eg-ga icon" data-ga="more" title="More actions">'+mi("more_vert")+'</button>';
       /* Managed by: an edit button at the row end opens the same window */
       [].forEach.call(sc.querySelectorAll(".eg-frow"),function(r){var l=r.querySelector(".eg-frow-l");if(l&&l.textContent.trim()==="Edge ID")r.classList.add("eg-idrow")}); /* 1.12: the ID row is hidden — Copy ID in the action row */
@@ -11511,6 +11513,8 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     else if(k==="copyid"){var idr=[].filter.call((pc||document).querySelectorAll(".eg-frow"),function(r){var l=r.querySelector(".eg-frow-l");return l&&l.textContent.trim()==="Edge ID"})[0],idv=idr?idr.querySelector(".eg-frow-v").textContent.replace("content_copy","").trim():"";try{navigator.clipboard.writeText(idv)}catch(e){}T("Edge ID copied")}
     else if(k==="up"){var u=pc&&pc.querySelector('.eg-hdracts button[title^="Upgrade"]');if(u)u.click()}
     else if(k==="install"){if(window.egOpenInstall)window.egOpenInstall(null)}
+    else if(k==="ents"){var et=document.querySelector(".eg-screen.on a.eg-enttab,#egDrawer.open a.eg-enttab");if(et)et.click();else T("Entities tab — not available in this layout")}
+    else if(k==="cust"){T("Assign to customer — not wired in this prototype")}
     else if(k==="more"){if(document.getElementById("egGaMenu")){closeMore();return}
       var m=document.createElement("div");m.id="egGaMenu";m.className="tb-hmenu eg-rowmenu";
       var ceM=window.egCurEdge&&window.egCurEdge(),nwM=!!(ceM&&(ceM.fresh||/^Never connected/.test(ceM.sub||"")));
