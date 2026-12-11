@@ -9707,6 +9707,7 @@ window.egNewEdge=function(n,t){var id="new"+Date.now();EDGES.unshift({id:id,n:n,
 window.egOpenEdge=function(id){S.edge=id;egSetView("det");S.tw="24h";go("status")};
 window.egEdgesAll=function(){return EDGES.map(function(e){return {id:e.id,n:e.n,m:e.m,v:e.v,st:e.st,up:e.up,t:e.t,sub:e.sub,ul:e.ul||0,dl:e.dl||0,fresh:e.fresh}})};
 window.egDelEdge=function(id){for(var i=EDGES.length-1;i>=0;i--)if(EDGES[i].id===id)EDGES.splice(i,1);S.edge=null;go("list")};
+window.egLinkEdge=function(id,ag,app){var e=EDGES.filter(function(x){return x.id===(id||S.edge)})[0];if(!e)return;e.m=[ag,app];if(window.egShow)window.egShow()}; /* fx350: Link agent application really links */
 window.egIcEdge=function(id){var e=EDGES.filter(function(x){return x.id===(id||S.edge||"kyiv")})[0]||EDGES[0];return {n:e.n,v:e.v,ag:e.m?e.m[0]:""}};
 window.egAgents=function(){var o=[],seen={};EDGES.forEach(function(e){if(e.m&&!seen[e.m[0]]){seen[e.m[0]]=1;o.push({n:e.m[0],on:!!e.st})}});return o};
 function openRowMenu(btn,id){window.__egMenuEdge=id;
@@ -13808,7 +13809,7 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
       (L.some(function(x){return x.t==="Edge"&&!x.ln})?'':'<p class="eg-iexpl" style="margin:16px 0 0">No free Edge application on this agent. Go back and pick another agent, or install a new one with <b>Install with Agent</b>.</p>')}
   function foot(){return (D.step===1?btn("eg-lkcancel","Cancel"):btn("eg-lkback","Back",0,0,"chevron_left"))+'<span class="r">'+(D.step===1?btn("eg-lknext","Next",1,!D.ag,"chevron_right",1):btn("eg-lkgo","Link",1,!D.app))+'</span>'}
   function render(){var d=document.getElementById("egLkDlg");if(!d)return;d.querySelector(".eg-itabs").innerHTML=stepper();d.querySelector(".eg-ibody").innerHTML=body();d.querySelector(".eg-dlg-foot").innerHTML=foot()}
-  function open(){var o=document.getElementById("egLkBd");if(o)o.remove();var e=window.egIcEdge?window.egIcEdge(null):{n:"this edge"};D={e:e.n,ag:"",app:"",step:1};
+  function open(){var o=document.getElementById("egLkBd");if(o)o.remove();var e=window.egIcEdge?window.egIcEdge(null):{n:"this edge"};var ce=window.egCurEdge&&window.egCurEdge();D={e:e.n,id:ce?ce.id:null,ag:"",app:"",step:1};
     var bd=document.createElement("div");bd.id="egLkBd";bd.className="eg-dlg-bd";
     bd.innerHTML='<div class="eg-dlg" id="egLkDlg" role="dialog" aria-label="Link agent application"><div class="eg-dlg-head"><h2>Link agent application</h2><span class="r"><button type="button" class="eg-dlg-x mdc-icon-button" title="Close">'+mi("close")+'</button></span></div><div class="eg-itabs"></div><div class="eg-ibody"></div><div class="eg-dlg-foot"></div></div>';
     document.body.appendChild(bd);render();
@@ -13818,7 +13819,7 @@ select.eg-mhid{position:absolute!important;opacity:0!important;pointer-events:no
       var rp=t.closest("[data-lkapp]");if(rp){ev.preventDefault();if(!rp.hasAttribute("data-dis")){D.app=rp.getAttribute("data-lkapp");render()}return}
       if(t.closest(".eg-lknext")&&!t.closest("[disabled]")){D.step=2;render();return}
       if(t.closest(".eg-lkback")||t.closest('[data-lkpath="1"]')){D.step=1;render();return}
-      if(t.closest(".eg-lkgo")&&!t.closest("[disabled]")){bd.remove();if(window.egToast)window.egToast("Application “"+D.app+"” linked to "+D.e)}})}
+      if(t.closest(".eg-lkgo")&&!t.closest("[disabled]")){bd.remove();if(window.egLinkEdge)window.egLinkEdge(D.id,D.ag,D.app);(window.egSnack||window.egToast||function(){})("Application “"+D.app+"” linked to "+D.e)}})}
   window.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button,a");if(!b)return;
     var lab=(b.querySelector(".mdc-button__label")||b).textContent.replace(/\s+/g," ").trim();if(lab!=="Link to an existing agent app")return;
     e.preventDefault();e.stopImmediatePropagation();open()},true);
@@ -15250,7 +15251,7 @@ html body .eg-dlg .eg-ibody>.eg-xslot>.eg-xban{border-radius:0!important;border-
 /* Install stepper: no divider and padding above it, a divider under it */
 #egIcDlg:has(>.eg-itabs:not([style*="none"])) .eg-dlg-head{border-bottom:0!important}
 html body #egIcDlg>.eg-itabs:not([style*="none"]){height:auto!important;min-height:0!important;padding:0 24px 20px!important;border-bottom:1px solid rgba(0,0,0,.12)!important}
-html body #egIcDlg>.eg-itabs:not([style*="none"])+.eg-ibody{padding-top:16px}
+html body #egIcDlg>.eg-itabs:not([style*="none"])+.eg-ibody{padding-top:8px}
 /* Install agent search = the page header search */
 html body #egIcDlg .eg-iq,html body #egLkDlg .eg-iq{height:40px!important;flex:0 1 280px!important;width:280px;max-width:280px;padding:0 12px!important;gap:8px!important;border:1px solid rgba(0,0,0,.24)!important;border-radius:4px!important;box-shadow:none!important;color:rgba(0,0,0,.54)}
 html body #egIcDlg .eg-iq:focus-within,html body #egLkDlg .eg-iq:focus-within{border-color:rgba(0,0,0,.87)!important;box-shadow:none!important}
@@ -15350,6 +15351,11 @@ html body #egIcDlg .eg-xsec2.eg-iro{background:transparent!important;border:0!im
 #egIcDlg .eg-isteps+.eg-iwait,#egIcDlg .eg-isteps+.eg-ihint2{margin-top:16px}
 
 html body #egIcDlg:has(.uw-cmp){width:min(1040px,calc(100vw - 48px))!important;max-width:none!important}
+
+/* fx350: Link dialog path row like the Install stepper -- no divider/padding above, a divider under it */
+html body #egLkDlg>.eg-dlg-head{border-bottom:0!important}
+html body #egLkDlg>.eg-itabs{height:auto!important;min-height:0!important;padding:0 24px 20px!important;border-top:0!important;border-bottom:1px solid rgba(0,0,0,.12)!important}
+html body #egLkDlg>.eg-itabs+.eg-ibody{padding-top:8px!important}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
