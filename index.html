@@ -13067,7 +13067,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
         :'<div class="eg-ihint2 warn">'+mi("error_outline")+'<span><b>'+esc(D.ag)+'</b> is '+(D.agNew?'not connected yet':'offline')+'. The application is saved now; the agent installs it once it connects. The next step shows how to start it.</span></div>')}
   var IST=[["AGENT_PREPARE","Prepare"],["COMPOSE_TEMPLATE","Render the compose template"],["COMPOSE","Process the compose configuration"],["COMPOSE_START","Start the containers"],["AGENT_FINALIZE","Finalize"]];
   function statusBody(){var off=!D.agOn&&!D.agUp;
-    if(!off)return agentCard()+'<div class="eg-isum2">'+srow("Application",esc(appName()))+srow("Related edge",esc(D.e.n))+srow("Agent",esc(D.ag))+'</div>'+links();
+    if(!off)return agentCard()+links(); /* fx361: the card names the agent and the application; the rows open them */
     return agentStart()+'<div class="eg-itips"><div class="h">'+mi("lightbulb_outline")+'If it doesn’t come online</div><ul>'+
       '<li>Check that the machine is on and can reach <code>'+HOST+':'+PORT+'</code>.</li>'+
       '<li>See whether the container runs: <code>docker ps --filter name=tb-agent</code> — if it is stopped, <code>docker start tb-agent</code> is enough.</li>'+
@@ -13079,7 +13079,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       return '<div class="eg-ist '+c+'">'+(c==="done"?mi("check_circle"):c==="run"?'<span class="eg-ispin"></span>':'<i class="eg-iring"></i>')+'<span class="t">'+x[1]+'</span><span class="ev-ty">'+x[0]+'</span></div>'}).join("")+'</div>'+
       (done?'<div class="eg-iwait ok eg-iappok">'+mi("check_circle")+'<span><b>'+esc(appName())+' is running on '+esc(D.ag)+'.</b> The agent keeps it running and restarts it after reboots or failures. The edge then connects to the cloud with its key and secret.</span></div>'
         :'<div class="eg-ihint2">'+mi("info_outline")+'<span>You can close this window — the agent continues on its own. Progress stays in the agent’s Events.</span></div>')+links()}
-  function links(){return '<div class="eg-ilinks">'+[["memory","Agent","The agent that runs this edge — status and lifecycle.","ag"],["apps","Agent application","The application on the agent — services, status and logs.","app"],["bolt","Agent events","Installs, upgrades, restarts and errors, step by step.","ev"]].map(function(c){return '<div class="eg-ilk" role="button" tabindex="0" data-ilk="'+c[3]+'"><span class="ic">'+mi(c[0])+'</span><b>'+c[1]+mi("arrow_forward")+'</b><span>'+c[2]+'</span></div>'}).join("")+'</div>'}
+  function links(){return '<div class="eg-ilkrows">'+[["settings_applications","Agent","The agent that runs this edge — status and lifecycle.","ag"],["layers","Agent application","The application on the agent — services, status and logs.","app"],["bolt","Agent events","Installs, upgrades, restarts and errors, step by step.","ev"]].map(function(c){return '<div class="eg-ilkr" role="button" tabindex="0" data-ilk="'+c[3]+'"><span class="ic">'+mi(c[0])+'</span><span class="tx"><span class="t">'+c[1]+'</span><span class="d">'+c[2]+'</span></span><span class="chev">'+mi("chevron_right")+'</span></div>'}).join("")+'</div>'}
   function startInst(){clearInterval(D.t);D.inst=0;D.t=setInterval(function(){D.inst++;render();if(D.inst>=IST.length){clearInterval(D.t)}},900)}
   function wireCmp(){var d=document.getElementById("egIcDlg");if(!d)return;var ta=d.querySelector(".uw-ta"),bk=d.querySelector(".uw-bk"),lf=d.querySelector(".uw-left");if(!ta||ta.__w)return;ta.__w=1;
     ta.addEventListener("input",function(){D.right=ta.value;bk.innerHTML=lns(ta.value.split("\n"),tplLines(tplOf(),0),"chg")});
@@ -15487,6 +15487,20 @@ html:not(.eg-lkchip) body i.eg-sdot:is(*,.x1.x2.x3.x4.x5){display:none!important
 #egIcDlg .eg-irad .tx{display:flex;flex-direction:column}
 #egIcDlg .eg-irad .tx b{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
 #egIcDlg .eg-irad .tx small{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+
+/* fx361: agent links as rows, like the set-up method list (no radio, chevron at the end) */
+#egIcDlg .eg-ilkrows{margin:16px -24px -20px;border-top:1px solid rgba(0,0,0,.06)}
+#egIcDlg .eg-ilkr{display:flex;align-items:center;gap:16px;min-height:72px;padding:12px 16px 12px 24px;border-bottom:1px solid rgba(0,0,0,.06);cursor:pointer;box-sizing:border-box;background:#fff}
+#egIcDlg .eg-ilkr:last-child{border-bottom:0}
+#egIcDlg .eg-ilkr:hover{background:rgba(0,0,0,.03)}
+#egIcDlg .eg-ilkr .ic{flex:none;width:32px;height:32px;display:grid;place-items:center;color:rgba(0,0,0,.54)}
+#egIcDlg .eg-ilkr .ic .mat-icon{font-size:28px!important;width:28px!important;height:28px!important}
+#egIcDlg .eg-ilkr:hover .ic{color:#00695c}
+#egIcDlg .eg-ilkr .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+#egIcDlg .eg-ilkr .t{font:500 16px/24px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egIcDlg .eg-ilkr .d{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54);margin-top:2px}
+#egIcDlg .eg-ilkr .chev{flex:none;color:rgba(0,0,0,.38);display:grid;place-items:center}
+#egIcDlg .eg-ilkr:hover .chev{color:#00695c}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
