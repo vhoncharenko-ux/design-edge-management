@@ -14904,6 +14904,18 @@ html body :is(#egDrawer,.shell) .eg-sidemain :is(.eg-twrow,.eg-lnbar):is(*,.x.y.
 html.eg-bg-mint body #egAg :is(.ag-card,.ep-card,.ag-dcard):is(*,.x.y.z.w),html.eg-bg-mint body .tb-entity-table-content.tb-outlined-border:is(*,.x.y.z.w){border-color:#dce3e1!important}
 html.eg-bg-mint body :is(#egDrawer,.shell) .eg-sidemain :is(.eg-twrow,.eg-lnbar):is(*,.x.y.z.w),html.eg-bg-mint body :is(#egDrawer,.shell) .eg-genacts:is(*,.x.y.z.w){border-top-color:#dce3e1!important;border-left-color:#dce3e1!important;border-right-color:#dce3e1!important}
 html.eg-bg-mint body :is(#egDrawer,.shell) .eg-sidemain .tb-form-panel.tb-form-panel:is(*,.x.y.z.w),html.eg-bg-mint body :is(#egDrawer,.shell) aside.eg-sidecol:is(*,.x.y.z.w){border-left-color:#dce3e1!important;border-right-color:#dce3e1!important;border-bottom-color:#dce3e1!important}
+
+/* fx311: agent Overview — the last card (Applications) fills down to the bottom of the side column */
+#egAg .ep-grid{align-items:stretch!important}
+#egAg .ep-main{align-self:stretch}
+#egAg .ep-main>.ep-card:last-child{flex:1 1 auto}
+#egAg .ep-side{align-self:start}
+
+/* fx311: upgrade banners — full-strength accent outline (agents, applications, profiles, edge page) */
+html body #egAg .ep-upban.ep-upban,html body .eg-upban.eg-upban.eg-upban{border:1px solid #00695c!important}
+
+/* fx311: pages without tabs (Agent profiles, Application profiles) — the header gets the same bottom divider as a tab bar */
+#egAg .ag-hd.top:not(:has(+.ag-tabs)){box-shadow:inset 0 -1px 0 0 rgba(0,0,0,.12)}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
