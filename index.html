@@ -14533,6 +14533,9 @@ html body .tb-hmenu.tb-hmenu,html body #egAgMenu.tb-hmenu,html body #egRowMenu.t
 #egAg .ep-ga.icon.icon:hover{background:rgba(0,0,0,.04)}
 html body .eg-genacts .eg-ga.icon.icon.icon.icon{border-color:transparent!important}
 html body .eg-genacts .eg-ga.icon.icon.icon.icon:hover{background:rgba(0,0,0,.04)}
+
+/* fx266: agent actions out of the ⋮ menu (only Delete stays there); they wrap when the panel is narrow */
+#egAg .ep-ga.icon2{width:32px;padding:0!important;justify-content:center}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14697,7 +14700,7 @@ html body .eg-genacts .eg-ga.icon.icon.icon.icon:hover{background:rgba(0,0,0,.04
     var key=A.key||uid(A.n+"k"),sec=A.sec||uid(A.n+"s").replace(/-/g,"").slice(0,20);
     function secRow(l,v,k){var open=!!rv[k];return '<div class="ep-r"><span class="l">'+l+'</span><span class="v"><span class="ag-mono">'+(open?esc(v):"••••••••••••••••")+'</span></span><span class="ag-ib sm" role="button" data-agrev="'+k+'" title="'+(open?"Hide":"Show")+'">'+mi(open?"visibility_off":"visibility")+'</span><span class="ag-ib sm" role="button" data-agact="'+(k==="key"?"cpkey":"cpsec")+'" title="Copy">'+mi("content_copy")+'</span></div>'}
     var side='<div class="ep-side">'+(A.upg?'<div class="ep-upban">'+mi("new_releases")+'<div class="t"><b>New version available</b><span>tb-remote-agent:'+esc(A.upg)+'</span></div><span class="eg-upbtn" role="button" data-agact="agup">'+mi("arrow_upward")+'<span>Upgrade</span></span></div>':'')+
-      '<div class="ep-sc"><div class="ep-acts"><span class="ep-ga'+(A.fresh?' fill':' pri')+'" role="button" data-agact="instr">'+mi("terminal")+'<span>Install instructions</span></span><span class="ep-ga icon" role="button" data-agact="agmore" title="More actions">'+mi("more_vert")+'</span></div>'+
+      '<div class="ep-sc"><div class="ep-acts"><span class="ep-ga'+(A.fresh?' fill':' pri')+'" role="button" data-agact="instr" title="Install instructions">'+mi("terminal")+'<span>Install</span></span><span class="ep-ga" role="button" data-agact="agowner" title="Manage owner and groups">'+mi("supervisor_account")+'<span>Owner &amp; groups</span></span><span class="ep-ga icon2" role="button" data-agact="agkey" title="Copy routing key">'+mi("content_copy")+'</span><span class="ep-ga icon" role="button" data-agact="agmore" title="More actions">'+mi("more_vert")+'</span></div>'+
       '<div class="ep-fc"><div class="ep-ft">General<span class="sp"></span>'+ib("edit","Edit",'data-agact="edit"')+'</div>'+
         '<div class="ep-r"><span class="l">Name</span><span class="v">'+esc(A.n)+'</span></div>'+
         '<div class="ep-r"><span class="l">Status</span><span class="v"><span class="ep-pill '+(on?'on':'off')+'">'+(on?'Online':A.fresh?'Not connected yet':'Offline')+'</span></span></div>'+
@@ -14866,12 +14869,14 @@ html body .eg-genacts .eg-ga.icon.icon.icon.icon:hover{background:rgba(0,0,0,.04
       else if(k4==="charts"){X.charts=1;save();render()}
       else if(k4==="closecharts"){X.charts=0;save();render()}
       else if(k4==="cfgmore"){X.cfgOpen=1;save();render()}
-      else if(k4==="appmore"){closeM();var mm2=document.createElement("div");mm2.id="egAgMenu";mm2.className="tb-hmenu eg-rowmenu";var ap4=A.apps.filter(function(x){return x.n===X.app})[0];mm2.innerHTML='<button data-m="upgrade"'+(ap4&&ap4.next&&ap4.t!=="Generic"?'':' disabled')+'>'+mi("arrow_upward")+'<span>Upgrade</span></button><button class="danger" data-m="del">'+mi("delete")+'<span>Delete application</span></button>';
+      else if(k4==="appmore"){closeM();var mm2=document.createElement("div");mm2.id="egAgMenu";mm2.className="tb-hmenu eg-rowmenu";var ap4=A.apps.filter(function(x){return x.n===X.app})[0];mm2.innerHTML='<button class="danger" data-m="del">'+mi("delete")+'<span>Delete application</span></button>';
         document.body.appendChild(mm2);var r5=ac.getBoundingClientRect();mm2.style.top=(r5.bottom+4)+"px";mm2.style.left=Math.max(8,r5.right-mm2.offsetWidth)+"px";
         mm2.addEventListener("click",function(e4){var b4=e4.target.closest("[data-m]");if(!b4)return;e4.stopPropagation();closeM();appAct(A,X.app,b4.getAttribute("data-m"))})}
       else if(k4==="openedge2"&&window.egOpenEdge){X.open=0;save();render();window.egOpenEdge(ac.getAttribute("data-edge"))}
       else if(k4==="copycmd"){try{navigator.clipboard.writeText(cmd(A)).catch(function(){})}catch(e){}toast("Command copied")}
-      else if(k4==="agmore"){closeM();var mm=document.createElement("div");mm.id="egAgMenu";mm.className="tb-hmenu eg-rowmenu";mm.innerHTML='<button data-m="owner">'+mi("supervisor_account")+'<span>Manage owner and groups</span></button><button data-m="key">'+mi("content_copy")+'<span>Copy routing key</span></button><button class="danger" data-m="del">'+mi("delete")+'<span>Delete agent</span></button>';
+      else if(k4==="agowner")toast("Manage owner and groups — not wired in this prototype");
+      else if(k4==="agkey"){try{navigator.clipboard.writeText(A.key||uid(A.n+"k")).catch(function(){})}catch(e){}toast("Routing key copied")}
+      else if(k4==="agmore"){closeM();var mm=document.createElement("div");mm.id="egAgMenu";mm.className="tb-hmenu eg-rowmenu";mm.innerHTML='<button class="danger" data-m="del">'+mi("delete")+'<span>Delete agent</span></button>';
         document.body.appendChild(mm);var rr=ac.getBoundingClientRect();mm.style.top=(rr.bottom+4)+"px";mm.style.left=Math.max(8,rr.right-mm.offsetWidth)+"px";
         mm.addEventListener("click",function(e3){var bb=e3.target.closest("[data-m]");if(!bb)return;e3.stopPropagation();closeM();var w=bb.getAttribute("data-m");
           if(w==="owner")toast("Manage owner and groups — not wired in this prototype");else if(w==="key")toast("Routing key copied");
