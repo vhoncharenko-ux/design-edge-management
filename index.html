@@ -13043,7 +13043,8 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
       '<div class="uw-panes"><div class="uw-p uw-left">'+lns(Lf,Lf,"")+'</div><div class="uw-p uw-right"><div class="uw-bk">'+lns(R,Lf,"chg")+'</div><textarea class="uw-ta" spellcheck="false">'+esc(rightTxt())+'</textarea></div></div></div>'}
   function sect(t,tag,right,hint){return '<div class="eg-isect"><div class="hd"><span class="t">'+t+(tag?'<span class="ev-ty">'+tag+'</span>':'')+'</span>'+(right||'')+'</div>'+(hint?'<div class="hn">'+hint+'</div>':'')+'</div>'}
   function seg(attr,cur,opts){return '<div class="tb-toggle-header uw-seg">'+opts.map(function(o){return '<button type="button" class="uw-o'+(cur===o[0]?' on':'')+'" '+attr+'="'+o[0]+'">'+o[1]+'</button>'}).join("")+'</div>'}
-  function pullSec(){var pu=D.pull||"Always";return sect("Process compose configuration","COMPOSE",seg("data-ipull",pu,[["If not present","If not present"],["Always","Always"]]),"Pull images before starting — applied when the agent processes the compose configuration.")}
+  function pullSec(){var pu=D.pull||"Always";return sect("Process compose configuration","COMPOSE","","Applied when the agent processes the compose configuration.")+
+      '<div class="eg-iradgrp" role="radiogroup" aria-label="Pull images before starting"><span class="lb">Pull images before starting</span>'+[["Always","Always","Pull the newest images on every start"],["If not present","If not present","Pull only images missing on the machine"]].map(function(o){var on=pu===o[0];return '<label class="eg-irad'+(on?' on':'')+'" role="radio" aria-checked="'+on+'" tabindex="0" data-ipull="'+o[0]+'"><span class="rd"></span><span class="tx"><b>'+o[1]+'</b><small>'+o[2]+'</small></span></label>'}).join("")+'</div>'}
   function reviewBody(){var adv=!!D.adv,pf=curProf();
     var h='<div class="eg-irows eg-xform">'+
       '<div class="eg-irow"><span class="lb">Application name*</span><input class="eg-iin eg-ianame" value="'+esc(appName())+'"></div>'+
@@ -13054,7 +13055,7 @@ html body .eg-lcold.eg-lcold.eg-lcold{display:none!important}
         :'<div class="eg-irow"><span class="lb">Application profile*</span><span class="eg-isel"><select class="eg-iin eg-iprof">'+profs().map(function(p){return '<option value="'+esc(p.n)+'"'+(p.n===pf.n?' selected':'')+'>'+esc(p.n)+' · Edge '+esc(p.tpl)+'</option>'}).join("")+'</select></span><button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button mat-primary eg-inewprof"><span class="mdc-button__label">Create new</span></button></div>')+
       '</div>';
     if(adv)h+=composer();
-    else h+='<details class="eg-icmpv"><summary>'+mi("chevron_right")+'<span>Compose from the profile</span><span class="eg-icmps">'+esc(pf.n)+' · read-only</span><span class="sp"></span><button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button mat-primary eg-iupdprof">'+mi("edit")+'<span class="mdc-button__label">Update profile</span></button></summary>'+
+    else h+='<details class="eg-icmpv"><summary><span>Compose from the profile</span><span class="eg-icmps">'+esc(pf.n)+' · read-only</span><span class="sp"></span><button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button mat-primary eg-iupdprof"><span class="mdc-button__label">Update profile</span></button><span class="eg-icv">'+mi("expand_more")+'</span></summary>'+
       '<div class="eg-icode eg-icode-ro"><pre>'+esc(tplLines(pf.tpl,0).join("\n"))+'</pre></div></details>';
     return h+pullSec()}
   function srow(l,v){return '<div class="ep-r"><span class="l">'+l+'</span><span class="v">'+v+'</span></div>'}
@@ -15467,6 +15468,25 @@ html.eg-lkchip .eg-sdot.on{background:#198038}
 html.eg-lkchip body i.eg-sdot:is(*,.x1.x2.x3.x4.x5){width:6px!important;height:6px!important;min-width:6px!important;font-size:0!important;line-height:0!important;padding:0!important;margin:0 0 0 6px!important;border-radius:50%!important;background:rgba(0,0,0,.3)!important;color:transparent!important;display:inline-block!important}
 html.eg-lkchip body i.eg-sdot.on:is(*,.x1.x2.x3.x4.x5){background:#198038!important}
 html:not(.eg-lkchip) body i.eg-sdot:is(*,.x1.x2.x3.x4.x5){display:none!important}
+
+/* fx360: compose summary -- chevron at the row end, Update profile without an icon, centred */
+#egIcDlg .eg-icmpv>summary{padding:0 16px 0 24px!important}
+#egIcDlg .eg-icmpv .eg-iupdprof{align-self:center!important;height:32px!important;margin:0!important;padding:0 8px!important;display:inline-flex!important;align-items:center!important}
+#egIcDlg .eg-icmpv .eg-icv{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;flex:none}
+#egIcDlg .eg-icmpv .eg-icv .mat-icon{color:rgba(0,0,0,.54);transition:transform .15s;font-size:24px!important;width:24px!important;height:24px!important}
+#egIcDlg .eg-icmpv[open] .eg-icv .mat-icon{transform:rotate(180deg)}
+#egIcDlg .eg-icmpv>summary:hover .eg-icv{background:rgba(0,0,0,.04)}
+
+/* fx360: Pull images -- radio buttons */
+#egIcDlg .eg-iradgrp{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 32px;padding:4px 0 16px}
+#egIcDlg .eg-iradgrp .lb{flex:0 0 180px;font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);padding-top:8px}
+#egIcDlg .eg-irad{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:8px 0}
+#egIcDlg .eg-irad .rd{flex:none;width:20px;height:20px;border:2px solid rgba(0,0,0,.54);border-radius:50%;box-sizing:border-box;display:grid;place-items:center;margin-top:0}
+#egIcDlg .eg-irad.on .rd{border-color:#00695c}
+#egIcDlg .eg-irad.on .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:#00695c}
+#egIcDlg .eg-irad .tx{display:flex;flex-direction:column}
+#egIcDlg .eg-irad .tx b{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egIcDlg .eg-irad .tx small{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
