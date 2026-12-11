@@ -15090,6 +15090,37 @@ tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mdc-but
 #egAg .ag-title .ag-tsep.eg-msl{margin:0 8px!important;color:rgba(0,0,0,.38);font-weight:400}
 #egTable .mat-column-managed .eg-mgd{display:inline-flex;align-items:center;flex-wrap:nowrap;gap:4px;white-space:nowrap}
 html:not(.eg-lkchip) #egTable .mat-column-managed .eg-mgi>i{display:none}
+
+/* fx341: title slash — tighter and heavier */
+#egAg .ag-title .ag-tsep.eg-msl{margin:0 -6px 0 -11px!important;font-weight:500!important;color:rgba(0,0,0,.54)!important}
+
+/* fx341: smaller corners on the Fleet status and Edge versions bars */
+#egAg .eh-bar{border-radius:2px!important}
+#egAg .eh-bar i,#egAg .eh-bar i:first-child,#egAg .eh-bar i:last-child{border-radius:2px!important}
+#egAg .eh-lg i{border-radius:2px!important}
+#egAg .eh-v .b,#egAg .eh-v .b i{border-radius:2px!important}
+
+/* fx342: Needs attention table is responsive — Type goes first, then Details; Name and Issue always stay */
+#egAg .eh-att{container-type:inline-size;container-name:ehatt}
+#egAg .eh-att .ag-t .r>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@container ehatt (max-width:760px){
+  #egAg .eh-att .ag-t{grid-template-columns:minmax(150px,1.2fr) 150px minmax(160px,1.6fr) 40px!important}
+  #egAg .eh-att .ag-t>.h>span:nth-child(2),#egAg .eh-att .ag-t>.r>span:nth-child(2){display:none}}
+@container ehatt (max-width:520px){
+  #egAg .eh-att .ag-t{grid-template-columns:minmax(120px,1fr) 140px 40px!important}
+  #egAg .eh-att .ag-t>.h>span:nth-child(4),#egAg .eh-att .ag-t>.r>span:nth-child(4){display:none}}
+#egAg .eh-att .ag-tw{overflow-x:hidden}
+
+/* fx342b: Overview page responsive — under 1000px the side column drops below the main one; KPI cards go 3 → 1 per row on a narrow main column */
+#egAg .ag-body:has(.eh-kpis){container-type:inline-size;container-name:ehpage}
+@container ehpage (max-width:1000px){#egAg .ep-grid:has(.eh-kpis){grid-template-columns:minmax(0,1fr)!important}#egAg .ep-grid:has(.eh-kpis)>.ep-side{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}}
+@container ehpage (max-width:640px){#egAg .ep-grid:has(.eh-kpis)>.ep-side{grid-template-columns:1fr}#egAg .eh-kpis{grid-template-columns:1fr!important}#egAg .eh-kc .ep-m.eh-m{min-height:0!important}}
+
+/* fx343: delayed rows show the lag sparkline; on a single-column Overview the table shows up to 8 rows before Show all */
+#egAg .eh-d .eg-lagcell{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+#egAg .eh-d .eg-lagv{font-weight:500;color:#e65100;font-variant-numeric:tabular-nums}
+#egAg .eh-d .eh-lagt{color:rgba(0,0,0,.6)}
+@container ehpage (max-width:1000px){#egAg .ep-main>.ep-card.eh-att:not(.all){flex:0 0 auto!important}#egAg .eh-att:not(.all) .eh-clip{flex:none!important;max-height:470px}}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15408,13 +15439,17 @@ html:not(.eg-lkchip) #egTable .mat-column-managed .eg-mgi>i{display:none}
     var kpi='<div class="eh-kpis">'+kp.map(function(k){return '<div class="ep-card eh-kc"><div class="ep-m eh-m" data-hk="'+k[4]+'"><div class="k">'+mi(k[1])+k[0]+(k[4]==="edges"||k[4]==="agents"?'<span class="eh-all" role="button" data-hact="'+k[4]+'">All '+k[4]+mi("chevron_right")+'</span>':'')+'</div><div class="v">'+k[2]+'</div>'+k[3]+'</div></div>'}).join("")+'</div>'; /* fx338: three separate cards, no Fleet status header */
     var I=[];
     ina.forEach(function(e){I.push({f:"inactive",ic:"router",n:e.n,ty:"Edge",o:"edge:"+e.id,p:["off",e.fresh?"Never connected":"Inactive"],d:e.fresh?"Install the edge to connect it":e.sub})});
-    del.forEach(function(e){var w=[];if(e.ul)w.push("Uplink "+nf(e.ul));if(e.dl)w.push("Downlink "+nf(e.dl));I.push({f:"delayed",ic:"router",n:e.n,ty:"Edge",o:"edge:"+e.id,p:["warn","Delayed"],d:w.join(" · ")+" messages waiting"})});
+    del.forEach(function(e){var w=[];if(e.ul)w.push("Uplink "+nf(e.ul));if(e.dl)w.push("Downlink "+nf(e.dl));
+      /* fx343: a small lag chart with the count, as in the Edges list Delay column */
+      var lq=(e.ul||0)+(e.dl||0),h0=hh(e.n),N=16,k=7+h0%5,SW=48,SH=24,pts=[];for(var i=0;i<N;i++){var v=i<k?0:Math.pow((i-k+1)/(N-k),1.4)*(.78+((h0>>i)&3)*.05);pts.push(v)}
+      var dd=pts.map(function(v,i){return (i/(N-1)*SW).toFixed(1)+","+(SH-2-v*(SH-5)).toFixed(1)}).join(" ");
+      I.push({f:"delayed",ic:"router",n:e.n,ty:"Edge",o:"edge:"+e.id,p:["warn","Delayed"],d:w.join(" · ")+" messages waiting",dh:'<span class="eg-lagcell" title="'+w.join(" · ")+' messages waiting"><svg class="eg-spark" width="'+SW+'" height="'+SH+'"><polygon points="0,'+SH+' '+dd+' '+SW+','+SH+'" fill="rgba(230,81,0,.14)"/><polyline points="'+dd+'" fill="none" stroke="#e65100" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="eg-lagv">'+nf(lq)+'</span><span class="eh-lagt">messages waiting</span></span>'})});
     agOff.forEach(function(a){I.push({f:"agents",ic:"settings_applications",n:a.n,ty:"Agent",o:"agent:"+a.n,p:["off",a.fresh?"Not connected yet":"Offline"],d:a.fresh?"Run the install command on the target machine":a.apps.length+" application"+(a.apps.length===1?"":"s")+" not reporting"})});
     upE.forEach(function(e){I.push({f:"up",ic:"router",n:e.n,ty:"Edge",o:"edge:"+e.id,p:["up","Upgrade available"],d:e.v+" → "+LT})});
     upA.forEach(function(a){I.push({f:"up",ic:"settings_applications",n:a.n,ty:"Agent",o:"agent:"+a.n,p:["up","Upgrade available"],d:"tb-remote-agent "+a.img+" → "+a.upg})});
     var F=[["all","All"],["inactive","Inactive"],["delayed","Delayed"],["up","Upgrades"],["agents","Agents offline"]],hf=X.hf||"all";if(hf==="edges")hf="all";
     var L=I.filter(function(x){return hf==="all"||x.f===hf});
-    var more=!X.hall,L2=L; /* fx339: every row is rendered; without "Show all" the card fills the page and the rows that don't fit are hidden */var rows=L2.map(function(x){return '<div class="r click" data-hopen="'+esc(x.o)+'"><span class="eh-nm">'+mi(x.ic)+esc(x.n)+'</span><span>'+x.ty+'</span><span><span class="eh-pill '+x.p[0]+'">'+x.p[1]+'</span></span><span class="eh-d">'+esc(x.d)+'</span><span class="acts">'+mi("chevron_right")+'</span></div>'});
+    var more=!X.hall,L2=L; /* fx339: every row is rendered; without "Show all" the card fills the page and the rows that don't fit are hidden */var rows=L2.map(function(x){return '<div class="r click" data-hopen="'+esc(x.o)+'"><span class="eh-nm">'+mi(x.ic)+esc(x.n)+'</span><span>'+x.ty+'</span><span><span class="eh-pill '+x.p[0]+'">'+x.p[1]+'</span></span><span class="eh-d">'+(x.dh||esc(x.d))+'</span><span class="acts">'+mi("chevron_right")+'</span></div>'});
     var att='<div class="ep-card eh-att'+(X.hall?' all':'')+'"><div class="ep-ch"><span class="t">Needs attention</span><span class="ep-n">'+I.length+'</span></div>'+
       '<div class="ag-tabs eh-tabs">'+F.map(function(f){var n=f[0]==="all"?I.length:I.filter(function(x){return x.f===f[0]}).length;return '<span class="ag-tab'+(f[0]===hf?' on':'')+'" role="tab" data-hf="'+f[0]+'"><span>'+f[1]+'</span><b class="eh-tn">'+n+'</b></span>'}).join("")+'</div>'+
       (rows.length?'<div class="eh-clip">'+grid("minmax(180px,1.2fr) 90px 170px minmax(200px,1.6fr) 48px",["Name","Type","Issue","Details",""],rows,"")+'</div><div class="eh-more" data-n="'+L.length+'"><span class="ep-tb" role="button" data-hact="hall">'+mi(more?"expand_more":"expand_less")+(more?"Show all "+L.length:"Show less")+'</span></div>':'<div class="ep-empty">'+mi("check_circle")+'<b>Nothing needs attention</b><span>All edges and agents in this group are working as expected.</span></div>')+'</div>';
