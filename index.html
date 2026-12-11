@@ -14526,6 +14526,13 @@ html body .eg-ms-sec>.eg-ms-left.eg-ms-left>.eg-ms-now.eg-ms-now,html body .eg-m
 /* fx264: header title row — name, status dot and Copy ID centred on one line */
 #egAg .ag-hd .ag-title.ag-title{align-items:center}
 #egAg .ag-hd .ag-title .ag-tpre{display:inline-flex;align-items:center}
+
+/* fx265: menus have 8px corners; the ⋮ next to the action buttons has no outline */
+html body .tb-hmenu.tb-hmenu,html body #egAgMenu.tb-hmenu,html body #egRowMenu.tb-hmenu{border-radius:8px!important}
+#egAg .ep-ga.icon.icon{border-color:transparent!important;background:transparent}
+#egAg .ep-ga.icon.icon:hover{background:rgba(0,0,0,.04)}
+html body .eg-genacts .eg-ga.icon.icon.icon.icon{border-color:transparent!important}
+html body .eg-genacts .eg-ga.icon.icon.icon.icon:hover{background:rgba(0,0,0,.04)}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
