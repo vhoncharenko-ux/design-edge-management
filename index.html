@@ -8894,7 +8894,7 @@ function renderList(){
       ("PQRSTU".indexOf(HL)>=0?cell("net",(function(){var lq=(e.ul||0)+(e.dl||0); /* P–S: is traffic flowing — bold text, not a pill */
         if(S.netv==="lag"){ /* 2.12 variant "Lag": nothing to show when there is no lag; a small lag chart and the count when there is */
           if(!e.st)return '<span class="eg-net off" title="No data while the edge is inactive">—</span>';
-          if(!lq)return '<span class="eg-lagnone" title="Nothing waiting in the queues">—</span>';
+          if(!lq)return '<span class="eg-lagnone" title="Nothing waiting in the queues">No delay</span>';
           var w2=[];if(e.ul)w2.push("Uplink lag "+fmt(e.ul));if(e.dl)w2.push("Downlink lag "+fmt(e.dl));
           var r=rnd((e.s||7)+3),N=16,k=7+Math.floor(r()*5),pts=[],i;for(i=0;i<N;i++){var v=i<k?0:Math.pow((i-k+1)/(N-k),1.4)*(.75+.2*r());pts.push(v)}
           var SW=48,SH=24,d=pts.map(function(v,i){return (i/(N-1)*SW).toFixed(1)+","+(SH-2-v*(SH-5)).toFixed(1)}).join(" ");
@@ -14935,6 +14935,12 @@ html body #egAg .ep-upban.ep-upban,html body .eg-upban.eg-upban.eg-upban{backgro
 #egEvProg .ev-steps{border-top:8px solid var(--eg-bg,#f7f7f8)!important}
 #egEvProg .pf-sum{border-bottom:1px solid rgba(0,0,0,.06)!important}
 #egEvProg .ev-steps>.ev-st:first-child{border-top:1px solid rgba(0,0,0,.06)}
+
+/* fx316: Message delivery side by side — the gap at the divider equals the side padding (middle column 26px → 21px each side, as at the card edges) */
+html body :is(#egDrawer,.eg-pagecard,.shell) .tb-form-panel.eg-chframe.eg-msframe.eg-msframe:is(*,.x.y.z.w){grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr)!important;column-gap:0!important}
+
+/* fx316: Edges list — "No delay" instead of a dash when nothing waits in the queues (inactive edges keep the dash: no data) */
+#egTable .eg-lagnone{color:rgba(0,0,0,.6);white-space:nowrap}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
