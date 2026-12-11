@@ -14536,6 +14536,108 @@ html body .eg-genacts .eg-ga.icon.icon.icon.icon:hover{background:rgba(0,0,0,.04
 
 /* fx266: agent actions out of the ⋮ menu (only Delete stays there); they wrap when the panel is narrow */
 #egAg .ep-ga.icon2{width:32px;padding:0!important;justify-content:center}
+
+/* fx268: Profiles — Agent profiles / Application profiles */
+#egAg .pf-def{display:inline-flex;align-items:center;height:20px;padding:0 8px;margin-left:8px;border-radius:10px;background:#e0f0ee;color:#00695c;font:500 11px/16px Roboto,sans-serif;letter-spacing:.2px}
+#egAg .pf-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 6px;margin-right:4px;border-radius:12px;background:rgba(0,0,0,.06);font:400 12px/16px Roboto,sans-serif}
+#egAg .pf-chip .mat-icon{font-size:14px;width:14px;height:14px;color:rgba(0,0,0,.54)}
+#egAg .pf-tpl{gap:8px}
+#egAg .pf-body{gap:12px}
+#egAg .pf-body>.ag-card{flex:1 1 auto;min-height:320px}
+#egAg .pf-qs{flex:none}
+#egAg .pf-qs .ep-ch{gap:8px;min-height:56px}
+#egAg .pf-qs .ep-ch .t{display:inline-flex;align-items:center;gap:6px}
+#egAg .pf-qs .ep-ch .t .mat-icon{color:#00695c;font-size:20px;width:20px;height:20px}
+#egAg .pf-qsd{font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+#egAg .pf-qs .eh-chip{height:28px}
+#egAg .pf-qsl{display:flex;gap:8px;padding:12px 16px 16px;overflow-x:auto}
+#egAg .pf-qc{flex:0 0 244px;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border:1px solid rgba(0,0,0,.08);border-radius:8px;box-sizing:border-box}
+#egAg .pf-qc .ic{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#e0f0ee;flex:none}
+#egAg .pf-qc .ic .mat-icon{color:#00695c;font-size:18px;width:18px;height:18px}
+#egAg .pf-qc .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+#egAg .pf-qc .tx b{font:500 13px/18px Roboto,sans-serif;white-space:nowrap}
+#egAg .pf-qc .tx span{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#egAg .pf-qc .ep-ga{height:30px;padding:0 10px 0 6px;font-size:13px}
+#egAg .pf-qex{display:inline-flex;align-items:center;gap:2px;font:500 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+#egAg .pf-qex .mat-icon{font-size:16px;width:16px;height:16px}
+#egAg .pf-qsshow{height:36px;margin-left:8px}
+#egAg .pf-note{display:flex;align-items:flex-start;gap:8px;margin:12px 16px 4px;padding:10px 12px;border-radius:8px;background:#f5f8f7;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.7)}
+#egAg .pf-note .mat-icon{font-size:18px;width:18px;height:18px;color:#00695c;flex:none}
+#egAg .pf-note.off{background:#fafafa}
+#egAg .pf-note.off .mat-icon{color:rgba(0,0,0,.54)}
+#egAg .pf-aps .ep-app{grid-template-columns:minmax(140px,1.3fr) 120px minmax(140px,1fr) 110px 56px!important}
+#egAg .pf-ags .ep-app{grid-template-columns:minmax(150px,1.3fr) 130px 110px 170px 40px!important}
+#egAg .pf-use .ep-app{grid-template-columns:minmax(140px,1.2fr) minmax(140px,1fr) 130px 110px 40px!important}
+#egAg .pf-ags .ep-app:not(.ep-apph),#egAg .pf-use .ep-app:not(.ep-apph),#egAg .pf-aps .ep-app:not(.ep-apph){cursor:pointer}
+#egAg .pf-ags .ep-app:not(.ep-apph):hover,#egAg .pf-use .ep-app:not(.ep-apph):hover,#egAg .pf-aps .ep-app:not(.ep-apph):hover{background:#f5f5f5}
+#egAg .ep-acts2>.mat-icon{color:rgba(0,0,0,.38)}
+#egAg .pf-cmdw{padding:12px 16px 16px}
+#egAg .pf-cmdw .pf-note{margin:0 0 12px}
+#egAg .pf-cmd{margin:0;padding:12px 16px;background:#fafafa;border-radius:8px;font:400 12px/18px "Roboto Mono",monospace;color:rgba(0,0,0,.87);white-space:pre;overflow:auto}
+#egAg .pf-cmdn{margin-top:10px;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+#egAg .pf-sthint{margin:-6px 16px 6px 148px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+#egAg .pf-cred{border-top:1px solid rgba(0,0,0,.06)}
+#egAg .ep-empty.pf-sm{flex-direction:row;padding:16px 20px;text-align:left;gap:10px}
+#egAg .ep-empty.pf-sm .mat-icon{margin:0;font-size:20px;width:20px;height:20px}
+/* dialogs */
+.pf-dlg .pf-db{padding:4px 24px 16px;overflow:auto;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:12px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.pf-dlg .eg-dlg-head h2{font:500 20px/28px Roboto,sans-serif;margin:0}
+.pf-dlg .pf-df .r{display:flex;gap:8px}
+.pf-f{display:flex;flex-direction:column;gap:4px}
+.pf-f>span{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6)}
+.pf-in{height:44px;border:1px solid rgba(0,0,0,.24);border-radius:6px;padding:0 12px;font:400 14px Roboto,sans-serif;color:rgba(0,0,0,.87);background:#fff;box-sizing:border-box;width:100%;outline:0}
+.pf-in:focus{border-color:#00695c;box-shadow:inset 0 0 0 1px #00695c}
+textarea.pf-in.pf-yaml{height:220px;padding:10px 12px;font:400 12px/18px "Roboto Mono",monospace;resize:vertical;white-space:pre}
+.pf-lbl{font:500 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);margin-top:4px}
+.pf-lbl em{font-style:normal;font-weight:400;color:rgba(0,0,0,.54)}
+.pf-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pf-cards.c3{grid-template-columns:repeat(3,1fr)}
+.pf-card{border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:4px;font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.6);box-sizing:border-box}
+.pf-card:hover{border-color:rgba(0,0,0,.32)}
+.pf-card.on{border-color:#00695c;box-shadow:inset 0 0 0 1px #00695c;background:#f2f8f7}
+.pf-card .h{display:flex;align-items:center;gap:8px}
+.pf-card .h b{flex:1;font:500 15px/22px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.pf-card .h .mat-icon{font-size:20px;width:20px;height:20px;color:rgba(0,0,0,.54)}
+.pf-card.on .h .mat-icon{color:#00695c}
+.pf-card .tg{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.pf-card .tg em{font-style:normal;font:500 11px/16px Roboto,sans-serif;color:#00695c;background:#e0f0ee;border-radius:4px;padding:2px 6px}
+.pf-card.adv{border-style:dashed}
+.pf-card .lk{display:inline-flex;align-items:center;margin-top:6px;font:500 13px/18px Roboto,sans-serif;color:#00695c}
+.pf-card .lk .mat-icon{font-size:18px;width:18px;height:18px}
+.pf-card.tc{align-items:center;text-align:center;padding:18px 12px;gap:6px}
+.pf-card.tc>.mat-icon{font-size:28px;width:28px;height:28px;color:#00695c}
+.pf-card.tc b{font:500 15px/22px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+.pf-dlg .pf-note{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:8px;background:#f5f8f7;font:400 13px/18px Roboto,sans-serif;color:rgba(0,0,0,.7)}
+.pf-dlg .pf-note .mat-icon{font-size:18px;width:18px;height:18px;color:#00695c;flex:none}
+.pf-steps{display:flex;align-items:center;gap:10px;padding:4px 0 8px;font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.54)}
+.pf-steps>span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pf-steps>span b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(0,0,0,.38);color:#fff;font:500 12px/1 Roboto,sans-serif}
+.pf-steps>span b .mat-icon{font-size:16px;width:16px;height:16px}
+.pf-steps>span.on{color:rgba(0,0,0,.87);font-weight:500}
+.pf-steps>span.on b{background:#00695c}
+.pf-steps>i{flex:1;height:1px;background:rgba(0,0,0,.12)}
+.pf-pick{display:flex;flex-direction:column;border:1px solid rgba(0,0,0,.08);border-radius:8px;overflow:hidden}
+.pf-pi{display:grid;grid-template-columns:24px 110px 1fr auto;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-bottom:1px solid rgba(0,0,0,.06);cursor:pointer;font:400 14px/20px Roboto,sans-serif}
+.pf-pi:last-child{border-bottom:0}
+.pf-pi.on{background:#f2f8f7}
+.pf-pi input{width:18px;height:18px;accent-color:#00695c;margin:0}
+.pf-pi b{font-weight:500}
+.pf-pi span{color:rgba(0,0,0,.54);font-size:13px}
+.pf-pi .ag-tch.ag-tb2{background:none!important;color:rgba(0,0,0,.87)!important;padding:0!important;gap:6px;font:400 13px/20px Roboto,sans-serif;display:inline-flex;align-items:center}
+.pf-pi .ag-tch.ag-tb2 .mat-icon{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.54)}
+.pf-sum{border:1px solid rgba(0,0,0,.08);border-radius:8px;padding:4px 0}
+.pf-sum .ep-r{display:flex;align-items:center;min-height:44px;padding:4px 16px;font:400 14px/20px Roboto,sans-serif}
+.pf-sum .ep-r .l{width:132px;flex:none;color:rgba(0,0,0,.54)}
+.pf-sum .ag-tch.ag-tb2{background:none!important;color:rgba(0,0,0,.87)!important;padding:0!important;gap:6px;display:inline-flex;align-items:center;font:400 14px/20px Roboto,sans-serif}
+.pf-sum .ag-tch.ag-tb2 .mat-icon{font-size:18px;width:18px;height:18px;color:rgba(0,0,0,.54)}
+.pf-sum .ag-mut{color:rgba(0,0,0,.38)}
+
+.pf-dlg.pf-dlg{height:auto!important;max-height:calc(100vh - 48px)!important}
+.pf-dlg .pf-df.pf-df{justify-content:space-between!important}
+.pf-dlg .pf-db{min-height:200px}
+
+/* fx268: edge page side column without shadow (outline only, like the other cards) */
+html body .eg-pagecard.eg-pagecard aside.eg-sidecol.eg-sidecol.eg-sidecol,html body .eg-pagecard.eg-pagecard .eg-detcards.eg-detcards.eg-detcards,html body :is(.eg-pagecard,#egDrawer) .eg-sidecol .eg-fcard.eg-fcard{box-shadow:none!important}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14557,10 +14659,10 @@ html body .eg-genacts .eg-ga.icon.icon.icon.icon:hover{background:rgba(0,0,0,.04
       var A={n:a.n,on:fresh?false:a.on,fresh:fresh,h:h,created:fresh?(a.ct||dt(h,0)):dt(h,30+h%120),prof:fresh?(a.prof||"default"):(h%3===0?"edge-sites":"default"),groups:fresh?[]:[cap(seg)].concat(h%4===0?["Remote sites"]:[]),
         key:a.key,sec:a.sec,err:fresh?0:(h%6===0?2:0),img:"1.0.4",upg:fresh?"":(h%3===0?"1.0.5":""),apps:[]};
       if(!fresh){var mine=ed.filter(function(e){return e.m&&e.m[0]===a.n});
-        if(mine.length)mine.forEach(function(e){A.apps.push({n:e.m[1],t:"Edge",prof:"edge-default",tpl:(e.v||"4.4.0")+"PE",next:e.up?"4.4.0PE":"",origin:h%3===1?"Auto-provisioned":"Installed",sync:h%4===0?"no":"yes",edge:e,st:A.on?"Running":"Stopped"})});
+        if(mine.length)mine.forEach(function(e){A.apps.push({n:e.m[1],t:"Edge",prof:e.v==="3.9.1"?"edge-legacy":"edge-default",tpl:(e.v||"4.4.0")+"PE",next:e.up?"4.4.0PE":"",origin:h%3===1?"Auto-provisioned":"Installed",sync:h%4===0?"no":"yes",edge:e,st:A.on?"Running":"Stopped"})});
         else A.apps.push({n:"tb-edge-"+suf,t:"Edge",prof:"edge-default",tpl:"4.4.0PE",next:"",origin:"Installed",sync:"yes",edge:null,st:A.on?"Running":"Stopped"});
         if(h%2===0)A.apps.push({n:"tb-gateway-"+suf,t:"Gateway",prof:"gateway-default",tpl:"3.7.2",next:h%8===0?"3.7.3":"",origin:"Discovered",sync:"yes",st:A.on?"Running":"Stopped"});
-        if(h%5===0)A.apps.push({n:"mosquitto",t:"Generic",prof:"",tpl:"",next:"",origin:"Discovered",sync:"na",st:A.on?"Running":"Stopped"});
+        if(h%5===0)A.apps.push({n:"mosquitto",t:"Generic",prof:"mosquitto",tpl:"",next:"",origin:"Discovered",sync:"na",st:A.on?"Running":"Stopped"});
         var rm=S().rmApps||{};A.apps=A.apps.filter(function(x){return !rm[a.n+"/"+x.n]})}
       L.push(A)});
     var del=S().delAg||{};return L.filter(function(a){return !del[a.n]})}
@@ -14634,6 +14736,175 @@ html body .eg-genacts .eg-ga.icon.icon.icon.icon:hover{background:rgba(0,0,0,.04
       card("",'<label class="ag-q">'+mi("search")+'<input class="ag-qin" placeholder="Search agents" value="'+esc(X.q||"")+'"></label>'+flt+sw+'<span class="sp"></span>'+ib("refresh","Refresh",'data-agact="refresh"')+'<span class="ag-pbtn" role="button" data-agact="addag">'+mi("add")+'<span>Add agent</span></span>',
         '<div class="ag-elist">'+grid("52px minmax(160px,1.3fr) minmax(110px,1fr) minmax(140px,1.2fr) minmax(90px,.7fr) 170px 140px 104px",[["<i class=\"cb\"></i>","ck"],"Name","Agent profile","Groups","Customer",["Created time "+SRT],"Status",""],rows,X.offOnly?"No offline agents":"No agents found")+'</div>',L.length)+
       (D?drawer(D):"")+'</div>'}
+  /* ---------- fx268: Edge management → Profiles (Agent profiles / Application profiles), from eu.thingsboard.cloud ---------- */
+  var PST={type:["One application per type","When a new agent provisions with this profile, the server creates applications from the assigned application profiles. Edge and Gateway are installed only if the agent has no application of that type yet (at most one per type); Generic applications match by profile."],
+    profile:["One application per assigned profile","When a new agent provisions with this profile, the server creates an application for each assigned profile it doesn't have yet. Edge and Gateway match by template, so two Edge profiles on different templates give two Edge applications."],
+    none:["Provision agents only","The server registers new agents but installs nothing. Assigned application profiles are ignored during provisioning — install applications on the agent manually."],
+    disabled:["Disabled","Agents can't self-register with this profile. Create each agent manually."]};
+  var PRESET=[{id:"Edge",t:"Edge"},{id:"Gateway",t:"Gateway"},{id:"Generic",t:"Generic"}];
+  var QS=[["Edge","4.4.0PE"],["Edge","4.3.1PE"],["Edge","4.3.0PE"],["Edge","3.9.1PE"],["Gateway","3.8.7"],["Gateway","3.8.6"],["Gateway","3.7.9"],["Gateway","3.7.2"]];
+  var LATEST={Edge:"4.4.0PE",Gateway:"3.8.7"};
+  function pfx(){var X=S();X.pf=X.pf||{};return X.pf}
+  function appProfs(){var P=pfx(),base=[
+      {n:"edge-default",t:"Edge",tpl:"4.4.0PE",desc:"ThingsBoard Edge with PostgreSQL",ct:"2026-10-15 08:20:11"},
+      {n:"edge-legacy",t:"Edge",tpl:"3.9.1PE",desc:"Older sites not yet moved to 4.x",ct:"2026-10-02 14:05:37"},
+      {n:"gateway-default",t:"Gateway",tpl:"3.7.2",desc:"IoT Gateway with Modbus and OPC-UA connectors",ct:"2026-10-15 08:21:46"},
+      {n:"mosquitto",t:"Generic",tpl:"",desc:"Eclipse Mosquitto MQTT broker",ct:"2026-11-03 10:48:02"}];
+    var L=(P.ppAdd||[]).concat(base).filter(function(p){return !(P.ppDel||{})[p.n]});
+    return L.map(function(p){var o={};for(var k in p)o[k]=p[k];if((P.ppTpl||{})[p.n])o.tpl=P.ppTpl[p.n];o.next=o.t!=="Generic"&&LATEST[o.t]&&o.tpl!==LATEST[o.t]?LATEST[o.t]:"";return o})}
+  function ppBy(n){return appProfs().filter(function(p){return p.n===n})[0]}
+  function agProfs(){var P=pfx(),base=[
+      {n:"default",st:"type",desc:"Default agent profile",apps:["edge-default","gateway-default"],ct:"2026-10-15 08:14:16"},
+      {n:"edge-sites",st:"profile",desc:"Remote sites that run ThingsBoard Edge only",apps:["edge-default","edge-legacy"],ct:"2026-10-28 11:02:40"},
+      {n:"lab-manual",st:"none",desc:"Lab machines — applications are installed by hand",apps:[],ct:"2026-11-12 09:30:05"}];
+    var L=(P.pfAdd||[]).concat(base).filter(function(p){return !(P.pfDel||{})[p.n]}),def=P.def||"default",pp=appProfs().map(function(x){return x.n});
+    return L.map(function(p){var o={};for(var k in p)o[k]=p[k];if((P.pfApps||{})[p.n])o.apps=P.pfApps[p.n].slice();o.apps=o.apps.filter(function(a){return pp.indexOf(a)>=0});o.def=o.n===def;return o})}
+  function pfBy(n){return agProfs().filter(function(p){return p.n===n})[0]}
+  function pfAgents(n){return agents().filter(function(a){return a.prof===n})}
+  function ppUse(n){var A=[];agents().forEach(function(a){a.apps.forEach(function(ap){if(ap.prof===n)A.push([a,ap])})});return A}
+  function ppProfs(n){return agProfs().filter(function(p){return p.apps.indexOf(n)>=0})}
+  function ppTag(p){return p.t==="Generic"?"Generic":p.t+" "+p.tpl}
+  function pfTabs(cur){return '<div class="ag-tabs">'+[["aprof","Agent profiles","group_work"],["approf","Application profiles","description"]].map(function(t){return '<span class="ag-tab'+(t[0]===cur?' on':'')+'" data-pfnav="'+t[0]+'">'+mi(t[2])+'<span>'+t[1]+'</span></span>'}).join("")+'</div>'}
+  function pfSub(L,cur){return '<div class="ag-tabs">'+L.map(function(t){return '<span class="ag-tab'+(t[0]===cur?' on':'')+'" data-pftab="'+t[0]+'">'+t[1]+'</span>'}).join("")+'</div>'}
+  function qbar(ph,extra,add){var X=S();return '<label class="ag-q">'+mi("search")+'<input class="ag-qin" placeholder="'+ph+'" value="'+esc(X.q||"")+'"></label>'+(extra||"")+'<span class="sp"></span>'+ib("refresh","Refresh",'data-agact="refresh"')+add}
+  function vAProf(){var X=S(),Q=(X.q||"").toLowerCase(),L=agProfs().filter(function(p){return !Q||p.n.toLowerCase().indexOf(Q)>=0});
+    var rows=L.map(function(p){var n=pfAgents(p.n).length;return '<div class="r click" data-pfopen="'+esc(p.n)+'"><span class="ck"><i class="cb"></i></span><span class="nm">'+esc(p.n)+(p.def?'<span class="pf-def" title="Default profile — used for new agents with no profile">Default</span>':'')+'</span><span>'+PST[p.st][0]+'</span><span>'+(p.apps.length?p.apps.map(function(a){var q=ppBy(a);return '<span class="pf-chip">'+mi({Edge:"router",Gateway:"lan",Generic:"layers"}[q?q.t:"Generic"])+esc(a)+'</span>'}).join(""):'<span class="ag-mut">—</span>')+'</span><span>'+(n?n:'<span class="ag-mut">0</span>')+'</span><span>'+p.ct+'</span><span class="acts">'+
+      (p.def?'<span class="ag-ib ph"></span>':'<span class="ag-ib" role="button" data-pfrow="def" title="Make default">'+mi("flag")+'</span>')+ib("edit","Agent profile details",'data-pfrow="edit"')+'</span></div>'});
+    return head([],"Profiles")+pfTabs("aprof")+'<div class="ag-body">'+card("",qbar("Search agent profiles","",'<span class="ag-pbtn" role="button" data-pfact="addpf">'+mi("add")+'<span>Add agent profile</span></span>'),
+      '<div class="ag-elist">'+grid("52px minmax(150px,1fr) minmax(190px,1.1fr) minmax(220px,1.5fr) 90px 170px 104px",[["<i class=\"cb\"></i>","ck"],"Name","Provisioning strategy","Application profiles","Agents",["Created time "+SRT],""],rows,"No agent profiles found")+'</div>',L.length)+'</div>'}
+  function qstart(){var X=S(),f=X.qsf||"all",L=QS.filter(function(q){return f==="all"||q[0]===f}),have=appProfs().map(function(p){return p.t+" "+p.tpl});
+    return '<div class="ep-card pf-qs"><div class="ep-ch"><span class="t">'+mi("bolt")+'Quick start</span><span class="pf-qsd">Ready-made Edge and Gateway profiles — no configuration needed</span><span class="sp"></span>'+
+      ["all","Edge","Gateway"].map(function(k){return '<span class="eh-chip'+(k===f?' on':'')+'" role="button" data-qsf="'+k+'">'+(k==="all"?"All":k)+'</span>'}).join("")+'<span class="ag-ib" role="button" data-pfact="qshide" title="Hide quick start">'+mi("expand_less")+'</span></div>'+
+      '<div class="pf-qsl">'+L.map(function(q){var ex=have.indexOf(q[0]+" "+q[1])>=0;return '<div class="pf-qc"><span class="ic">'+mi(q[0]==="Edge"?"router":"lan")+'</span><div class="tx"><b>'+q[0]+' '+q[1]+'</b><span>'+(q[1]===LATEST[q[0]]?'Latest · ':'')+'Predefined</span></div>'+(ex?'<span class="pf-qex" title="A profile with this template already exists">'+mi("check")+'Added</span>':'<span class="ep-ga" role="button" data-qsc="'+q[0]+'|'+q[1]+'">'+mi("add")+'<span>Create</span></span>')+'</div>'}).join("")+'</div></div>'}
+  function vPProf(){var X=S(),Q=(X.q||"").toLowerCase(),L=appProfs().filter(function(p){return !Q||p.n.toLowerCase().indexOf(Q)>=0});
+    var rows=L.map(function(p){var u=ppUse(p.n).length,pp=ppProfs(p.n).length;return '<div class="r click" data-ppopen="'+esc(p.n)+'"><span class="ck"><i class="cb"></i></span><span class="nm">'+esc(p.n)+'</span><span>'+tbadge(p.t)+'</span><span class="pf-tpl">'+(p.tpl?esc(p.tpl):'<span class="ag-mut">—</span>')+(p.next?'<span class="ep-up" title="Template '+p.next+' is available">'+mi("arrow_upward")+esc(p.next)+'</span>':'')+'</span><span>'+(pp||'<span class="ag-mut">0</span>')+'</span><span>'+(u||'<span class="ag-mut">0</span>')+'</span><span>'+p.ct+'</span><span class="acts">'+
+      (p.next?'<span class="ag-ib" role="button" data-pprow="up" title="Upgrade to '+p.next+'">'+mi("arrow_upward")+'</span>':'<span class="ag-ib ph"></span>')+ib("edit","Application profile details",'data-pprow="edit"')+'</span></div>'});
+    return head([],"Profiles")+pfTabs("approf")+'<div class="ag-body pf-body">'+(X.qsHide?'':qstart())+card("",qbar("Search application profiles",X.qsHide?'<span class="ep-tb pf-qsshow" role="button" data-pfact="qsshow">'+mi("bolt")+'Quick start</span>':'','<span class="ag-pbtn" role="button" data-pfact="addpp">'+mi("add")+'<span>Add application profile</span></span>'),
+      '<div class="ag-elist">'+grid("52px minmax(150px,1.1fr) 120px minmax(150px,1fr) 150px 120px 170px 104px",[["<i class=\"cb\"></i>","ck"],"Name","Type","Template","Agent profiles","Applications",["Created time "+SRT],""],rows,"No application profiles found")+'</div>',L.length)+'</div>'}
+  function provKey(n){return uid(n+"pk").replace(/-/g,"").slice(0,20)}
+  function provSec(n){return uid(n+"ps").replace(/-/g,"").slice(0,20)}
+  function provCmd(p){return 'docker run -d \\\n  --name=tb-agent \\\n  --restart=always \\\n  -v /var/run/docker.sock:/var/run/docker.sock:ro \\\n  -v tb-agent-data:/root/.tb-agent \\\n  -v /:/host:ro \\\n  -e TB_SERVER_ADDR=thingsboard.cloud:7070 \\\n  -e TB_RPC_SSL_ENABLED=true \\\n  -e AUTO_PROVISION=true \\\n  -e TB_PROVISION_KEY=${TB_PROVISION_KEY} \\\n  -e TB_PROVISION_SECRET=${TB_PROVISION_SECRET} \\\n  thingsboard/tb-remote-agent:1.0.5'}
+  function vAPD(){var X=S(),p=pfBy(X.pfn);if(!p){X.v="aprof";return vAProf()}var tab=X.ptab||"ov",b,rv=X.rev||{};
+    if(tab==="ov"){var AP=p.apps.map(ppBy).filter(Boolean),AG=pfAgents(p.n),on=p.st!=="none"&&p.st!=="disabled";
+      var apc='<div class="ep-card"><div class="ep-ch"><span class="t">Application profiles</span><span class="ep-n">'+AP.length+'</span><span class="sp"></span><span class="ep-tb" role="button" data-pfact="assign">'+mi("add")+'Assign profile</span></div>'+
+        '<div class="pf-note'+(on?'':' off')+'">'+mi("info_outline")+'<span>'+(on?'New agents with this profile get these applications installed automatically.':'This strategy doesn\'t install applications on new agents — the profiles below are kept but ignored during provisioning.')+'</span></div>'+
+        (AP.length?'<div class="ep-apps pf-aps"><div class="ep-app ep-apph"><span>Name</span><span>Type</span><span>Template</span><span>Applications</span><span></span></div>'+AP.map(function(q){return '<div class="ep-app" data-ppopen="'+esc(q.n)+'"><span class="nm">'+esc(q.n)+'</span><span>'+tbadge(q.t)+'</span><span class="tp">'+(q.tpl?esc(q.tpl):'<span class="ag-mut">—</span>')+(q.next?'<span class="ep-up">'+mi("arrow_upward")+esc(q.next)+'</span>':'')+'</span><span>'+ppUse(q.n).length+'</span><span class="ep-acts2">'+ib("link_off","Unassign from this agent profile",'data-pfun="'+esc(q.n)+'"')+'</span></div>'}).join("")+'</div>'
+          :'<div class="ep-empty">'+mi("description")+'<b>No application profiles assigned</b><span>Assign Edge, Gateway or Generic profiles — new agents with this profile get them installed.</span></div>')+'</div>';
+      var agc='<div class="ep-card"><div class="ep-ch"><span class="t">Agents</span><span class="ep-n">'+AG.length+'</span></div>'+(AG.length?'<div class="ep-apps pf-ags"><div class="ep-app ep-apph"><span>Name</span><span>Status</span><span>Applications</span><span>Created time</span><span></span></div>'+AG.slice(0,X.pfAll?99:6).map(function(a){var o=a.on&&!a.fresh;return '<div class="ep-app" data-pfag="'+esc(a.n)+'"><span class="nm">'+esc(a.n)+'</span><span><span class="eg-sttxt '+(o?'ok':'off')+'"><i aria-hidden="true"></i>'+(o?'Online':'Offline')+'</span></span><span>'+a.apps.length+'</span><span>'+a.created+'</span><span class="ep-acts2">'+mi("chevron_right")+'</span></div>'}).join("")+'</div>'+(AG.length>6?'<div class="eh-more"><span class="ep-tb" role="button" data-pfact="pfall">'+mi(X.pfAll?"expand_less":"expand_more")+(X.pfAll?"Show less":"Show all "+AG.length)+'</span></div>':'')
+        :'<div class="ep-empty">'+mi("memory")+'<b>No agents use this profile yet</b><span>Run the install command below on a machine — the agent registers with this profile.</span></div>')+'</div>';
+      var cmdc='<div class="ep-card"><div class="ep-ch"><span class="t">Install command</span><span class="sp"></span><span class="ep-tb" role="button" data-pfact="cpcmd">'+mi("content_copy")+'Copy</span></div><div class="pf-cmdw">'+(p.st==="disabled"?'<div class="pf-note off">'+mi("info_outline")+'<span>Provisioning is disabled — choose a provisioning strategy to let agents self-register with this command.</span></div>':'')+'<pre class="pf-cmd">'+esc(provCmd(p))+'</pre><div class="pf-cmdn">Run on each machine where an agent should run. The agent registers itself, gets its own routing key and secret, and installs the applications above.</div></div></div>';
+      function secRow(l,v,k){var open=!!rv[k];return '<div class="ep-r"><span class="l">'+l+'</span><span class="v"><span class="ag-mono">'+(open?esc(v):"••••••••••••••••")+'</span></span><span class="ag-ib sm" role="button" data-agrev="'+k+'" title="'+(open?"Hide":"Show")+'">'+mi(open?"visibility_off":"visibility")+'</span><span class="ag-ib sm" role="button" data-pfact="cpk" title="Copy">'+mi("content_copy")+'</span></div>'}
+      var side='<div class="ep-side"><div class="ep-sc"><div class="ep-acts">'+(p.def?'':'<span class="ep-ga" role="button" data-pfact="mkdef" title="Use this profile for new agents with no profile">'+mi("flag")+'<span>Make default</span></span>')+'<span class="ep-ga" role="button" data-pfact="cpid" title="Copy profile ID">'+mi("content_copy")+'<span>Copy ID</span></span><span class="ep-ga icon" role="button" data-pfact="pfmore" title="More actions">'+mi("more_vert")+'</span></div>'+
+        '<div class="ep-fc"><div class="ep-ft">General<span class="sp"></span>'+ib("edit","Edit",'data-pfact="edit"')+'</div>'+
+        '<div class="ep-r"><span class="l">Name</span><span class="v">'+esc(p.n)+'</span></div>'+
+        '<div class="ep-r"><span class="l">Default</span><span class="v">'+(p.def?'<span class="pf-def">Default</span>':'<span class="ag-mut">No</span>')+'</span></div>'+
+        '<div class="ep-r"><span class="l">Provisioning</span><span class="v">'+PST[p.st][0]+'</span></div><div class="pf-sthint">'+PST[p.st][1]+'</div>'+
+        '<div class="ep-r"><span class="l">Description</span><span class="v">'+(p.desc?esc(p.desc):'<span class="ag-mut">—</span>')+'</span></div>'+
+        '<div class="ep-r"><span class="l">Created time</span><span class="v">'+p.ct+'</span></div></div>'+
+        '<div class="ep-fc pf-cred"><div class="ep-ft">Provisioning credentials</div>'+secRow("Provision key",provKey(p.n),"pk_"+p.n)+secRow("Provision secret",provSec(p.n),"ps_"+p.n)+'</div></div></div>';
+      b='<div class="ag-body"><div class="ep-grid"><div class="ep-main">'+apc+agc+cmdc+'</div>'+side+'</div></div>'}
+    else b='<div class="ag-body">'+card("",qbar("Search audit logs","",""),grid("200px minmax(160px,1fr) 150px 140px",["Timestamp","User","Action","Status"],[['<div class="r"><span>'+p.ct+'</span><span>tenant@thingsboard.org</span><span>Added</span><span><span class="eg-sttxt ok"><i aria-hidden="true"></i>Success</span></span></div>']].concat(p.def?[['<div class="r"><span>2026-11-20 16:42:09</span><span>tenant@thingsboard.org</span><span>Updated</span><span><span class="eg-sttxt ok"><i aria-hidden="true"></i>Success</span></span></div>']]:[]),"No audit logs"),p.def?2:1)+'</div>';
+    return head([["Profiles","aprof"]],p.n,"","",null)+pfSub([["ov","Overview"],["audit","Audit logs"]],tab)+b}
+  function vPPD(){var X=S(),p=ppBy(X.ppn);if(!p){X.v="approf";return vPProf()}var tab=X.ptab||"ov",b;
+    if(tab==="ov"){var U=ppUse(p.n),PP=ppProfs(p.n);
+      var cfg='<div class="ep-card"><div class="ep-ch"><span class="t">Docker Compose configuration</span><span class="sp"></span><span class="ep-tb" role="button" data-pfact="edit">'+mi("edit")+'Edit</span></div><div class="ep-cfg'+(X.cfgOpen?' open':'')+'">'+compose({t:p.t,tpl:p.tpl})+(X.cfgOpen?'':'<div class="ep-fade"><span class="ep-tb" role="button" data-agact="cfgmore">'+mi("expand_more")+'Show all</span></div>')+'</div></div>';
+      var args='<div class="ep-card"><div class="ep-ch"><span class="t">Custom arguments</span><span class="ep-n">0</span><span class="sp"></span><span class="ep-tb" role="button" data-pfact="arg">'+mi("add")+'Add argument</span></div><div class="ep-empty pf-sm">'+mi("tune")+'<span>Values asked when an application is created from this profile, e.g. a port or a license key.</span></div></div>';
+      var use='<div class="ep-card"><div class="ep-ch"><span class="t">Applications</span><span class="ep-n">'+U.length+'</span></div>'+(U.length?'<div class="ep-apps pf-use"><div class="ep-app ep-apph"><span>Name</span><span>Agent</span><span>Status</span><span>Template</span><span></span></div>'+U.slice(0,X.pfAll?99:6).map(function(x){var r=x[1].st==="Running";return '<div class="ep-app" data-pfapp="'+esc(x[0].n)+'|'+esc(x[1].n)+'"><span class="nm">'+esc(x[1].n)+'</span><span>'+esc(x[0].n)+'</span><span><span class="eg-sttxt '+(r?'ok':'off')+'"><i aria-hidden="true"></i>'+(r?'Running':'Stopped')+'</span></span><span class="tp">'+esc(x[1].tpl||"—")+'</span><span class="ep-acts2">'+mi("chevron_right")+'</span></div>'}).join("")+'</div>'+(U.length>6?'<div class="eh-more"><span class="ep-tb" role="button" data-pfact="pfall">'+mi(X.pfAll?"expand_less":"expand_more")+(X.pfAll?"Show less":"Show all "+U.length)+'</span></div>':'')
+        :'<div class="ep-empty">'+mi("apps")+'<b>No applications use this profile yet</b><span>Assign it to an agent profile, or add an application on an agent page.</span></div>')+'</div>';
+      var side='<div class="ep-side">'+(p.next?'<div class="ep-upban">'+mi("new_releases")+'<div class="t"><b>New template available</b><span>'+(p.t==="Edge"?"ThingsBoard Edge ":"IoT Gateway ")+esc(p.next)+'</span></div><span class="eg-upbtn" role="button" data-pfact="ppup">'+mi("arrow_upward")+'<span>Upgrade</span></span></div>':'')+
+        '<div class="ep-sc"><div class="ep-acts"><span class="ep-ga" role="button" data-pfact="cpid" title="Copy profile ID">'+mi("content_copy")+'<span>Copy ID</span></span><span class="ep-ga icon" role="button" data-pfact="ppmore" title="More actions">'+mi("more_vert")+'</span></div>'+
+        '<div class="ep-fc"><div class="ep-ft">General<span class="sp"></span>'+ib("edit","Edit",'data-pfact="edit"')+'</div>'+
+        '<div class="ep-r"><span class="l">Name</span><span class="v">'+esc(p.n)+'</span></div>'+
+        '<div class="ep-r"><span class="l">Type</span><span class="v">'+tbadge(p.t)+'</span></div>'+
+        '<div class="ep-r"><span class="l">Template</span><span class="v">'+(p.tpl?esc(p.tpl):'<span class="ag-mut">Custom compose</span>')+'</span></div>'+(p.next?'<div class="ep-hint">'+mi("info")+'Template '+esc(p.next)+' is available. Upgrading changes the profile; applications move when you upgrade them.</div>':'')+
+        '<div class="ep-r"><span class="l">Agent profiles</span><span class="v">'+(PP.length?PP.map(function(q){return '<a class="ep-lk" data-pfopen="'+esc(q.n)+'">'+esc(q.n)+'</a>'}).join(", "):'<span class="ag-mut">Not assigned</span>')+'</span></div>'+
+        '<div class="ep-r"><span class="l">Description</span><span class="v">'+(p.desc?esc(p.desc):'<span class="ag-mut">—</span>')+'</span></div>'+
+        '<div class="ep-r"><span class="l">Created time</span><span class="v">'+p.ct+'</span></div></div></div></div>';
+      b='<div class="ag-body"><div class="ep-grid"><div class="ep-main">'+use+cfg+args+'</div>'+side+'</div></div>'}
+    else b='<div class="ag-body">'+card("",qbar("Search audit logs","",""),grid("200px minmax(160px,1fr) 150px 140px",["Timestamp","User","Action","Status"],['<div class="r"><span>'+p.ct+'</span><span>tenant@thingsboard.org</span><span>Added</span><span><span class="eg-sttxt ok"><i aria-hidden="true"></i>Success</span></span></div>'],"No audit logs"),1)+'</div>';
+    return head([["Profiles","approf"]],p.n,"","",null)+pfSub([["ov","Overview"],["audit","Audit logs"]],tab)+b}
+  /* dialogs */
+  function pfDlg(id,title,w,body,foot){var o=document.getElementById(id);if(o)o.remove();var bd=document.createElement("div");bd.id=id;bd.className="eg-dlg-bd";
+    bd.innerHTML='<div class="eg-dlg pf-dlg" role="dialog" aria-label="'+title+'" style="width:min('+w+'px,calc(100vw - 48px))"><div class="eg-dlg-head"><h2>'+title+'</h2><span class="r"><button type="button" class="eg-dlg-x mdc-icon-button" title="Close">'+mi("close")+'</button></span></div><div class="pf-db">'+body+'</div><div class="eg-dlg-foot pf-df">'+foot+'</div></div>';
+    document.body.appendChild(bd);return bd}
+  function fbtn(cls,label,dis){return '<button type="button" class="'+(cls==="pri"?'mdc-button mat-mdc-button-base mdc-button--unelevated mat-mdc-unelevated-button eg-iprim mat-primary':'mdc-button mat-mdc-button-base mat-mdc-button mat-primary')+' pf-'+label.toLowerCase().replace(/[^a-z]+/g,"")+'"'+(dis?' disabled':'')+'><span class="mdc-button__label">'+label+'</span></button>'}
+  function addPf(){var st={k:"EG",adv:0},pp=appProfs(),eL=pp.filter(function(p){return p.t==="Edge"})[0],gL=pp.filter(function(p){return p.t==="Gateway"})[0];
+    var C=[["E","Edge","router","Latest Edge application profile",[eL]],["G","Gateway","lan","Latest Gateway application profile",[gL]],["EG","Edge + Gateway","account_tree","Both latest application profiles",[eL,gL]]];
+    function body(){if(st.adv)return '<div class="pf-steps"><span class="on"><b>1</b>Profile details</span><i></i><span class="'+(st.adv===2?'on':'')+'"><b>2</b>Application profiles</span></div>'+(st.adv===1?
+        '<label class="pf-f"><span>Profile name*</span><input class="pf-in pf-nm" value="'+esc(st.n||"")+'" placeholder="e.g. factory-sites"></label><label class="pf-f"><span>Provisioning strategy</span><select class="pf-in pf-st">'+["type","profile","none","disabled"].map(function(k){return '<option value="'+k+'"'+((st.st||"type")===k?' selected':'')+'>'+PST[k][0]+'</option>'}).join("")+'</select></label><div class="pf-note">'+mi("info_outline")+'<span>'+PST[st.st||"type"][1]+'</span></div><label class="pf-f"><span>Description</span><input class="pf-in pf-ds" value="'+esc(st.d||"")+'" placeholder="Optional"></label>'
+        :'<div class="pf-lbl">Choose the application profiles new agents get</div><div class="pf-pick">'+pp.map(function(p){var on=(st.sel||[]).indexOf(p.n)>=0;return '<label class="pf-pi'+(on?' on':'')+'"><input type="checkbox" data-pp="'+esc(p.n)+'"'+(on?' checked':'')+'>'+tbadge(p.t)+'<b>'+esc(p.n)+'</b><span>'+(p.tpl?esc(p.tpl):'')+'</span></label>'}).join("")+'</div>');
+      return '<label class="pf-f"><span>Profile name*</span><input class="pf-in pf-nm" value="'+esc(st.n||"")+'" placeholder="e.g. factory-sites"></label><div class="pf-lbl">Setup</div><div class="pf-cards">'+C.map(function(c){return '<div class="pf-card'+(st.k===c[0]?' on':'')+'" role="button" data-pc="'+c[0]+'"><div class="h">'+mi(c[2])+'<b>'+c[1]+'</b>'+(st.k===c[0]?mi("check_circle"):'')+'</div><span>'+c[3]+'</span><div class="tg">'+c[4].filter(Boolean).map(function(p){return '<em>'+ppTag(p)+'</em>'}).join("")+'</div></div>'}).join("")+
+        '<div class="pf-card adv" role="button" data-pc="ADV"><div class="h">'+mi("tune")+'<b>Advanced</b></div><span>Choose the provisioning strategy and pick application profiles</span><div class="lk">Configure'+mi("chevron_right")+'</div></div></div>'+
+        (function(){var c=C.filter(function(x){return x[0]===st.k})[0];return '<div class="pf-note">'+mi("info_outline")+'<span><b>'+c[1]+'.</b> Creates the agent profile with '+c[4].filter(Boolean).map(function(p){return ppTag(p)}).join(" and ")+' assigned and the “One application per type” strategy.</span></div>'})()}
+    function foot(){return (st.adv?fbtn("","Back"):'<span></span>')+'<span class="r">'+fbtn("","Cancel")+(st.adv===1?fbtn("pri","Next",!(st.n||"").trim()):fbtn("pri","Add",!(st.n||"").trim()))+'</span>'}
+    var bd=pfDlg("egPfAdd","Add agent profile",640,body(),foot());
+    function re(){bd.querySelector(".pf-db").innerHTML=body();bd.querySelector(".pf-df").innerHTML=foot();var i=bd.querySelector(".pf-nm");if(i&&!st.n)i.focus()}
+    bd.querySelector(".pf-nm").focus();
+    bd.addEventListener("input",function(ev){var t=ev.target;if(t.classList.contains("pf-nm")){st.n=t.value;var b=bd.querySelector(".pf-add,.pf-next");if(b)b.disabled=!t.value.trim()}if(t.classList.contains("pf-ds"))st.d=t.value});
+    bd.addEventListener("change",function(ev){var t=ev.target;if(t.classList.contains("pf-st")){st.st=t.value;re()}if(t.hasAttribute("data-pp")){st.sel=st.sel||[];var n=t.getAttribute("data-pp");if(t.checked)st.sel.push(n);else st.sel=st.sel.filter(function(x){return x!==n});re()}});
+    bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-dlg-x")||t.closest(".pf-cancel")){bd.remove();return}
+      var c=t.closest("[data-pc]");if(c){var k=c.getAttribute("data-pc");if(k==="ADV"){st.adv=1;st.sel=st.sel||[]}else st.k=k;re();return}
+      if(t.closest(".pf-back")){if(st.adv===2)st.adv=1;else st.adv=0;re();return}
+      if(t.closest(".pf-next")&&!t.closest("[disabled]")){st.adv=2;re();return}
+      if(t.closest(".pf-add")&&!t.closest("[disabled]")){var n=st.n.trim(),P=pfx(),apps=st.adv?(st.sel||[]):C.filter(function(x){return x[0]===st.k})[0][4].filter(Boolean).map(function(p){return p.n});
+        if(pfBy(n)){toast("A profile named “"+n+"” already exists");return}
+        P.pfAdd=(P.pfAdd||[]).filter(function(p){return p.n!==n});P.pfAdd.unshift({n:n,st:st.adv?(st.st||"type"):"type",desc:st.d||"",apps:apps,ct:dt(0,0)});if(P.pfDel)delete P.pfDel[n];save();bd.remove();toast("Agent profile “"+n+"” added");go("apd",{pfn:n,ptab:"ov",rev:{},pfAll:0})}})}
+  function addPp(pre){var st={s:1,t:pre||"Edge",tpl:LATEST[pre||"Edge"]||"",n:"",d:""};
+    var TP={Edge:QS.filter(function(q){return q[0]==="Edge"}).map(function(q){return q[1]}),Gateway:QS.filter(function(q){return q[0]==="Gateway"}).map(function(q){return q[1]})};
+    var TY=[["Generic","inventory_2","Deploy any Docker Compose application"],["Edge","router","Deploy ThingsBoard Edge"],["Gateway","lan","Deploy ThingsBoard IoT Gateway"]];
+    function body(){var h='<div class="pf-steps">'+["Select type","Review & customize","Save profile"].map(function(l,i){return (i?'<i></i>':'')+'<span class="'+(st.s>=i+1?'on':'')+(st.s>i+1?' done':'')+'"><b>'+(st.s>i+1?mi("check"):(i+1))+'</b>'+l+'</span>'}).join("")+'</div>';
+      if(st.s===1)return h+'<div class="pf-lbl">Choose what you want to deploy on the agent</div><div class="pf-cards c3">'+TY.map(function(c){return '<div class="pf-card tc'+(st.t===c[0]?' on':'')+'" role="button" data-pt="'+c[0]+'">'+mi(c[1])+'<b>'+c[0]+'</b><span>'+c[2]+'</span></div>'}).join("")+'</div>'+
+        (st.t!=="Generic"?'<label class="pf-f"><span>Template</span><select class="pf-in pf-tp">'+TP[st.t].map(function(v){return '<option'+(v===st.tpl?' selected':'')+'>'+v+'</option>'}).join("")+'</select></label>':'<div class="pf-note">'+mi("info_outline")+'<span>Generic profiles have no template — you write the Docker Compose file in the next step.</span></div>');
+      if(st.s===2)return h+'<label class="pf-f"><span>Profile name*</span><input class="pf-in pf-nm" value="'+esc(st.n)+'" placeholder="e.g. '+(st.t==="Generic"?"mosquitto":st.t.toLowerCase()+"-"+(st.tpl||"").toLowerCase())+'"></label><label class="pf-f"><span>Description</span><input class="pf-in pf-ds" value="'+esc(st.d)+'" placeholder="Optional"></label>'+
+        (st.t!=="Generic"?'<div class="pf-note">'+mi("info_outline")+'<span>Routing key and secret in the compose file come from the linked '+st.t.toLowerCase()+' and are filled in when an application is created.</span></div>':'')+
+        '<div class="pf-lbl">Docker Compose configuration'+(st.t!=="Generic"?' <em>from template '+esc(st.tpl)+' — you can change it</em>':'')+'</div><textarea class="pf-in pf-yaml" spellcheck="false">'+esc(st.y!=null?st.y:(st.t==="Generic"?"services:\n  app:\n    image: \n    restart: always\n":compose2(st)))+'</textarea>';
+      return h+'<div class="pf-sum">'+[["Profile name",esc(st.n)],["Type",tbadge(st.t)],["Template",st.t==="Generic"?'<span class="ag-mut">Custom compose</span>':esc(st.tpl)],["Description",st.d?esc(st.d):'<span class="ag-mut">—</span>']].map(function(r){return '<div class="ep-r"><span class="l">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")+'</div><div class="pf-note">'+mi("info_outline")+'<span>After saving, assign the profile to an agent profile so new agents get it, or use it when adding an application on an agent.</span></div>'}
+    function compose2(o){var d=document.createElement("div");d.innerHTML=compose({t:o.t,tpl:o.tpl});var tx=d.querySelector(".tx");return tx?tx.textContent:""}
+    function foot(){return (st.s>1?fbtn("","Back"):'<span></span>')+'<span class="r">'+fbtn("","Cancel")+(st.s<3?fbtn("pri","Next",st.s===2&&!st.n.trim()):fbtn("pri","Save"))+'</span>'}
+    var bd=pfDlg("egPpAdd","Add application profile",680,body(),foot());
+    function re(){bd.querySelector(".pf-db").innerHTML=body();bd.querySelector(".pf-df").innerHTML=foot();var i=bd.querySelector(".pf-nm");if(i&&!st.n)i.focus()}
+    bd.addEventListener("input",function(ev){var t=ev.target;if(t.classList.contains("pf-nm")){st.n=t.value;var b=bd.querySelector(".pf-next");if(b)b.disabled=!t.value.trim()}if(t.classList.contains("pf-ds"))st.d=t.value;if(t.classList.contains("pf-yaml"))st.y=t.value});
+    bd.addEventListener("change",function(ev){if(ev.target.classList.contains("pf-tp")){st.tpl=ev.target.value;st.y=null}});
+    bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-dlg-x")||t.closest(".pf-cancel")){bd.remove();return}
+      var c=t.closest("[data-pt]");if(c){st.t=c.getAttribute("data-pt");st.tpl=LATEST[st.t]||"";st.y=null;re();return}
+      if(t.closest(".pf-back")){st.s--;re();return}
+      if(t.closest(".pf-next")&&!t.closest("[disabled]")){st.s++;re();return}
+      if(t.closest(".pf-save")){var n=st.n.trim(),P=pfx();if(ppBy(n)){toast("A profile named “"+n+"” already exists");st.s=2;re();return}
+        P.ppAdd=(P.ppAdd||[]).filter(function(p){return p.n!==n});P.ppAdd.unshift({n:n,t:st.t,tpl:st.t==="Generic"?"":st.tpl,desc:st.d,ct:dt(0,0)});if(P.ppDel)delete P.ppDel[n];save();bd.remove();toast("Application profile “"+n+"” added");go("ppd",{ppn:n,ptab:"ov",cfgOpen:0,pfAll:0})}})}
+  function assignPp(p){var sel=p.apps.slice(),pp=appProfs();
+    var bd=pfDlg("egPfAsg","Assign application profiles",560,'<div class="pf-lbl">New agents with <b>'+esc(p.n)+'</b> get the selected profiles installed</div><div class="pf-pick">'+pp.map(function(q){var on=sel.indexOf(q.n)>=0;return '<label class="pf-pi'+(on?' on':'')+'"><input type="checkbox" data-pp="'+esc(q.n)+'"'+(on?' checked':'')+'>'+tbadge(q.t)+'<b>'+esc(q.n)+'</b><span>'+(q.tpl?esc(q.tpl):'')+'</span></label>'}).join("")+'</div>','<span></span><span class="r">'+fbtn("","Cancel")+fbtn("pri","Save")+'</span>');
+    bd.addEventListener("change",function(ev){var t=ev.target;if(!t.hasAttribute("data-pp"))return;var n=t.getAttribute("data-pp");if(t.checked)sel.push(n);else sel=sel.filter(function(x){return x!==n});t.closest(".pf-pi").classList.toggle("on",t.checked)});
+    bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-dlg-x")||t.closest(".pf-cancel")){bd.remove();return}
+      if(t.closest(".pf-save")){var P=pfx();P.pfApps=P.pfApps||{};P.pfApps[p.n]=sel;save();bd.remove();render();toast("Application profiles updated")}})}
+  function pfClick(t,X,ev){
+    var nv=t.closest("[data-pfnav]");if(nv){go(nv.getAttribute("data-pfnav"),{q:"",dw:""});return true}
+    var pt=t.closest("[data-pftab]");if(pt){X.ptab=pt.getAttribute("data-pftab");save();render();return true}
+    var qf=t.closest("[data-qsf]");if(qf){X.qsf=qf.getAttribute("data-qsf");save();render();return true}
+    var qc=t.closest("[data-qsc]");if(qc){var a=qc.getAttribute("data-qsc").split("|"),n=a[0].toLowerCase()+"-"+a[1].toLowerCase().replace(/\./g,""),P=pfx();P.ppAdd=(P.ppAdd||[]).filter(function(p){return p.n!==n});P.ppAdd.unshift({n:n,t:a[0],tpl:a[1],desc:"Predefined "+a[0]+" "+a[1],ct:dt(0,0)});save();render();toast("Application profile “"+n+"” created");return true}
+    var r1=t.closest("[data-pfrow]");if(r1){ev.stopPropagation();var n1=r1.closest("[data-pfopen]").getAttribute("data-pfopen"),k1=r1.getAttribute("data-pfrow");
+      if(k1==="def")cfm({title:"Make “"+n1+"” the default agent profile?",text:"New agents created without a profile will use it.",ok:"Make default",onOk:function(){pfx().def=n1;save();render();toast("“"+n1+"” is now the default profile")}});else go("apd",{pfn:n1,ptab:"ov",rev:{},pfAll:0});return true}
+    var r2=t.closest("[data-pprow]");if(r2){ev.stopPropagation();var n2=r2.closest("[data-ppopen]").getAttribute("data-ppopen"),k2=r2.getAttribute("data-pprow"),p2=ppBy(n2);
+      if(k2==="up")upPp(p2);else go("ppd",{ppn:n2,ptab:"ov",cfgOpen:0,pfAll:0});return true}
+    var un=t.closest("[data-pfun]");if(un){ev.stopPropagation();var P3=pfx(),p3=pfBy(X.pfn),u=un.getAttribute("data-pfun");P3.pfApps=P3.pfApps||{};P3.pfApps[p3.n]=p3.apps.filter(function(x){return x!==u});save();render();toast("“"+u+"” unassigned from “"+p3.n+"”");return true}
+    var po=t.closest("[data-pfopen]");if(po){go("apd",{pfn:po.getAttribute("data-pfopen"),ptab:"ov",rev:{},pfAll:0});return true}
+    var pq=t.closest("[data-ppopen]");if(pq){go("ppd",{ppn:pq.getAttribute("data-ppopen"),ptab:"ov",cfgOpen:0,pfAll:0});return true}
+    var pa=t.closest("[data-pfag]");if(pa){go("agent",{ag:pa.getAttribute("data-pfag"),tab:"ov",dw:"",rev:{}});return true}
+    var pp2=t.closest("[data-pfapp]");if(pp2){var a2=pp2.getAttribute("data-pfapp").split("|");go("app",{ag:a2[0],app:a2[1],atab:"ov",cfgOpen:0});return true}
+    var ac=t.closest("[data-pfact]");if(!ac)return false;var k=ac.getAttribute("data-pfact"),p=X.v==="apd"?pfBy(X.pfn):X.v==="ppd"?ppBy(X.ppn):null;
+    if(k==="addpf")addPf();else if(k==="addpp")addPp();
+    else if(k==="qshide"){X.qsHide=1;save();render()}else if(k==="qsshow"){X.qsHide=0;save();render()}
+    else if(k==="assign")assignPp(p);
+    else if(k==="pfall"){X.pfAll=X.pfAll?0:1;save();render()}
+    else if(k==="cpcmd"){try{navigator.clipboard.writeText(provCmd(p)).catch(function(){})}catch(e){}toast("Install command copied")}
+    else if(k==="cpk")toast("Copied");else if(k==="cpid")toast("Profile ID copied");
+    else if(k==="mkdef")cfm({title:"Make “"+p.n+"” the default agent profile?",text:"New agents created without a profile will use it.",ok:"Make default",onOk:function(){pfx().def=p.n;save();render();toast("“"+p.n+"” is now the default profile")}});
+    else if(k==="edit"||k==="arg")toast("Editing — not wired in this prototype");
+    else if(k==="ppup")upPp(p);
+    else if(k==="pfmore"||k==="ppmore")menu(ac,[["del","delete",X.v==="apd"?"Delete agent profile":"Delete application profile","danger",X.v==="apd"&&p.def]],function(){
+      if(X.v==="apd"){var na=pfAgents(p.n).length;cfm({title:"Delete agent profile “"+p.n+"”?",text:na?na+" agent"+(na===1?" uses":"s use")+" this profile. They move to the default profile.":"No agents use this profile.",ok:"Delete",onOk:function(){var P=pfx();P.pfDel=P.pfDel||{};P.pfDel[p.n]=1;save();go("aprof",{q:""});toast("Agent profile “"+p.n+"” deleted")}})}
+      else{var nu=ppUse(p.n).length;cfm({title:"Delete application profile “"+p.n+"”?",text:(nu?nu+" application"+(nu===1?" was":"s were")+" created from it — they keep running. ":"")+"Agent profiles that assign it lose it.",ok:"Delete",onOk:function(){var P=pfx();P.ppDel=P.ppDel||{};P.ppDel[p.n]=1;save();go("approf",{q:""});toast("Application profile “"+p.n+"” deleted")}})}});
+    return true}
+  function upPp(p){cfm({title:"Upgrade “"+p.n+"” to "+p.next+"?",text:"The profile's template changes to "+p.next+". Applications created from it keep their version until you upgrade them on the agent.",ok:"Upgrade",onOk:function(){var P=pfx();P.ppTpl=P.ppTpl||{};P.ppTpl[p.n]=p.next;save();render();toast("“"+p.n+"” upgraded to "+p.next)}})}
   /* ---------- fx246: Edge management → Overview ---------- */
   function vHome(){var X=S(),E=[];try{E=window.egEdgesAll()}catch(e){}var LT="4.4.0";
     function nf(n){return n>=10000?(Math.round(n/100)/10)+"k":String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
@@ -14765,7 +15036,7 @@ html body .eg-genacts .eg-ga.icon.icon.icon.icon:hover{background:rgba(0,0,0,.04
   function render(){var X=S(),r=box();if(!X.open){document.documentElement.classList.remove("eg-agon");nav(false);return}
     var foc=document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains("ag-qin"),pos=foc?document.activeElement.selectionStart:0;
     var sc=r.querySelector(".ag-db"),sct=sc?sc.scrollTop:0;
-    if(X.v==="list")X.charts=0;r.innerHTML=(X.v==="home"?vHome():X.v==="app"?vApp():X.v==="agent"?vAgent():vList())+(X.charts?chartsPanel():"");document.documentElement.classList.add("eg-agon");place();rightBtns(r);nav(true);
+    if(X.v==="list")X.charts=0;r.innerHTML=(X.v==="aprof"?vAProf():X.v==="approf"?vPProf():X.v==="apd"?vAPD():X.v==="ppd"?vPPD():X.v==="home"?vHome():X.v==="app"?vApp():X.v==="agent"?vAgent():vList())+(X.charts?chartsPanel():"");document.documentElement.classList.add("eg-agon");place();rightBtns(r);nav(true);
     var sc2=r.querySelector(".ag-db");if(sc2&&X.__keep)sc2.scrollTop=sct;X.__keep=0;
     /* fx238: table cards in the style of the edge tabs — search field on the left, tools on the right, no title */
     [].forEach.call(r.querySelectorAll(".ag-card>.ag-ch"),function(ch){var tt=ch.querySelector(":scope>.t");if(!tt||ch.querySelector(".ag-q"))return;var nm=tt.textContent.trim();if(!nm)return;
@@ -14775,8 +15046,9 @@ html body .eg-genacts .eg-ga.icon.icon.icon.icon:hover{background:rgba(0,0,0,.04
       ch.classList.add("eg-like")});
     if(foc){var i=r.querySelector(".ag-qin");if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}}
   function nav(on){var a=document.querySelector('tb-menu-link>a[data-menu="agents"]'),e=document.querySelector('tb-menu-link>a[data-menu="edges"]'),o=document.querySelector('tb-menu-link>a[data-menu="edge_overview"]');if(!a||!e)return;
-    var cur=S().v==="home"&&o?o:a,oth=cur===a?o:a;
-    if(on){cur.classList.add("tb-active");if(oth)oth.classList.remove("tb-active");e.classList.remove("tb-active")}else if(a.classList.contains("tb-active")||(o&&o.classList.contains("tb-active"))){a.classList.remove("tb-active");if(o)o.classList.remove("tb-active");e.classList.add("tb-active")}}
+    var pf=document.querySelector('tb-menu-link>a[data-menu="edge_profiles"]'),vv=S().v,cur=vv==="home"&&o?o:/^(aprof|approf|apd|ppd)$/.test(vv)&&pf?pf:a;
+    [a,o,pf].forEach(function(x){if(x&&x!==cur)x.classList.remove("tb-active")});
+    if(on){cur.classList.add("tb-active");e.classList.remove("tb-active")}else if([a,o,pf].some(function(x){return x&&x.classList.contains("tb-active")})){[a,o,pf].forEach(function(x){if(x)x.classList.remove("tb-active")});e.classList.add("tb-active")}}
   function go(v,o){var X=S();X.open=1;X.v=v;X.charts=0;if(o)for(var k in o)X[k]=o[k];save();render()}
   window.egOpenAgents=function(v,ag,app){var o={dw:""};if(ag)o.ag=ag;if(app)o.app=app;if(v==="agent")o.tab="ov";if(v==="app"){o.atab="ov";o.cfgOpen=0}go(v||"list",o)};
   window.egCloseAgents=function(){var X=S();X.open=0;save();render()};
@@ -14810,6 +15082,7 @@ html body .eg-genacts .eg-ga.icon.icon.icon.icon:hover{background:rgba(0,0,0,.04
   /* ---------- events ---------- */
   window.addEventListener("click",function(ev){var t=ev.target;if(!t.closest)return;
     var nv=t.closest('tb-menu-link>a[data-menu="agents"]');if(nv){ev.preventDefault();ev.stopImmediatePropagation();go("list",{q:"",qon:0,dw:""});return}
+    var npf=t.closest('tb-menu-link>a[data-menu="edge_profiles"]');if(npf){ev.preventDefault();ev.stopImmediatePropagation();go("aprof",{q:"",dw:""});return}
     var nh=t.closest('tb-menu-link>a[data-menu="edge_overview"]');if(nh){ev.preventDefault();ev.stopImmediatePropagation();go("home",{dw:""});return}
     var ne=t.closest('tb-menu-link>a[data-menu]');if(ne&&S().open){S().open=0;save();render()}
     var ml=t.closest('a.tb-entity-link[title^="Agent page: "],a.tb-entity-link[title^="Application page: "]');
@@ -14818,13 +15091,14 @@ html body .eg-genacts .eg-ga.icon.icon.icon.icon:hover{background:rgba(0,0,0,.04
     var R=t.closest("#egAg");if(!R){if(!t.closest("#egAgMenu"))closeM();return}
     if(t.closest(".ag-right"))return;
     var X=S(),A=X.v==="list"?(X.dw?agBy(X.dw):null):(X.ag?agBy(X.ag):null);
-    var n2=t.closest("[data-agnav]");if(n2){var w=n2.getAttribute("data-agnav");if(w==="edges"){X.open=0;save();render();var g=document.querySelector('tb-menu-link>a[data-menu="edges"]');if(g)g.click();return}go(w==="list"?"list":w==="agent"?"agent":"app",w==="list"?{dw:""}:null);return}
+    var n2=t.closest("[data-agnav]");if(n2){var w=n2.getAttribute("data-agnav");if(w==="edges"){X.open=0;save();render();var g=document.querySelector('tb-menu-link>a[data-menu="edges"]');if(g)g.click();return}if(w==="aprof"||w==="approf"){go(w,{q:""});return}go(w==="list"?"list":w==="agent"?"agent":"app",w==="list"?{dw:""}:null);return}
     var tg2=t.closest("[data-agtabgo2]");if(tg2){X.atab=tg2.getAttribute("data-agtabgo2");save();render();return}
     var tw2=t.closest("[data-agtw]");if(tw2){X.atw=tw2.getAttribute("data-agtw");save();render();return}
     var rv2=t.closest("[data-agrev]");if(rv2){X.rev=X.rev||{};var kk=rv2.getAttribute("data-agrev");X.rev[kk]=!X.rev[kk];save();render();return}
     var tb=t.closest("[data-agtab]");if(tb){var k=tb.getAttribute("data-agtab");if(k==="groups"){toast("Agent groups — not wired in this prototype");return}if(k==="all")return;if(X.v==="app"){go("agent",{tab:k});return}X.tab=k;save();render();return}
     var dt2=t.closest("[data-agdt]");if(dt2){var k1=dt2.getAttribute("data-agdt");if(X.v==="app")X.atab=k1;else X.dtab=k1;save();render();return}
-    if(t.closest("[data-agprof]")){toast("Profile page — not wired in this prototype");return}
+    var apf=t.closest("[data-agprof]");if(apf){var ap0=X.v==="app"&&A?A.apps.filter(function(x){return x.n===X.app})[0]:null;if(ap0&&ap0.prof&&ppBy(ap0.prof)){go("ppd",{ppn:ap0.prof,ptab:"ov",cfgOpen:0,pfAll:0});return}var pn=apf.textContent.trim();if(pfBy(pn)){go("apd",{pfn:pn,ptab:"ov",rev:{},pfAll:0});return}toast("Profile page — not wired in this prototype");return}
+    if(/^(aprof|approf|apd|ppd)$/.test(X.v)&&pfClick(t,X,ev))return;
     var rw=t.closest("[data-agrow]");if(rw){ev.stopPropagation();var nm=rw.closest("[data-agopen]").getAttribute("data-agopen"),k2=rw.getAttribute("data-agrow"),a2=agBy(nm);
       if(k2==="edit")go("agent",{ag:nm,tab:"ov",dw:"",rev:{}});
       else if(k2==="up"){if(a2.upg)cfm({title:"Upgrade “"+nm+"” to "+a2.upg+"?",text:"The agent pulls the new image and restarts itself. Applications keep running during the upgrade.",ok:"Upgrade",onOk:function(){toast("Upgrading "+nm+" to "+a2.upg+"…")}})}
