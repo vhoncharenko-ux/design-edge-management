@@ -14647,7 +14647,8 @@ html.eg-lkchip #egAg :is(.ag-lk2,.ep-lk,.ag-lk):hover,html.eg-lkchip .eg-mgd .eg
 html.eg-lkchip #egAg :is(.ag-lk2,.ep-lk,.ag-lk):hover>.mat-icon,html.eg-lkchip .eg-mgd .eg-mgi:hover>i{color:#00695c!important}
 html.eg-lkchip .eg-mgd .eg-mgi a.tb-entity-link{color:inherit!important;text-decoration:none!important;border:0!important}
 html.eg-lkchip .eg-mgd{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
-html.eg-lkchip .eg-mgd .eg-msl{display:none}
+html.eg-lkchip .eg-mgd .eg-msl{display:inline;color:rgba(0,0,0,.38);font:400 14px/20px Roboto,sans-serif}
+html.eg-lkchip .eg-mgd{column-gap:4px}
 html.eg-lkchip #egAg .ep-r .v{gap:6px}
 
 html.eg-lkchip #egAg .pf-sep{display:none}
@@ -14657,6 +14658,16 @@ html.eg-lkchip body :is(#egDrawer,.eg-pagecard,.eg-screen,.shell) .eg-mgd .eg-mg
 #egAg .ep-card.pf-qs{border-color:rgba(0,105,92,.32)!important;background:#f7fbfa}
 #egAg .pf-qs .ep-ch{border-bottom-color:rgba(0,105,92,.16)}
 #egAg .pf-qs .pf-qc{background:#fff;border-color:rgba(0,105,92,.16)}
+
+/* fx272: Managed by — agent chip / application chip; the slash travels with the application chip when it wraps */
+html.eg-lkchip body .eg-frow-v>.eg-mgd.eg-mgd:has(.eg-mgi){display:inline-flex;flex-direction:row;flex-wrap:wrap;align-items:center;row-gap:6px;column-gap:0;min-width:0}
+html.eg-lkchip .eg-mgd .eg-msl.eg-msl{display:none}
+html.eg-lkchip .eg-mgd .eg-msl+.eg-mgi{position:relative;margin-left:18px}
+html.eg-lkchip .eg-mgd .eg-msl+.eg-mgi::before{content:"/";position:absolute;left:-12px;top:50%;transform:translateY(-50%);color:rgba(0,0,0,.38);font:400 14px/20px Roboto,sans-serif;pointer-events:none}
+
+/* fx272: entity chips are outlined pill buttons */
+html.eg-lkchip body #egAg :is(.ag-lk2,.ep-lk,.ag-lk),html.eg-lkchip body .eg-mgd .eg-mgi{background:transparent!important;border:1px solid rgba(0,0,0,.16)!important;border-radius:99px!important;height:28px}
+html.eg-lkchip body #egAg :is(.ag-lk2,.ep-lk,.ag-lk):hover,html.eg-lkchip body .eg-mgd .eg-mgi:hover{background:rgba(0,105,92,.06)!important;border-color:#00695c!important}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
