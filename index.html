@@ -14941,6 +14941,34 @@ html body :is(#egDrawer,.eg-pagecard,.shell) .tb-form-panel.eg-chframe.eg-msfram
 
 /* fx316: Edges list — "No delay" instead of a dash when nothing waits in the queues (inactive edges keep the dash: no data) */
 #egTable .eg-lagnone{color:rgba(0,0,0,.6);white-space:nowrap}
+
+/* fx317: agent side column cards take the same tinted outline as the other cards (Mint background) */
+html.eg-bg-mint body #egAg .ep-sc:is(*,.x.y.z.w){border-color:#dce3e1!important}
+/* fx317: Overview logs card — search, level filter, Live and the actions in ONE toolbar row (two rows of chrome instead of three); the log-viewer icon is dropped, the "Open log viewer" link in the tab row stays */
+html body .eg-gridlogs .eg-logcon:not(.eg-lcfull){display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;container-type:inline-size;container-name:eglc}
+html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcfhead{display:none!important}
+html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lctools{grid-column:1;grid-row:1;min-height:64px;box-sizing:border-box;padding:12px 8px 12px 16px!important;gap:12px}
+html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lctools>.eg-lchl{flex:0 1 320px!important;min-width:140px}
+html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcbar{grid-column:2;grid-row:1;min-height:64px;box-sizing:border-box;padding:12px 8px 12px 4px!important;gap:4px;align-items:center}
+html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcbar>.sp{display:none!important}
+html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcbar>.eg-lclive{margin-right:4px}
+html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcbar>.eg-lcbtn[title="Open log viewer"]{display:none!important}
+html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcbody,html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcfoot{grid-column:1/-1}
+html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcbody{grid-row:2}
+@container eglc (max-width:640px){
+  html body .eg-gridlogs .eg-logcon:not(.eg-lcfull){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto}
+  html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcbar{grid-column:1;grid-row:2;padding:8px 8px 8px 16px!important;min-height:56px}
+  html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcbar>.sp{display:block!important;flex:1}
+  html body .eg-gridlogs .eg-logcon:not(.eg-lcfull)>.eg-lcbody{grid-row:3}
+}
+/* fx317: Resources tiles — load like the Edges charts: a small accent spinner, then the series sweeps in from the left */
+#egAg .ep-tplot .ep-tspin{display:none}
+#egAg .ep-tplot.ld .ep-tspin{display:block;position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid transparent;border-top-color:var(--tb-accent-500,#ff5722);border-right-color:var(--tb-accent-500,#ff5722);animation:egspin .9s linear infinite;box-sizing:border-box}
+#egAg .ep-tplot.ld svg :is(polygon,polyline){visibility:hidden}
+
+/* fx318: Edges list on narrower tables — the traffic number stays next to the sparkline, shortened to thousands (63K, 6.7K, 1.2M) */
+#egTable .eg-traffic .eg-abbr{display:none;font:400 13px/20px Roboto,sans-serif;color:rgba(0,0,0,.87);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:8px}
+@container egt (max-width:1049px){#egTable#egTable :is(.mat-column-up,.mat-column-down) .eg-traffic:not(:has(.eg-zero[title="Edge is inactive"])) .eg-abbr{display:inline-block}}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15546,5 +15574,22 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
   function sync(){var x=v(),h=document.documentElement;L.forEach(function(k){h.classList.toggle("eg-bg-"+k,k===x&&k!=="grey")});[].forEach.call(document.querySelectorAll("#pdVis [data-bgv]"),function(b){var on=b.getAttribute("data-bgv")===x;if(b.classList.contains("on")!==on)b.classList.toggle("on",on)})}
   document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#pdVis [data-bgv]");if(b){ev.preventDefault();ev.stopPropagation();try{egS().bgv=b.getAttribute("data-bgv");egSave()}catch(e){}sync()}},true);
   sync();setTimeout(sync,300);setTimeout(sync,1500)})();
+</script>
+<script id="pd-fx317-js">
+/* fx317: Resources sparklines — spinner ~450ms, then polygon + line sweep in (700ms, same easing as the Edges charts) */
+(function(){var D=700,E="cubic-bezier(.4,0,.2,1)";
+  function run(pl){pl.__egIn=1;if(!pl.querySelector(".ep-tspin"))pl.insertAdjacentHTML("beforeend",'<i class="ep-tspin" aria-hidden="true"></i>');pl.classList.add("ld");
+    setTimeout(function(){pl.classList.remove("ld");[].forEach.call(pl.querySelectorAll("svg polygon,svg polyline"),function(el){try{el.animate([{clipPath:"inset(-20px 100% -20px 0)"},{clipPath:"inset(-20px 0 -20px 0)"}],{duration:D,easing:E,fill:"backwards"})}catch(e){}})},450)}
+  function all(){[].forEach.call(document.querySelectorAll("#egAg .ep-tplot"),function(pl){if(!pl.__egIn)run(pl)})}
+  var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(all,0)}).observe(document.body,{childList:true,subtree:true});
+  setTimeout(all,300)})();
+</script>
+<script id="pd-fx318-js">
+(function(){function ab(v){if(v<1000)return String(v);if(v<10000)return (Math.round(v/100)/10).toString().replace(/\.0$/,"")+"K";if(v<1e6)return Math.round(v/1000)+"K";return (Math.round(v/1e5)/10).toString().replace(/\.0$/,"")+"M"}
+  function deco(){[].forEach.call(document.querySelectorAll("#egTable :is(.mat-column-up,.mat-column-down) .eg-traffic"),function(t){var n=t.querySelector(".n");if(!n)return;var src=n.querySelector(".eg-rowsub")||n,m=(src.textContent||"").match(/\d[\d,]*/),raw=m?m[0].replace(/,/g,""):"";var a=t.querySelector(".eg-abbr");
+    if(!raw){if(a)a.remove();return}var txt=ab(+raw);if(a&&a.getAttribute("data-r")===raw)return;if(!a){a=document.createElement("span");a.className="eg-abbr";var sp=t.querySelector(".eg-spark");if(sp&&sp.nextSibling)t.insertBefore(a,sp.nextSibling);else t.appendChild(a)}
+    a.setAttribute("data-r",raw);a.title=(+raw).toLocaleString("en-US");a.textContent=txt})}
+  var r=0;new MutationObserver(function(ms){if(ms.every(function(m){return m.target.classList&&m.target.classList.contains("eg-abbr")}))return;if(!r)r=requestAnimationFrame(function(){r=0;deco()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  setTimeout(deco,300)})();
 </script>
 </body></html>
