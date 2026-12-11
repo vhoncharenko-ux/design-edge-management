@@ -14724,13 +14724,27 @@ html body .eg-frow-v>.eg-mgd.eg-mgd:has(.eg-mgi){align-items:flex-start!importan
 #egAg .ep-res .ep-m .v.v{margin:4px 0 16px!important}
 #egAg .ep-res .ep-m .ep-tspw{margin-left:-8px;margin-right:-8px}
 
-/* fx288: tile — label and number on one row (number on the right), chart below */
-#egAg .ep-res .ep-m.ep-m{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:8px}
-#egAg .ep-res .ep-m>.k{grid-column:1;grid-row:1;align-self:center}
-#egAg .ep-res .ep-m>.v.v{grid-column:2;grid-row:1;margin:0!important;font-size:24px;line-height:32px;height:32px;text-align:right}
-#egAg .ep-res .ep-m>.ep-tspw,#egAg .ep-res .ep-m>.ep-tsp.z{grid-column:1/-1;grid-row:2;margin-top:12px}
-#egAg .ep-res .ep-m .v .of{display:none}
-#egAg .ep-res .ep-m>.k{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+/* fx289: tab bars — same 48px height, 6px on top, tabs 42px */
+#egAg .ag-tabs.ag-tabs{height:48px;padding-top:6px;box-sizing:border-box}
+#egAg .ag-tabs .ag-tab.ag-tab{height:42px}
+html body nav.mat-mdc-tab-nav-bar.mat-mdc-tab-nav-bar{height:48px!important;padding-top:6px!important;box-sizing:border-box!important}
+html body nav.mat-mdc-tab-nav-bar .mat-mdc-tab-link.mat-mdc-tab-link{height:42px!important;min-height:42px!important}
+
+html body :is(.eg-screen,#egDrawer,.eg-pagecard,.shell) nav.tb-page-tabs.tb-page-tabs.mat-mdc-tab-nav-bar{height:48px!important;padding-top:6px!important;box-sizing:border-box!important}
+/* fx289: Resources responsive — 2 × 2 when the card is narrow, one column when very narrow */
+#egAg .ep-card:has(>.ep-res){container-type:inline-size;container-name:res}
+@container res (max-width:680px){
+  #egAg .ep-res.ep-res{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #egAg .ep-res>.ep-m{border-right:1px solid rgba(0,0,0,.06)!important;border-bottom:1px solid rgba(0,0,0,.06)}
+  #egAg .ep-res>.ep-m:nth-child(2n){border-right:0!important}
+  #egAg .ep-res:not(.ep-res3)>.ep-m:nth-child(n+3),#egAg .ep-res.ep-res3>.ep-m:nth-child(3){border-bottom:0}
+  #egAg .ep-res.ep-res3>.ep-m:nth-child(3){grid-column:1/-1;border-right:0!important}
+}
+@container res (max-width:360px){
+  #egAg .ep-res.ep-res{grid-template-columns:minmax(0,1fr)}
+  #egAg .ep-res>.ep-m{border-right:0!important;border-bottom:1px solid rgba(0,0,0,.06)!important}
+  #egAg .ep-res>.ep-m:last-child{border-bottom:0!important}
+}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
