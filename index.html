@@ -14860,6 +14860,36 @@ html body .eg-govw .tb-form-panel.tb-form-panel{border-left-color:rgba(0,0,0,.12
 html.eg-bg-warm{--eg-bg:#f8f7f4}
 html.eg-bg-mint{--eg-bg:#f3f7f6}
 html.eg-bg-white{--eg-bg:#ffffff}
+
+/* fx308: Event progress steps — icon centred with the text, status at the end in plain 14px secondary text, no row tint (as in the Events table) */
+#egEvProg .ev-st{grid-template-columns:20px 1fr auto!important;gap:16px!important;min-height:48px!important;align-items:center!important}
+#egEvProg .ev-st .ic{display:flex;align-items:center;justify-content:center;height:20px}
+#egEvProg .ev-st .ic .mat-icon{display:block;line-height:20px}
+#egEvProg .ev-st .t{line-height:20px}
+#egEvProg .ev-st .s{font:400 14px/20px Roboto,sans-serif!important;color:rgba(0,0,0,.54)!important}
+#egEvProg .ev-st.cur{background:transparent!important}
+#egEvProg .ev-st.cur .t{font-weight:500}
+#egEvProg .ev-st.cur .s{color:rgba(0,0,0,.87)!important}
+#egEvProg .ep-r .v .eg-sttxt{margin:-4px 0}
+
+/* fx308: Events tables — side padding as in the other tables (first column 20px from the card edge) */
+#egAg .ag-evt .ag-t .h>span:first-child,#egAg .ag-evt .ag-t .r>span:first-child{padding-left:20px!important}
+#egAg .ag-evt .ag-t .h>span:last-child,#egAg .ag-evt .ag-t .r>span:last-child{padding-right:16px!important}
+
+/* fx308: edge page — every left card gets the full .12 outline (the earlier rule lost on specificity); dividers inside stay light */
+html body .eg-sidemain.eg-sidemain :is(.eg-twrow,.eg-lnbar).eg-x0,html body .eg-sidemain.eg-sidemain .eg-twrow.eg-twrow.eg-twrow,html body .eg-sidemain.eg-sidemain .eg-lnbar.eg-lnbar.eg-lnbar{border-top-color:rgba(0,0,0,.12)!important;border-left-color:rgba(0,0,0,.12)!important;border-right-color:rgba(0,0,0,.12)!important}
+html body .eg-sidemain.eg-sidemain .tb-form-panel.tb-form-panel.tb-form-panel{border-left-color:rgba(0,0,0,.12)!important;border-right-color:rgba(0,0,0,.12)!important;border-bottom-color:rgba(0,0,0,.12)!important}
+/* fx308: empty-state buttons (Install with Agent / Link to an existing agent app) styled like the action row */
+html body .eg-empty .acts .mdc-button.mdc-button{height:32px!important;border-radius:8px!important;padding:0 12px!important;font:500 14px/20px Roboto,sans-serif!important;letter-spacing:.1px!important}
+html body .eg-empty .acts .mdc-button .mat-mdc-button-persistent-ripple{border-radius:8px!important}
+html body .eg-empty .acts .mdc-button--unelevated.mdc-button--unelevated{background:#00695c!important;border:1px solid #00695c!important}
+html body .eg-empty .acts .mdc-button--unelevated .mdc-button__label{color:#fff!important}
+html body .eg-empty .acts .mdc-button--outlined.mdc-button--outlined{background:#fff!important;border:1px solid rgba(0,0,0,.16)!important}
+html body .eg-empty .acts .mdc-button--outlined .mdc-button__label{color:rgba(0,0,0,.87)!important}
+
+/* fx308b: stronger selector — the left-column card frames on the edge page */
+html body :is(#egDrawer,.shell) .eg-sidemain .tb-form-panel.tb-form-panel:is(*,.x.y.z.w){border-left-color:rgba(0,0,0,.12)!important;border-right-color:rgba(0,0,0,.12)!important;border-bottom-color:rgba(0,0,0,.12)!important}
+html body :is(#egDrawer,.shell) .eg-sidemain :is(.eg-twrow,.eg-lnbar):is(*,.x.y.z.w){border-top-color:rgba(0,0,0,.12)!important;border-left-color:rgba(0,0,0,.12)!important;border-right-color:rgba(0,0,0,.12)!important}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14932,7 +14962,7 @@ html.eg-bg-white{--eg-bg:#ffffff}
       if(CX[ek]&&fly){e={a:e.a,app:e.app,ss:e.ss,ps:"Cancelled",ct:e.ct,ut:e.ut};fly=false}
       var er=e.ps==="Error"||e.ps==="Start failed",pl=PILL[e.ps];
       return '<div class="r'+(fly?' evi" data-evp="'+esc(ek)+'" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'" data-evs="'+esc(e.ps||"")+'" title="Show event progress':er?' eve':'')+'">'+(withApp?'<span><span class="ag-lk" data-agevapp="'+esc(e.app)+'">'+mi("layers")+esc(e.app)+'</span></span>':'')+'<span>'+e.a+'</span><span'+(e.ss==="Delivery failed"?' class="ev-df"':'')+'>'+({"Not started":"Not delivered","Started":"Delivered","Delivery failed":"Failed"}[e.ss]||e.ss)+'</span><span>'+(pl?'<span class="eg-sttxt '+pl[0]+(pl[1]?' '+pl[1]:'')+'"><i aria-hidden="true"></i>'+e.ps+'</span>':'<span class="ag-mut">—</span>')+'</span><span>'+e.ct+'</span><span>'+e.ut+'</span><span class="acts">'+(fly?ib("cancel","Cancel event",'data-agev="cancel" data-evk="'+esc(ek)+'"'):(er?ib("info_outline","Show error",'data-agev="err" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'" data-evs="'+esc(e.ps)+'"'):''))+'</span></div>'})}
-  function evGrid(L,withApp){return grid((withApp?"minmax(150px,1.2fr) ":"")+"minmax(100px,.8fr) minmax(110px,.9fr) minmax(130px,1fr) 170px 170px 64px",(withApp?["Application"]:[]).concat(["Action","Delivery","Status",["Created "+SRT],"Updated",""]),evRows(L,withApp),"No events found")}
+  function evGrid(L,withApp){return grid((withApp?"minmax(150px,1.2fr) ":"")+"minmax(100px,.8fr) minmax(110px,.9fr) minmax(130px,1fr) 170px 170px 64px",(withApp?["Application"]:[]).concat(["Action","Delivery","Status",["Created "+SRT],"Updated",""]),evRows(L,withApp),"No events found").replace('class="ag-tw"','class="ag-tw ag-evt"')}
   function evData(A,ap){var L=events(A,ap).map(function(e){return {a:e.a,app:e.app,ss:"Started",ps:e.ps==="Success"?"Finished":"Error",ct:e.ct,ut:e.ut}});
     if(A.fresh){L=(ap?[ap]:A.apps).slice(0,1).map(function(x){return {a:"Install",app:x.n,ss:"Not started",ps:"Pending",ct:dt(A.h,0),ut:dt(A.h,0)}});return L}
     /* fx300: online agents show every case — in flight on top (Processing, Queued behind it, Pending just created), older Start failed, Delivery failed and a cancelled event */
@@ -15155,7 +15185,7 @@ html.eg-bg-white{--eg-bg:#ffffff}
     var D=["Deliver to the agent",""],R=["Report status",""];
     var steps=act==="Upgrade"?[D,["Back up volumes","BACKUP_VOLUME"],["Prepare Compose configuration","COMPOSE_TEMPLATE"],["Pull new images and recreate containers","COMPOSE"],R]:act==="Restart"?[D,["Restart containers","COMPOSE_RESTART"],R]:act==="Delete"?[D,["Stop and remove containers","COMPOSE_DOWN"],["Remove volume backups","BACKUP_VOLUME_REMOVE"],R]:[D,["Prepare Compose configuration","COMPOSE_TEMPLATE"],["Pull images and create containers","COMPOSE"],["Start containers","COMPOSE_START"],R];
     var cur=stt==="Processing"?Math.min(2,steps.length-2):0;
-    var body='<div class="pf-sum">'+[["Application",esc(app)],["Action",esc(act)],["Status",esc(stt||"Pending")],["Current step",off?'Waiting for the agent to connect':stt==="Queued"?'Waiting for the previous event to finish':stt==="Pending"?'Waiting to be delivered to the agent':null]].filter(function(r){return r[1]!==null}).map(function(r){return '<div class="ep-r"><span class="l">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")+'</div>'+
+    var body='<div class="pf-sum">'+[["Application",esc(app)],["Action",esc(act)],["Status",(function(){var x=stt||"Pending",c=x==="Processing"?"prc":x==="Queued"?"qd":"pd";return '<span class="eg-sttxt warn '+c+'"><i aria-hidden="true"></i>'+esc(x)+'</span>'})()],["Current step",off?'Waiting for the agent to connect':stt==="Queued"?'Waiting for the previous event to finish':stt==="Pending"?'Waiting to be delivered to the agent':null]].filter(function(r){return r[1]!==null}).map(function(r){return '<div class="ep-r"><span class="l">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")+'</div>'+
       '<div class="ev-steps">'+steps.map(function(x,i){var done=i<cur,on=i===cur,prc=on&&stt==="Processing";return '<div class="ev-st'+(on?' cur':'')+(done?' done':'')+'"><span class="ic">'+mi(done?"check_circle":prc?"autorenew":on?"schedule":"radio_button_unchecked")+'</span><span class="t">'+x[0]+(x[1]?'<span class="ev-ty">'+x[1]+'</span>':'')+'</span><span class="s">'+(done?"Completed":prc?"Processing":"Waiting")+'</span></div>'}).join("")+'</div>'+
       (off?'<div class="pf-note">'+mi("info_outline")+'<span>The agent is offline. The event starts when it connects.</span></div>':'');
     var bd=pfDlg("egEvProg","Event progress",520,body,'<button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button ev-cx"><span class="mdc-button__label">Cancel event</span></button><span class="r">'+fbtn("","Close")+'</span>');
@@ -15461,7 +15491,7 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 })();
 </script>
 <script id="pd-fx307-js">
-(function(){var L=["grey","warm","mint","white"];function v(){var x="grey";try{x=(window.egS&&egS().bgv)||"grey"}catch(e){}return L.indexOf(x)<0?"grey":x}
+(function(){var L=["grey","warm","mint","white"];function v(){var x="mint";try{x=(window.egS&&egS().bgv)||"mint"}catch(e){}return L.indexOf(x)<0?"mint":x}
   function sync(){var x=v(),h=document.documentElement;L.forEach(function(k){h.classList.toggle("eg-bg-"+k,k===x&&k!=="grey")});[].forEach.call(document.querySelectorAll("#pdVis [data-bgv]"),function(b){var on=b.getAttribute("data-bgv")===x;if(b.classList.contains("on")!==on)b.classList.toggle("on",on)})}
   document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#pdVis [data-bgv]");if(b){ev.preventDefault();ev.stopPropagation();try{egS().bgv=b.getAttribute("data-bgv");egSave()}catch(e){}sync()}},true);
   sync();setTimeout(sync,300);setTimeout(sync,1500)})();
