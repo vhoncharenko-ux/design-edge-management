@@ -14841,7 +14841,7 @@ html body .eg-frow-v>.eg-mgd.eg-mgd:has(.eg-mgi){align-items:flex-start!importan
       var side='<div class="ep-side"><div class="ep-sc"><div class="ep-acts">'+(p.def?'':'<span class="ep-ga" role="button" data-pfact="mkdef" title="Use this profile for new agents with no profile">'+mi("flag")+'<span>Make default</span></span>')+'<span class="ep-ga" role="button" data-pfact="cpid" title="Copy profile ID">'+mi("content_copy")+'<span>Copy ID</span></span><span class="ep-ga icon" role="button" data-pfact="pfmore" title="More actions">'+mi("more_vert")+'</span></div>'+
         '<div class="ep-fc"><div class="ep-ft">General<span class="sp"></span>'+ib("edit","Edit",'data-pfact="edit"')+'</div>'+
         '<div class="ep-r"><span class="l">Name</span><span class="v">'+esc(p.n)+'</span></div>'+
-        '<div class="ep-r"><span class="l">Default</span><span class="v">'+(p.def?'<span class="pf-def">Default</span>':'<span class="ag-mut">No</span>')+'</span></div>'+
+        '<div class="ep-r"><span class="l">Default profile</span><span class="v">'+(p.def?'Yes':'No')+'</span></div>'+(p.def?'<div class="pf-sthint">New agents created without a profile get this one.</div>':'')+
         '<div class="ep-r"><span class="l">Provisioning</span><span class="v">'+PST[p.st][0]+'</span></div><div class="pf-sthint">'+PST[p.st][1]+'</div>'+
         '<div class="ep-r"><span class="l">Description</span><span class="v">'+(p.desc?esc(p.desc):'<span class="ag-mut">—</span>')+'</span></div>'+
         '<div class="ep-r"><span class="l">Created time</span><span class="v">'+p.ct+'</span></div></div>'+
