@@ -14780,6 +14780,14 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
 
 .pf-dlg .ev-st.done .ic .mat-icon{color:#198038}
 .pf-dlg .ev-st.done .s{color:#198038}
+
+/* fx297: status marks — Processing = spinning ring, Cancelled = small cross */
+#egAg .eg-sttxt.prc i{background:transparent!important;border:1.5px solid currentColor!important;border-right-color:transparent!important;border-radius:50%;width:9px!important;height:9px!important;box-sizing:border-box;animation:egStSpin 1s linear infinite}
+@keyframes egStSpin{to{transform:rotate(360deg)}}
+#egAg .eg-sttxt.cx i{background:transparent!important;border:0!important;border-radius:0!important;position:relative;width:8px!important;height:8px!important}
+#egAg .eg-sttxt.cx i::before,#egAg .eg-sttxt.cx i::after{content:"";position:absolute;left:50%;top:50%;width:9px;height:1.6px;background:currentColor;border-radius:1px}
+#egAg .eg-sttxt.cx i::before{transform:translate(-50%,-50%) rotate(45deg)}
+#egAg .eg-sttxt.cx i::after{transform:translate(-50%,-50%) rotate(-45deg)}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14845,7 +14853,7 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
   function ib(ic,title,attr){return '<span class="ag-ib" role="button" title="'+title+'" '+(attr||"")+'>'+mi(ic)+'</span>'}
   var SRT=mi("arrow_downward"),SRTU=mi("arrow_upward");
   function st(on){return on?'<span class="ag-st on"><i></i>Online</span>':'<span class="ag-st off"><i></i>Offline</span>'}
-  function evRows(L,withApp){var CX=S().evCancel||{};return L.map(function(e){var ek=e.app+"|"+e.a+"|"+e.ct;if(CX[ek]&&(e.ss==="Not started"||e.ps==="Processing"||e.ps==="Queued")){e={a:e.a,app:e.app,ss:"Cancelled",ps:"",ct:e.ct,ut:e.ut,cx:1}}var pend=e.ss==="Not started"||e.ps==="Processing"||e.ps==="Queued",er=e.ps==="Error";return '<div class="r'+(pend?' evi" data-evp="'+esc(ek)+'" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'" data-evs="'+esc(e.ps||"Pending")+'" title="Show event progress':er?' eve':'')+'">'+(withApp?'<span><span class="ag-lk" data-agevapp="'+esc(e.app)+'">'+mi("layers")+esc(e.app)+'</span></span>':'')+'<span>'+e.a+'</span><span>'+e.ss+'</span><span>'+(e.ps&&!pend?(e.ps==="Success"?'<span class="eg-sttxt ok"><i aria-hidden="true"></i>Success</span>':'<span class="eg-sttxt err"><i aria-hidden="true"></i>Error</span>'):pend?'<span class="eg-sttxt warn"><i aria-hidden="true"></i>'+(e.ps||"Pending")+'</span>':'')+'</span><span>'+e.ct+'</span><span>'+e.ut+'</span><span class="acts">'+(pend?ib("cancel","Cancel event",'data-agev="cancel" data-evk="'+esc(ek)+'"'):(e.ps==="Error"?ib("info_outline","Show error",'data-agev="err" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'"'):''))+'</span></div>'})}
+  function evRows(L,withApp){var CX=S().evCancel||{};return L.map(function(e){var ek=e.app+"|"+e.a+"|"+e.ct;if(CX[ek]&&(e.ss==="Not started"||e.ps==="Processing"||e.ps==="Queued")){e={a:e.a,app:e.app,ss:"Cancelled",ps:"",ct:e.ct,ut:e.ut,cx:1}}var pend=e.ss==="Not started"||e.ps==="Processing"||e.ps==="Queued",er=e.ps==="Error";return '<div class="r'+(pend?' evi" data-evp="'+esc(ek)+'" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'" data-evs="'+esc(e.ps||"Pending")+'" title="Show event progress':er?' eve':'')+'">'+(withApp?'<span><span class="ag-lk" data-agevapp="'+esc(e.app)+'">'+mi("layers")+esc(e.app)+'</span></span>':'')+'<span>'+e.a+'</span><span>'+e.ss+'</span><span>'+(e.ps&&!pend?(e.ps==="Success"?'<span class="eg-sttxt ok"><i aria-hidden="true"></i>Success</span>':'<span class="eg-sttxt err"><i aria-hidden="true"></i>Error</span>'):pend?'<span class="eg-sttxt warn'+(e.ps==="Processing"?' prc':'')+'"><i aria-hidden="true"></i>'+(e.ps||"Pending")+'</span>':e.cx?'<span class="eg-sttxt off cx"><i aria-hidden="true"></i>Cancelled</span>':'')+'</span><span>'+e.ct+'</span><span>'+e.ut+'</span><span class="acts">'+(pend?ib("cancel","Cancel event",'data-agev="cancel" data-evk="'+esc(ek)+'"'):(e.ps==="Error"?ib("info_outline","Show error",'data-agev="err" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'"'):''))+'</span></div>'})}
   function evGrid(L,withApp){return grid((withApp?"minmax(150px,1.2fr) ":"")+"minmax(100px,.8fr) minmax(110px,.9fr) minmax(130px,1fr) 170px 170px 64px",(withApp?["Application"]:[]).concat(["Action","Execution","Execution status",["Created "+SRT],"Updated",""]),evRows(L,withApp),"No events found")}
   function evData(A,ap){var L=events(A,ap).map(function(e){return {a:e.a,app:e.app,ss:e.ss==="Started"?"Finished":"Failed",ps:e.ps,ct:e.ct,ut:e.ut}});
     if(A.fresh||!A.on){L=(ap?[ap]:A.apps).slice(0,1).map(function(x){return {a:"Install",app:x.n,ss:"Not started",ps:"",ct:dt(A.h,0),ut:dt(A.h,0)}})}
