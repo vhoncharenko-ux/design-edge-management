@@ -15068,6 +15068,9 @@ tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mdc-but
 #egAg .eh-all .mat-icon{font-size:18px!important;width:18px!important;height:18px!important;color:#00695c!important;margin:0!important}
 #egAg .eh-all:hover{background:rgba(0,105,92,.08)}
 #egAg .eh-kpi .ep-m .k{min-height:24px}
+
+/* fx337: the "fill to the page bottom" stretch is only for list-like cards — a Docker Compose card keeps its own height (no empty space under a collapsed config) */
+#egAg .ep-main>.ep-card:last-child:has(.ep-cfg){flex:0 0 auto!important}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
