@@ -8319,7 +8319,7 @@ var DETAIL={
   notes:[["Today 14:31","warn","Communication failure","Failed to deliver uplink batch after 2 attempts: DEADLINE_EXCEEDED"],["Today 14:02","warn","Communication failure","Uplink message exceeds max inbound message size (4 MB); message dropped"],["Today 09:47","ok","Connected","Edge Plant-Kyiv-02 connected"],["Today 09:46","err","Disconnected","Edge Plant-Kyiv-02 disconnected"],["Yesterday 22:15","warn","Communication failure","Downlink batch retry: attempt 2 of 10"],["Yesterday 17:03","ok","Connected","Edge Plant-Kyiv-02 connected"],["Yesterday 17:01","err","Disconnected","Edge Plant-Kyiv-02 disconnected"],["Yesterday 11:48","warn","Communication failure","Uplink batch not acknowledged within 10s; retried 3 times"],["Nov 16, 23:05","warn","Communication failure","Downlink message for device Press-Line-4 dropped: device not found on edge"],["Nov 16, 18:30","ok","Connected","Edge Plant-Kyiv-02 connected"],["Nov 16, 18:22","err","Disconnected","Edge Plant-Kyiv-02 disconnected"],["Nov 16, 06:14","warn","Communication failure","Stream error: UNAVAILABLE (connection reset by peer)"],["Nov 15, 21:40","ok","Connected","Edge Plant-Kyiv-02 connected"],["Nov 15, 21:37","err","Disconnected","Edge Plant-Kyiv-02 disconnected"]]},
  cold:{chips:[["neutral","Fleet"],["err","Inactive · last seen 3 d ago"]],
   general:[["Status","Disconnected · last seen 3 d ago"],["Version",'<span class="eg-mono">3.9.1</span> <span style="color:rgba(0,0,0,.54)">4.4.0 available</span>'],["Last connected","Nov 10, 08:12"],["Last disconnected","Nov 10, 11:40 · offline 3 d"],
-   ["Managed by",'<span style="color:rgba(0,0,0,.54)">Not managed by an agent</span> <a class="tb-entity-link">Link to app</a>'],["Sync","Idle (last full sync 5 d ago)"]],
+   ["Managed by",'<span style="color:rgba(0,0,0,.54)">No agent</span> <a class="tb-entity-link">Link to app</a>'],["Sync","Idle (last full sync 5 d ago)"]],
   kpi:[["Uplink lag (edge → cloud)","0","msgs","Last known value"],["Downlink lag (cloud → edge)","0","msgs","No pending messages"],["Uplink pushed · last 24 h","0","","No traffic"],["Downlink pushed · last 24 h","0","","No traffic"]],
   up:{legend:[["Added","0"],["Pushed","0"],["Lag","0"],["Temporarily failed","0"],["Permanently failed","0"]],flat:1},
   down:{legend:[["Added","0"],["Pushed","0"],["Lag","0"],["Temporarily failed","0"],["Permanently failed","0"]],flat:1},
@@ -8764,7 +8764,7 @@ function egSec(v){return '<span class="eg-fmono eg-secret" data-v="'+v+'">'+"•
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".eg-reveal");if(!b)return;ev.preventDefault();ev.stopPropagation();var v=b.parentNode.querySelector(".eg-secret");if(!v)return;var on=!v.classList.contains("on");v.classList.toggle("on",on);v.textContent=on?v.getAttribute("data-v"):"•".repeat(16);b.title=on?"Hide":"Show";var ic=b.querySelector(".mat-icon");if(ic)ic.textContent=on?"visibility_off":"visibility"},true);
 /* 26.11 details cards: text in brackets is secondary — grey (tags and attributes are left alone) */
 function egParen(v){return String(v).split(/(<[^>]*>)/).map(function(p){return p.charAt(0)==="<"?p:p.replace(/\s*\(([^()]*)\)/g,' <span class="eg-fparen">$1</span>') /* 26.11: no brackets, grey with a gap */}).join("")}
-function egMgd(e){return '<span class="eg-mgd">'+(e.m?'<span class="eg-mgi"><i class="material-icons">settings_applications</i><a class="tb-entity-link" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a></span> <span class="eg-msl">/</span> <span class="eg-mgi"><i class="material-icons">layers</i><a class="tb-entity-link" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a></span>':'<span class="eg-mgdno">Not managed</span>')+'</span>'}
+function egMgd(e){return '<span class="eg-mgd">'+(e.m?'<span class="eg-mgi"><i class="material-icons">settings_applications</i><a class="tb-entity-link" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a></span> <span class="eg-msl">/</span> <span class="eg-mgi"><i class="material-icons">layers</i><a class="tb-entity-link" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a></span>':'<span class="eg-mgdno">No agent</span>')+'</span>'}
 window.egS=function(){return S};window.egSave=function(){save()};window.egShow=function(){show()};window.egClosePops=function(){closePops()}; /* 26.11: for the prototype-control scripts outside this scope */
 function egIsLag(e){return !!e.st&&((e.ul||0)+(e.dl||0))>0}
 function egLagCount(){var mg=S.mgmt||"any",et=S.etype||"any";return EDGES.filter(egIsLag).filter(function(e){return (mg==="any"||(mg==="agent"?!!e.m:!e.m))&&(et==="any"||e.t===et)}).length}
@@ -8855,7 +8855,7 @@ function renderList(){
       if(only==="st")return '<span class="eg-stxt '+st[0]+'">'+st[1]+'</span>';
       if(only==="num")return pn===null?'<span class="eg-zero">—</span>':'<span class="eg-sum eg-compact"><span class="eg-rowsub" title="Pushed in 24 h">'+pn+'</span>'+(tot?'<span class="eg-dot">/</span><span class="eg-lagb '+(x.f?'err':'warn')+'" title="With issues: '+brk+'">'+fmt(tot)+'</span>':'')+'</span>';
       return '<span class="eg-sum eg-compact"><span class="eg-stxt '+st[0]+'">'+st[1]+'</span>'+nums+'</span>'};
-    var agentCell=function(e){return cell("agent",e.m?'<a class="eg-chip" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a>':'<span style="color:var(--tb-ink-2)">Not managed</span>')};
+    var agentCell=function(e){return cell("agent",e.m?'<a class="eg-chip" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a>':'<span style="color:var(--tb-ink-2)">No agent</span>')};
     var variantCells=function(e){var m=M(e);
       /* inactive edge: no live traffic — a single dash instead of the numbers (D, E) */
       var dash='<span class="eg-zero" title="Edge is inactive">—</span>';
@@ -8874,7 +8874,7 @@ function renderList(){
       (e.up?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-upbtn" title="Upgrade to 4.4.0">'+mi("arrow_upward")+'</button>':'<span class="eg-actslot" aria-hidden="true"></span>')+
       /* edge status (monitoring): stroked icon button with a pulse icon, opens the edge page */
       '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-pulsebtn'+((e.ul||0)+(e.dl||0)>0&&S.v.list!=="M"&&S.v.list!=="O"&&((S.v.list!=="P"&&S.v.list!=="Q"&&S.v.list!=="T"&&S.v.list!=="U"&&S.v.list!=="R"&&S.v.list!=="S"&&S.v.list!=="U")||e.st)?' eg-pulse-lag':'')+'" title="Edge overview'+((e.ul||0)+(e.dl||0)>0&&((S.v.list!=="P"&&S.v.list!=="Q"&&S.v.list!=="T"&&S.v.list!=="U"&&S.v.list!=="R"&&S.v.list!=="S"&&S.v.list!=="U")||e.st)?((S.v.list==="P"||(S.v.list==="Q"||(S.v.list==="T"||S.v.list==="U"))||S.v.list==="R"||(S.v.list==="S"||S.v.list==="U"))?' · '+[e.ul?"uplink lag "+fmt(e.ul):"",e.dl?"downlink lag "+fmt(e.dl):""].filter(Boolean).join(", "):': lag '+fmt((e.ul||0)+(e.dl||0))+' msgs'):'')+'">'+mi("query_stats")+'</button>'+
-      ("MOPQRSTU".indexOf(HL)>=0?(e.m?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-morebtn eg-appbtn" data-ag="'+e.m[0]+'" data-app="'+e.m[1]+'" title="Manage application '+e.m[1]+' on '+e.m[0]+'">'+mi("layers")+'</button>':'<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-morebtn eg-appbtn-off" aria-disabled="true" title="Not managed by an agent — no application to manage">'+mi("layers")+'</button>'):'')+'</div>';
+      ("MOPQRSTU".indexOf(HL)>=0?(e.m?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-morebtn eg-appbtn" data-ag="'+e.m[0]+'" data-app="'+e.m[1]+'" title="Manage application '+e.m[1]+' on '+e.m[0]+'">'+mi("layers")+'</button>':'<button type="button" class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-morebtn eg-appbtn-off" aria-disabled="true" title="No agent — no application to manage">'+mi("layers")+'</button>'):'')+'</div>';
     /* list O: no Edge overview button in rows — the dashboard is the first tab of the side panel */
     if((S.lt&&!S.lt.ovb)||(S.vm==="comb"&&S.om==="full"))acts=acts.replace(/<button class="[^"]*eg-pulsebtn[\s\S]*?<\/button>/,"");
     return '<mat-row class="mat-mdc-row mdc-data-table__row" data-edge="'+e.id+'">'+
@@ -8904,13 +8904,13 @@ function renderList(){
         return '<span class="eg-net ok" title="Nothing waiting in the queues">OK</span>'})()):"")+
       ("BDEFG".indexOf(LV)>=0?"":cell("ul",lag(e.ul,e.ulk),"eg-r")+cell("dl",lag(e.dl),"eg-r"))+
       (LV==="D"||LV==="E"||LV==="F"||LV==="G"?variantCells(e):LV==="C"
-        ?cell("up",traffic(e.s,e.u),"eg-r")+cell("down",traffic(e.s+3,e.d),"eg-r")+cell("retr",cnt(e,"r"),"eg-r")+cell("failed",cnt(e,"f"),"eg-r")+cell("agent",e.m?'<a class="eg-chip" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a>':'<span style="color:var(--tb-ink-2)">Not managed</span>')
+        ?cell("up",traffic(e.s,e.u),"eg-r")+cell("down",traffic(e.s+3,e.d),"eg-r")+cell("retr",cnt(e,"r"),"eg-r")+cell("failed",cnt(e,"f"),"eg-r")+cell("agent",e.m?'<a class="eg-chip" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a>':'<span style="color:var(--tb-ink-2)">No agent</span>')
         :(LV==="B"
           /* B: as A, but per direction "pushed / with issues" (as F) next to the sparkline; no lag columns */
           ?(function(){var m=M(e),dash='<span class="eg-zero" title="Edge is inactive">—</span>',sp=function(seed,v,dir){var se=(e.st||e.off)&&!e.flat&&dir?listSer(e,dir):null,bad=!e.st?"grey":HL==="N"&&!!se&&((dir==="up"?e.ul:e.dl)>0||se.tT+se.tP>0);if((HL==="P"||(HL==="Q"||(HL==="T"||HL==="U"))||HL==="R"||(HL==="S"||HL==="U"))&&!!se&&(dir==="up"?e.ul:e.dl)>0)bad="warn"; /* P / Q: the sparkline of a direction with lag right now takes the warn colour */if(!e.st)bad="grey";return '<span class="eg-traffic eg-trB eg-trL">'+(se?sparkSer(se.P,bad,se.cf):spark(seed,e.flat||!e.st))+'<span class="n">'+v+'</span></span>'};
             /* inactive edge: no live data — flat line and a dash, details in the side panel */
             return e.st?cell("up",sp(e.s,sum(m.u,"num"),"up"))+cell("down",sp(e.s+3,sum(m.d,"num"),"down")):cell("up",sp(e.s,dash,"up"))+cell("down",sp(e.s+3,dash,"down"))})()
-          :cell("up",traffic(e.s,e.u,e.u2),vB?"eg-r":"")+cell("down",traffic(e.s+3,e.d,e.d2),vB?"eg-r":""))+(LV==="B"&&!(HL==="M"||HL==="O"||HL==="P"||(HL==="Q"||(HL==="T"||HL==="U"))||HL==="R"||(HL==="S"||HL==="U"))?cell("agent",e.m?'<a class="eg-chip" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a>':'<span style="color:var(--tb-ink-2)">Not managed</span>')+cell("app",e.m?'<a class="eg-chip" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a>':'<span class="eg-zero">—</span>'):cell("managed",e.m?egMgd(e):'<span style="color:var(--tb-ink-2)">Not managed</span>')))+
+          :cell("up",traffic(e.s,e.u,e.u2),vB?"eg-r":"")+cell("down",traffic(e.s+3,e.d,e.d2),vB?"eg-r":""))+(LV==="B"&&!(HL==="M"||HL==="O"||HL==="P"||(HL==="Q"||(HL==="T"||HL==="U"))||HL==="R"||(HL==="S"||HL==="U"))?cell("agent",e.m?'<a class="eg-chip" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a>':'<span style="color:var(--tb-ink-2)">No agent</span>')+cell("app",e.m?'<a class="eg-chip" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a>':'<span class="eg-zero">—</span>'):cell("managed",e.m?egMgd(e):'<span style="color:var(--tb-ink-2)">No agent</span>')))+
       cell("actions",acts)+'</mat-row>';
   }).join("");
   if(!list.length)rows='</div><div class="eg-tbl-empty">'+(EDGES.length?(S.onlyLag&&!egLagCount()?'<b>No lagging edges</b><span>All active edges deliver messages without a queue.</span>':'No edges match this filter'):'<b>No edges yet</b><span>Add an edge to connect a remote site to this tenant.</span>')+'</div><div>';
@@ -8964,7 +8964,7 @@ function genDetail(e){
   if(lagUp)chips.push(["warn","Uplink lag "+fmt(e.ul)]);if(lagDn)chips.push(["warn","Downlink lag "+fmt(e.dl)]);
   return {chips:chips,
    general:[["Status",e.st?"Connected · "+e.sub.toLowerCase():"Disconnected · "+e.sub.toLowerCase()],["Version",'<span class="eg-mono">'+e.v+'</span>'+(e.up?' <span style="color:rgba(0,0,0,.54)">4.4.0 available</span>':' <span style="color:rgba(0,0,0,.54)">latest</span>')],
-     ["Managed by",e.m?'<a class="tb-entity-link" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a> / <a class="tb-entity-link" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a>':'<span style="color:rgba(0,0,0,.54)">Not managed by an agent</span> <a class="tb-entity-link">Link to app</a>']].concat(genTimes(e)),
+     ["Managed by",e.m?'<a class="tb-entity-link" title="Agent page: '+e.m[0]+'">'+e.m[0]+'</a> / <a class="tb-entity-link" title="Application page: '+e.m[1]+' on '+e.m[0]+'">'+e.m[1]+'</a>':'<span style="color:rgba(0,0,0,.54)">No agent</span> <a class="tb-entity-link">Link to app</a>']].concat(genTimes(e)),
    kpi:[["Uplink lag (edge → cloud)",fmt(e.ul),"msgs",lagUp?(e.ulk?"Last known value":"Messages waiting to be pushed"):"No lag",lagUp?1:0],["Downlink lag (cloud → edge)",fmt(e.dl),"msgs",lagDn?"Messages waiting for the edge":"No lag",lagDn?1:0],["Uplink pushed · last 24 h",e.u.replace(" pushed",""),"",e.u2||"No failures"],["Downlink pushed · last 24 h",e.d.replace(" pushed",""),"",e.d2||"No failures"]],
    up:{legend:[["Added",addTot(e.u,e.ulk?0:e.ul,e.uf)],["Pushed",e.u.replace(" pushed","")],["Lag",fmt(e.ul)],["Temporarily failed",e.u2?e.u2.split(" ")[0]:"0"],["Permanently failed",String(e.uf||0)]],seed:e.s,spike:lagUp&&!e.ulk,flat:e.flat},
    down:{legend:[["Added",addTot(e.d,e.dl,e.df)],["Pushed",e.d.replace(" pushed","")],["Lag",fmt(e.dl)],["Temporarily failed",e.d2?e.d2.split(" ")[0]:"0"],["Permanently failed",String(e.df||0)]],seed:e.s+3,flat:e.flat},
@@ -9052,7 +9052,7 @@ function statusParts(id){
     if(r[0]==="Managed by"){var fr=function(l,v){return '<div class="eg-frow"><div class="eg-flabel">'+l+'</div><div class="eg-fval">'+v+'</div></div>'};
       /* plain value + an icon button that opens the agent / application page */
       return e.m?fr("Agent",'<span>'+e.m[0]+'</span>'+ibtn("open_in_new","Open agent page: "+e.m[0],"eg-rowbtn"))+fr("Application",'<span>'+e.m[1]+'</span>'+ibtn("open_in_new","Open application page: "+e.m[1]+" on "+e.m[0],"eg-rowbtn"))
-                :fr("Agent",'<span class="eg-rowsub">Not managed</span>')+fr("Application",'<a class="tb-entity-link">Link to an agent application</a>')}
+                :fr("Agent",'<span class="eg-rowsub">No agent</span>')+fr("Application",'<a class="tb-entity-link">Link to an agent application</a>')}
     return r[0]==="Status"?row+connRows:row}).join(""));
   /* section caption with the time window toggle at its end; refresh info under the caption */
   var tw='<div class="eg-grp eg-tw"><div class="eg-twcap"><span>Traffic</span><div class="eg-twnote">Updated 14:32, auto-refresh every 1 min</div></div><div class="tb-toggle-header" data-seg>'+["1h","6h","24h","7d"].map(function(w){return '<span class="tb-toggle'+(w===TW?' checked':'')+'" data-tw="'+w+'">'+w+'</span>'}).join("")+'</div></div>';
@@ -9188,7 +9188,7 @@ function statusParts(id){
       fld("Status",'<span class="eg-stxt '+(lagI?'warn':e.st?'ok':'off')+'">'+(lagI?'Lagging':e.st?'Active':'Inactive')+'</span>')+
       fld("Version",e.v+(e.up?' <span class="eg-ofnote">(4.4.0 available)</span>':' <span class="eg-ofnote">(latest)</span>'))+
       fld("Last connected",gvI("Last connected"))+fld("Last disconnected",ldFmt(gvI("Last disconnected")))+
-      fld("Agent",e.m?'<a class="tb-entity-link">'+e.m[0]+'</a>':'Not managed')+fld("Application",e.m?'<a class="tb-entity-link">'+e.m[1]+'</a>':'—')+
+      fld("Agent",e.m?'<a class="tb-entity-link">'+e.m[0]+'</a>':'No agent')+fld("Application",e.m?'<a class="tb-entity-link">'+e.m[1]+'</a>':'—')+
       '</div>'+fld("Sync",gvI("Sync"));
     var platFields=fE("Name*",e.n)+fE("Edge type*",e.t)+infoF+cp(fld("Edge key",hx(1,8)+"-"+hx(2,4)+"-"+hx(3,4)+"-"+hx(4,4)+"-"+hx(5,12)))+cp(fld("Edge secret",al(6,20)))+eE("Label")+eE("Description");
     var fields=platFields+((S.v.details||"A")==="B"?asgList:"");
@@ -9213,11 +9213,11 @@ function statusParts(id){
         (!SHOW_CONN?"":crd("cloud_sync","Connection",DNEW?"":"How this edge talks to the cloud and when it was last seen.",rw("Last connected",gvI("Last connected"))+rw("Last disconnected",ldFmt(gvI("Last disconnected")))+rw("Sync",gvI("Sync"))))+
         
         (DNEW?"":crd("settings_applications","Agent",DNEW?"":"The ThingsBoard Agent installs, upgrades and monitors this edge on the target machine.",
-          e.m?rw("Agent",'<a class="tb-entity-link">'+e.m[0]+'</a>'+ibtn("arrow_forward","Open agent","eg-fcopy eg-fgo"))+rw("Application",'<a class="tb-entity-link">'+e.m[1]+'</a>'+ibtn("arrow_forward","Open application","eg-fcopy eg-fgo")):rw("Agent",muted("Not managed")+' <a class="tb-entity-link eg-flink">Install with Agent</a>')+rw("Application",muted("—"))))+(DNEW?'</aside></div>':ovBlock)+
+          e.m?rw("Agent",'<a class="tb-entity-link">'+e.m[0]+'</a>'+ibtn("arrow_forward","Open agent","eg-fcopy eg-fgo"))+rw("Application",'<a class="tb-entity-link">'+e.m[1]+'</a>'+ibtn("arrow_forward","Open application","eg-fcopy eg-fgo")):rw("Agent",muted("No agent")+' <a class="tb-entity-link eg-flink">Install with Agent</a>')+rw("Application",muted("—"))))+(DNEW?'</aside></div>':ovBlock)+
         
       '</div>';
     }var fieldsOld=D.general.map(function(r){
-      if(r[0]==="Managed by")return e.m?fld("Agent",'<a class="tb-entity-link">'+e.m[0]+'</a>')+fld("Application",'<a class="tb-entity-link">'+e.m[1]+'</a>'):fld("Agent","Not managed");
+      if(r[0]==="Managed by")return e.m?fld("Agent",'<a class="tb-entity-link">'+e.m[0]+'</a>')+fld("Application",'<a class="tb-entity-link">'+e.m[1]+'</a>'):fld("Agent","No agent");
       if(r[0]==="Version")return fld("Version",e.v+(e.up?" (4.4.0 available)":""));
       if(r[0]==="Status")return fld("Status",'<span class="eg-stxt '+(e.st?'ok':'off')+'">'+(e.st?'Active':'Inactive')+'</span>');
       return fld(r[0],plain(r[1]))}).join("");
@@ -9225,7 +9225,7 @@ function statusParts(id){
     /* Overview in the side panel: its own actions — to the Details view, Upgrade, Sync */
     if(DOV)acts='<div class="eg-actrow eg-actsplit"><div class="eg-actleft">'+obtn("Edge details","info_outline",' data-opendetails="1"')+(D.noUpg?"":obtn("Upgrade to "+D.upg,"arrow_upward"))+obtn("Sync edge")+'</div></div>';
     var GIH=S.gi==="hdr"&&S.peek!==1&&DNEW; /* variant: the General info goes into the page header, the dashboard takes the full width */
-    var giMeta=!GIH?"":'<div class="eg-meta eg-gimeta">'+[["Status",'<span class="eg-stxt '+(lagI?'warn':e.st?'ok':'off')+'">'+(lagI?'Lagging':e.st?'Active':'Inactive')+'</span>'],["Version",e.v+(e.up?' <a class="eg-mlink">(4.4.0 available)</a>':'')],["Last connected",gvI("Last connected")],["Sync",gvI("Sync")],["Agent",e.m?'<a class="tb-entity-link">'+e.m[0]+'</a>':'<span class="eg-fmute">Not managed</span>']].map(function(x){return '<span class="eg-gim"><span class="k">'+x[0]+'</span><span class="v">'+x[1]+'</span></span>'}).join("")+'</div>';
+    var giMeta=!GIH?"":'<div class="eg-meta eg-gimeta">'+[["Status",'<span class="eg-stxt '+(lagI?'warn':e.st?'ok':'off')+'">'+(lagI?'Lagging':e.st?'Active':'Inactive')+'</span>'],["Version",e.v+(e.up?' <a class="eg-mlink">(4.4.0 available)</a>':'')],["Last connected",gvI("Last connected")],["Sync",gvI("Sync")],["Agent",e.m?'<a class="tb-entity-link">'+e.m[0]+'</a>':'<span class="eg-fmute">No agent</span>']].map(function(x){return '<span class="eg-gim"><span class="k">'+x[0]+'</span><span class="v">'+x[1]+'</span></span>'}).join("")+'</div>';
     return {name:e.n,meta:giMeta||undefined,dw2:DW2,chips:chips,acts:DSIDE?"":acts,side:DSIDE,hdrx:DSIDE?twHdr+'<div class="eg-sideacts eg-hdracts">'+acts+'</div>':"",body:'<div class="eg-plat">'+'<div class="eg-tabc" data-tabc="status">'+fields+'<div class="eg-tw" style="display:none"></div>'+'</div><div class="eg-tabc" data-tabc="logs" style="display:none">'+tabCard(logs,D.logs?LOGS.length:0)+'</div><div class="eg-tabc" data-tabc="notes" style="display:none">'+tabCard(notes,D.notes.length)+'</div></div>'};
   }
   /* Status / Logs / Notifications are separate tabs of the panel */
@@ -9256,7 +9256,7 @@ function statusParts(id){
     /* Material (MDC) select: outlined field + overlay panel with 48px options, not the browser's native list */
     var sel=function(l,cur,list,ph){return '<div class="eg-ofield eg-ofedit" data-dd=\''+JSON.stringify(list).replace(/'/g,"&#39;")+'\' tabindex="0"><label>'+l+'</label><span class="v'+(cur?'':' ph')+'">'+(cur||ph)+'</span>'+mi("arrow_drop_down")+'</div>'};
     var mgr=EDIT?sel("Agent",e.m&&e.m[0],agents,"Select agent")+sel("Application",e.m&&e.m[1],apps,"Select application")
-      :e.m?fld2("Agent",'<a class="tb-entity-link">'+e.m[0]+'</a>')+fld2("Application",'<a class="tb-entity-link">'+e.m[1]+'</a>'):fld2("Agent","Not managed")+fld2("Application","—");
+      :e.m?fld2("Agent",'<a class="tb-entity-link">'+e.m[0]+'</a>')+fld2("Application",'<a class="tb-entity-link">'+e.m[1]+'</a>'):fld2("Agent","No agent")+fld2("Application","—");
     gen='<div class="eg-ofgrid">'+D.general.map(function(r){
       if(r[0]==="Managed by")return "";
       if(r[0]==="Version")return fld2("Version",e.v+(e.up?" (4.4.0 available)":""));
@@ -9383,10 +9383,10 @@ function statusParts(id){
         it("memory","Version",e.v+(e.up?' <a class="eg-mlink">(4.4.0 available)</a>':'')),
         it("schedule","Last connected",gv("Last connected")),
         it("history","Last disconnected",ldFmt(gv("Last disconnected"))),
-        it("hub","Agent",e.m?'<a class="tb-entity-link">'+e.m[0]+'</a> / <a class="tb-entity-link">'+e.m[1]+'</a>':'Not managed'),
+        it("hub","Agent",e.m?'<a class="tb-entity-link">'+e.m[0]+'</a> / <a class="tb-entity-link">'+e.m[1]+'</a>':'No agent'),
         it("sync","Sync",gv("Sync"))].filter(Boolean).join('<span class="eg-msep">|</span>').replace(/<span class="eg-msep">\|<\/span><span class="eg-mi">/g,'<span class="eg-mi"><span class="eg-msep">|</span>')+'</div>'}
     if(SIDE&&S.gi==="hdr"){var lg3=e.st&&((e.ul||0)+(e.dl||0))>0;side=""; /* variant: General info in the page header */
-      meta='<div class="eg-meta eg-gimeta">'+[["Status",'<span class="eg-stxt '+(lg3?'warn':e.st?'ok':'off')+'">'+(lg3?'Lagging':e.st?'Active':'Inactive')+'</span>'],["Version",e.v+(e.up?' <a class="eg-mlink">(4.4.0 available)</a>':'')],["Last connected",gv2("Last connected")],["Sync",gv2("Sync")],["Agent",e.m?'<a class="tb-entity-link">'+e.m[0]+'</a>':'<span class="eg-fmute">Not managed</span>']].map(function(x){return '<span class="eg-gim"><span class="k">'+x[0]+'</span><span class="v">'+x[1]+'</span></span>'}).join("")+'</div>'}
+      meta='<div class="eg-meta eg-gimeta">'+[["Status",'<span class="eg-stxt '+(lg3?'warn':e.st?'ok':'off')+'">'+(lg3?'Lagging':e.st?'Active':'Inactive')+'</span>'],["Version",e.v+(e.up?' <a class="eg-mlink">(4.4.0 available)</a>':'')],["Last connected",gv2("Last connected")],["Sync",gv2("Sync")],["Agent",e.m?'<a class="tb-entity-link">'+e.m[0]+'</a>':'<span class="eg-fmute">No agent</span>']].map(function(x){return '<span class="eg-gim"><span class="k">'+x[0]+'</span><span class="v">'+x[1]+'</span></span>'}).join("")+'</div>'}
     /* M: the time window is a page-level control — it sits in the header, the "Traffic" caption and its note are gone */
     var hdrx=SIDE?'<div class="tb-toggle-header" data-seg>'+["1h","6h","24h","7d"].map(function(w){return '<span class="tb-toggle'+(w===TW?' checked':'')+'" data-tw="'+w+'">'+w+'</span>'}).join("")+'</div>'+hdrActs:"";
     return {name:e.n,chips:chips,meta:meta,hdrx:hdrx,acts:EDIT||SIDE?"":acts,ov:EDIT?"":twRow+cards+cols,body:TABS('<div class="eg-vcpage'+(EDIT?' editing':'')+'">'+(GRID&&!EDIT?'':gen)+(EDIT?'':SIDE?'<div class="eg-sidelay"><div class="eg-sidemain">'+cards+cols+'</div>'+side+'</div>':twRow+cards+cols)+'</div>')};
@@ -11492,7 +11492,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
       else if(ub)ub.remove();
       var ce=window.egCurEdge&&window.egCurEdge(),nw=!!(ce&&(ce.fresh||/^Never connected/.test(ce.sub||"")));
       var h=
-        '<button class="eg-ga'+(nw?'':' pri')+'" data-ga="sync" title="Sync edge">'+mi("sync")+'<span>Sync</span></button>'+
+        
         '<button class="eg-ga'+(nw?' fill':'')+'" data-ga="install" title="Install ThingsBoard Edge for this edge">'+mi("build")+'<span>Install</span></button>'+
         '<button class="eg-ga" data-ga="copyid" title="Copy the edge ID">'+mi("content_copy")+'<span>Copy ID</span></button>'+ /* 1.12: Edge ID is a button here, not a row in General */
         '<button class="eg-ga icon" data-ga="more" title="More actions">'+mi("more_vert")+'</button>';
@@ -11513,10 +11513,12 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     else if(k==="install"){if(window.egOpenInstall)window.egOpenInstall(null)}
     else if(k==="more"){if(document.getElementById("egGaMenu")){closeMore();return}
       var m=document.createElement("div");m.id="egGaMenu";m.className="tb-hmenu eg-rowmenu";
-      m.innerHTML='<button class="danger">'+mi("delete")+'<span>Delete edge</span></button>';
+      var ceM=window.egCurEdge&&window.egCurEdge(),nwM=!!(ceM&&(ceM.fresh||/^Never connected/.test(ceM.sub||"")));
+      m.innerHTML='<button data-gm="sync" class="eg-gmsync'+(nwM?' off':'')+'"'+(nwM?' disabled':'')+'>'+mi("sync")+'<span class="t2"><b>Sync edge</b><small>'+(nwM?'Available after the edge connects for the first time':'Resend everything assigned to this edge')+'</small></span></button><div class="tb-hmenu-sep"></div><button class="danger" data-gm="del">'+mi("delete")+'<span>Delete edge</span></button>';
       document.body.appendChild(m);var r=b.getBoundingClientRect(),w=m.offsetWidth,hh=m.offsetHeight,t=r.bottom+4;if(t+hh>innerHeight-8)t=Math.max(8,r.top-hh-4);
       m.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px";m.style.top=t+"px";
-      m.addEventListener("click",function(e2){if(e2.target.closest("button")){e2.stopPropagation();m.remove();var ce2=window.egCurEdge&&window.egCurEdge(),nm2=ce2?ce2.n:"this edge";
+      m.addEventListener("click",function(e2){var bb=e2.target.closest("button");if(bb){e2.stopPropagation();if(bb.disabled)return;m.remove();var ce2=window.egCurEdge&&window.egCurEdge(),nm2=ce2?ce2.n:"this edge";
+        if(bb.getAttribute("data-gm")==="sync"){window.egConfirm({title:"Sync “"+nm2+"”?",text:"The cloud sends everything assigned to this edge again: devices, assets, dashboards, rule chains, users and settings. Use it when the edge got out of sync — for example after a restore from backup or a reinstall. Telemetry is not touched. A large edge can take a while.",ok:"Sync",onOk:function(){(window.egSnack||T)("Sync of “"+nm2+"” has started")}});return}
         window.egConfirm({title:"Delete edge “"+nm2+"”?",text:"The edge, its entity assignments and its message history are removed. Installed ThingsBoard Edge stops syncing with the cloud. This can’t be undone.",ok:"Delete",onOk:function(){T("Edge “"+nm2+"” deleted");if(ce2&&window.egDelEdge)window.egDelEdge(ce2.id)}})}})}
   },true);
   addEventListener("keydown",function(ev){if(ev.key==="Escape")closeMore()});
@@ -15393,6 +15395,13 @@ html body #egIcDlg .eg-isum2+.eg-ihint2,html body #egIcDlg .eg-isteps+.eg-ihint2
 html body #egAg .eh-kpis.eh-kpis{gap:8px!important}
 html body #egAg .eh-kc .ep-m.eh-m.eh-m{padding-top:12px!important}
 html body #egAg .eh-kc .ep-m .v.v{margin-top:10px!important}
+
+/* fx353: Sync lives in the ⋮ menu, with a one-line explanation */
+#egGaMenu .eg-gmsync{align-items:flex-start;height:auto!important;min-height:56px;padding-top:10px!important;padding-bottom:10px!important}
+#egGaMenu .eg-gmsync .t2{display:flex;flex-direction:column;gap:2px;text-align:left}
+#egGaMenu .eg-gmsync .t2 b{font:400 14px/20px Roboto,sans-serif;color:rgba(0,0,0,.87)}
+#egGaMenu .eg-gmsync .t2 small{font:400 12px/16px Roboto,sans-serif;color:rgba(0,0,0,.54);white-space:normal;max-width:240px}
+#egGaMenu .eg-gmsync.off{opacity:.5;cursor:default}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
