@@ -14747,8 +14747,12 @@ html body :is(.eg-screen,#egDrawer,.eg-pagecard,.shell) nav.tb-page-tabs.tb-page
 }
 
 /* fx290: header status dot — a clear pulse (halo) in addition to the fade */
-#egAg .ag-hdot.ag-hdot{position:relative;animation:egAgBlink2 1.6s ease-in-out infinite!important}
-#egAg .ag-hdot.ag-hdot::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:egAgHalo 1.6s ease-out infinite!important}
+#egAg .ag-hdot.ag-hdot{position:relative}
+/* online: steady dot with rings going out; offline: the dot blinks as before, no rings */
+#egAg .ag-hdot.ag-hdot.on{animation:none!important;opacity:1}
+#egAg .ag-hdot.ag-hdot.on::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:egAgHalo 1.6s ease-out infinite!important}
+#egAg .ag-hdot.ag-hdot.off{animation:egAgBlink 1.4s ease-in-out infinite!important}
+#egAg .ag-hdot.ag-hdot.off::after{content:none}
 @keyframes egAgBlink2{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes egAgHalo{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.6);opacity:0}}
 
