@@ -14822,6 +14822,11 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
 .pf-dlg .ev-s2.on .s{color:#b26500}
 .pf-dlg .ev-s2.done .s{color:#198038}
 #egEvProg .pf-df .r{gap:4px}
+
+/* fx300: status marks — Queued hollow ring, Start failed hollow red ring; Delivery failed in red text */
+#egAg .eg-sttxt.qd i,.pf-dlg .eg-sttxt.qd i{background:transparent!important;border:1.5px solid currentColor!important;border-radius:50%;box-sizing:border-box;width:8px!important;height:8px!important}
+#egAg .eg-sttxt.sf i{background:transparent!important;border:1.5px solid currentColor!important;border-radius:50%;box-sizing:border-box;width:8px!important;height:8px!important}
+#egAg .ag-t .r>span.ev-df{color:#d12730}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -14887,12 +14892,24 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
   function ib(ic,title,attr){return '<span class="ag-ib" role="button" title="'+title+'" '+(attr||"")+'>'+mi(ic)+'</span>'}
   var SRT=mi("arrow_downward"),SRTU=mi("arrow_upward");
   function st(on){return on?'<span class="ag-st on"><i></i>Online</span>':'<span class="ag-st off"><i></i>Offline</span>'}
-  function evRows(L,withApp){var CX=S().evCancel||{};return L.map(function(e){var ek=e.app+"|"+e.a+"|"+e.ct;if(CX[ek]&&(e.ss==="Not started"||e.ps==="Processing"||e.ps==="Queued")){e={a:e.a,app:e.app,ss:"Cancelled",ps:"",ct:e.ct,ut:e.ut,cx:1}}var pend=e.ss==="Not started"||e.ps==="Processing"||e.ps==="Queued",er=e.ps==="Error";return '<div class="r'+(pend?' evi" data-evp="'+esc(ek)+'" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'" data-evs="'+esc(e.ps||"")+'" title="Show event progress':er?' eve':'')+'">'+(withApp?'<span><span class="ag-lk" data-agevapp="'+esc(e.app)+'">'+mi("layers")+esc(e.app)+'</span></span>':'')+'<span>'+e.a+'</span><span>'+e.ss+'</span><span>'+(e.ps&&!pend?(e.ps==="Success"?'<span class="eg-sttxt ok"><i aria-hidden="true"></i>Success</span>':'<span class="eg-sttxt err"><i aria-hidden="true"></i>Error</span>'):pend&&e.ps?'<span class="eg-sttxt warn'+(e.ps==="Processing"?' prc':'')+'"><i aria-hidden="true"></i>'+e.ps+'</span>':e.cx?'<span class="eg-sttxt off cx"><i aria-hidden="true"></i>Cancelled</span>':'')+'</span><span>'+e.ct+'</span><span>'+e.ut+'</span><span class="acts">'+(pend?ib("cancel","Cancel event",'data-agev="cancel" data-evk="'+esc(ek)+'"'):(e.ps==="Error"?ib("info_outline","Show error",'data-agev="err" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'"'):''))+'</span></div>'})}
+  function evRows(L,withApp){var CX=S().evCancel||{};
+    /* fx300: every platform status — Pending, Queued, Processing (in flight, amber, can be cancelled), Finished, Error, Start failed (red with Show error), Delivery failed (execution), Cancelled */
+    var PILL={Pending:["warn",""],Queued:["warn","qd"],Processing:["warn","prc"],Finished:["ok",""],Error:["err",""],"Start failed":["err","sf"],Cancelled:["off","cx"]};
+    return L.map(function(e){var ek=e.app+"|"+e.a+"|"+e.ct,fly=e.ps==="Pending"||e.ps==="Queued"||e.ps==="Processing"||(e.ss==="Not started"&&!e.ps);
+      if(CX[ek]&&fly){e={a:e.a,app:e.app,ss:e.ss,ps:"Cancelled",ct:e.ct,ut:e.ut};fly=false}
+      var er=e.ps==="Error"||e.ps==="Start failed",pl=PILL[e.ps];
+      return '<div class="r'+(fly?' evi" data-evp="'+esc(ek)+'" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'" data-evs="'+esc(e.ps||"")+'" title="Show event progress':er?' eve':'')+'">'+(withApp?'<span><span class="ag-lk" data-agevapp="'+esc(e.app)+'">'+mi("layers")+esc(e.app)+'</span></span>':'')+'<span>'+e.a+'</span><span'+(e.ss==="Delivery failed"?' class="ev-df"':'')+'>'+e.ss+'</span><span>'+(pl?'<span class="eg-sttxt '+pl[0]+(pl[1]?' '+pl[1]:'')+'"><i aria-hidden="true"></i>'+e.ps+'</span>':'<span class="ag-mut">—</span>')+'</span><span>'+e.ct+'</span><span>'+e.ut+'</span><span class="acts">'+(fly?ib("cancel","Cancel event",'data-agev="cancel" data-evk="'+esc(ek)+'"'):(er?ib("info_outline","Show error",'data-agev="err" data-evapp="'+esc(e.app)+'" data-eva="'+esc(e.a)+'" data-evs="'+esc(e.ps)+'"'):''))+'</span></div>'})}
   function evGrid(L,withApp){return grid((withApp?"minmax(150px,1.2fr) ":"")+"minmax(100px,.8fr) minmax(110px,.9fr) minmax(130px,1fr) 170px 170px 64px",(withApp?["Application"]:[]).concat(["Action","Execution","Execution status",["Created "+SRT],"Updated",""]),evRows(L,withApp),"No events found")}
-  function evData(A,ap){var L=events(A,ap).map(function(e){return {a:e.a,app:e.app,ss:e.ss==="Started"?"Finished":"Failed",ps:e.ps,ct:e.ct,ut:e.ut}});
-    if(A.fresh||!A.on){L=(ap?[ap]:A.apps).slice(0,1).map(function(x){return {a:"Install",app:x.n,ss:"Not started",ps:"",ct:dt(A.h,0),ut:dt(A.h,0)}})}
-    /* fx295: online agents also have events still in flight — one processing, one queued behind it (same app) */
-    else{var x0=(ap?ap:A.apps[0]);if(x0&&(!ap||ap.n===A.apps[0].n||A.h%2===0)){var h0=hh(A.n+x0.n);L.unshift({a:h0%2?"Upgrade":"Update",app:x0.n,ss:"Started",ps:"Processing",ct:dt(h0+3,0),ut:dt(h0+1,0)});if(h0%3!==1)L.unshift({a:"Restart",app:x0.n,ss:"Not started",ps:"Queued",ct:dt(h0+1,0),ut:dt(h0+1,0)})}}
+  function evData(A,ap){var L=events(A,ap).map(function(e){return {a:e.a,app:e.app,ss:"Started",ps:e.ps==="Success"?"Finished":"Error",ct:e.ct,ut:e.ut}});
+    if(A.fresh||!A.on){L=(ap?[ap]:A.apps).slice(0,1).map(function(x){return {a:"Install",app:x.n,ss:"Not started",ps:"",ct:dt(A.h,0),ut:dt(A.h,0)}});return L}
+    /* fx300: online agents show every case — in flight on top (Processing, Queued behind it, Pending just created), older Start failed, Delivery failed and a cancelled event */
+    var a0=A.apps[0],a1=A.apps[1]||A.apps[0];if(!a0)return L;var h0=hh(A.n),X=[];
+    X.push({a:"Update",app:a1.n,ss:"Not started",ps:"Pending",ct:dt(h0+5,0),ut:dt(h0+5,0)});
+    X.push({a:"Restart",app:a0.n,ss:"Started",ps:"Queued",ct:dt(h0+4,0),ut:dt(h0+4,0)});
+    X.push({a:h0%2?"Upgrade":"Update",app:a0.n,ss:"Started",ps:"Processing",ct:dt(h0+3,0),ut:dt(h0+1,0)});
+    var old=[{a:"Restart",app:a1.n,ss:"Started",ps:"Start failed",ct:dt(h0+61,2),ut:dt(h0+57,2)},{a:"Upgrade",app:a0.n,ss:"Delivery failed",ps:"",ct:dt(h0+83,3),ut:dt(h0+80,3)},{a:"Update",app:a1.n,ss:"Not started",ps:"Cancelled",ct:dt(h0+97,4),ut:dt(h0+95,4)},{a:"Restart",app:a0.n,ss:"Started",ps:"Error",ct:dt(h0+41,1),ut:dt(h0+38,1)}];
+    L=X.concat(L.concat(old).sort(function(x,y){return x.ct<y.ct?1:-1}));
+    if(ap)L=L.filter(function(e){return e.app===ap.n});
     return L}
   function kvGrid(rows,title){return grid("52px 180px minmax(160px,1fr) minmax(200px,1.6fr)",[["<i class=\"cb\"></i>","ck"],"Last update time",["Key "+SRTU],"Value"],rows.map(function(r){return '<div class="r"><span class="ck"><i class="cb"></i></span><span>'+r[2]+'</span><span>'+r[0]+'</span><span class="ag-mono">'+esc(r[1])+'</span></div>'}),"No "+title.toLowerCase()+" found")}
   function compose(ap){var L=ap.t==="Edge"?["services:","  mytbedge:","    restart: always","    image: thingsboard/tb-edge-pe:"+(ap.tpl||"4.4.0PE"),"    ports:","      - 8080:8080","      - 1883:1883","      - 5683-5688:5683-5688/udp","    environment:","      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tb-edge","      CLOUD_ROUTING_KEY: ${EDGE_ROUTING_KEY}","      CLOUD_ROUTING_SECRET: ${EDGE_ROUTING_SECRET}","      CLOUD_RPC_HOST: thingsboard.cloud",'      CLOUD_RPC_SSL_ENABLED: "true"','      CLOUD_RPC_PORT: "7070"',"    volumes:","      - tb-edge-data:/data","      - tb-edge-logs:/var/log/tb-edge","  postgres:","    restart: always","    image: postgres:16","    environment:","      POSTGRES_DB: tb-edge","      POSTGRES_PASSWORD: postgres","    volumes:","      - postgres-data:/var/lib/postgresql/data","volumes:","  tb-edge-data:","  tb-edge-logs:","  postgres-data:"]
@@ -15098,13 +15115,13 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
     /* fx299: as on the platform — title with the application, Name / Action / Execution status in one row, the template steps (numbered, with the step type), View in events + Close */
     var steps=act==="Upgrade"?[["Back up volumes","SCRIPT"],["Process Compose Configuration","COMPOSE"],["Run upgrade scripts","SCRIPT"]]:act==="Restart"?[["Restart containers","COMPOSE"]]:[["Process Compose Configuration","COMPOSE"]];
     var cur=stt==="Processing"?Math.min(1,steps.length-1):0;if(stt==="Processing"&&steps.length===1)cur=0;
-    var st=stt==="Processing"||stt==="Queued"?'<span class="eg-sttxt warn'+(stt==="Processing"?' prc':'')+'"><i aria-hidden="true"></i>'+stt+'</span>':'<span class="ag-mut">—</span>';
+    var st=stt==="Processing"||stt==="Queued"||stt==="Pending"?'<span class="eg-sttxt warn'+(stt==="Processing"?' prc':stt==="Queued"?' qd':'')+'"><i aria-hidden="true"></i>'+stt+'</span>':'<span class="ag-mut">—</span>';
     var body='<div class="ev-head">'+[["Name",esc(app)],["Action",esc(act)],["Execution status",st]].map(function(r){return '<div><span class="l">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")+'</div>'+
       '<div class="ev-steps2">'+steps.map(function(x,i){var done=stt==="Processing"&&i<cur,on=stt==="Processing"&&i===cur;return '<div class="ev-s2'+(done?' done':on?' on':'')+'"><span class="n">'+(done?mi("check"):(i+1))+'</span><div class="b"><div class="t">'+x[0]+'<span class="ty">'+x[1]+'</span></div><div class="s">'+(done?"Completed":on?"Processing":"Waiting")+'</div></div></div>'}).join("")+'</div>'+
-      (off?'<div class="pf-note">'+mi("info_outline")+'<span>The agent is offline. The event starts when it connects.</span></div>':stt==="Queued"?'<div class="pf-note">'+mi("info_outline")+'<span>Queued behind another event of this application.</span></div>':'');
+      (off?'<div class="pf-note">'+mi("info_outline")+'<span>The agent is offline. The event starts when it connects.</span></div>':stt==="Queued"?'<div class="pf-note">'+mi("info_outline")+'<span>Queued behind another event of this application.</span></div>':stt==="Pending"?'<div class="pf-note">'+mi("info_outline")+'<span>Created, waiting to be delivered to the agent.</span></div>':'');
     var bd=pfDlg("egEvProg","Event progress: "+app,560,body,'<span></span><span class="r"><button type="button" class="mdc-button mat-mdc-button-base mat-mdc-button ev-vie"><span class="mdc-button__label">View in events</span></button>'+fbtn("","Close")+'</span>');
     bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-dlg-x")||t.closest(".pf-close")||t.closest(".ev-vie")){bd.remove();return}})}
-  function evErr(app,act){var msg=act==="Install"?"Failed to pull image: manifest for thingsboard/tb-edge-pe not found":act==="Upgrade"?"Database upgrade failed; volumes were restored from the backup":act==="Update"?"Container tb-edge exited with code 1 after the update":"Container did not become healthy within 120 s";
+  function evErr(app,act,stt){var msg=stt==="Start failed"?"The agent could not start the event: another event of this application is still running":act==="Install"?"Failed to pull image: manifest for thingsboard/tb-edge-pe not found":act==="Upgrade"?"Database upgrade failed; volumes were restored from the backup":act==="Update"?"Container tb-edge exited with code 1 after the update":"Container did not become healthy within 120 s";
     var bd=pfDlg("egEvErr","Event error",520,'<div class="pf-sum">'+[["Application",esc(app)],["Action",esc(act)]].map(function(r){return '<div class="ep-r"><span class="l">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>'}).join("")+'</div><pre class="ev-err">'+esc(msg)+'</pre>','<span></span><span class="r">'+fbtn("","Close")+'</span>');
     bd.addEventListener("click",function(ev){var t=ev.target;if(t===bd||t.closest(".eg-dlg-x")||t.closest(".pf-close"))bd.remove()})}
   /* ---------- fx246: Edge management → Overview ---------- */
@@ -15314,7 +15331,7 @@ html body .tb-entity-table-content.tb-outlined-border.tb-outlined-border:has(#eg
       else if(k2==="up"){if(a2.upg)cfm({title:"Upgrade “"+nm+"” to "+a2.upg+"?",text:"The agent pulls the new image and restarts itself. Applications keep running during the upgrade.",ok:"Upgrade",onOk:function(){toast("Upgrading "+nm+" to "+a2.upg+"…")}})}
       else cfm({title:"Are you sure you want to delete the agent '"+nm+"'?",text:"Be careful, after the confirmation the agent and all related data will become unrecoverable.",ok:"Delete",onOk:function(){var Y=S();Y.delAg=Y.delAg||{};Y.delAg[nm]=1;if(Y.dw===nm)Y.dw="";save();render();toast("Agent “"+nm+"” deleted")}});return}
     var ro=t.closest("[data-agopen]");if(ro){go("agent",{ag:ro.getAttribute("data-agopen"),tab:"ov",dw:"",rev:{}});return}
-    var se=t.closest('[data-agev="err"]');if(se){evErr(se.getAttribute("data-evapp"),se.getAttribute("data-eva"));return}
+    var se=t.closest('[data-agev="err"]');if(se){evErr(se.getAttribute("data-evapp"),se.getAttribute("data-eva"),se.getAttribute("data-evs"));return}
     var ce=t.closest('[data-agev="cancel"]');if(ce){evCancel(ce.getAttribute("data-evk"));return}
     var ep=t.closest("[data-evp]");if(ep){evProg(ep.getAttribute("data-evp"),ep.getAttribute("data-evapp"),ep.getAttribute("data-eva"),A,ep.getAttribute("data-evs"));return}
     var aa=t.closest("[data-appact]");if(aa&&A){ev.stopPropagation();var rr=aa.closest("[data-agapp]"),an2=rr?rr.getAttribute("data-agapp"):X.app;
