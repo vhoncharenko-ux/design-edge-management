@@ -8874,7 +8874,7 @@ function renderList(){
       (e.up?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-upbtn" title="Upgrade to 4.4.0">'+mi("arrow_upward")+'</button>':'<span class="eg-actslot" aria-hidden="true"></span>')+
       /* edge status (monitoring): stroked icon button with a pulse icon, opens the edge page */
       '<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-pulsebtn'+((e.ul||0)+(e.dl||0)>0&&S.v.list!=="M"&&S.v.list!=="O"&&((S.v.list!=="P"&&S.v.list!=="Q"&&S.v.list!=="T"&&S.v.list!=="U"&&S.v.list!=="R"&&S.v.list!=="S"&&S.v.list!=="U")||e.st)?' eg-pulse-lag':'')+'" title="Edge overview'+((e.ul||0)+(e.dl||0)>0&&((S.v.list!=="P"&&S.v.list!=="Q"&&S.v.list!=="T"&&S.v.list!=="U"&&S.v.list!=="R"&&S.v.list!=="S"&&S.v.list!=="U")||e.st)?((S.v.list==="P"||(S.v.list==="Q"||(S.v.list==="T"||S.v.list==="U"))||S.v.list==="R"||(S.v.list==="S"||S.v.list==="U"))?' · '+[e.ul?"uplink lag "+fmt(e.ul):"",e.dl?"downlink lag "+fmt(e.dl):""].filter(Boolean).join(", "):': lag '+fmt((e.ul||0)+(e.dl||0))+' msgs'):'')+'">'+mi("query_stats")+'</button>'+
-      ("MOPQRSTU".indexOf(HL)>=0?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-morebtn" title="Manage">'+mi("category")+'</button>':'')+'</div>';
+      ("MOPQRSTU".indexOf(HL)>=0?(e.m?'<button class="mdc-icon-button mat-mdc-icon-button mat-mdc-button-base eg-morebtn eg-appbtn" data-ag="'+e.m[0]+'" data-app="'+e.m[1]+'" title="Manage application '+e.m[1]+' on '+e.m[0]+'">'+mi("layers")+'</button>':'<span class="eg-appbtn-ph" aria-hidden="true"></span>'):'')+'</div>';
     /* list O: no Edge overview button in rows — the dashboard is the first tab of the side panel */
     if((S.lt&&!S.lt.ovb)||(S.vm==="comb"&&S.om==="full"))acts=acts.replace(/<button class="[^"]*eg-pulsebtn[\s\S]*?<\/button>/,"");
     return '<mat-row class="mat-mdc-row mdc-data-table__row" data-edge="'+e.id+'">'+
@@ -14676,6 +14676,9 @@ html body .eg-frow:has(.eg-mgd .eg-mgi)>.eg-frow-l{padding-top:4px!important;ali
 html body .eg-frow:has(.eg-mgd .eg-mgi)>.eg-frow-v{align-items:flex-start!important;align-self:flex-start!important}
 html body .eg-frow:has(.eg-mgd .eg-mgi) .eg-mgdedit.eg-mgdedit{margin-top:-2px!important;align-self:flex-start!important}
 html body .eg-frow-v>.eg-mgd.eg-mgd:has(.eg-mgi){align-items:flex-start!important;align-self:flex-start!important}
+
+/* fx276: Edges row — Manage application button (opens the application that runs this edge) */
+#egTable .eg-appbtn-ph{display:inline-block;width:48px;height:40px;flex:none}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15210,5 +15213,8 @@ html body .eg-frow-v>.eg-mgd.eg-mgd:has(.eg-mgi){align-items:flex-start!importan
   document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#pdVis [data-lkv]");if(b){ev.preventDefault();ev.stopPropagation();try{egS().lkv=b.getAttribute("data-lkv");egSave()}catch(e){}sync();return}
     var g=ev.target.closest&&ev.target.closest("html.eg-lkchip .eg-mgd .eg-mgi");if(g&&!ev.target.closest("a")){var a=g.querySelector("a");if(a)a.click()}},true);
   sync();setTimeout(sync,300);setTimeout(sync,1500)})();
+</script>
+<script id="pd-fx276-js">
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("#egTable .eg-appbtn");if(!b)return;ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();if(window.egOpenAgents)window.egOpenAgents("app",b.getAttribute("data-ag"),b.getAttribute("data-app"))},true);
 </script>
 </body></html>
