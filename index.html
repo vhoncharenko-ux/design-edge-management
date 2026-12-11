@@ -14920,6 +14920,10 @@ html body #egAg .ep-upban.ep-upban,html body .eg-upban.eg-upban.eg-upban{border:
 /* fx312: side bar divider — the same rgba(0,0,0,.12) as the header / tab dividers */
 html body .tb-right-border.tb-right-border{border-right-color:rgba(0,0,0,.12)!important}
 html body .mat-drawer-side.mat-drawer-side{border-right-color:rgba(0,0,0,.12)!important}
+
+/* fx313: agent / app Overview — the main column runs to the bottom of the page; its last card fills it */
+#egAg .ag-body:has(>.ep-grid){display:flex;flex-direction:column}
+#egAg .ag-body>.ep-grid{flex:1 0 auto}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
