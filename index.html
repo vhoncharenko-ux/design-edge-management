@@ -11216,7 +11216,7 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     var top3=Math.max(1,Math.max.apply(null,d.T)),pts=function(a,y){return a.map(function(v,i){return x(i).toFixed(1)+","+y(v).toFixed(1)}).join(" ")};
     /* 2.12: when the section is stacked (chart under the numbers), the axis and the label gutter take only the room their text needs */
     var cv=draw.__cv||(draw.__cv=document.createElement("canvas").getContext("2d")),mw=function(t,f){cv.font=f||"12px Roboto, sans-serif";return Math.ceil(cv.measureText(String(t)).width)};
-    R=Math.max(mw("added"),mw("delivered"),mw("pending"),mw("retries"),mw("failed"),mw(ft(d.Lg[n-1]),"500 13px Roboto, sans-serif"))+10; /* 2.12: the right gutter is only as wide as its labels (was 96px) */
+    R=Math.max(mw("added"),mw("delivered"),mw("pending"),mw("retries"),mw("failed"),mw(ft(d.Lg[n-1]),"500 13px Roboto, sans-serif"),mw(Math.round(d.A[n-1])+"/min","500 13px Roboto, sans-serif"),mw(Math.round(d.P[n-1])+"/min","500 13px Roboto, sans-serif"))+10; /* 2.12: the right gutter is only as wide as its labels (was 96px) */
     if(sec&&getComputedStyle(sec).gridTemplateColumns.trim().split(/\s+/).length<2)L=Math.max(mw(kf(top1)+"/min"),mw(kf(top2)),mw("0"))+8;
     var s='';
     /* panel 1: added vs delivered (per minute); the gap where delivered is below added is shaded */
@@ -11228,8 +11228,11 @@ a.mdc-tab.eg-tabnoclick .mdc-tab__ripple,a.mdc-tab.eg-tabnoclick .mat-mdc-tab-ri
     s+=(on("gap")?gap:'')+(on("msadd")?'<polyline data-s="msadd" points="'+pts(d.A,y1)+'" fill="none" stroke="'+d.c+'" stroke-opacity=".6" stroke-width="2" stroke-dasharray="1.5 4" stroke-linecap="round"/>':'')+
       (on("msdel")?'<polyline data-s="msdel" points="'+pts(d.P,y1)+'" fill="none" stroke="'+d.c+'" stroke-width="2"/>':'');
     /* 29.11: no right margin — the end labels sit on the chart (white halo), added above its line, delivered below */
-    var ya=y1(d.A[d.A.length-1]),yd=y1(d.P[d.P.length-1]);if(on("msadd")&&on("msdel")&&Math.abs(ya-yd)<16){var m=(ya+yd)/2;ya=m-9;yd=m+9}
-    s+=(on("msadd")?'<text x="'+(W-R+10)+'" y="'+(ya+4)+'" '+ax+'>added</text>':'')+(on("msdel")?'<text x="'+(W-R+10)+'" y="'+(yd+4)+'" font-size="12" fill="rgba(0,0,0,.87)">delivered</text>':'');
+    /* fx326: the latest value above each end label (as pending) — two-line blocks, spread apart when the lines end close together */
+    var ya=y1(d.A[d.A.length-1]),yd=y1(d.P[d.P.length-1]);if(on("msadd")&&on("msdel")&&Math.abs(ya-yd)<32){var m=(ya+yd)/2;ya=m-16;yd=m+16}
+    ya=Math.max(T1+6,ya);yd=Math.min(T1+H1-14,Math.max(yd,on("msadd")?ya+32:T1+6));
+    var rf=function(v){return v>=10?Math.round(v).toLocaleString("en-US"):String(Math.round(v*10)/10)},nv=function(v){return '<tspan font-size="13" font-weight="500">'+rf(v)+'</tspan><tspan font-size="11" fill="rgba(0,0,0,.54)">/min</tspan>'};
+    s+=(on("msadd")?'<text x="'+(W-R+10)+'" y="'+(ya+2)+'" fill="rgba(0,0,0,.87)">'+nv(d.A[d.A.length-1])+'</text><text x="'+(W-R+10)+'" y="'+(ya+17)+'" '+ax+'>added</text>':'')+(on("msdel")?'<text x="'+(W-R+10)+'" y="'+(yd+2)+'" fill="rgba(0,0,0,.87)">'+nv(d.P[d.P.length-1])+'</text><text x="'+(W-R+10)+'" y="'+(yd+17)+'" font-size="12" fill="rgba(0,0,0,.87)">delivered</text>':'');
     /* panel 2: pending (queue size) */
     s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T2+H2)+'" y2="'+(T2+H2)+'" stroke="'+GC+'"/><text x="'+(L-8)+'" y="'+(T2+4)+'" text-anchor="end" '+ax+'>'+kf(top2)+'</text><text x="'+(L-8)+'" y="'+(T2+H2+4)+'" text-anchor="end" '+ax+'>0</text>'+
       (on("pending")?'<polygon data-s="pending" points="'+x(0)+','+(T2+H2)+' '+pts(d.Lg,y2)+' '+x(d.Lg.length-1)+','+(T2+H2)+'" fill="'+WARN+'" fill-opacity=".1"/><polyline data-s="pending" points="'+pts(d.Lg,y2)+'" fill="none" stroke="'+WARN+'" stroke-width="2"/>'+
