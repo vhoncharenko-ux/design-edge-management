@@ -15031,6 +15031,13 @@ html body .eg-ms-now .eg-ms-trend.eg-ms-trend{font-weight:500!important}
 /* fx331: "Edge management" group header opens the Overview page; active state while it is open */
 tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact{background:rgba(0,105,92,.08)!important;color:#00695c!important}
 tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mdc-button__label,tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mat-icon{color:#00695c!important}
+
+/* fx332: Overview — three Fleet status tiles; Needs attention filters as tabs with the underline (as the other tab bars) */
+#egAg .eh-kpi{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#egAg .ag-tabs.eh-tabs{padding:0 8px!important;height:48px!important;padding-top:6px!important;box-shadow:inset 0 -1px 0 rgba(0,0,0,.12);background:transparent}
+#egAg .ag-tabs.eh-tabs .ag-tab{padding:0 16px!important;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+#egAg .eh-tabs .eh-tn{font:500 12px/20px Roboto,sans-serif;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:rgba(0,0,0,.06);color:rgba(0,0,0,.6);text-align:center}
+#egAg .eh-tabs .ag-tab.on .eh-tn{background:rgba(0,105,92,.1);color:#00695c}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15345,8 +15352,7 @@ tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mdc-but
     function pc(n){return E.length?(n/E.length*100)+"%":"0"}
     var kp=[["Edges","router",E.length,'<div><div class="eh-bar"><i class="a" style="width:'+pc(act.length)+'"></i><i class="d" style="width:'+pc(del.length)+'"></i><i class="o" style="width:'+pc(ina.length)+'"></i></div><div class="eh-lg"><span><i class="a"></i>'+act.length+' active</span><span><i class="d"></i>'+del.length+' delayed</span><span><i class="o"></i>'+ina.length+' inactive</span></div></div>',"edges"],
       ["Agents","settings_applications",Ag.length,'<div class="eh-sub"><span class="ag-st on"><i></i>'+agOn.length+' online</span><span class="ag-st off"><i></i>'+agOff.length+' offline</span></div>',"agents"],
-      ["Upgrades available","new_releases",upE.length+upA.length,'<div class="eh-sub">'+upE.length+' edges · '+upA.length+' agents</div>',"up"],
-      ["Messages waiting","schedule_send",nf(q),'<div class="eh-sub">on '+del.length+' delayed edge'+(del.length===1?'':'s')+'</div>',"del"]];
+      ["Upgrades available","new_releases",upE.length+upA.length,'<div class="eh-sub">'+upE.length+' edges · '+upA.length+' agents</div>',"up"]]; /* fx332: no Messages waiting tile */
     var kpi='<div class="ep-card"><div class="ep-ch"><span class="t">Fleet status</span><span class="sp"></span><span class="ep-tb" role="button" data-hact="edges">'+mi("router")+'All edges</span></div><div class="ep-res eh-kpi">'+kp.map(function(k){return '<div class="ep-m" role="button" data-hf="'+k[4]+'"><div class="k">'+mi(k[1])+k[0]+'</div><div class="v">'+k[2]+'</div>'+k[3]+'</div>'}).join("")+'</div></div>';
     var I=[];
     ina.forEach(function(e){I.push({f:"inactive",ic:"router",n:e.n,ty:"Edge",o:"edge:"+e.id,p:["off",e.fresh?"Never connected":"Inactive"],d:e.fresh?"Install the edge to connect it":e.sub})});
@@ -15358,7 +15364,7 @@ tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mdc-but
     var L=I.filter(function(x){return hf==="all"||x.f===hf});
     var more=L.length>8&&!X.hall,L2=more?L.slice(0,8):L;var rows=L2.map(function(x){return '<div class="r click" data-hopen="'+esc(x.o)+'"><span class="eh-nm">'+mi(x.ic)+esc(x.n)+'</span><span>'+x.ty+'</span><span><span class="eh-pill '+x.p[0]+'">'+x.p[1]+'</span></span><span class="eh-d">'+esc(x.d)+'</span><span class="acts">'+mi("chevron_right")+'</span></div>'});
     var att='<div class="ep-card"><div class="ep-ch"><span class="t">Needs attention</span><span class="ep-n">'+I.length+'</span></div>'+
-      '<div class="eh-chips">'+F.map(function(f){var n=f[0]==="all"?I.length:I.filter(function(x){return x.f===f[0]}).length;return '<span class="eh-chip'+(f[0]===hf?' on':'')+'" role="button" data-hf="'+f[0]+'">'+f[1]+'<b>'+n+'</b></span>'}).join("")+'</div>'+
+      '<div class="ag-tabs eh-tabs">'+F.map(function(f){var n=f[0]==="all"?I.length:I.filter(function(x){return x.f===f[0]}).length;return '<span class="ag-tab'+(f[0]===hf?' on':'')+'" role="tab" data-hf="'+f[0]+'"><span>'+f[1]+'</span><b class="eh-tn">'+n+'</b></span>'}).join("")+'</div>'+
       (rows.length?grid("minmax(180px,1.2fr) 90px 170px minmax(200px,1.6fr) 48px",["Name","Type","Issue","Details",""],rows,"")+(L.length>8?'<div class="eh-more"><span class="ep-tb" role="button" data-hact="hall">'+mi(more?"expand_more":"expand_less")+(more?"Show all "+L.length:"Show less")+'</span></div>':''):'<div class="ep-empty">'+mi("check_circle")+'<b>Nothing needs attention</b><span>All edges and agents in this group are working as expected.</span></div>')+'</div>';
     var vs={};E.forEach(function(e){if(e.v)vs[e.v]=(vs[e.v]||0)+1});var VL=Object.keys(vs).sort().reverse(),vmax=Math.max.apply(null,VL.map(function(v){return vs[v]}).concat([1]));
     var ver='<div class="ep-card"><div class="ep-ch"><span class="t">Edge versions</span></div><div class="eh-vers">'+VL.map(function(v){return '<div class="eh-v"><span class="l">'+v+(v===LT?'<span class="eh-lt">Latest</span>':'')+'</span><span class="b"><i class="'+(v===LT?'':'old')+'" style="width:'+(vs[v]/vmax*100)+'%"></i></span><span class="n">'+vs[v]+'</span></div>'}).join("")+'</div></div>';
