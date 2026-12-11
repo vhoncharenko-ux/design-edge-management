@@ -15038,6 +15038,17 @@ tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mdc-but
 #egAg .ag-tabs.eh-tabs .ag-tab{padding:0 16px!important;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
 #egAg .eh-tabs .eh-tn{font:500 12px/20px Roboto,sans-serif;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:99px;background:rgba(0,0,0,.06);color:rgba(0,0,0,.6);text-align:center}
 #egAg .eh-tabs .ag-tab.on .eh-tn{background:rgba(0,105,92,.1);color:#00695c}
+
+/* fx333: Fleet status bars — thicker, segments split by a 2px gap, status colours as the pills (active green, delayed orange, inactive / offline grey); Agents get the same bar */
+#egAg .eh-bar{height:10px!important;border-radius:5px!important;gap:2px;background:transparent!important}
+#egAg .eh-bar i{border-radius:3px}
+#egAg .eh-bar i:first-child{border-top-left-radius:5px;border-bottom-left-radius:5px}
+#egAg .eh-bar i:last-child{border-top-right-radius:5px;border-bottom-right-radius:5px}
+#egAg .eh-bar i[style*="width:0"]{display:none}
+#egAg .eh-bar .a,#egAg .eh-lg i.a{background:#198038!important}
+#egAg .eh-bar .d,#egAg .eh-lg i.d{background:#e65100!important}
+#egAg .eh-bar .o,#egAg .eh-lg i.o{background:#c4c4c4!important}
+#egAg .eh-lg i{width:8px!important;height:8px!important;border-radius:50%!important}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
@@ -15351,7 +15362,7 @@ tb-menu-toggle>a.tb-button-toggle[data-menu="edge_management"].eg-hdact .mdc-but
     var upE=E.filter(function(e){return e.up}),upA=Ag.filter(function(a){return a.upg}),q=E.reduce(function(s,e){return s+(e.ul||0)+(e.dl||0)},0);
     function pc(n){return E.length?(n/E.length*100)+"%":"0"}
     var kp=[["Edges","router",E.length,'<div><div class="eh-bar"><i class="a" style="width:'+pc(act.length)+'"></i><i class="d" style="width:'+pc(del.length)+'"></i><i class="o" style="width:'+pc(ina.length)+'"></i></div><div class="eh-lg"><span><i class="a"></i>'+act.length+' active</span><span><i class="d"></i>'+del.length+' delayed</span><span><i class="o"></i>'+ina.length+' inactive</span></div></div>',"edges"],
-      ["Agents","settings_applications",Ag.length,'<div class="eh-sub"><span class="ag-st on"><i></i>'+agOn.length+' online</span><span class="ag-st off"><i></i>'+agOff.length+' offline</span></div>',"agents"],
+      ["Agents","settings_applications",Ag.length,'<div><div class="eh-bar"><i class="a" style="width:'+(Ag.length?agOn.length/Ag.length*100:0)+'%"></i><i class="o" style="width:'+(Ag.length?agOff.length/Ag.length*100:0)+'%"></i></div><div class="eh-lg"><span><i class="a"></i>'+agOn.length+' online</span><span><i class="o"></i>'+agOff.length+' offline</span></div></div>',"agents"],
       ["Upgrades available","new_releases",upE.length+upA.length,'<div class="eh-sub">'+upE.length+' edges · '+upA.length+' agents</div>',"up"]]; /* fx332: no Messages waiting tile */
     var kpi='<div class="ep-card"><div class="ep-ch"><span class="t">Fleet status</span><span class="sp"></span><span class="ep-tb" role="button" data-hact="edges">'+mi("router")+'All edges</span></div><div class="ep-res eh-kpi">'+kp.map(function(k){return '<div class="ep-m" role="button" data-hf="'+k[4]+'"><div class="k">'+mi(k[1])+k[0]+'</div><div class="v">'+k[2]+'</div>'+k[3]+'</div>'}).join("")+'</div></div>';
     var I=[];
