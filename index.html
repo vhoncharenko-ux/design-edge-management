@@ -15574,6 +15574,13 @@ html:not(.eg-mgsec-on) .eg-mgsec{display:none!important}
 .eg-mgsec .eg-mgsset{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 12px;border:0;border-radius:8px;background:#00695c;color:#fff;font:500 14px/20px Roboto,sans-serif;cursor:pointer}
 .eg-mgsec .eg-mgsset .mat-icon{font-size:18px!important;width:18px!important;height:18px!important}
 html.eg-crn-classic .eg-mgsec .eg-mgsset{border-radius:4px}
+
+/* fx367: online = a filled circle (no check), offline = a hollow ring -- shape differs, so it reads without colour */
+html body :is(#egAg .ag-st.on i,#egAg .ag-hdot.on,.eg-sdot.on,#egIcDlg .eg-idot.on):is(*,.x1.x2.x3.x4.x5.x6){background:#198038!important;background-image:none!important;width:10px!important;height:10px!important;min-width:10px!important}
+html body :is(#egAg .ag-st.off i,#egAg .ag-hdot.off,.eg-sdot.off,#egIcDlg .eg-idot:not(.on)):is(*,.x1.x2.x3.x4.x5.x6){width:10px!important;height:10px!important;min-width:10px!important}
+html.eg-lkchip body i.eg-sdot.on:is(*,.x1.x2.x3.x4.x5.x6),html.eg-lkchip body i.eg-sdot.off:is(*,.x1.x2.x3.x4.x5.x6){width:8px!important;height:8px!important;min-width:8px!important}
+html.eg-lkchip body i.eg-sdot.off:is(*,.x1.x2.x3.x4.x5.x6){background:transparent!important;border:1.5px solid rgba(0,0,0,.45)!important;box-sizing:border-box!important}
+html body #egIcDlg .eg-ioff2.up .eg-ipill::before{background:currentColor!important;background-image:none!important}
 </style>
 <script id="pd-fx227-js">
 /* fx227: the Agents module as in the platform — see the style comment */
