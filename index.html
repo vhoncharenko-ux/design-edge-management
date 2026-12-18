@@ -16384,13 +16384,738 @@ function apply(v){document.documentElement.classList.toggle("eg-mgsec-on",v==="s
 function build(){var win=document.querySelector(".pd-left");if(!win||win.querySelector(".eg-mgsrow"))return;var rows=win.querySelectorAll(".eg-abrow");if(!rows.length)return;
   rows[rows.length-1].insertAdjacentHTML("afterend",'<div class="pd-seg eg-abrow eg-mgsrow" title="Edge page: Managed by as its own section above General, or as a row inside General"><span class="k">Managed by</span><span class="pd-segs"><button type="button" data-mgs="sec">Section</button><button type="button" data-mgs="row">Row</button></span></div>');apply(get())}
 function sect(){var ce=window.egCurEdge&&window.egCurEdge();
-  [].forEach.call(document.querySelectorAll("aside.eg-sidecol"),function(sc){var key=ce?(ce.id+"|"+(ce.m?ce.m.join("/"):"-")):"";var old=sc.querySelector(":scope>.eg-mgsec");if(old&&old.getAttribute("data-k")===key)return;if(old)old.remove();if(!ce)return;
+  [].forEach.call(document.querySelectorAll("aside.eg-sidecol"),function(sc){var key=ce?(ce.id+"|"+(ce.m?ce.m.join("/"):"-")+"|"+(ce.fresh?1:0)+(ce.st?1:0)):"";var old=sc.querySelector(":scope>.eg-mgsec");if(old&&old.getAttribute("data-k")===key)return;if(old)old.remove();if(!ce)return;
     var row=sc.querySelector(".eg-frow .eg-mgd"),h;
     if(ce.m&&row){var g=row.querySelectorAll(".eg-mgi");h='<div class="hd"><span class="t">Managed by</span><button type="button" class="eg-mgsedit" title="Agent and application status">'+mi("build")+'</button></div>'+
       '<div class="rw"><span class="l">Agent</span><span class="v"><span class="eg-mgd">'+(g[0]?g[0].outerHTML:'')+'</span></span></div><div class="rw"><span class="l">Application</span><span class="v"><span class="eg-mgd">'+(g[1]?g[1].outerHTML:'')+'</span></span></div>'}
-    else h='<div class="hd"><span class="t">Managed by</span></div><p class="no"><b>Not managed.</b> Set up how this edge runs: install it with an agent, or link an app an agent already runs.</p><button type="button" class="eg-mgsset">'+mi("build")+'Set up</button>';
+    else{var nv=!!ce.fresh||/Never/.test(ce.sub||"");h='<div class="hd"><span class="t">Managed by</span></div>'+(nv?'<p class="no"><b>Not set up yet.</b> Install this edge with an agent, or run it yourself with Docker or a package.</p><button type="button" class="eg-mgsset">'+mi("build")+'Set up</button>':'<p class="no"><b>Runs without an agent.</b> Data sync works as usual. Logs, resources and remote upgrade need an agent.</p><button type="button" class="eg-mgsset eg-mgs2">'+mi("build")+'Set up</button>')}
     var d=document.createElement("div");d.className="eg-mgsec";d.setAttribute("data-k",key);d.innerHTML=h;var first=sc.querySelector(":scope>.eg-fcard");sc.insertBefore(d,first||sc.firstChild)})}
 document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest(".pd-left [data-mgs]");if(b){ev.preventDefault();ev.stopPropagation();var v=b.getAttribute("data-mgs");try{localStorage.setItem(K,v)}catch(e){}apply(v);return}
   var s=ev.target.closest&&ev.target.closest(".eg-mgsec .eg-mgsedit,.eg-mgsec .eg-mgsset");if(s){ev.stopPropagation();ev.preventDefault();if(window.egOpenInstall)window.egOpenInstall(null)}},true);
 apply(get());var raf=0;new MutationObserver(function(ms){if(ms.every(function(m){return m.target.closest&&m.target.closest(".eg-mgsec")}))return;if(!raf)raf=requestAnimationFrame(function(){raf=0;build();sect()})}).observe(document.body,{childList:true,subtree:true});setTimeout(function(){build();sect()},600);
-})();</script></body></html>
+})();</script>
+<style id="pd-fx369">
+/* fx369: the tools window keeps only the data scenario and the states tree; every design variant is fixed at its chosen value */
+.pd .pd-left>.pd-seg,.pd .pd-left>#pdVarSlot,.pd .pd-left>#pdDashBtn{display:none!important}
+.pd #pdHint{display:none!important}
+/* Managed by, edge runs without an agent: Set up is a secondary action there */
+:is(*,.x1.x2.x3.x4.x5.x6) aside.eg-sidecol .eg-mgsec .eg-mgsset.eg-mgs2{background:transparent!important;color:var(--tb-primary-500,#305680)!important;border:1px solid rgba(0,0,0,.2)!important;box-shadow:none!important}
+:is(*,.x1.x2.x3.x4.x5.x6) aside.eg-sidecol .eg-mgsec .eg-mgsset.eg-mgs2 .mat-icon{color:inherit!important}
+</style>
+
+<script id="pd-fx369-js">(function(){
+/* fx369: design variants are decided. Their switches are gone from the tools window, so make sure every one sits at the chosen value
+   (a browser that kept an older choice would otherwise be stuck on it), and rename the window. */
+var WANT={"Open as":"Full screen","Views":"Combined","Logs":"In the table","Charts":"Statistics","Tabs":"Platform","List":"Lag","Buttons":"Small","Links":"Button","Background":"Mint","AI":"Panel","Managed by":"Section","Corners":"Rounded"};
+function lock(){var w=document.querySelector(".pd .pd-left");if(!w)return;
+  [].forEach.call(w.querySelectorAll(":scope>.pd-seg"),function(r){var bs=[].slice.call(r.querySelectorAll("button"));if(!bs.length)return;
+    var lab=r.textContent;bs.forEach(function(b){lab=lab.replace(b.textContent,"")});lab=lab.replace(/\s+/g," ").trim();var want=WANT[lab];if(!want)return;
+    var b=bs.filter(function(x){return x.textContent.replace(/\s+/g," ").trim()===want})[0];if(b&&!b.classList.contains("on"))b.click()});
+  var d=w.querySelector(".pd-drag");if(d)[].forEach.call(d.childNodes,function(n){if(n.nodeType===3&&/Variants/.test(n.nodeValue))n.nodeValue="Prototype tools"});
+  var ab=document.getElementById("pdAbBtn");if(ab)ab.title="Prototype tools: data scenario and states tree"}
+setTimeout(lock,900);setTimeout(lock,2600);
+})();</script>
+
+<!-- ST: states tree. Self-contained: styles, data and engine below do not depend on the prototype code above. -->
+<style id="st-tree-css">
+/* ST: states tree overlay. Everything here is scoped to #stTree or .st-*, nothing touches the prototype's own styles. */
+#stTree{position:fixed;inset:0;z-index:2147483200;display:none;flex-direction:column;background:#15171c;color:#e8eaed;font:400 14px/20px Inter,Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#stTree.st-open{display:flex}
+#stTree,#stTree *{box-sizing:border-box}
+#stTree button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left}
+#stTree :focus-visible{outline:2px solid #7fd1c1;outline-offset:2px;border-radius:6px}
+#stTree .st-top{flex:none;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 16px 12px 24px;border-bottom:1px solid rgba(255,255,255,.08)}
+#stTree .st-ttl{display:flex;flex-direction:column;margin-right:8px}
+#stTree .st-ttl b{font:600 16px/24px Inter,Roboto,system-ui,sans-serif}
+#stTree .st-ttl span{font-size:12px;line-height:16px;color:#9aa0aa}
+#stTree .st-sum{display:flex;gap:8px;flex-wrap:wrap}
+#stTree .st-chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:14px;background:rgba(255,255,255,.06);font-size:13px;white-space:nowrap}
+#stTree .st-chip b{font-weight:600;font-variant-numeric:tabular-nums}
+#stTree .st-chip.ok b{color:#6fd0bd}
+#stTree .st-chip.next b{color:#ffb74d}
+#stTree .st-chip.later b{color:#c2a36b}
+#stTree .st-flt{margin-left:auto;display:flex;padding:2px;border-radius:18px;background:rgba(255,255,255,.06)}
+#stTree .st-flt button{height:32px;padding:0 14px;border-radius:16px;font-size:13px;color:#b6bbc4}
+#stTree .st-flt button.on{background:#e8eaed;color:#15171c;font-weight:500}
+#stTree .st-x{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#b6bbc4}
+#stTree .st-x:hover{background:rgba(255,255,255,.08);color:#fff}
+#stTree .st-main{flex:1;min-height:0;display:flex}
+#stTree .st-scroll{flex:1;min-width:0;overflow:auto;padding:16px 24px 48px}
+#stTree .st-legend{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin:0 0 8px;font-size:12px;line-height:16px;color:#9aa0aa}
+#stTree .st-legend span{display:inline-flex;align-items:center;gap:6px}
+#stTree .st-legend svg{flex:none}
+#stTree .st-svg{display:block;overflow:visible}
+#stTree .st-link{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1}
+#stTree .st-link.miss{stroke:rgba(255,183,77,.5);stroke-dasharray:3 3}
+#stTree .st-node{cursor:pointer}
+#stTree .st-node .st-hit{fill:transparent}
+#stTree .st-node:hover .st-hit,#stTree .st-node.sel .st-hit{fill:rgba(255,255,255,.07)}
+#stTree .st-node.sel .st-hit{stroke:rgba(255,255,255,.28)}
+#stTree .st-node text{font:500 13px/1 Inter,Roboto,system-ui,sans-serif;fill:#e8eaed;dominant-baseline:central}
+#stTree .st-node .st-n-ok{fill:#8f96a1;font-weight:400}
+#stTree .st-node .st-n-miss{fill:#ffb74d;font-weight:600}
+#stTree .st-node .st-mk{fill:#4db6a4;stroke:#4db6a4;stroke-width:1.5}
+#stTree .st-node.gap .st-mk{fill:#15171c;stroke:#4db6a4}
+#stTree .st-node.gap .st-mkdot{fill:#ffb74d}
+#stTree .st-node.miss .st-mk{fill:#15171c;stroke:#ffb74d;stroke-dasharray:2.5 2}
+#stTree .st-node.miss text{fill:#ffb74d}
+#stTree .st-node.miss.later .st-mk{stroke:#c2a36b}
+#stTree .st-node.miss.later text{fill:#c2a36b}
+#stTree.st-gaponly .st-node.full{opacity:.32}
+#stTree h3.st-h{margin:32px 0 4px;font:600 15px/24px Inter,Roboto,system-ui,sans-serif}
+#stTree p.st-sub{margin:0 0 12px;color:#9aa0aa;font-size:13px;max-width:720px}
+#stTree .st-decs{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;max-width:1280px}
+#stTree .st-dec{padding:16px;border-radius:12px;background:#1d2026;border:1px solid rgba(255,255,255,.08)}
+#stTree .st-dec h4{margin:0 0 4px;font:600 14px/20px Inter,Roboto,system-ui,sans-serif}
+#stTree .st-dec>p{margin:0 0 12px;color:#b6bbc4;font-size:13px;line-height:19px}
+#stTree .st-opt{padding:8px 0 0;margin:8px 0 0;border-top:1px solid rgba(255,255,255,.08);font-size:13px;line-height:19px;color:#9aa0aa}
+#stTree .st-opt b{display:flex;align-items:center;gap:8px;color:#e8eaed;font-weight:500}
+#stTree .st-pick{height:18px;padding:0 7px;border-radius:9px;background:rgba(77,182,164,.18);color:#6fd0bd;font:600 11px/18px Inter,Roboto,system-ui,sans-serif}
+#stTree ul.st-unv{margin:0;padding:0 0 0 18px;color:#b6bbc4;font-size:13px;line-height:22px;max-width:720px}
+#stTree .st-drawer{flex:none;width:400px;max-width:92vw;border-left:1px solid rgba(255,255,255,.08);background:#1a1c22;overflow:auto;padding:16px 20px 32px;display:none}
+#stTree .st-drawer.on{display:block}
+#stTree .st-dh{display:flex;align-items:flex-start;gap:8px}
+#stTree .st-dh .k{font-size:12px;line-height:16px;color:#9aa0aa}
+#stTree .st-dh h2{margin:0;font:600 18px/26px Inter,Roboto,system-ui,sans-serif;overflow-wrap:anywhere}
+#stTree .st-dh .st-x{margin:-4px -8px 0 auto;flex:none}
+#stTree .st-note{margin:12px 0 0;color:#c9cdd4;font-size:13px;line-height:20px}
+#stTree .st-go{margin:16px 0 0;height:36px;padding:0 16px;border-radius:18px;background:#e8eaed;color:#15171c;font-weight:500;font-size:13px;display:inline-flex;align-items:center;gap:8px}
+#stTree .st-go:hover{background:#fff}
+#stTree .st-gomsg{margin:8px 0 0;font-size:12px;line-height:18px;color:#ffb74d}
+#stTree .st-sec{margin:24px 0 8px;display:flex;align-items:baseline;gap:8px;font:600 13px/20px Inter,Roboto,system-ui,sans-serif}
+#stTree .st-sec i{font-style:normal;font-weight:400;color:#9aa0aa;font-variant-numeric:tabular-nums}
+#stTree ul.st-list{list-style:none;margin:0;padding:0}
+#stTree ul.st-list li{display:flex;gap:10px;padding:6px 0;font-size:13px;line-height:19px;border-top:1px solid rgba(255,255,255,.06)}
+#stTree ul.st-list li:first-child{border-top:0}
+#stTree ul.st-list li>svg{flex:none;margin-top:3px}
+#stTree ul.st-list li>div{min-width:0;overflow-wrap:anywhere}
+#stTree .st-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+#stTree .st-tag{height:18px;padding:0 7px;border-radius:9px;font:500 11px/18px Inter,Roboto,system-ui,sans-serif;background:rgba(255,255,255,.07);color:#b6bbc4;white-space:nowrap}
+#stTree .st-tag.next{background:rgba(255,183,77,.16);color:#ffb74d}
+#stTree .st-tag.later{background:rgba(194,163,107,.14);color:#c2a36b}
+#stTree .st-ver{margin:20px 0 0;padding:10px 12px;border-radius:8px;background:rgba(255,255,255,.05);color:#b6bbc4;font-size:12px;line-height:18px}
+#stTree .st-ver b{color:#e8eaed;font-weight:600}
+#stTree .st-kids{display:flex;flex-wrap:wrap;gap:6px}
+#stTree .st-kids button{height:28px;padding:0 12px;border-radius:14px;background:rgba(255,255,255,.07);font-size:13px}
+#stTree .st-kids button:hover{background:rgba(255,255,255,.13)}
+#stTree .st-tip{position:fixed;z-index:5;max-width:340px;padding:10px 12px;border-radius:10px;background:#2a2d35;border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:12px;line-height:18px;pointer-events:none;display:none}
+#stTree .st-tip.on{display:block}
+#stTree .st-tip b{display:block;font:600 13px/18px Inter,Roboto,system-ui,sans-serif;margin-bottom:2px}
+#stTree .st-tip .m{color:#ffb74d}
+#stTree .st-tip .d{color:#9aa0aa}
+@media (max-width:900px){#stTree .st-drawer{position:absolute;right:0;top:0;bottom:0;box-shadow:-12px 0 32px rgba(0,0,0,.5)}#stTree .st-main{position:relative}}
+@media (prefers-reduced-motion:no-preference){#stTree .st-node .st-hit{transition:fill .12s ease}}
+</style>
+<script id="st-tree-data">
+/* ST: states tree data for the Edge management prototype, as of 18.12.2026.
+   Kept apart from the prototype code: this block only describes screens and their states, it renders nothing.
+   node:   id, label, kind ("screen" | "modal" | "part" | "rule"), miss (true = the whole node is absent in the prototype),
+           prio / src for a missing node, note, verify (what was not checked), go (key of a jump in st-tree-js), states, children
+   states: [text, "ok"] = exists in the prototype | [text, "miss", prio, src] = absent
+   prio:   "next" (Далі) | "later" (Пізніше) — a proposal, to be corrected by the designer
+   src:    "platform" (described in the ThingsBoard docs) | "logic" (follows from how edge, agent and application work)
+           | "stub" (a control exists, nothing behind it) | "idea" (a proposal, not a fact about ThingsBoard) */
+window.ST_TREE = {
+  asof: "18.12.2026",
+  tree: {
+    id: "root", label: "Edge management", kind: "screen",
+    note: "Розділ меню: Overview, Edges, Agents, Agent profiles, Application profiles, Templates. Стан мають три незалежні речі: edge (з’єднання з cloud), agent (програма на хості, що керує Docker) і application (контейнери edge на цьому агенті).",
+    children: [
+      {
+        id: "ov", label: "Overview", kind: "screen", go: "home",
+        note: "Зведення по всьому парку: скільки edges і agents, що потребує уваги, які версії.",
+        states: [
+          ["Лічильники · Edges, Agents, Upgrades", "ok"],
+          ["Needs attention · фільтри All, Inactive, Delayed, Upgrades, Agents offline", "ok"],
+          ["Рядок проблеми · Last seen, messages waiting, Upgrade available", "ok"],
+          ["Edge versions · розподіл і попередження про старі версії", "ok"],
+          ["Quick actions · Add edge, Add agent", "ok"],
+          ["Без проблем · плитки All good і All up to date", "ok"],
+          ["Порожній тенант · при 0 edges показує All good замість старту з Add edge", "miss", "next", "logic"],
+          ["Завантаження і помилка даних", "miss", "later", "logic"]
+        ]
+      },
+      {
+        id: "edges", label: "Edges", kind: "screen", go: "edges",
+        note: "Список edges. Зведення стану кожного: з’єднання, затримка, трафік, версія.",
+        states: [
+          ["Колонки · Name, Edge type, Version, Delay, Uplink, Downlink, Status", "ok"],
+          ["Status · Active або Inactive чіпом", "ok"],
+          ["Delay · No delay або число зі спарклайном", "ok"],
+          ["Inactive · прочерки замість трафіку", "ok"],
+          ["Рядок · стрілка Upgrade available", "ok"],
+          ["Рядок · іконка managed (бліда, якщо агента немає)", "ok"],
+          ["Тумблер Delayed edges з лічильником", "ok"],
+          ["Пошук і Filter", "ok"],
+          ["Виділення · N edges selected, Assign, Delete", "ok"],
+          ["Порожньо · No edges yet", "ok"],
+          ["Порожньо · No edges match this filter", "ok"],
+          ["Пагінація, довгі назви, великі числа (сценарії)", "ok"],
+          ["Never connected · у рядку той самий чіп Inactive, що й у зламаного edge", "miss", "next", "logic"],
+          ["Groups · вкладка є, але неактивна", "miss", "later", "stub"],
+          ["Дії рядка з платформи · Make public, Assign to customer, Manage entities", "miss", "later", "platform"],
+          ["Завантаження і помилка даних", "miss", "later", "logic"]
+        ],
+        children: [
+          {
+            id: "add-menu", label: "Add edge menu", kind: "modal",
+            note: "Меню кнопки Add edge. Працює тільки перший пункт.",
+            states: [
+              ["Add new edge", "ok"],
+              ["Auto-provision · пункт є, діалогу немає", "miss", "next", "stub"],
+              ["Import edge · пункт є, діалогу немає", "miss", "later", "stub"]
+            ],
+            children: [
+              {
+                id: "add-dlg", label: "Add edge", kind: "modal",
+                note: "Створення edge у cloud. Після цього edge існує лише як запис: його ще треба встановити на місці.",
+                verify: "Помилки валідації (порожня або зайнята назва) у прототипі не перевіряв.",
+                states: [
+                  ["Крок 1 · Name і Edge type", "ok"],
+                  ["Крок Owner & groups · необов’язковий", "ok"],
+                  ["Після створення · банер і ключі в розгортанні", "ok"],
+                  ["Одразу відкрити Set up після створення, з Do not show again", "miss", "next", "platform"],
+                  ["Помилки · порожня або зайнята назва", "miss", "later", "logic"]
+                ]
+              },
+              {
+                id: "auto-prov", label: "Auto-provision", kind: "modal", miss: true, prio: "next", src: "platform",
+                note: "На платформі це найшвидший спосіб розгорнути багато edges: вибираєш agent profile, копіюєш скрипт і запускаєш його на кожній машині. Кожен запуск сам створює agent, application і edge.",
+                states: [
+                  ["Вибір agent profile", "miss", "next", "platform"],
+                  ["Ready to provision або профіль не підходить", "miss", "next", "platform"],
+                  ["Скрипт і копіювання", "miss", "next", "platform"]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "edge", label: "Edge page", kind: "screen", go: "edge",
+        note: "Сторінка одного edge. Вкладки як на платформі, Overview зібраний наново.",
+        states: [
+          ["Заголовок · стрілка назад, крихти, назва", "ok"],
+          ["Вкладки · Overview, Entities, Attributes, Latest telemetry, Alarms, Events, Downlinks, Relations", "ok"],
+          ["Copy ID і меню ⋮ · Sync edge, Delete edge", "ok"],
+          ["Sync edge · пояснення, підтвердження, snackbar", "ok"],
+          ["Sync edge · вимкнено до першого з’єднання", "ok"],
+          ["Delete edge · підтвердження", "ok"],
+          ["Edge для customer user · лише перегляд", "miss", "later", "platform"]
+        ],
+        children: [
+          {
+            id: "e-conn", label: "З’єднання edge ↔ cloud", kind: "rule", go: "edge-off",
+            note: "Edge сам тримає одне постійне з’єднання з сервером (gRPC, порт 7070) і входить по Edge key і Edge secret. Агент у цьому не бере участі. Від цього стану залежить майже все на сторінці.",
+            verify: "Чи показує сервер десь у UI відмову через неправильний ключ, я не знаю. У протоколі така відповідь є (BAD_CREDENTIALS).",
+            states: [
+              ["Never connected · банер Not connected yet з кнопкою Install edge", "ok"],
+              ["Active", "ok"],
+              ["Inactive · жовтий банер з часом останніх даних", "ok"],
+              ["Delayed · черга повідомлень росте", "ok"],
+              ["Неправильний key або secret · edge стукає, сервер відмовляє", "miss", "next", "logic"],
+              ["Щойно під’єднався · перший sync ще триває", "miss", "later", "logic"],
+              ["Несумісні версії edge і сервера", "miss", "later", "platform"],
+              ["Нестабільне з’єднання · часті розриви", "miss", "later", "idea"]
+            ]
+          },
+          {
+            id: "e-md", label: "Message delivery", kind: "part", go: "edge",
+            note: "Два графіки: Uplink (edge → cloud) і Downlink (cloud → edge). Повідомлення спершу стають у чергу, тож pending показує, скільки ще не доставлено.",
+            states: [
+              ["Uplink і Downlink · added, delivered, pending, retries, failed", "ok"],
+              ["Період · 1h, 6h, 24h, 7d", "ok"],
+              ["Чіп напрямку · Active або Inactive", "ok"],
+              ["Лічильники · pending now, Delivered, Retries, Failed", "ok"],
+              ["Inactive · сіра зона Offline since", "ok"],
+              ["Never connected · No messages in the last 24 hours", "ok"],
+              ["Active, але 0 повідомлень за період · порожній стан з причиною", "miss", "next", "logic"],
+              ["Після відновлення · черга розвантажується", "miss", "later", "idea"],
+              ["Завантаження і помилка даних", "miss", "later", "logic"]
+            ]
+          },
+          {
+            id: "e-logs", label: "Application logs", kind: "part", go: "edge",
+            note: "Логи контейнера edge. Їх передає агент своїм окремим каналом, а не сам edge. Тому логи є лише в edge з агентом, і вони мають іти навіть тоді, коли edge втратив зв’язок з cloud.",
+            states: [
+              ["Потік · Live і Pause", "ok"],
+              ["Рівень · All, Warn+, Error і пошук", "ok"],
+              ["Меню ⋮ · Copy, Download, Clear з підтвердженням", "ok"],
+              ["Порожньо · Waiting for new lines", "ok"],
+              ["Порожньо · No lines at this level yet", "ok"],
+              ["Без агента · No logs for this edge yet і команди для хоста", "ok"],
+              ["Edge inactive · Edge is offline", "ok"],
+              ["Edge inactive, agent online · логи мають іти, зараз порожньо", "miss", "next", "logic"],
+              ["Agent offline · назвати причиною агента, а не edge", "miss", "next", "logic"],
+              ["Application зупинений", "miss", "later", "logic"]
+            ]
+          },
+          {
+            id: "e-notes", label: "Notifications", kind: "part", go: "edge",
+            note: "Події edge: з’єднання, розриви, збої доставки.",
+            states: [
+              ["Список подій", "ok"],
+              ["Порожньо · No notifications yet", "ok"]
+            ]
+          },
+          {
+            id: "e-up", label: "Upgrade banner", kind: "part", go: "edge-up",
+            note: "З’являється, коли для edge є новіша версія.",
+            states: [
+              ["New version available з кнопкою Upgrade", "ok"],
+              ["Edge з агентом · Upgrade відкриває майстер", "ok"],
+              ["Edge без агента · Upgrade нічого не робить", "miss", "next", "stub"],
+              ["Upgrade триває · перебіг на сторінці edge", "miss", "next", "logic"],
+              ["Upgrade не вдався · відкат на попередню версію", "miss", "next", "platform"]
+            ],
+            children: [
+              {
+                id: "upg", label: "Upgrade wizard", kind: "modal", go: "edge-up",
+                note: "Оновлення application на агенті. Агент зупиняє edge, робить backup, мігрує базу і запускає нову версію.",
+                verify: "Вибір volumes для backup у прототипі не перевіряв.",
+                states: [
+                  ["Кроки · Upgrade profile, Review & customize, Upgrade", "ok"],
+                  ["Профіль на старому шаблоні · спершу Upgrade profile", "ok"],
+                  ["Event progress · кроки з маркерами", "ok"],
+                  ["Pull images · радіокнопки, як у Set up", "miss", "next", "logic"],
+                  ["Помилка кроку і автоматичний відкат", "miss", "next", "platform"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "e-side", label: "Side card", kind: "part", go: "edge",
+            note: "Права колонка: Managed by, General, Connection, Audit logs.",
+            states: [
+              ["General · Name, Edge type, Status, Version", "ok"],
+              ["Edge key і Edge secret · приховані, показати, копіювати", "ok"],
+              ["Редагування · на місці", "ok"],
+              ["Version · Unknown until it connects", "ok"],
+              ["Connection · Last connected, Last disconnected, offline N", "ok"],
+              ["Connection · Never", "ok"],
+              ["Sync · Idle, last full sync N d ago", "ok"],
+              ["Sync · Never synced", "ok"],
+              ["Audit logs · рядок унизу картки", "ok"],
+              ["Sync · In progress і Failed", "miss", "next", "platform"]
+            ],
+            children: [
+              {
+                id: "e-mg", label: "Managed by", kind: "part", go: "edge-nomg",
+                note: "Показує, який agent і який application запускають цей edge. Edge може працювати й без агента: тоді дані йдуть як завжди, але немає логів, ресурсів і віддаленого оновлення.",
+                states: [
+                  ["Managed · Agent і Application з точкою стану", "ok"],
+                  ["Точка · online заповнена, offline кільце", "ok"],
+                  ["Гайковий ключ · відкриває стан агента", "ok"],
+                  ["Not set up yet · edge ще не під’єднувався, Set up основна", "ok"],
+                  ["Runs without an agent · працює сам, Set up другорядна", "ok"],
+                  ["Agent online, application зупинений або з помилкою", "miss", "next", "logic"],
+                  ["Application не збігається з профілем (Out of sync)", "miss", "later", "platform"]
+                ]
+              }
+            ]
+          },
+          {
+            id: "e-tabs", label: "Вкладки платформи", kind: "part", go: "edge",
+            note: "Вкладки, перенесені з платформи майже без змін.",
+            states: [
+              ["Entities · Devices, Assets, Entity views, Dashboards, Rule chains, Integrations, Scheduler events, User groups", "ok"],
+              ["Attributes · active, lastConnectTime, lastDisconnectTime, edgeVersion", "ok"],
+              ["Latest telemetry · лічильники uplink і downlink", "ok"],
+              ["Alarms", "ok"],
+              ["Events · CONNECTED, DISCONNECTED, SYNC з Success або Failure", "ok"],
+              ["Downlinks · Deployed або Pending", "ok"],
+              ["Relations", "ok"],
+              ["Порожні таблиці · edge без сутностей", "miss", "later", "logic"]
+            ]
+          },
+          {
+            id: "setup", label: "Set up dialog", kind: "modal", go: "setup",
+            note: "Єдиний вхід у встановлення: з агентом, вручну або прив’язка до application, який уже працює.",
+            states: [
+              ["Вибір способу · Agent, Docker, Ubuntu, CentOS / RHEL, Already running on an agent", "ok"],
+              ["Заголовок за способом · Set up edge with Agent, with Docker, on Ubuntu", "ok"],
+              ["Edge уже працює без агента · ті самі 5 способів, ручні тут зайві", "miss", "next", "logic"]
+            ],
+            children: [
+              {
+                id: "su-agent", label: "Agent flow", kind: "modal", go: "setup",
+                note: "Встановлення через агента: Select agent, Review & customize, Save application, Install.",
+                states: [
+                  ["Select agent · online і offline, пошук", "ok"],
+                  ["Select agent · новий агент", "ok"],
+                  ["Review & customize · Default або Advanced", "ok"],
+                  ["Профіль · вибір і Create new", "ok"],
+                  ["Pull images · радіокнопки", "ok"],
+                  ["Save application · підсумок", "ok"],
+                  ["Save · попередження, якщо агент offline", "ok"],
+                  ["Install · перебіг по кроках", "ok"],
+                  ["Install · агент offline: команда, очікування, далі само", "ok"],
+                  ["Install не вдався · крок з помилкою, текст, повтор", "miss", "next", "platform"],
+                  ["Update profile · кнопка є, редактора немає", "miss", "later", "stub"]
+                ]
+              },
+              {
+                id: "su-manual", label: "Manual install", kind: "modal", go: "setup",
+                note: "Docker, Ubuntu, CentOS / RHEL. Це інструкція: сервер не знає, чи користувач її виконав, тому перевірки тут немає.",
+                states: [
+                  ["Інструкція з командами", "ok"],
+                  ["Кнопки · Back і Done, без перевірки", "ok"],
+                  ["Після першого з’єднання · сторінка сама переходить у Active", "miss", "later", "logic"]
+                ]
+              },
+              {
+                id: "su-status", label: "Agent status", kind: "modal", go: "setup-mg",
+                note: "Для edge, яким уже керує агент, діалог показує стан агента замість вибору способу.",
+                states: [
+                  ["Agent online · картка і рядки Agent, Application, Events", "ok"],
+                  ["Agent offline · поради і команда запуску", "ok"],
+                  ["Change setup · назад до вибору способу", "ok"],
+                  ["Application зупинений або з помилкою", "miss", "next", "logic"]
+                ]
+              },
+              {
+                id: "su-link", label: "Link to application", kind: "modal", go: "setup",
+                note: "Прив’язка edge до application, який уже працює на агенті.",
+                states: [
+                  ["Вибір agent і application", "ok"],
+                  ["Після Link · Managed by оновлюється", "ok"],
+                  ["Автоматична прив’язка за routing key (Discovered)", "miss", "next", "platform"],
+                  ["На агенті немає відповідного application", "miss", "later", "logic"],
+                  ["Application уже прив’язаний до іншого edge", "miss", "later", "logic"]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "agents", label: "Agents", kind: "screen", go: "agents",
+        note: "Список агентів. Agent — невеликий контейнер на машині на місці, який ставить і оновлює applications.",
+        states: [
+          ["Колонки · Name, Agent profile, Customer, Created, Status", "ok"],
+          ["Status · Online або Offline", "ok"],
+          ["Тумблер Offline agents", "ok"],
+          ["Рядок · стрілка оновлення агента", "ok"],
+          ["Порожньо · No agents found", "ok"],
+          ["Add agent · пояснення, Name, ключі, Agent profile", "ok"],
+          ["Auto-provision агентів", "miss", "next", "platform"],
+          ["Groups · вкладка", "miss", "later", "stub"]
+        ],
+        children: [
+          {
+            id: "agent", label: "Agent page", kind: "screen", go: "agent",
+            note: "Сторінка агента: ресурси машини, applications, ключі, з’єднання.",
+            verify: "Як виглядає агент, що ще жодного разу не під’єднався, і що відкриває Upgrade агента, не перевіряв.",
+            states: [
+              ["Вкладки · Overview, Events, Attributes, Latest telemetry, Alarms", "ok"],
+              ["Resources · CPU, RAM, диск за 10 хвилин", "ok"],
+              ["Offline · ресурси з прочерками", "ok"],
+              ["Applications · Name, Type, Status, Template, Edge", "ok"],
+              ["Банер · New version available для агента", "ok"],
+              ["Картка · Status, Agent profile, Image, Owner, Groups, ключі, Connection, Host", "ok"],
+              ["Install · команда запуску", "ok"],
+              ["Never connected · новий агент чекає першого запуску", "miss", "next", "logic"],
+              ["Без applications · порожня таблиця", "miss", "later", "logic"]
+            ],
+            children: [
+              {
+                id: "ag-ev", label: "Events", kind: "part", go: "agent-ev",
+                note: "Журнал операцій над applications. Кожна операція має доставку (чи дійшла команда до агента) і статус виконання.",
+                states: [
+                  ["Колонки · Application, Action, Delivery, Status, час", "ok"],
+                  ["Action · Install, Update, Restart, Upgrade", "ok"],
+                  ["Delivery · Delivered, Not delivered, Failed", "ok"],
+                  ["Status · Pending, Queued, Processing, Finished, Error, Start failed, Cancelled", "ok"],
+                  ["Event progress · кроки", "ok"]
+                ]
+              },
+              {
+                id: "app", label: "Application page", kind: "screen", go: "app",
+                note: "Application — це Docker Compose проєкт на агенті. Для edge це контейнер edge і його база.",
+                verify: "Сторінку Generic application і діалог Add application у прототипі не перевіряв.",
+                states: [
+                  ["Вкладки · Overview, Events, Attributes, Latest telemetry", "ok"],
+                  ["Resources", "ok"],
+                  ["Units · контейнери, volumes, network зі станом", "ok"],
+                  ["Docker Compose configuration", "ok"],
+                  ["Дії · Update, Restart, меню ⋮", "ok"],
+                  ["Status · Running або Stopped", "ok"],
+                  ["Картка · Edge, Agent, Profile, Template, Origin, Project name", "ok"],
+                  ["Origin · Installed, Auto-provisioned, Discovered", "ok"],
+                  ["Профіль · In sync або Out of sync з підказкою", "ok"],
+                  ["Add application · вибір типу Generic, Edge або Gateway", "miss", "next", "platform"],
+                  ["Application типу Edge без прив’язаного edge", "miss", "later", "logic"],
+                  ["Delete · з вибором Also remove volumes", "miss", "later", "platform"]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "aprof", label: "Agent profiles", kind: "screen", go: "aprof",
+        note: "Профіль описує, як реєструються нові агенти і які applications вони отримують автоматично.",
+        states: [
+          ["Таблиця · Name, Provisioning strategy, Application profiles, Agents", "ok"],
+          ["Default profile · прапорець і Make default", "ok"],
+          ["Сторінка профілю · Application profiles, Agents, Install command", "ok"],
+          ["Provisioning · Provision agents only, One application per type, per assigned profile", "ok"],
+          ["Bulk actions · restart, update, upgrade для всіх applications профілю", "miss", "next", "platform"],
+          ["Disabled · профіль відхиляє provisioning", "miss", "later", "platform"]
+        ]
+      },
+      {
+        id: "approf", label: "Application profiles", kind: "screen", go: "approf",
+        note: "Багаторазова конфігурація application: тип, шаблон (версія), Docker Compose.",
+        states: [
+          ["Quick start · готові профілі Edge і Gateway", "ok"],
+          ["Таблиця · Name, Type, Template, Agent profiles, Applications", "ok"],
+          ["Рядок · стрілка, якщо є новіший шаблон", "ok"],
+          ["Сторінка профілю · Applications, Docker Compose configuration, Custom arguments", "ok"],
+          ["Тип Generic · без шаблону", "ok"],
+          ["Create application profile · composer", "miss", "next", "platform"],
+          ["Update profile · діалог", "miss", "next", "platform"]
+        ]
+      },
+      {
+        id: "tpl", label: "Templates", kind: "screen", miss: true, prio: "later", src: "stub",
+        note: "Пункт меню є, сторінки немає. На платформі тут версії шаблонів Edge і Gateway, які сервер сам підтягує з репозиторію.",
+        states: [
+          ["Список шаблонів і версій", "miss", "later", "platform"]
+        ]
+      },
+      {
+        id: "shared", label: "Спільні правила", kind: "rule",
+        note: "Те, що однаково працює на всіх екранах.",
+        states: [
+          ["Маркер стану · online заповнене коло, offline кільце", "ok"],
+          ["Snackbar · підтвердження дії внизу праворуч", "ok"],
+          ["Підтвердження перед руйнівною дією", "ok"],
+          ["Розділювачі на всю ширину", "ok"],
+          ["Сценарії даних · Typical, Failures, Mostly offline, Long names, Large fleet, No edges yet", "ok"],
+          ["Завантаження · skeleton для таблиць і карток", "miss", "later", "logic"],
+          ["Помилка мережі · що бачить користувач", "miss", "later", "logic"],
+          ["Права · customer user бачить менше", "miss", "later", "platform"]
+        ]
+      }
+    ]
+  },
+  /* open decisions: a list under the tree, never a branch. pick = the option Claude proposes. */
+  decisions: [
+    {
+      t: "Managed by",
+      d: "Зроблено сьогодні за варіантом 1. Not managed зливав два різні випадки: edge ще не встановлено і edge працює сам, без агента.",
+      opts: [
+        ["Три стани в секції", "Managed, Runs without an agent, Not set up yet. Видно, що edge без агента — це норма, а не поломка. Ціна: два рядки тексту в картці.", 1],
+        ["Один стан Not managed", "Простіше, але edge, що справно працює, виглядає недоналаштованим."],
+        ["Ховати секцію, якщо агента немає", "Чистіше, але зникає вхід у Set up і пояснення, чому немає логів."]
+      ]
+    },
+    {
+      t: "Чи показувати, що даних немає",
+      d: "Так, але з причиною. Причин чотири, і дія для кожної своя: edge ще не під’єднувався; edge inactive; edge active, але нічого не надсилає; блок залежить від агента, а агента немає або він offline.",
+      opts: [
+        ["Порожній стан з причиною в кожному блоці", "Користувач одразу бачить, чому порожньо і що зробити. Перші два випадки вже є, бракує третього і точного тексту для четвертого.", 1],
+        ["Один банер угорі сторінки", "Менше шуму, але не видно, який саме блок без даних і чому."],
+        ["Ховати порожні блоки", "Сторінка стрибає, а підказка що робити зникає разом з блоком."]
+      ]
+    },
+    {
+      t: "Логи, коли edge inactive",
+      d: "Зараз блок каже Edge is offline. Але логи передає агент, а не edge. Якщо агент online, логи потрібні саме в цей момент: з них видно, чому edge не під’єднується.",
+      opts: [
+        ["Стан блоку залежить від агента", "Agent online: логи йдуть. Agent offline: Agent is offline з командою запуску.", 1],
+        ["Лишити як є", "Простіше, але ховає найкорисніше для діагностики."]
+      ]
+    },
+    {
+      t: "Never connected у списку",
+      d: "Новий edge у списку має той самий чіп Inactive, що й edge, який упав. Це різні ситуації з різними діями.",
+      opts: [
+        ["Окремий чіп Not connected", "Нейтральний сірий, без тривоги. У фільтрі Inactive такі edges не рахуються.", 1],
+        ["Inactive з підписом never connected", "Менше нових сутностей, але чіп усе одно читається як проблема."]
+      ]
+    },
+    {
+      t: "Перебіг Sync",
+      d: "Після Sync edge є лише snackbar. У Events платформи результат є (SYNC, Success або Failure), на сторінці його не видно.",
+      opts: [
+        ["Рядок Sync у Connection показує стан", "Idle, In progress, Failed з часом. Нових блоків не треба.", 1],
+        ["Лише snackbar", "Як зараз. Помилку sync користувач знайде тільки в Events."]
+      ]
+    }
+  ],
+  /* not checked against thingsboard.cloud */
+  unverified: [
+    "Іконка IoT Hub у меню (storefront) — моє припущення.",
+    "Чи показує сервер у UI відмову через неправильний Edge key або secret.",
+    "Маркер Queued проти Pending в Events: чи потрібна різниця.",
+    "Стрілка назад зі сторінки application веде до агента, а не до edge."
+  ]
+};
+</script>
+<script id="st-tree-js">
+/* ST: states tree engine. Reads window.ST_TREE and draws an overlay (#stTree). It never reads or changes the prototype's state;
+   the only contact points are the jump functions in GO (public window.eg* calls) and one button added to the tools window. */
+(function(){
+"use strict";
+var D=window.ST_TREE;if(!D||!D.tree)return;
+var NS="http://www.w3.org/2000/svg",COLW=264,ROWH=36,PADX=18,PADY=24;
+var KIND={screen:"Екран",modal:"Діалог",part:"Блок",rule:"Правило"};
+var PRIO={next:"Далі",later:"Пізніше"};
+var SRC={platform:"Є на платформі",logic:"З логіки роботи",stub:"Заглушка в прототипі",idea:"Ідея"};
+var IC={
+  x:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
+  ok:'<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" stroke="#6fd0bd" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>',
+  miss:'<svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="#ffb74d" stroke-width="1.6" stroke-dasharray="2.5 2" fill="none"/></svg>',
+  go:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'
+};
+var root=null,svg=null,drawer=null,tip=null,byId={},sel=null,drawn=false;
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function cnt(n){var o={ok:0,next:0,later:0};(n.states||[]).forEach(function(s){if(s[1]==="ok")o.ok++;else if(s[2]==="later")o.later++;else o.next++});o.miss=o.next+o.later;return o}
+function walk(n,f,d,p){f(n,d||0,p||null);(n.children||[]).forEach(function(c){walk(c,f,(d||0)+1,n)})}
+walk(D.tree,function(n,d,p){byId[n.id]=n;n._d=d;n._p=p});
+
+/* ---- jumps into the prototype: the only place that calls the prototype's own functions ---- */
+function never(e){return !!e.fresh||/Never/.test(e.sub||"")}
+function edgeBy(f){try{return (window.egEdgesAll()||[]).filter(f)[0]||null}catch(x){return null}}
+function openEdge(f){var e=edgeBy(f);if(!e||!window.egOpenEdge)return false;if(window.egCloseAgents)window.egCloseAgents();window.egOpenEdge(e.id);return e}
+function setup(f){var e=openEdge(f);if(!e)return false;setTimeout(function(){if(window.egOpenInstall)window.egOpenInstall(null)},450);return true}
+function agents(v,pick,tab){if(!window.egOpenAgents)return false;if(!pick){window.egOpenAgents(v);return true}var e=edgeBy(function(x){return x.m&&x.st});if(!e)return false;
+  if(v==="app")window.egOpenAgents("app",e.m[0],e.m[1]);else window.egOpenAgents("agent",e.m[0],null,tab||"ov");return true}
+var GO={
+  home:function(){return agents("home")},
+  edges:function(){if(window.egCloseAgents)window.egCloseAgents();var m=document.querySelector('[data-menu="edges"]');if(!m)return false;m.click();return true},
+  edge:function(){return !!openEdge(function(e){return e.st&&e.m})},
+  "edge-off":function(){return !!openEdge(function(e){return !e.st&&!never(e)})},
+  "edge-up":function(){return !!openEdge(function(e){return e.st&&e.m&&e.up})},
+  "edge-nomg":function(){return !!openEdge(function(e){return !e.m})},
+  setup:function(){return setup(function(e){return !e.m})},
+  "setup-mg":function(){return setup(function(e){return e.m&&e.st})},
+  agents:function(){return agents("list")},
+  agent:function(){return agents("agent",1,"ov")},
+  "agent-ev":function(){return agents("agent",1,"events")},
+  app:function(){return agents("app",1)},
+  aprof:function(){return agents("aprof")},
+  approf:function(){return agents("approf")}
+};
+
+/* ---- overlay ---- */
+function build(){
+  if(root)return;
+  var all=0,missNodes=0,T={ok:0,next:0,later:0};
+  walk(D.tree,function(n){all++;if(n.miss)missNodes++;var c=cnt(n);T.ok+=c.ok;T.next+=c.next;T.later+=c.later});
+  root=document.createElement("div");root.id="stTree";root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Дерево станів");
+  root.innerHTML=
+    '<div class="st-top"><div class="st-ttl"><b>Дерево станів</b><span>Edge management · станом на '+esc(D.asof)+'</span></div>'+
+    '<div class="st-sum"><span class="st-chip"><b>'+all+'</b> екранів і блоків</span><span class="st-chip ok"><b>'+T.ok+'</b> станів є</span>'+
+    '<span class="st-chip next"><b>'+T.next+'</b> бракує, далі</span><span class="st-chip later"><b>'+T.later+'</b> бракує, пізніше</span></div>'+
+    '<div class="st-flt" role="group" aria-label="Фільтр"><button type="button" data-st="f-all" class="on">Усе</button><button type="button" data-st="f-gap">Лише прогалини</button></div>'+
+    '<button type="button" class="st-x" data-st="close" aria-label="Закрити дерево">'+IC.x+'</button></div>'+
+    '<div class="st-main"><div class="st-scroll">'+legend()+'<svg class="st-svg" role="tree" aria-label="Екрани і стани"></svg>'+
+    '<h3 class="st-h">Рішення</h3><p class="st-sub">Питання, які не є гілкою дерева. Позначку «Раджу» ставив я: це пропозиція, а не факт.</p><div class="st-decs">'+decs()+'</div>'+
+    '<h3 class="st-h">Не звірено з платформою</h3><ul class="st-unv">'+(D.unverified||[]).map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul>'+
+    '</div><aside class="st-drawer" aria-label="Деталі"></aside></div><div class="st-tip" role="tooltip"></div>';
+  document.body.appendChild(root);
+  svg=root.querySelector(".st-svg");drawer=root.querySelector(".st-drawer");tip=root.querySelector(".st-tip");
+  root.addEventListener("click",onClick);
+  svg.addEventListener("mousemove",onMove);svg.addEventListener("mouseleave",function(){tip.classList.remove("on")});
+  svg.addEventListener("keydown",function(ev){if(ev.key!=="Enter"&&ev.key!==" ")return;var g=ev.target.closest&&ev.target.closest(".st-node");if(g){ev.preventDefault();openNode(byId[g.getAttribute("data-id")])}});
+}
+function legend(){
+  function sw(inner){return '<svg viewBox="-9 -9 18 18" width="16" height="16" aria-hidden="true">'+inner+'</svg>'}
+  var t='fill="#4db6a4" stroke="#4db6a4" stroke-width="1.5"',h='fill="#15171c" stroke="#4db6a4" stroke-width="1.5"',m='fill="#15171c" stroke="#ffb74d" stroke-width="1.5" stroke-dasharray="2.5 2"';
+  return '<div class="st-legend">'+
+    '<span>'+sw('<rect x="-6" y="-6" width="12" height="12" rx="3" '+t+'/>')+'Екран</span>'+
+    '<span>'+sw('<circle r="6" '+t+'/>')+'Діалог</span>'+
+    '<span>'+sw('<circle r="4" '+t+'/>')+'Блок</span>'+
+    '<span>'+sw('<path d="M0-7L7 0 0 7-7 0Z" '+t+'/>')+'Правило</span>'+
+    '<span>'+sw('<circle r="6" '+h+'/><circle cx="6" cy="-6" r="3" fill="#ffb74d"/>')+'Є, але бракує станів</span>'+
+    '<span>'+sw('<circle r="6" '+m+'/>')+'Немає в прототипі</span>'+
+    '<span><b style="color:#8f96a1;font-weight:400">12</b>&nbsp;станів є</span><span><b style="color:#ffb74d">+3</b>&nbsp;бракує</span></div>';
+}
+function decs(){return (D.decisions||[]).map(function(d){return '<div class="st-dec"><h4>'+esc(d.t)+'</h4><p>'+esc(d.d)+'</p>'+
+  d.opts.map(function(o){return '<div class="st-opt"><b>'+esc(o[0])+(o[2]?'<span class="st-pick">Раджу</span>':'')+'</b>'+esc(o[1])+'</div>'}).join("")+'</div>'}).join("")}
+
+function draw(){
+  if(drawn)return;drawn=true;
+  var row=0,maxD=0;
+  (function place(n){var ch=n.children||[];maxD=Math.max(maxD,n._d);if(!ch.length)n._y=row++;else{ch.forEach(place);n._y=(ch[0]._y+ch[ch.length-1]._y)/2}})(D.tree);
+  var X=function(n){return PADX+n._d*COLW},Y=function(n){return PADY+n._y*ROWH};
+  var links=el("g",{},svg),maxR=0;
+  walk(D.tree,function(n){
+    var c=cnt(n),cls="st-node "+(n.miss?"miss "+(n.prio||"next"):c.miss?"gap":"full");
+    var g=el("g",{class:cls,"data-id":n.id,transform:"translate("+X(n)+","+Y(n)+")",tabindex:"0",role:"treeitem",
+      "aria-label":n.label+". "+KIND[n.kind]+(n.miss?", немає в прототипі":"")+". Станів є "+c.ok+", бракує "+c.miss},svg);
+    var hit=el("rect",{class:"st-hit",x:-13,y:-14,height:28,rx:8,width:60},g);
+    if(n.kind==="screen")el("rect",{class:"st-mk",x:-6,y:-6,width:12,height:12,rx:3},g);
+    else if(n.kind==="modal")el("circle",{class:"st-mk",r:6},g);
+    else if(n.kind==="rule")el("path",{class:"st-mk",d:"M0-7L7 0 0 7-7 0Z"},g);
+    else el("circle",{class:"st-mk",r:4},g);
+    if(!n.miss&&c.miss)el("circle",{class:"st-mkdot",cx:6,cy:-6,r:3},g);
+    var t=el("text",{x:16,y:0},g);t.appendChild(document.createTextNode(n.label));
+    if(!n.miss&&c.ok){var a=el("tspan",{class:"st-n-ok",dx:8},t);a.textContent=c.ok}
+    if(c.miss){var b=el("tspan",{class:"st-n-miss",dx:n.miss||!c.ok?8:6},t);b.textContent="+"+c.miss}
+    var w=16;try{w=16+t.getBBox().width}catch(x){w=16+n.label.length*7.4+40}
+    n._w=w+10;hit.setAttribute("width",n._w+13);maxR=Math.max(maxR,X(n)+n._w+16);
+  });
+  walk(D.tree,function(n){var ch=n.children||[];if(!ch.length)return;
+    var y0=Y(n),x0=X(n)+n._w+4,mx=X(ch[0])-24,top=Math.min(y0,Y(ch[0])),bot=Math.max(y0,Y(ch[ch.length-1]));
+    if(x0<mx)el("path",{class:"st-link",d:"M"+x0+" "+y0+"H"+mx},links);
+    el("path",{class:"st-link",d:"M"+mx+" "+top+"V"+bot},links);
+    ch.forEach(function(c){el("path",{class:"st-link"+(c.miss?" miss":""),d:"M"+mx+" "+Y(c)+"H"+(X(c)-14)},links)});
+  });
+  var W=Math.ceil(maxR),H=PADY*2+(row-1)*ROWH;
+  svg.setAttribute("width",W);svg.setAttribute("height",H);svg.setAttribute("viewBox","0 0 "+W+" "+H);
+}
+
+function onMove(ev){var g=ev.target.closest&&ev.target.closest(".st-node");if(!g){tip.classList.remove("on");return}
+  var n=byId[g.getAttribute("data-id")],c=cnt(n),st=n.states||[],miss=st.filter(function(s){return s[1]!=="ok"}),ok=st.filter(function(s){return s[1]==="ok"});
+  var h='<b>'+esc(n.label)+'</b><span class="d">'+KIND[n.kind]+(n.miss?" · немає в прототипі":"")+' · є '+c.ok+', бракує '+c.miss+'</span>';
+  if(miss.length){miss.slice(0,4).forEach(function(s){h+='<div class="m">+ '+esc(s[0])+'</div>'});if(miss.length>4)h+='<div class="d">і ще '+(miss.length-4)+'</div>'}
+  else ok.slice(0,4).forEach(function(s){h+='<div class="d">'+esc(s[0])+'</div>'});
+  if(tip._id!==n.id){tip.innerHTML=h;tip._id=n.id}
+  tip.classList.add("on");var r=tip.getBoundingClientRect(),x=Math.min(ev.clientX+14,innerWidth-r.width-12),y=ev.clientY+18;if(y+r.height>innerHeight-8)y=ev.clientY-r.height-12;
+  tip.style.left=Math.max(8,x)+"px";tip.style.top=Math.max(8,y)+"px"}
+
+function mark(){[].forEach.call(svg.querySelectorAll(".st-node.sel"),function(g){g.classList.remove("sel")});if(sel){var g=svg.querySelector('.st-node[data-id="'+sel.id+'"]');if(g)g.classList.add("sel")}}
+function openNode(n){if(!n)return;sel=n;mark();tip.classList.remove("on");
+  var st=n.states||[],miss=st.filter(function(s){return s[1]!=="ok"}),ok=st.filter(function(s){return s[1]==="ok"});
+  var h='<div class="st-dh"><div><div class="k">'+KIND[n.kind]+(n.miss?" · немає в прототипі":"")+'</div><h2>'+esc(n.label)+'</h2></div><button type="button" class="st-x" data-st="dclose" aria-label="Закрити деталі">'+IC.x+'</button></div>';
+  if(n.miss)h+='<div class="st-tags" style="margin-top:8px"><span class="st-tag '+(n.prio||"next")+'">'+PRIO[n.prio||"next"]+'</span><span class="st-tag">'+SRC[n.src||"logic"]+'</span></div>';
+  if(n.note)h+='<p class="st-note">'+esc(n.note)+'</p>';
+  if(n.go&&!n.miss&&GO[n.go])h+='<button type="button" class="st-go" data-st="go">Відкрити в прототипі'+IC.go+'</button><div class="st-gomsg" hidden>У поточному сценарії такого стану немає. Перемкни Scenario у вікні інструментів і спробуй ще раз.</div>';
+  if(miss.length)h+='<div class="st-sec">Бракує <i>'+miss.length+'</i></div><ul class="st-list">'+miss.map(function(s){return '<li>'+IC.miss+'<div>'+esc(s[0])+'<div class="st-tags"><span class="st-tag '+s[2]+'">'+PRIO[s[2]]+'</span><span class="st-tag">'+SRC[s[3]]+'</span></div></div></li>'}).join("")+'</ul>';
+  if(ok.length)h+='<div class="st-sec">Є в прототипі <i>'+ok.length+'</i></div><ul class="st-list">'+ok.map(function(s){return '<li>'+IC.ok+'<div>'+esc(s[0])+'</div></li>'}).join("")+'</ul>';
+  if(n.verify)h+='<div class="st-ver"><b>Не перевірено.</b> '+esc(n.verify)+'</div>';
+  if(n.children&&n.children.length)h+='<div class="st-sec">Усередині <i>'+n.children.length+'</i></div><div class="st-kids">'+n.children.map(function(c){return '<button type="button" data-stid="'+c.id+'">'+esc(c.label)+'</button>'}).join("")+'</div>';
+  drawer.innerHTML=h;drawer.classList.add("on");drawer.scrollTop=0}
+function closeDrawer(){drawer.classList.remove("on");sel=null;mark()}
+
+function onClick(ev){var t=ev.target;if(!t.closest)return;
+  var k=t.closest("[data-stid]");if(k){openNode(byId[k.getAttribute("data-stid")]);return}
+  var g=t.closest(".st-node");if(g){openNode(byId[g.getAttribute("data-id")]);return}
+  var b=t.closest("[data-st]");if(!b)return;var a=b.getAttribute("data-st");
+  if(a==="close")close();else if(a==="dclose")closeDrawer();
+  else if(a==="f-all"||a==="f-gap"){root.classList.toggle("st-gaponly",a==="f-gap");[].forEach.call(root.querySelectorAll(".st-flt button"),function(x){x.classList.toggle("on",x===b)})}
+  else if(a==="go"&&sel){var ok=false;try{ok=GO[sel.go]()!==false}catch(x){ok=false}if(ok)close();else{var m=drawer.querySelector(".st-gomsg");if(m)m.hidden=false}}}
+function onKey(ev){if(ev.key!=="Escape"||!root||!root.classList.contains("st-open"))return;ev.stopPropagation();ev.preventDefault();if(drawer.classList.contains("on"))closeDrawer();else close()}
+var lastFocus=null;
+function open(){build();lastFocus=document.activeElement;root.classList.add("st-open");draw();var x=root.querySelector('[data-st="close"]');if(x)x.focus()}
+function close(){if(!root)return;root.classList.remove("st-open");tip.classList.remove("on");if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(x){}}
+window.stOpenTree=open;window.stCloseTree=close;
+window.addEventListener("keydown",onKey,true);
+
+/* ---- entry point: one button in the prototype tools window ---- */
+function ensureBtn(){var w=document.querySelector(".pd .pd-left");if(!w||document.getElementById("stOpenBtn"))return;
+  var b=document.createElement("button");b.type="button";b.id="stOpenBtn";b.className="pd-btn";b.title="Every screen and its states: what the prototype has and what is missing";
+  b.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 4v12a2 2 0 0 0 2 2h4M6 9h6"/><rect x="12" y="6.5" width="7" height="5" rx="1.5"/><rect x="12" y="15.5" width="7" height="5" rx="1.5"/></svg><span class="v">States tree</span>';
+  w.appendChild(b)}
+document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("#stOpenBtn")){ev.preventDefault();open()}});
+ensureBtn();setTimeout(ensureBtn,700);setTimeout(ensureBtn,2500);
+if(location.hash==="#states")setTimeout(open,900);
+})();
+</script>
+</body></html>
