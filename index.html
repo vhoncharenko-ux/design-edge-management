@@ -16560,12 +16560,32 @@ setTimeout(function(){var b=document.getElementById("pdNavBtn"),r=document.query
   #stTree .st-top{padding:12px 16px 10px}#stTree .st-legend{padding:8px 16px}#stTree .st-tgl{margin-left:0}#stTree .st-nums{margin-left:0}
   #stTree .st-sheet{padding:8px 16px 16px}
 }
+/* screenshots in the drawer, and the lightbox */
+#stTree .shots{display:flex;flex-direction:column;gap:14px}
+#stTree .shot{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+#stTree .shot>button{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+#stTree .shot img{display:block;width:100%;height:auto;max-height:420px;object-fit:contain;object-position:top center;background:#fff}
+#stTree .shot figcaption{display:flex;gap:8px;align-items:center;padding:8px 10px;font-size:13px;border-top:1px solid var(--line);background:var(--sheet)}
+#stTree .shot figcaption .cap{flex:1;min-width:0}
+#stTree .shot .nofile{padding:14px 12px;font-size:12.5px;color:var(--ink-2)}
+#stTree .tag{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:4px;white-space:nowrap}
+#stTree .tag.proto{background:var(--was-soft);color:var(--was)} #stTree .tag.platform{background:var(--ink);color:var(--paper)}
+#stTree .st-box{position:fixed;inset:0;z-index:60;background:rgba(8,12,18,.9);display:none;flex-direction:column}
+#stTree.st-bopen .st-box{display:flex}
+#stTree .st-box .bar{display:flex;gap:12px;align-items:center;padding:10px 16px;color:#eef2f6;font-size:13.5px}
+#stTree .st-box .bar .cap{flex:1;min-width:0;display:flex;gap:8px;align-items:center;overflow-wrap:anywhere}
+#stTree .st-box .bar button{border:1px solid rgba(255,255,255,.3);background:transparent;color:#eef2f6;border-radius:6px;height:32px;min-width:32px;padding:0 10px;cursor:pointer}
+#stTree .st-box .bar button:hover{background:rgba(255,255,255,.12)}
+#stTree .st-box .img{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:0 16px 16px;overflow:auto}
+#stTree .st-box img{max-width:100%;max-height:100%;border-radius:6px;background:#fff}
 </style>
 <script id="st-tree-data">
 /* ST: states tree data for the Edge management prototype, as of 18.12.2026.
    Kept apart from the prototype code: this block only describes screens and their states, it renders nothing.
    node:   id, label, kind ("screen" | "modal" | "part" | "rule"), miss (true = the whole node is absent in the prototype),
            prio / src for a missing node, note, verify (what was not checked), go (key of a jump in st-tree-js), states, children
+   shots:  [file, "platform" | "proto", caption] — a file in states-img/ next to index.html; "platform" = eu.thingsboard.cloud, captured 18.12
+           (keys, secrets and passwords are masked); platformNote: why a node has no platform screenshot
    states: [text, "ok"] = exists in the prototype | [text, "miss", prio, src] = absent
    prio:   "next" (Далі) | "later" (Пізніше) — a proposal, to be corrected by the designer
    src:    "platform" (described in the ThingsBoard docs) | "logic" (follows from how edge, agent and application work)
@@ -16583,6 +16603,8 @@ window.ST_TREE = {
         children: [
           {
             id: "ov", label: "Overview", kind: "screen", go: "home",
+            shots: [["n_ov", "proto", "Overview у прототипі"]],
+            platformNote: "На платформі такої сторінки немає: розділ починається зі списку Edges.",
             note: "Зведення по всьому парку: скільки edges і agents, що потребує уваги, які версії.",
             states: [
               ["Лічильники · Edges, Agents, Upgrades", "ok"],
@@ -16597,6 +16619,7 @@ window.ST_TREE = {
           },
           {
             id: "edges", label: "Edges list", kind: "screen", go: "edges",
+            shots: [["p_edges", "platform", "Edge instances на платформі"], ["n_edges", "proto", "Edges у прототипі"]],
             note: "Список edges. Зведення стану кожного: з’єднання, затримка, трафік, версія.",
             states: [
               ["Колонки · Name, Edge type, Version, Delay, Uplink, Downlink, Status", "ok"],
@@ -16619,6 +16642,7 @@ window.ST_TREE = {
             children: [
               {
                 id: "add-menu", label: "Add edge menu", kind: "modal",
+                shots: [["p_add-menu", "platform", "Меню Add edge на платформі"], ["n_add-menu", "proto", "Меню Add edge у прототипі"]],
                 note: "Меню кнопки Add edge. Працює тільки перший пункт.",
                 states: [
                   ["Add new edge", "ok"],
@@ -16628,6 +16652,7 @@ window.ST_TREE = {
                 children: [
                   {
                     id: "add-dlg", label: "Add edge", kind: "modal",
+                    shots: [["p_add-dlg", "platform", "Add edge на платформі: Edge details, далі необов’язковий Owner and groups"], ["n_add-dlg", "proto", "Add edge у прототипі"]],
                     note: "Створення edge у cloud. Після цього edge існує лише як запис: його ще треба встановити на місці.",
                     verify: "Помилки валідації (порожня або зайнята назва) у прототипі не перевіряв.",
                     states: [
@@ -16640,6 +16665,7 @@ window.ST_TREE = {
                   },
                   {
                     id: "auto-prov", label: "Auto-provision", kind: "modal", miss: true, prio: "next", src: "platform",
+                    shots: [["p_auto-prov", "platform", "Auto-provision edge на платформі: Agent profile, далі Provisioning script"]],
                     note: "На платформі це найшвидший спосіб розгорнути багато edges: вибираєш agent profile, копіюєш скрипт і запускаєш його на кожній машині. Кожен запуск сам створює agent, application і edge.",
                     states: [
                       ["Вибір agent profile", "miss", "next", "platform"],
@@ -16653,6 +16679,7 @@ window.ST_TREE = {
           },
           {
             id: "edge", label: "Edge page", kind: "screen", go: "edge",
+            shots: [["p_edge", "platform", "Edge details на платформі: бічна панель з формою"], ["n_edge", "proto", "Edge page у прототипі"]],
             note: "Сторінка одного edge. Вкладки як на платформі, Overview зібраний наново.",
             states: [
               ["Заголовок · стрілка назад, крихти, назва", "ok"],
@@ -16666,6 +16693,7 @@ window.ST_TREE = {
             children: [
               {
                 id: "e-conn", label: "Edge ↔ cloud connection", kind: "rule", go: "edge-off",
+                shots: [["p_edge", "platform", "На платформі стан з’єднання в Edge details не показано"], ["n_e-conn_1", "proto", "Inactive: банер і сіра зона на графіку"], ["n_e-conn_2", "proto", "Never connected: Not connected yet"]],
                 note: "Edge сам тримає одне постійне з’єднання з сервером (gRPC, порт 7070) і входить по Edge key і Edge secret. Агент у цьому не бере участі. Від цього стану залежить майже все на сторінці.",
                 verify: "Чи показує сервер десь у UI відмову через неправильний ключ, я не знаю. У протоколі така відповідь є (BAD_CREDENTIALS).",
                 states: [
@@ -16681,6 +16709,7 @@ window.ST_TREE = {
               },
               {
                 id: "e-md", label: "Message delivery", kind: "part", go: "edge",
+                shots: [["p_edge", "platform", "Edge details на платформі: блоку доставки повідомлень немає"], ["n_edge", "proto", "Edge page у прототипі, екран цілком"]],
                 note: "Два графіки: Uplink (edge → cloud) і Downlink (cloud → edge). Повідомлення спершу стають у чергу, тож pending показує, скільки ще не доставлено.",
                 states: [
                   ["Uplink і Downlink · added, delivered, pending, retries, failed", "ok"],
@@ -16696,6 +16725,8 @@ window.ST_TREE = {
               },
               {
                 id: "e-logs", label: "Application logs", kind: "part", go: "edge",
+                shots: [["n_edge", "proto", "Edge page у прототипі, екран цілком"], ["n_e-conn_1", "proto", "Edge inactive: блок логів каже Edge is offline"]],
+                platformNote: "На платформі логи контейнера відкриваються зі сторінки application, вкладка Units.",
                 note: "Логи контейнера edge. Їх передає агент своїм окремим каналом, а не сам edge. Тому логи є лише в edge з агентом, і вони мають іти навіть тоді, коли edge втратив зв’язок з cloud.",
                 states: [
                   ["Потік · Live і Pause", "ok"],
@@ -16712,6 +16743,8 @@ window.ST_TREE = {
               },
               {
                 id: "e-notes", label: "Notifications", kind: "part", go: "edge",
+                shots: [["n_edge", "proto", "Edge page у прототипі, екран цілком"]],
+                platformNote: "На платформі такого блоку в Edge details немає.",
                 note: "Події edge: з’єднання, розриви, збої доставки.",
                 states: [
                   ["Список подій", "ok"],
@@ -16720,6 +16753,7 @@ window.ST_TREE = {
               },
               {
                 id: "e-up", label: "Upgrade banner", kind: "part", go: "edge-up",
+                shots: [["p_edge", "platform", "На платформі: кнопка Upgrade available в Edge details"], ["n_e-up", "proto", "Банер New version available у прототипі"]],
                 note: "З’являється, коли для edge є новіша версія.",
                 states: [
                   ["New version available з кнопкою Upgrade", "ok"],
@@ -16731,6 +16765,7 @@ window.ST_TREE = {
                 children: [
                   {
                     id: "upg", label: "Upgrade wizard", kind: "modal", go: "edge-up",
+                    shots: [["p_upg", "platform", "Upgrade Application на платформі: вибір volumes для backup і Pull images"], ["n_upg", "proto", "Upgrade wizard у прототипі"]],
                     note: "Оновлення application на агенті. Агент зупиняє edge, робить backup, мігрує базу і запускає нову версію.",
                     verify: "Вибір volumes для backup у прототипі не перевіряв.",
                     states: [
@@ -16745,6 +16780,7 @@ window.ST_TREE = {
               },
               {
                 id: "e-side", label: "Side card", kind: "part", go: "edge",
+                shots: [["p_edge", "platform", "Edge details на платформі"], ["n_edge", "proto", "Side card у прототипі, права колонка"]],
                 note: "Права колонка: Managed by, General, Connection, Audit logs.",
                 states: [
                   ["General · Name, Edge type, Status, Version", "ok"],
@@ -16761,6 +16797,8 @@ window.ST_TREE = {
                 children: [
                   {
                     id: "e-mg", label: "Managed by", kind: "part", go: "edge-nomg",
+                    shots: [["n_edge", "proto", "Managed: agent і application"], ["n_e-mg_1", "proto", "Runs without an agent"], ["n_e-conn_2", "proto", "Not set up yet"]],
+                    platformNote: "На платформі це кнопка Managed application в Edge details, окремого блоку немає.",
                     note: "Показує, який agent і який application запускають цей edge. Edge може працювати й без агента: тоді дані йдуть як завжди, але немає логів, ресурсів і віддаленого оновлення.",
                     states: [
                       ["Managed · Agent і Application з точкою стану", "ok"],
@@ -16776,6 +16814,7 @@ window.ST_TREE = {
               },
               {
                 id: "e-tabs", label: "Platform tabs", kind: "part", go: "edge",
+                shots: [["p_edge", "platform", "Вкладки Edge details на платформі"], ["n_edge", "proto", "Ті самі вкладки у прототипі"]],
                 note: "Вкладки, перенесені з платформи майже без змін.",
                 states: [
                   ["Entities · Devices, Assets, Entity views, Dashboards, Rule chains, Integrations, Scheduler events, User groups", "ok"],
@@ -16790,6 +16829,7 @@ window.ST_TREE = {
               },
               {
                 id: "setup", label: "Set up dialog", kind: "modal", go: "setup",
+                shots: [["p_su-status", "platform", "Install & Connect Instructions на платформі: вкладки Agent, Docker, Ubuntu, CentOS/RHEL"], ["n_setup", "proto", "Set up edge у прототипі: вибір способу"]],
                 note: "Єдиний вхід у встановлення: з агентом, вручну або прив’язка до application, який уже працює.",
                 states: [
                   ["Вибір способу · Agent, Docker, Ubuntu, CentOS / RHEL, Already running on an agent", "ok"],
@@ -16799,6 +16839,8 @@ window.ST_TREE = {
                 children: [
                   {
                     id: "su-agent", label: "Agent flow", kind: "modal", go: "setup",
+                    shots: [["n_su-agent_1", "proto", "Select agent"], ["n_su-agent_2", "proto", "Review & customize"]],
+                    platformNote: "Майстер встановлення з агентом на платформі не знімав: він відкривається для edge без агента, а в тенанті такого немає.",
                     note: "Встановлення через агента: Select agent, Review & customize, Save application, Install.",
                     states: [
                       ["Select agent · online і offline, пошук", "ok"],
@@ -16816,6 +16858,7 @@ window.ST_TREE = {
                   },
                   {
                     id: "su-manual", label: "Manual install", kind: "modal", go: "setup",
+                    shots: [["p_su-manual", "platform", "Вкладка Docker на платформі"], ["n_su-manual", "proto", "Set up edge with Docker у прототипі"]],
                     note: "Docker, Ubuntu, CentOS / RHEL. Це інструкція: сервер не знає, чи користувач її виконав, тому перевірки тут немає.",
                     states: [
                       ["Інструкція з командами", "ok"],
@@ -16825,6 +16868,7 @@ window.ST_TREE = {
                   },
                   {
                     id: "su-status", label: "Agent status", kind: "modal", go: "setup-mg",
+                    shots: [["p_su-status", "platform", "На платформі: Your agent is offline і команда запуску"], ["n_su-status", "proto", "Стан агента у прототипі: agent online"]],
                     note: "Для edge, яким уже керує агент, діалог показує стан агента замість вибору способу.",
                     states: [
                       ["Agent online · картка і рядки Agent, Application, Events", "ok"],
@@ -16835,6 +16879,8 @@ window.ST_TREE = {
                   },
                   {
                     id: "su-link", label: "Link to application", kind: "modal", go: "setup",
+                    shots: [["n_su-link", "proto", "Link agent application у прототипі"]],
+                    platformNote: "Окремого діалогу прив’язки на платформі не бачив: там agent сам знаходить edge, який уже працює.",
                     note: "Прив’язка edge до application, який уже працює на агенті.",
                     states: [
                       ["Вибір agent і application", "ok"],
@@ -16856,6 +16902,7 @@ window.ST_TREE = {
         children: [
           {
             id: "agents", label: "Agents list", kind: "screen", go: "agents",
+            shots: [["p_agents", "platform", "Agents на платформі"], ["n_agents", "proto", "Agents у прототипі"], ["p_agents_add", "platform", "Add agent на платформі"], ["n_agents_add", "proto", "Add agent у прототипі"]],
             note: "Список агентів. Agent — невеликий контейнер на машині на місці, який ставить і оновлює applications.",
             states: [
               ["Колонки · Name, Agent profile, Customer, Created, Status", "ok"],
@@ -16870,6 +16917,7 @@ window.ST_TREE = {
             children: [
               {
                 id: "agent", label: "Agent page", kind: "screen", go: "agent",
+                shots: [["p_agent", "platform", "Сторінка агента на платформі: Applications"], ["n_agent", "proto", "Agent page у прототипі"]],
                 note: "Сторінка агента: ресурси машини, applications, ключі, з’єднання.",
                 verify: "Як виглядає агент, що ще жодного разу не під’єднався, і що відкриває Upgrade агента, не перевіряв.",
                 states: [
@@ -16886,6 +16934,7 @@ window.ST_TREE = {
                 children: [
                   {
                     id: "ag-ev", label: "Events", kind: "part", go: "agent-ev",
+                    shots: [["p_ag-ev", "platform", "Events агента на платформі (порожньо)"], ["n_ag-ev", "proto", "Events у прототипі"]],
                     note: "Журнал операцій над applications. Кожна операція має доставку (чи дійшла команда до агента) і статус виконання.",
                     states: [
                       ["Колонки · Application, Action, Delivery, Status, час", "ok"],
@@ -16897,6 +16946,7 @@ window.ST_TREE = {
                   },
                   {
                     id: "app", label: "Application page", kind: "screen", go: "app",
+                    shots: [["p_app", "platform", "Application details на платформі"], ["n_app", "proto", "Application page у прототипі"]],
                     note: "Application — це Docker Compose проєкт на агенті. Для edge це контейнер edge і його база.",
                     verify: "Сторінку Generic application і діалог Add application у прототипі не перевіряв.",
                     states: [
@@ -16926,6 +16976,7 @@ window.ST_TREE = {
         children: [
           {
             id: "aprof", label: "Agent profiles", kind: "screen", go: "aprof",
+            shots: [["p_aprof", "platform", "Agent profiles на платформі"], ["n_aprof", "proto", "Agent profiles у прототипі"]],
             note: "Профіль описує, як реєструються нові агенти і які applications вони отримують автоматично.",
             states: [
               ["Таблиця · Name, Provisioning strategy, Application profiles, Agents", "ok"],
@@ -16938,6 +16989,7 @@ window.ST_TREE = {
           },
           {
             id: "approf", label: "Application profiles", kind: "screen", go: "approf",
+            shots: [["p_approf", "platform", "Application profiles на платформі"], ["n_approf", "proto", "Application profiles у прототипі"]],
             note: "Багаторазова конфігурація application: тип, шаблон (версія), Docker Compose.",
             states: [
               ["Quick start · готові профілі Edge і Gateway", "ok"],
@@ -16951,9 +17003,11 @@ window.ST_TREE = {
           },
           {
             id: "tpl", label: "Templates", kind: "screen", miss: true, prio: "later", src: "stub",
-            note: "Пункт меню є, сторінки немає. На платформі тут версії шаблонів Edge і Gateway, які сервер сам підтягує з репозиторію.",
+            shots: [["p_tpl", "platform", "Templates на платформі: Rule chain, Integration, Converter"]],
+            note: "Пункт меню є, сторінки немає. На платформі тут шаблони для edges: Rule chain, Integration і Converter. Вони задають, з чим стартує новий edge.",
             states: [
-              ["Список шаблонів і версій", "miss", "later", "platform"]
+              ["Rule chain templates · список, Template root, Assign to edge", "miss", "later", "platform"],
+          ["Integration і Converter templates", "miss", "later", "platform"]
             ]
           }
         ]
@@ -17071,6 +17125,7 @@ const KIND={screen:"Екран",part:"Вкладка або секція",modal:
 const STATUS={was:"Є в прототипі",plan:"Немає в прототипі"};
 const PRIO={next:"Далі",later:"Пізніше"};
 const SRC={platform:"Є на платформі, немає в прототипі",logic:"Випливає з логіки роботи",stub:"Заглушка: елемент є, за ним нічого",idea:"Пропозиція"};
+const TAG={platform:"Платформа",proto:"Прототип"},IMG="states-img/";
 const SRC_S={platform:"платформа",logic:"логіка",stub:"заглушка",idea:"пропозиція"};
 
 /* ---------- index the tree ---------- */
@@ -17083,8 +17138,10 @@ const sum=f=>order.reduce((a,n)=>a+(n.states||[]).filter(f).length,0);
 /* ---------- jumps into the prototype: the only place that calls the prototype's own functions ---------- */
 const never=e=>!!e.fresh||/Never/.test(e.sub||"");
 const edgeBy=f=>{try{return (window.egEdgesAll()||[]).filter(f)[0]||null}catch(x){return null}};
-function openEdge(f){const e=edgeBy(f);if(!e||!window.egOpenEdge)return false;if(window.egCloseAgents)window.egCloseAgents();window.egOpenEdge(e.id);return e}
-function setup(f){const e=openEdge(f);if(!e)return false;setTimeout(()=>{if(window.egOpenInstall)window.egOpenInstall(null)},450);return true}
+function openEdge(f){const e=edgeBy(f);if(!e||!window.egOpenEdge)return false;if(window.egCloseAgents)window.egCloseAgents();
+  const m=document.querySelector('[data-menu="edges"]');if(m)m.click();          /* through the list: opening one edge page straight from another leaves the old title */
+  setTimeout(()=>window.egOpenEdge(e.id),350);return e}
+function setup(f){const e=openEdge(f);if(!e)return false;setTimeout(()=>{if(window.egOpenInstall)window.egOpenInstall(null)},1100);return true}
 function agents(v,pick,tab){if(!window.egOpenAgents)return false;if(!pick){window.egOpenAgents(v);return true}const e=edgeBy(x=>x.m&&x.st);if(!e)return false;
   if(v==="app")window.egOpenAgents("app",e.m[0],e.m[1]);else window.egOpenAgents("agent",e.m[0],null,tab||"ov");return true}
 const GO={
@@ -17105,7 +17162,7 @@ const GO={
 };
 
 /* ---------- overlay ---------- */
-let root=null,svg=null,tip=null,current=null,lastFocus=null;
+let root=null,svg=null,tip=null,current=null,lastFocus=null,gallery=[],gi=0;
 const $=sel=>root.querySelector(sel);
 function build(){
   if(root)return;
@@ -17127,6 +17184,7 @@ function build(){
     '<figcaption class="st-caption">Корінь зліва, вкладеність росте праворуч; у кожному рядку спершу маркер, потім назва і числа. Синє є в прототипі. Пунктиром показано те, чого немає: світліший пунктир варто зробити далі, темніший пізніше. Числа після назви показують кількість станів: синє є, у пунктирі бракує. Наведення показує стани, клік відкриває деталі.</figcaption></figure>'+
     '<section class="st-side" aria-label="Рішення"></section></main>'+
     '<div class="st-tip" role="tooltip"></div><div class="st-scrim" data-st="dclose"></div>'+
+    '<div class="st-box" role="dialog" aria-modal="true" aria-label="Скріншот"><div class="bar"><div class="cap"></div><button type="button" data-st="bprev" aria-label="Попередній скрін">←</button><button type="button" data-st="bnext" aria-label="Наступний скрін">→</button><button type="button" data-st="bclose">Закрити</button></div><div class="img" data-st="bclose"><img alt=""></div></div>'+
     '<aside class="st-drawer" aria-label="Деталі вузла"><div class="dhead"><div class="t"><div class="crumbs"></div><h2></h2><div class="badges"></div></div><button type="button" class="st-x" data-st="dclose" aria-label="Закрити">×</button></div><div class="dbody"></div></aside>';
   document.body.appendChild(root);
   svg=$("#stSvg");tip=$(".st-tip");
@@ -17276,22 +17334,39 @@ function openNode(id){
         const col=h("div"),cap=h("div","cap");cap.append(dot(k[0]),h("span","",k[1]+" · "+list.length));col.append(cap);
         const ul=h("ul");list.forEach(x=>ul.append(stateLine(x)));col.append(ul);wrap.append(col)});
       s.append(wrap);body.append(s)}
+    gallery=(n.shots||[]).map(x=>({src:IMG+x[0]+".jpg",when:x[1],cap:x[2]}));
+    gallery=gallery.filter(x=>x.when==="platform").concat(gallery.filter(x=>x.when!=="platform"));      /* the platform comes first */
+    if(gallery.length){const s=h("section"),hasP=gallery.some(x=>x.when==="platform"),hasN=gallery.some(x=>x.when!=="platform");
+      s.append(h("h3","",hasP&&hasN?"Платформа і прототип":hasP?"Як це на платформі":"Як виглядає у прототипі"));const wrap=h("div","shots");
+      gallery.forEach((x,i)=>{const f=h("figure","shot"),btn=h("button");btn.type="button";btn.dataset.stshot=i;btn.setAttribute("aria-label","Збільшити: "+x.cap);
+        const im=new Image();im.loading="lazy";im.alt=x.cap;im.src=x.src;im.onerror=()=>{f.classList.add("miss");btn.replaceWith(h("div","nofile","Файл "+x.src+" не знайдено. Картинки лежать у папці states-img поруч з index.html."))};btn.append(im);
+        const cap=h("figcaption");cap.append(h("span","tag "+x.when,TAG[x.when]),h("span","cap",x.cap));f.append(btn,cap);wrap.append(f)});
+      s.append(wrap);body.append(s)}
+    if(n.platformNote){const s=h("section");s.append(h("p","verify",n.platformNote));body.append(s)}
     if(n.children&&n.children.length){const s=h("section");s.append(h("h3","","Далі по гілці"));const wrap=h("div","kids");
       n.children.forEach(c=>{const k=h("button","kid");k.type="button";k.dataset.stid=c.id;k.append(dot(c.status),h("span","",c.label),chev());wrap.append(k)});s.append(wrap);body.append(s)}
   }
   root.classList.add("st-dopen");body.scrollTop=0;$('.st-drawer [data-st="dclose"]').focus({preventScroll:true})}
-function closeDrawer(){if(!root.classList.contains("st-dopen"))return;root.classList.remove("st-dopen");
+function closeDrawer(){if(!root.classList.contains("st-dopen"))return;closeBox();root.classList.remove("st-dopen");
   root.querySelectorAll(".node.on").forEach(x=>x.classList.remove("on"));const id=current&&current.id;current=null;
   const g=id&&svg.querySelector('[data-id="'+id+'"]');if(g)g.focus({preventScroll:true})}
 
+function openBox(i){gi=i;const x=gallery[gi];if(!x)return;const im=$(".st-box img");im.src=x.src;im.alt=x.cap;
+  $(".st-box .cap").replaceChildren(h("span","tag "+x.when,TAG[x.when]),h("span","",x.cap+" · "+(gi+1)+" з "+gallery.length));root.classList.add("st-bopen");$('.st-box [data-st="bclose"]').focus()}
+function closeBox(){root.classList.remove("st-bopen")}
 function onClick(ev){const t=ev.target;if(!t.closest)return;
+  const sh=t.closest("[data-stshot]");if(sh){openBox(+sh.dataset.stshot);return}
   const k=t.closest("[data-stid]");if(k){openNode(k.dataset.stid);return}
   const g=t.closest(".node");if(g){openNode(g.dataset.id);return}
   const b=t.closest("[data-st]");if(!b)return;const a=b.dataset.st;
   if(a==="close")close();else if(a==="dclose")closeDrawer();
+  else if(a==="bclose"){if(t.tagName!=="IMG")closeBox()}
+  else if(a==="bprev")openBox((gi-1+gallery.length)%gallery.length);else if(a==="bnext")openBox((gi+1)%gallery.length);
   else if(a==="gap"){const on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",String(on));root.classList.toggle("st-gaponly",on)}
   else if(a==="go"&&current){let ok=false;try{ok=GO[current.go]()!==false}catch(x){ok=false}if(ok){closeDrawer();close()}else{const m=$(".st-gomsg");if(m)m.hidden=false}}}
-function onKey(ev){if(ev.key!=="Escape"||!isOpen())return;ev.stopPropagation();ev.preventDefault();if(root.classList.contains("st-dopen"))closeDrawer();else close()}
+function onKey(ev){if(!isOpen())return;const box=root.classList.contains("st-bopen");
+  if(box&&(ev.key==="ArrowLeft"||ev.key==="ArrowRight")){ev.preventDefault();openBox((gi+(ev.key==="ArrowLeft"?-1:1)+gallery.length)%gallery.length);return}
+  if(ev.key!=="Escape")return;ev.stopPropagation();ev.preventDefault();if(box)closeBox();else if(root.classList.contains("st-dopen"))closeDrawer();else close()}
 function open(){build();lastFocus=document.activeElement;root.classList.add("st-open");draw();const x=$('.st-top [data-st="close"]');if(x)x.focus({preventScroll:true})}
 function close(){if(!root)return;root.classList.remove("st-open");hideTip();if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(x){}}
 window.stOpenTree=open;window.stCloseTree=close;
