@@ -16416,6 +16416,22 @@ function lock(){var w=document.querySelector(".pd .pd-left");if(!w)return;
 setTimeout(lock,900);setTimeout(lock,2600);
 })();</script>
 
+<style id="pd-fx370">
+/* fx370: the navigation show / hide toggle is gone from the tools bar (the states tree button sits in its slot); navigation is always shown */
+.pd #pdNavBtn{display:none!important}
+</style>
+<script id="pd-fx370-js">(function(){
+/* fx370: (1) application page, side card: the Edge and Agent pills carry the same status mark as everywhere else;
+   (2) with the navigation toggle removed, make sure the navigation is not left hidden by an older saved choice */
+function nm(x){var c=x.cloneNode(true);[].forEach.call(c.querySelectorAll("mat-icon,.eg-sdot"),function(i){i.remove()});return c.textContent.trim()}
+function put(host,on,lb){var d=host.querySelector(":scope>.eg-sdot");if(!d){d=document.createElement("i");d.className="eg-sdot";host.appendChild(d)}var c="eg-sdot "+(on?"on":"off");if(d.className!==c)d.className=c;if(d.title!==lb)d.title=lb}
+function deco(){var R=document.getElementById("egAg");if(!R)return;
+  [].forEach.call(R.querySelectorAll('.ag-lk2[data-agact="openedge"]:not([data-edge])'),function(x){var n=nm(x),e=(window.egEdgesAll?egEdgesAll():[]).filter(function(q){return q.n===n})[0];if(e)put(x,!!e.st,e.st?"Active":"Inactive")});
+  [].forEach.call(R.querySelectorAll('.ag-lk2[data-agnav="agent"]'),function(x){var n=nm(x),a=(window.egAgents?egAgents():[]).filter(function(q){return q.n===n})[0];if(a)put(x,!!a.on,a.on?"Online":"Offline")})}
+var raf=0;new MutationObserver(function(ms){if(ms.every(function(m){return m.target.classList&&m.target.classList.contains("eg-sdot")}))return;if(!raf)raf=requestAnimationFrame(function(){raf=0;deco()})}).observe(document.body,{childList:true,subtree:true});deco();
+setTimeout(function(){var b=document.getElementById("pdNavBtn"),r=document.querySelector(".tb-root");if(b&&r&&!r.classList.contains("eg-nav-on"))b.click()},1200);
+})();</script>
+
 <!-- ST: states tree. Self-contained: styles, data and engine below do not depend on the prototype code above. -->
 <style id="st-tree-css">
 /* ST: states tree overlay. Everything here is scoped to #stTree or .st-*, nothing touches the prototype's own styles. */
@@ -17109,10 +17125,12 @@ window.stOpenTree=open;window.stCloseTree=close;
 window.addEventListener("keydown",onKey,true);
 
 /* ---- entry point: one button in the prototype tools window ---- */
-function ensureBtn(){var w=document.querySelector(".pd .pd-left");if(!w||document.getElementById("stOpenBtn"))return;
-  var b=document.createElement("button");b.type="button";b.id="stOpenBtn";b.className="pd-btn";b.title="Every screen and its states: what the prototype has and what is missing";
-  b.innerHTML='<svg viewBox="0 0 24 24"><path d="M6 4v12a2 2 0 0 0 2 2h4M6 9h6"/><rect x="12" y="6.5" width="7" height="5" rx="1.5"/><rect x="12" y="15.5" width="7" height="5" rx="1.5"/></svg><span class="v">States tree</span>';
-  w.appendChild(b)}
+function ensureBtn(){if(document.getElementById("stOpenBtn"))return;var nav=document.getElementById("pdNavBtn"),w=document.querySelector(".pd .pd-left");if(!nav&&!w)return;
+  var ic='<svg viewBox="0 0 24 24"><path d="M6 4v12a2 2 0 0 0 2 2h4M6 9h6"/><rect x="12" y="6.5" width="7" height="5" rx="1.5"/><rect x="12" y="15.5" width="7" height="5" rx="1.5"/></svg>';
+  var b=document.createElement("button");b.type="button";b.id="stOpenBtn";b.title="States tree: every screen and its states, what exists and what is missing";b.setAttribute("aria-label","States tree");
+  /* lives in the bottom tools bar, in the slot of the former navigation toggle; falls back to the tools window */
+  if(nav){b.className="pd-btn icon";b.innerHTML=ic;nav.parentNode.insertBefore(b,nav)}
+  else{b.className="pd-btn";b.innerHTML=ic+'<span class="v">States tree</span>';w.appendChild(b)}}
 document.addEventListener("click",function(ev){if(ev.target.closest&&ev.target.closest("#stOpenBtn")){ev.preventDefault();open()}});
 ensureBtn();setTimeout(ensureBtn,700);setTimeout(ensureBtn,2500);
 if(location.hash==="#states")setTimeout(open,900);
